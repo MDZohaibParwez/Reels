@@ -547,12 +547,16 @@
    "slot": "2026-11-27 13:00 IST",
    "approved": true,
    "posted": true,
-   "submitted": false,
+   "submitted": true,
    "edit": "premium.py",
    "approved_note": "owner replied ✅ (= sab approve)",
    "post_url": "https://www.instagram.com/reel/DgU0sBUxNg5/",
    "posted_at": "2026-11-29T12:25:34Z",
-   "fb_post_url": "https://www.facebook.com/1373322172540123/videos/1465667562300841"
+   "fb_post_url": "https://www.facebook.com/1373322172540123/videos/1465667562300841",
+   "submitted_platforms": [
+    "instagram"
+   ],
+   "submitted_at": "2026-11-29T12:27:51Z"
   }
  ],
  "auto_submit": true,
