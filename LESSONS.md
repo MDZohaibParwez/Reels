@@ -9,15 +9,20 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
    curiosity/stakes, not a topic label. Mark 1 key word with [brackets] → yellow.
    Bad: "How heavy is a BOXABL home?", "BOXABL is more than tiny homes". Good: "They dropped a [CAR] on this house",
    "Elon Musk [sleeps] in this $50K box", "This house [unfolds] in 1 hour".
-2. **Frame 0 = the most interesting visual** (celebrity face, the home unfolding, the action). Never a random host,
-   a static exterior, or a slow lead-in. Start the cut on the payoff, explain after.
+2. **Frame 0 = a FACE talking (celebrity/host, face ≥ 10% of frame width in the first second)** — Measured 2026-12-02 on
+   all 24 reels: face-first reels 117-203 views (15/15, median 140); faceless openings median 118 and ALL 4 reels under
+   70 views (static doors, building, exterior). **Code-enforced:** precheck.py + premium.py (before render) FAIL a
+   faceless 0-1s. Faceless only as a declared spectacle (`--spectacle "car drops"` / scenes.json `"spectacle"` / queue
+   `"spectacle"`) with real motion (≥ 4); a static product shot (doors, box, factory hall) is never a spectacle.
+   Start the cut on the payoff, explain after.
 3. **Prefer celebrity / spectacle moments** (Elon, Post Malone, Airrack, FaZe Rug, car drop). Data below: celeb hooks
    avg ~147 views vs ~86 for business/abstract topics (Hypothesis, n=12, keep testing).
 4. **Caption:** first line ≤ 125 chars and = the hook (it's all that shows before "more"); details on line 2;
    end with a SPECIFIC low-friction question, different from the last 6 captions (not "Would you live in one?" again).
    e.g. "$50K for this — worth it or no?", "Elon's guest house or your apartment?". 3-5 niche hashtags + campaign tags.
 5. **Gate:** run `python3 tools/precheck.py clips/<file>.mp4 --caption "<caption>" --hook "<--top text>"` on every render
-   (it now FAILS bad hooks: > 8 words, no [keyword], question/"How/What/Why" openers, "X on Y" / "is more than" labels). Any FAIL → fix
+   (it FAILS bad hooks: > 8 words, no [keyword], question/"How/What/Why" openers, "X on Y" / "is more than" labels; and since
+   2026-12-02 a faceless first second unless --spectacle with motion, rule 2; needs opencv-python-headless). Any FAIL → fix
    and re-render before it goes into queue.json. Then look at frames 0s / 1s / 3s / last yourself.
 6. Change ONE big variable per batch and log it below with the baseline, so we learn what works.
 7. **Animation layer (Just See "Editer" connector, `mcp__Editer__*`) — HYBRID only.** Zohaib connected it 2026-11-25.
@@ -113,31 +118,43 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
        (frame 13.0 shows a messy double-exposure blend). Needed: a real animated transition (slide/zoom/whip/mask) with a
        punchy SFX that hits ON the cut. Never cross-blend two cards.
 
-## METRICS (Content Rewards views, read 2026-11-26 01:20 IST; all 19 submissions "Pending", 0 approved, 0 rejected)
-Baseline pre-v3 (13 Boxabl reels, 21-24 Nov, all now 28-95h old): median **131**, avg 117, range 46-160. Account: 1 follower, empty bio.
-Current rules (v3 hook layout + hook gate, 25 Nov): **n=4, all < 17h old** → median **152** (140-203). No verdict until 8 reels ≥ 48h.
-Early signal (Measured, young): the 2 Editer-edited reels have the fastest start (spacex 203 @7h, house 159 @4h) vs plain v3
-(145 @16h, 140 @12h). Confounded with celeb face on frame 0 / slot → Hypothesis only.
-Reels keep growing after 48h (weight_trailer 56 → 140, fifty_k_home 9 → 125): compare reels at the SAME age, not raw totals.
-| reel | views | age (h) | type | slot (IST) | layout |
-|---|---|---|---|---|---|
-| elon_spacex_delivery | 203 | 7 | celeb | 18:00 | v3+Editer |
-| elon_guesthouse | 160 | 95 | celeb | 02:48 | old |
-| house_per_minute | 159 | 4 | spectacle | 21:00 | v3+Editer |
-| elon_assembly_line | 156 | 79 | celeb | 18:00 | old |
-| postmalone_kitchen | 153 | 88 | celeb | 09:00 | old |
-| faze_backyard | 145 | 16 | celeb | 09:00 | v3 |
-| elon_all_three | 144 | 36 | celeb | 13:00 | old |
-| weight_trailer | 140 | 40 | product | 09:00 | old |
-| fold_race | 140 | 12 | spectacle | 13:00 | v3 |
-| elon_nda | 136 | 60 | celeb | 13:00 | old |
-| foam_walls | 131 | 31 | product | 18:00 | old |
-| airrack_night | 130 | 55 | celeb | 18:00 | old |
-| fifty_k_home | 125 | 28 | celeb | 21:00 | old |
-| hours_not_months | 119 | 84 | product | 13:00 | old |
-| car_drop | 118 | 64 | spectacle | 09:00 | old |
-| phase2_future | 52 | 76 | business | 21:00 | old |
-| caruso_30000 | 46 | 52 | business | 21:00 | old |
+## METRICS (Content Rewards views, read 2026-12-02 01:22 IST; all 26 submissions "Pending", 0 approved, 0 rejected)
+All 24 queue reels are now ≥ 55h old (mature: views of the 25-Nov readings moved by 0-3 since → reels stop at ~48h).
+| group | n | median | range |
+|---|---|---|---|
+| Baseline pre-v3 (old layout, 21-24 Nov) | 13 | **131** | 46-160 |
+| v3 / v3+Editer (25 Nov) | 5 | **146** | 141-203 |
+| premium v1 (26 Nov, rule 13) | 6 | **118.5** | 60-148 |
+| face ≥ 10% width in 0-1s (precheck, any layout) | 15 | **140** | 117-203 |
+| faceless 0-1s | 9 | **118** | 46-162 |
+Nothing broke out: best ever 203. 0 approved / 0 paid after 10+ days; $0.50/1K + $1 min → need ~2,000 views per clip.
+| reel | views | age (h) | layout | face 0-1s |
+|---|---|---|---|---|
+| elon_spacex_delivery | 203 | 151 | v3+Editer | 0.17 |
+| house_per_minute | 162 | 148 | v3+Editer | – (spectacle) |
+| elon_guesthouse | 160 | 239 | old | 0.16 |
+| elon_assembly_line | 156 | 223 | old | – |
+| postmalone_kitchen | 153 | 232 | old | 0.29 |
+| faze_man_cave | 148 | 103 | premium | 0.63 |
+| airrack_spacious | 146 | 136 | v3+Editer | 0.12 |
+| faze_backyard | 145 | 160 | v3 | 0.58 |
+| elon_all_three | 144 | 180 | old | 0.22 |
+| fold_race | 141 | 156 | v3 | – (spectacle) |
+| weight_trailer | 140 | 184 | old | 0.17 |
+| elon_nda | 136 | 204 | old | 0.58 |
+| foam_walls | 131 | 175 | old | 0.27 |
+| airrack_night | 130 | 199 | old | 0.19 |
+| faze_giveaway_premium | 128 | 124 | premium | 0.31 |
+| fifty_k_home | 125 | 172 | old | 0.33 |
+| elon_joke_call | 120 | 127 | premium | 0.60 |
+| hours_not_months | 119 | 228 | old | – |
+| car_drop | 118 | 208 | old | – (spectacle) |
+| shower_400 | 117 | 55 | premium | 0.16 |
+| factory_disney_ride | 67 | 79 | premium | – (static doors) |
+| house_in_a_box | 60 | 132 | premium | – (static box) |
+| phase2_future | 52 | 220 | old | – |
+| caruso_30000 | 46 | 196 | old | – (static exterior) |
+(2 pre-machine reels from 14 Nov also on CR: 115, 124.)
 Topic (Measured, pre-v3): celeb avg 143 (n=7) · product/spectacle avg 127 (n=4) · **business avg 49 (n=2)**.
 **Slot verdict (2026-11-26): 21:00 is NOT the problem — REJECTED.** fifty_k_home (celeb, 21:00) reached 125 and house_per_minute
 (21:00) 159 in 4h; the two 21:00 losers were business topics. Keep the 4 slots; avoid business/abstract topics (rule 3).
@@ -283,3 +300,30 @@ Every reel still stalls at ~50-200 = Instagram's first test batch; nothing broke
   → **FIX:** rule 14 a-e = the next upgrade, built after his review (machine keeps running unchanged until then); the /100 self-score must now
   include an explicit check of frame 0 motion, every transition (look at 3 frames before/after each cut) and the SFX on
   each cut. A repeat of a weak transition after resuming = stop the batch.
+
+### 2026-12-02 — daily self-review (01:20 IST). First review since 26 Nov. No post in last 48h (last: shower_400, 29 Nov) →
+audited the last 3 posts: best faze_man_cave (148), worst factory_disney_ride (67), shower_400 (117); also house_in_a_box (60).
+Scores: man_cave 66, shower 61, factory_disney 50 (profile still caps ~6/15). No rejections (26 Pending).
+- **M31 High (repeat of M3/rule 2-3, so CODE fix) — faceless, static openings = our worst reels.** Observed: factory_disney
+  0-3s = closed BOXABL doors slowly opening, no person until ~10s; house_in_a_box 0-1s = workers' backs on a ladder; caruso =
+  static exterior. Measured (YuNet face detector on 0-1s of all 24 reels): face ≥ 10% width → 15/15 reels got 117-203
+  (median 140); faceless → median 118, and all 4 reels under 70 views are faceless + low-motion (≤ 3.6). The 26-Nov test
+  "frame 0 = product/action instead of a celebrity face" = **LOST** (60, 67 vs 117-148 for the 4 face-first premium reels,
+  same style/week) → REVERTED. Rule 2 was only words and precheck PASSED factory_disney. → **FIX (code):** precheck.py
+  `opening_checks` (YuNet model vendored in tools/models/) FAILS a faceless first second unless declared `--spectacle` with
+  motion ≥ 4; premium.py runs the same gate on the a-roll BEFORE render ("OPENING FAIL before render"). Tested: fails
+  factory_disney, house_in_a_box, caruso (also with --spectacle); passes all 15 face-first reels; spectacle passes car_drop,
+  fold_race, house_per_minute; test render (9 s premium) OK, frames checked. How we'll know: no new reel < 100 views.
+- **M32 Medium — premium v1 lost to v3 (Measured, all mature):** premium median 118.5 (n=6) vs v3/Editer 146 (n=5) vs
+  baseline 131. Face-first only: premium 124 (n=4) vs v3 145.5 (n=4) → Hypothesis (Medium): the full-screen paper cards
+  cut AWAY from the face (man_cave mid-frame = beige card with one word "barber") and the ungraded/static look (rule 14)
+  cost retention. Experiment verdict: **ITERATE, not keep** (target median > 200 missed by both styles). Rule 14 upgrade
+  (motion intro, glow captions, grade, tracking, real transitions) is the iteration — still waiting for owner's go-ahead.
+  Next one-variable test once the maker runs again: same style, cards as PIP over the face (face never leaves screen) vs
+  full-screen cards.
+- **M33 High (process) — machine starved: 0 posts on 30 Nov, 1 Dec, 2 Dec.** Evidence: queue empty since shower_400
+  (29 Nov); reel-maker task last ran 25 Nov 21:16 UTC (re-enabled 1 Dec, next run 2 Dec 02:45 IST); poster changed to
+  once a day (17:52 IST) on 26 Nov, so 26-Nov batch posted 21-53h after its slot. Maker prompt still plans 4-6 reels/day
+  for 4 slots → with a 1/day poster the queue will back up ~4/day. Not fixable from here (schedules are the owner's) →
+  told owner to pick: maker 1-2 reels/day OR poster back to 4 slots.
+- Data note: views of every older reel are flat since 25 Nov (±3) → Instagram stops pushing after ~48h; judge at 48h.

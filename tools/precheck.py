@@ -46,10 +46,60 @@ def hook_checks(hook):
     yield "hook is not a topic label", not bad, (bad[0] if bad else "")
 
 
+FACE_MODEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "face_detection_yunet_2023mar.onnx")
+
+
+def _frames(f, t0, t1, fps, w, h, fmt):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t0), "-t", str(t1 - t0), "-i", f, "-vf",
+                          f"fps={fps},scale={w}:{h}", "-f", "rawvideo", "-pix_fmt", fmt, "-"], capture_output=True).stdout
+    import numpy as np
+    ch = 3 if fmt == "bgr24" else 1
+    n = len(raw) // (w * h * ch)
+    return np.frombuffer(raw[:n * w * h * ch], np.uint8).reshape(n, h, w, ch) if n else np.zeros((0, h, w, ch), np.uint8)
+
+
+def opening_stats(f, t1=1.0):
+    """Biggest face (fraction of frame width, YuNet) and footage motion (mean abs frame diff below the hook band)
+    in the first t1 seconds. Works on a finished reel or a raw 9:16 a-roll."""
+    import cv2
+    try: cv2.utils.logging.setLogLevel(cv2.utils.logging.LOG_LEVEL_ERROR)
+    except Exception: pass
+    det = cv2.FaceDetectorYN.create(FACE_MODEL, "", (540, 960), 0.6)
+    face = 0.0
+    for im in _frames(f, 0, t1 + 0.01, 4, 540, 960, "bgr24"):
+        _, fs = det.detect(im)
+        if fs is not None:
+            face = max(face, max(float(x[2]) for x in fs) / 540)
+    g = _frames(f, 0, t1, 10, 108, 192, "gray")[:, 65:, :, 0].astype(float)   # skip top ~650 px (hook text)
+    motion = float(abs(g[1:] - g[:-1]).mean()) if len(g) > 1 else 0.0
+    return round(face, 2), round(motion, 1)
+
+
+def opening_checks(f, spectacle=None):
+    """RULE 2 gate (2026-12-02, LESSONS M31). Measured on all 24 posted reels: every reel with a face >= 10% of the
+    frame width in its first second got 117-203 views (16/16); all 4 reels under 70 views had no face there
+    (caruso 46, phase2 52, house_in_a_box 60, factory_disney 67). A faceless opening is allowed only as a declared
+    spectacle (--spectacle "what moves") AND with real motion (car_drop 4.3 / house_per_minute 9.5 passed;
+    factory doors 1.8, house_in_a_box 3.6, caruso 1.9 fail)."""
+    try:
+        face, motion = opening_stats(f)
+    except ImportError:
+        yield "opening gate needs opencv (pip install --break-system-packages opencv-python-headless)", False, ""
+        return
+    info = f"face {face:.2f} of width, motion {motion}"
+    if face >= 0.10:
+        yield "face on screen in 0-1s (>= 10% width)", True, info
+    elif spectacle:
+        yield "faceless opening = declared spectacle with motion >= 4", motion >= 4.0, f"{info}; spectacle: {spectacle}"
+    else:
+        yield "face on screen in 0-1s (>= 10% width) - or pass --spectacle \"<what moves on frame 0>\"", False, info
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("file"); p.add_argument("--caption"); p.add_argument("--queue", default="queue.json")
     p.add_argument("--hook", help="the --top hook text given to render2.py (default: queue.json entry's 'hook')")
+    p.add_argument("--spectacle", help="faceless opening on purpose: say what moves on frame 0 (default: queue 'spectacle')")
     a = p.parse_args()
     try:
         reels = json.load(open(a.queue))["reels"]
@@ -76,6 +126,8 @@ def main():
         check("loudness -16..-12 LUFS", L is not None and -16 <= L <= -12, f"{L} LUFS")
     y0 = luma(a.file, 0.0)
     check("frame 0 not black", y0 is not None and y0 > 22, f"YAVG {y0}")
+    for name, ok, info in opening_checks(a.file, a.spectacle or (own or {}).get("spectacle")):
+        check(name, ok, info)
 
     if a.caption is not None:
         c = a.caption

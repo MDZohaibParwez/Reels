@@ -220,6 +220,12 @@ def main():
     from precheck import hook_checks
     bad = [f"{n} ({d})" for n, ok, d in hook_checks(S["hook"]) if not ok]
     if bad: raise SystemExit("HOOK FAIL before render: " + "; ".join(bad))
+    # 2026-12-02 (LESSONS M31): faceless, static openings were our 4 worst reels -> same opening gate as precheck,
+    # on the a-roll, BEFORE any render. Faceless on purpose? scenes.json "spectacle": "<what moves on frame 0>".
+    from precheck import opening_checks
+    bad = [f"{n} ({d})" for n, ok, d in opening_checks(a.aroll, S.get("spectacle")) if not ok]
+    if bad: raise SystemExit("OPENING FAIL before render: " + "; ".join(bad) +
+                             " -> start the a-roll on the speaker's face (reorder pieces / later 'vs'), or a real spectacle")
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", a.aroll],
                                capture_output=True, text=True).stdout)
     acc = hexrgb(S["accent"]) if S.get("accent", "auto") != "auto" else auto_accent(a.aroll, dur)
