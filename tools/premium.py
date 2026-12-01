@@ -207,6 +207,38 @@ def rounded_mask(w, h, r):
 
 
 # ---------------------------------------------------------------- main
+def text_over_face(aroll, blocks):
+    """blocks: [(name, t0, t1, y_top, height)] in 1080x1920 px. Returns problems where the text block covers the
+    eye/brow band of the biggest face (YuNet, sampled 3x per block). Fix: scenes.json hook_y / end_y."""
+    import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    try:
+        import cv2
+        from precheck import _frames, FACE_MODEL
+    except ImportError:
+        return []
+    try: cv2.utils.logging.setLogLevel(cv2.utils.logging.LOG_LEVEL_ERROR)
+    except Exception: pass
+    det = cv2.FaceDetectorYN.create(FACE_MODEL, "", (540, 960), 0.6)
+    out = []
+    for name, t0, t1, y, h in blocks:
+        for t in (t0 + 0.05, (t0 + t1) / 2, max(t1 - 0.1, t0 + 0.05)):
+            fr = _frames(aroll, t, t + 0.05, 20, 540, 960, "bgr24")
+            if not len(fr): continue
+            _, fs = det.detect(fr[0])
+            if fs is None: continue
+            f = max(fs, key=lambda r: r[2] * r[3]) * 2           # back to 1080x1920
+            if f[2] < 1080 * 0.10: continue
+            eyes = (f[5] + f[7]) / 2                              # YuNet landmarks: right eye y, left eye y
+            band = (eyes - 0.10 * f[3], eyes + 0.06 * f[3])             # brow-to-eyes band (box top = forehead/cap)
+            if y < band[1] and y + h > band[0]:
+                up = int(band[0] - h - 10)
+                out.append(f"{name} y {int(y)}-{int(y + h)} covers eyes {int(band[0])}-{int(band[1])} at {t:.1f}s -> "
+                           + (f"set {'hook_y' if name == 'hook' else 'end_y'} <= {up}" if up >= 90 else
+                              "shorten the text to 2 lines or crop so the face sits lower"))
+                break
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("aroll"); ap.add_argument("words"); ap.add_argument("scenes"); ap.add_argument("out")
@@ -214,6 +246,7 @@ def main():
     ap.add_argument("--preview", help="comma list of seconds -> write PNG frames only (fast look before a full render;\n                    pip b-roll frames are not exact in preview)")
     a = ap.parse_args()
     S = json.load(open(a.scenes)); words = json.load(open(a.words))
+    if S.get("allow_text_over_face"): globals()["text_over_face"] = lambda *x: []
     # 2026-11-26 (LESSONS M27): a 9-word hook rendered fine and only failed precheck AFTER the full render -> re-render.
     # Run the same hook gate as precheck.py BEFORE rendering (preview too), so a bad hook can't cost a render.
     import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -252,6 +285,12 @@ def main():
     hook_placed, hook_h = layout_tokens(htoks, 940)
     etoks = [(t, font("xbold", 74), (255, 255, 255), {}) for t in end_text.split()]
     end_placed, end_h = layout_tokens(etoks, 920) if end_text else ([], 0)
+    # 2026-12-02 (LESSONS M34): hook / end question landed on the speaker's eyes 3x in one batch (and before, M29) -
+    # caught only by eye in previews. Gate: YuNet eye line vs the text block, BEFORE any render/preview.
+    over = text_over_face(a.aroll, [("hook", 0.0, hook_end, S.get("hook_y", 300), hook_h),
+                                    ("end_text", end_t, dur - 0.1, S.get("end_y", 360), end_h + 110)] if end_text else
+                                   [("hook", 0.0, hook_end, S.get("hook_y", 300), hook_h)])
+    if over: raise SystemExit("TEXT OVER FACE before render: " + "; ".join(over))
 
     # cards
     bgs = {"paper": paper_bg(acc), "ink": ink_bg(acc), "pip": paper_bg(acc)}

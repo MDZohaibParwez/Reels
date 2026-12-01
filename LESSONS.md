@@ -118,6 +118,26 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
        (frame 13.0 shows a messy double-exposure blend). Needed: a real animated transition (slide/zoom/whip/mask) with a
        punchy SFX that hits ON the cut. Never cross-blend two cards.
 
+15. **Campaigns joined 2026-12-02 (both by Clipping Culture, Drive footage, no YouTube needed):**
+    a. **Carvana Radiovana** (https://contentrewards.com/c/campaigns/9def638b-24f1-4610-b520-c78ad7908f64) - IG $1.50/1K
+       but **only USA views are paid** (page audience should be mostly Tier 1-2). Brief: Google Doc
+       1zVZea6Rcymmoun6OUFPdBJcgbJ8uCtbE0_lPZye0B7g (export ?format=txt) has 60+ timestamped clip ideas. Footage = one
+       7-min native 1080x1920 video, Drive `1HvPir_L5qe4YcGHzIJluo_rKdFtnilsL` (host Agatha Chrysler Steel, close-ups +
+       wide shots with a white "WELCOME TO RADIOVANA" sign). Caption MUST have `@gocarvana #carvanapartner #paidad`;
+       no new pricing/financing/delivery claims - only what Agatha says; closed captions required; no AI voice.
+       Used 2 Dec: 59-82 (3 docs), 96-106 + 153-170 (13 years), 112-133 (Mazda). Free: 0-48 red car/reincarnation/
+       hatchbacks at 35, 175-198 Jenna "Sold! Sold! Sold!", 200-270 3 ways to pay ("inside the house", no babies out
+       of driver's ed), 270-282 forgot the show was live, 283-342 Bradley/Chicago teams + "perceive me", 343-397
+       Shannon down payment / 35 pairs of shoes, 397-415 producer cut-off.
+       Layout: crop wide shots `810:1440:x:250`; on medium shots with the sign behind the caption band use
+       `860:1530:110:0` so captions sit on her shirt (white sign kills white captions). Source has native title cards
+       ("WHAT DOCUMENTS DO I NEED?") - delete our caption words that fall on them (they duplicate the card).
+    b. **Cal.com Bailey Pumfleet** (https://contentrewards.com/c/campaigns/91e81c1b-126d-4449-84da-c4eecd21efbe) - IG up to
+       $1.50/1K, paid on the PAGE's US/CA/UK/AU audience (under 100 followers = lowest rate). Footage only from Drive
+       folder `1lCuSSz9dSFDahyBXoZWqbrY03FzKeXUS` (1014 Q&A Master, EP 1-3, Vibecoding, GTM Internal, AI subs). Tag
+       @baileypumfleet (company @cal.com.inc only when the clip is about the company). 2 Dec: every file "Quota exceeded"
+       on Drive (launch-day traffic) - retry each run.
+
 ## METRICS (Content Rewards views, read 2026-12-02 01:22 IST; all 26 submissions "Pending", 0 approved, 0 rejected)
 All 24 queue reels are now ≥ 55h old (mature: views of the 25-Nov readings moved by 0-3 since → reels stop at ~48h).
 | group | n | median | range |
@@ -327,3 +347,21 @@ Scores: man_cave 66, shower 61, factory_disney 50 (profile still caps ~6/15). No
   for 4 slots → with a 1/day poster the queue will back up ~4/day. Not fixable from here (schedules are the owner's) →
   told owner to pick: maker 1-2 reels/day OR poster back to 4 slots.
 - Data note: views of every older reel are flat since 25 Nov (±3) → Instagram stops pushing after ~48h; judge at 48h.
+
+### 2026-12-02 — daily batch run (5 premium reels: 3 Carvana + 2 BOXABL, scores 70-73, all precheck PASS)
+- Campaigns: joined Carvana Radiovana ($21K, IG $1.50/1K USA-only) + Cal.com founder ($10.5K) - new today, Drive footage
+  (rule 15). Skipped TJR (trading, $0.65/1K), GTA 6 / music (not our niche). BOXABL still $60K left.
+- **M34 Medium (repeat of M29) — text on the speaker's eyes, 4x in one batch** (cv13 hook on Agatha's forehead/eyes,
+  bxluck + bxtoys hook on Paolo's glasses, end question on faces). All caught only by eye in previews, cost 4 extra
+  preview loops. M29's fix was only a knob (hook_y/end_y) → **FIX (code):** premium.py `text_over_face` gate - YuNet
+  eye band vs hook + end-question block at 3 times each, BEFORE preview/render; exits "TEXT OVER FACE before render"
+  with the hook_y/end_y to use. Tested: fails the 2 bad layouts I caught by eye (3-line hook at y 105/300 over
+  Paolo's glasses), passes all 5 final reels. Override: scenes.json `"allow_text_over_face": true`.
+- **M35 Low — captions duplicated a native title card** (cv3 "WHAT DOCUMENTS DO I NEED?" card + our "what documents"
+  caption on top) → 1 extra render. Fix used: drop words.json entries inside the card. Rule 15a notes it for Carvana.
+- **M36 Low — white sign behind the caption band** (Carvana wide/medium shots) made captions faint → crop rule 15a.
+- Not done: Cal.com reel (Drive quota exceeded on all 7 files, retried twice). BOXABL library has no unused celebrity
+  face-first moments left that I could find (elonclip = Full Send podcast, guesthouse part already used; Most Viewed
+  Shorts 1-6 = faceless voiceover b-roll). Next BOXABL celebrity source needs a new download (Orkun = Turkish).
+- **Test this batch (one variable): new campaign/footage type** - native 9:16 podcast host (Carvana) vs BOXABL
+  interview crops. Compare 48h views: Carvana 3 vs BOXABL 2 (baseline face-first median 140).
