@@ -98,7 +98,7 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
     733-1005). FaZe tour `elonvisit.mp4` is now used up to 852 except 560-640 (house-a-minute talk = repeat topic).
     Scan a new long video with whisper `base` on a numpy array (av 19 breaks faster-whisper's file decoding).
 
-14. **Owner feedback 2026-11-26 = UPGRADE TODO, NOT a stop.** He first said "roko", then (19:27 IST) clarified: keep the
+14. **Owner feedback 2026-11-26 — DONE in premium v2 (rule 16, 2026-12-03).** He first said "roko", then (19:27 IST) clarified: keep the
     machine running exactly as it is — post the already-made reels on schedule, keep making reels in the current premium
     style, do NOT change the renderer until he reviews with us ("kal dekhna"). The list below is what we build next, after
     his go-ahead. His feedback on elon_joke_call (posted 26 Nov 18:00):
@@ -137,6 +137,24 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
        folder `1lCuSSz9dSFDahyBXoZWqbrY03FzKeXUS` (1014 Q&A Master, EP 1-3, Vibecoding, GTM Internal, AI subs). Tag
        @baileypumfleet (company @cal.com.inc only when the clip is about the company). 2 Dec: every file "Quota exceeded"
        on Drive (launch-day traffic) - retry each run.
+
+16. **PREMIUM v2 = DEFAULT EDIT (owner go-ahead 2026-12-03 00:44: "fast karo, face tracking, movement honi hi chahiye,
+    dekhne wale ka dimag na ruke" + all of rule 14 a-e).** Built and tested 3 Dec (test reel ceilings_v2, precheck PASS).
+    a. **Face tracking:** assemble 16:9 sources with `"size": [1920,1080]` (NO crop; trim burned subs later with
+       `--bottom-cut`), then `python3 tools/facetrack.py wide.mp4 aroll.mp4 --track track.json [--face-y 0.36]
+       [--bottom-cut 0.12]` → 1080x1920 window that follows the biggest face (YuNet + spring smoothing, jumps on cuts).
+       Native 9:16 sources (Carvana) can skip it or use `--zoom 1.1`. Always pass `--track track.json` to premium.py.
+    b. **premium.py v2 is on by default** (`"v2": false` in scenes.json = old look): per-reel auto levels + ~1.65x
+       saturation + warm midtones + highlight bloom (the owner's grading reference); constant movement = wide/tight zoom
+       snap on EVERY caption phrase + slow push + punch on each special word + shake on frame 0 / card cuts; hook flies in
+       with glow + white flash on frames 1-3; glowing captions; card IN = slide-up with motion blur over a pushed-away
+       a-roll; card→card = whip pan; card OUT = zoom-through. Never a cross-blend.
+    c. **Sound v2 (auto):** energetic 132 bpm bed (`energy.wav`, ducked under the voice) from 0 s, hit + swish on frame 0,
+       swish+hit ON every card cut, swish on card exits, pops on special words, soft swish on zoom snaps, and SUSPENSE
+       before the reveal (bed drops + riser) - reveal = first card t0 or scenes `"suspense_t"`. Put the strongest
+       payoff line on the first card.
+    d. When the face fills the top (tight shots), set `"hook_y": 880, "end_y": 860, "cap_low": 1610, "name_y": 215`
+       (text-over-face gate will tell you). ~3 min render per 22 s reel.
 
 ## METRICS (Content Rewards views, read 2026-12-02 01:22 IST; all 26 submissions "Pending", 0 approved, 0 rejected)
 All 24 queue reels are now ≥ 55h old (mature: views of the 25-Nov readings moved by 0-3 since → reels stop at ~48h).
@@ -367,3 +385,10 @@ Scores: man_cave 66, shower 61, factory_disney 50 (profile still caps ~6/15). No
   interview crops. Compare 48h views: Carvana 3 vs BOXABL 2 (baseline face-first median 140).
 - 2026-12-02 (owner, live): approved all 5 + asked to post "phle jaise" → posting task back to 4 slots
   (CRON_TZ=Asia/Kolkata 52 8,12,17,20 = ~09/13/18/21 IST). Closes M33 (queue no longer backs up at 4-5 reels/day).
+
+### 2026-12-03 — premium v2 (owner: fast pace, face tracking, constant movement, rule 14 a-e)
+- **M35 High — v2 grade with a FIXED lift washed out a bright white interior** (Measured on the test render: p5 L 83 vs
+  target ~28, warmth +4.5 vs +8..13). → **FIX (code):** per-reel auto levels from the a-roll's luma p2/p98 + warmth 1.7.
+  Re-measured: saturation 2x the source (34→69), warmth +8.9. White-wall footage keeps p5 ~55 (forcing it darker looks fake).
+- **M36 Medium — first v2 previews: name tag collided with the lowered captions; whip blur looked like 3 copies.**
+  → name_y option + 5-tap motion blur; caption stroke 4 for white walls.

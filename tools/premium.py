@@ -97,9 +97,10 @@ def layout_tokens(tokens, maxw, gap=0.28, lead=1.18, align="center"):
     return out, y
 
 
-def draw_tokens(img, placed, ox, oy, visible, shadow=True, ages=None, box=None, stroke=0):
+def draw_tokens(img, placed, ox, oy, visible, shadow=True, ages=None, box=None, stroke=0, glow=0):
     """Draw revealed tokens. ages[i] = frames since the word appeared -> 3-frame rise + fade."""
     lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    gl = Image.new("RGBA", img.size, (0, 0, 0, 0)) if glow else None; dg = ImageDraw.Draw(gl) if glow else None
     sh = Image.new("RGBA", img.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
     for x, y, t, f, c, i in placed:
         if i not in visible: continue
@@ -110,9 +111,14 @@ def draw_tokens(img, placed, ox, oy, visible, shadow=True, ages=None, box=None, 
             l, tp, r, b = d.textbbox((X, Y), t, font=f, anchor="ls")
             d.rounded_rectangle((l - 14, tp - 6, r + 14, b + 12), 10, fill=box[i] + (al,))
         if shadow: ds.text((X, Y + 4), t, font=f, fill=(0, 0, 0, int(al * 0.85)), anchor="ls", stroke_width=stroke + 4)
+        if glow:  # 2026-12-03 owner: captions "thoda glowing" - soft outer glow in the word's own colour
+            dg.text((X, Y), t, font=f, fill=c + (int(al * (0.95 if c != (255, 255, 255) else 0.55)),), anchor="ls",
+                    stroke_width=stroke + 5)
         d.text((X, Y), t, font=f, fill=c + (al,), anchor="ls", stroke_width=stroke, stroke_fill=(10, 10, 14, al))
     if shadow:
         sh = sh.filter(ImageFilter.GaussianBlur(9)); img.alpha_composite(sh)
+    if glow:
+        g1 = gl.filter(ImageFilter.GaussianBlur(glow)); img.alpha_composite(g1); img.alpha_composite(g1)
     img.alpha_composite(lay)
 
 
@@ -202,6 +208,51 @@ def gradient_top(h=900, a=0.72):
     return Image.fromarray(arr, "RGBA")
 
 
+# ---- v2 (2026-12-03): grade, motion, transitions -------------------------------------------------------------
+_LW = np.array([0.299, 0.587, 0.114], np.float32)
+
+
+def grade_v2(fr, G):
+    """Owner's grading reference (Drive 1nw7BrKSEU..., LESSONS 14c): ~1.65x saturation, warm midtones, lifted film
+    blacks, brighter highlights, highlight glow. G = dict(sat, warm, lift, gain, bloom) from scenes.json "grade"."""
+    x = fr.astype(np.float32) * (1 / 255)
+    if "lo" in G:   # auto levels (2026-12-03 test: a fixed lift washed out a bright white interior, p5 L 83 vs target ~28)
+        x = 0.07 + (x - G["lo"]) * (0.88 - 0.07) / max(G["hi"] - G["lo"], 0.2)
+    y = x @ _LW
+    x = y[..., None] + (x - y[..., None]) * G["sat"]
+    m = (4 * y * (1 - y))[..., None]
+    x = x + m * (np.array([0.035, 0.010, -0.040], np.float32) * G["warm"])
+    x = np.clip(x, 0, 1)
+    x = 0.7 * x + 0.3 * (x * x * (3 - 2 * x))                      # gentle S-curve
+    if "lo" not in G:
+        x = 1 - (1 - x) ** G["gain"]                                # brighter highlights
+        x = G["lift"] + x * (1 - G["lift"])                         # soft film blacks
+    if G["bloom"] > 0:
+        sm = cv2.resize(x, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
+        lum = sm @ _LW
+        br = sm * np.clip((lum - 0.62) / 0.38, 0, 1)[..., None]
+        br = cv2.GaussianBlur(br, (0, 0), 9)
+        br = cv2.resize(br, (W, H), interpolation=cv2.INTER_LINEAR)
+        x = 1 - (1 - x) * (1 - G["bloom"] * br)
+    return x * 255
+
+
+def ease_out(k):
+    k = min(max(k, 0.0), 1.0); return 1 - (1 - k) ** 3
+
+
+def slide(img_rgb, dx, dy, blur_px=0, horiz=False):
+    """Translate an RGB(A) PIL image with directional motion blur (3 taps) - for slide/whip transitions."""
+    base = Image.new(img_rgb.mode, img_rgb.size, (0, 0, 0, 0) if img_rgb.mode == "RGBA" else (0, 0, 0))
+    if not blur_px:
+        base.paste(img_rgb, (int(dx), int(dy))); return base
+    taps = []
+    for f in (-1, -0.5, 0, 0.5, 1):
+        b = base.copy(); ox = dx + (f * blur_px if horiz else 0); oy = dy + (0 if horiz else f * blur_px)
+        b.paste(img_rgb, (int(ox), int(oy))); taps.append(np.asarray(b, np.float32))
+    return Image.fromarray(np.clip(sum(taps) / len(taps), 0, 255).astype(np.uint8), img_rgb.mode)
+
+
 def rounded_mask(w, h, r):
     m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), r, fill=255); return m
 
@@ -243,6 +294,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("aroll"); ap.add_argument("words"); ap.add_argument("scenes"); ap.add_argument("out")
     ap.add_argument("--assets", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets"))
+    ap.add_argument("--track", help="facetrack.py --track json: punch-ins zoom on the face")
     ap.add_argument("--preview", help="comma list of seconds -> write PNG frames only (fast look before a full render;\n                    pip b-roll frames are not exact in preview)")
     a = ap.parse_args()
     S = json.load(open(a.scenes)); words = json.load(open(a.words))
@@ -271,11 +323,12 @@ def main():
     in_card = lambda t: any(c["t0"] - 0.05 <= t < c["t1"] for c in cards)
     cap_words = [w for w in words if not in_card(w["s"])]
     chunks = chunk_words(cap_words)
-    caps = []
+    caps = []; spec_times = []
     for c in chunks:
         sp = pick_special(c, forced)
         placed, hgt = caption_layout(c, sp, acc)
         caps.append((c, placed, hgt))
+        if sp is not None: spec_times.append(c[sp]["s"])
 
     # hook layout
     htoks = []
@@ -331,6 +384,50 @@ def main():
     topgrad = gradient_top()
     mask_pip = rounded_mask(900, 1000, 40); mask_wide = rounded_mask(940, 530, 34)
     name = S.get("name")
+    # ---- v2 (2026-12-03, owner: "fast karo, movement honi hi chahiye, dekhne wale ka dimag na ruke")
+    V2 = S.get("v2", True)
+    G = {"sat": 1.65, "warm": 1.7, "lift": 0.10, "gain": 1.18, "bloom": 0.20, "auto": True}; G.update(S.get("grade", {}))
+    if V2 and G.get("auto"):
+        # measure the a-roll: luma p2 / p98 over 10 frames -> per-reel black & white point (any footage lands on the
+        # reference look: p5 L ~25-30, p95 L ~210-225)
+        ys = []
+        for tt in np.linspace(0.3, max(dur - 0.3, 0.4), 10):
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{tt:.2f}", "-i", a.aroll, "-frames:v", "1", "-vf", "scale=108:192",
+                                  "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+            if len(raw) == 108 * 192 * 3: ys.append((np.frombuffer(raw, np.uint8).reshape(-1, 3) / 255.0) @ _LW)
+        if ys:
+            yy_ = np.concatenate(ys); G["lo"], G["hi"] = float(np.percentile(yy_, 2)), float(np.percentile(yy_, 98))
+            print(f"auto levels lo {G['lo']:.2f} hi {G['hi']:.2f}")
+    track = json.load(open(a.track)) if a.track else None
+    chunk_starts = [c[0]["s"] for c, _, _ in caps]
+    for i, c in enumerate(cards):
+        c["_prev"] = next((d for d in cards if d is not c and 0 <= c["t0"] - d["t1"] < 0.08), None)
+    card_exits = [c["t1"] for c in cards if not any(d is not c and abs(d["t0"] - c["t1"]) < 0.08 for d in cards)]
+    shakes = sorted([0.0] + [c["t0"] for c in cards] + card_exits)
+    ALT = S.get("alt_zoom", 1.08)
+    vign_l = 1 - 0.45 * (1 - vign)  # lighter vignette under the v2 grade
+
+    def motion_zoom(t):
+        """Jump-cut feel: alternate wide/tight on every caption phrase (snap in 4 frames), slow push inside the phrase,
+        quick punch on each special word."""
+        k = max([i for i, st in enumerate(chunk_starts) if st <= t + 1e-3], default=-1)
+        lvl = lambda i: 1.0 if i % 2 == 0 else ALT
+        if k < 0: z, st = 1.0, 0.0
+        else:
+            st = chunk_starts[k]; prev = lvl(k - 1) if k > 0 else 1.0
+            z = prev + (lvl(k) - prev) * ease_out((t - st) / 0.13)
+        z *= 1 + 0.03 * min(max(t - st, 0), 2.5)
+        for ts in spec_times:
+            d = t - ts
+            if 0 <= d < 0.5: z *= 1 + 0.06 * ease_out(d / 0.07) * np.exp(-d * 5)
+        return z
+
+    def shake(t):
+        for ts in shakes:
+            d = t - ts
+            if 0 <= d < 0.3:
+                amp = 15 * np.exp(-d * 13); return amp * np.sin(d * 95), amp * np.cos(d * 70)
+        return 0.0, 0.0
 
     tmp = tempfile.mkdtemp(); vid = os.path.join(tmp, "v.mp4")
     total = dur
@@ -349,18 +446,29 @@ def main():
         t = fi / FPS
         if times and not any(abs(t - x) < 0.5 / FPS for x in times): fi += 1; continue
         fr = np.frombuffer(buf, np.uint8).reshape(H, W, 3)
+        card = next((c for c in cards if c["t0"] <= t < c["t1"]), None)
         # ---- A-roll grade + punch / re-entry zoom
         z = 1.0
         for p0, p1, zz in punches:
             if p0 <= t < p1: z = zz
         since = t - prev_card_end
-        if 0 <= since < 0.22: z *= 1 + 0.07 * (1 - since / 0.22) ** 2
-        if z != 1.0:
-            M = cv2.getRotationMatrix2D((W / 2, H * 0.4), 0, z); fr = cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_LINEAR)
-        base = lut[fr].astype(np.float32) * vign
+        if V2:
+            z *= motion_zoom(t)
+            if 0 <= since < 0.23: z *= 1 + 0.18 * (1 - ease_out(since / 0.23))        # zoom-through out of a card
+            if card is not None and t - card["t0"] < 0.23 and card["_prev"] is None:
+                z *= 1 + 0.15 * ease_out((t - card["t0"]) / 0.23)                    # a-roll pushes away as card slides in
+            ctr = (W / 2, H * 0.38)
+            if track and fi < len(track) and track[fi]:
+                bx, by = track[fi][0], track[fi][1]; ctr = (float(np.clip(bx, W * 0.3, W * 0.7)), float(np.clip(by, H * 0.2, H * 0.6)))
+            M = cv2.getRotationMatrix2D(ctr, 0, z); sx, sy = shake(t); M[0, 2] += sx; M[1, 2] += sy
+            fr = cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+            base = grade_v2(fr, G) * vign_l
+        else:
+            if 0 <= since < 0.22: z *= 1 + 0.07 * (1 - since / 0.22) ** 2
+            if z != 1.0:
+                M = cv2.getRotationMatrix2D((W / 2, H * 0.4), 0, z); fr = cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_LINEAR)
+            base = lut[fr].astype(np.float32) * vign
         img = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8)).convert("RGBA")
-        # ---- card?
-        card = next((c for c in cards if c["t0"] <= t < c["t1"]), None)
         if card:
             st = card.get("style", "paper"); k = min(1.0, (t - card["t0"]) / 0.13)
             cv = bgs[st].copy()
@@ -392,13 +500,24 @@ def main():
             vis = {j for j, w in enumerate(ch) if w["s"] <= t + 0.04}
             ages = {j: int((t - w["s"]) * FPS) for j, w in enumerate(ch)}
             draw_tokens(cv, placed, 100, oy, vis, shadow=st == "ink", ages=ages, box=box)
-            if k < 1:
+            if V2 and t - card["t0"] < 0.23:
+                e = ease_out((t - card["t0"]) / 0.23); mb = int(70 * (1 - e))
+                prevc = card["_prev"].get("_img") if card["_prev"] is not None else None
+                if prevc is not None:   # card -> card: whip pan (old out left, new in from right), never a cross-blend
+                    wimg = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+                    wimg.alpha_composite(slide(prevc, -W * e, 0, mb, True)); wimg.alpha_composite(slide(cv, W * (1 - e), 0, mb, True))
+                    img = wimg
+                else:                   # a-roll -> card: card slides up with motion blur over the pushed-away a-roll
+                    dark = Image.new("RGBA", (W, H), (0, 0, 0, int(110 * e))); img.alpha_composite(dark)
+                    img.alpha_composite(slide(cv, 0, H * 0.6 * (1 - e), mb))
+            elif not V2 and k < 1:
                 sc = 1.05 - 0.05 * k
                 cs = cv.resize((int(W * sc), int(H * sc))).crop((int((W * sc - W) / 2), int((H * sc - H) / 2),
                                                                   int((W * sc - W) / 2) + W, int((H * sc - H) / 2) + H))
                 img = Image.blend(img, cs, k)
             else:
                 img = cv
+            card["_img"] = cv
             if t + 1 / FPS >= card["t1"]: prev_card_end = card["t1"]
         else:
             # ---- captions
@@ -406,15 +525,22 @@ def main():
                 if c[0]["s"] - 0.02 <= t < c[-1]["_end"]:
                     vis = {j for j, w in enumerate(c) if w["s"] <= t + 0.04}
                     ages = {j: int((t - w["s"]) * FPS) for j, w in enumerate(c)}
-                    draw_tokens(img, placed, 60, 1330 - hgt, vis, ages=ages, stroke=3)
+                    # captions drop to the lower band while a low hook / end question uses the middle (scenes "cap_low")
+                    cy0 = S.get("cap_low", 1330) if (t < hook_end + 0.2 or (end_placed and t >= end_t)) else 1330
+                    draw_tokens(img, placed, 60, cy0 - hgt, vis, ages=ages, stroke=4 if V2 else 3, glow=12 if V2 else 0)
                     break
         # ---- hook (frame 0, fully visible on frame 0)
         if t < hook_end + 0.2:
             al = 1.0 if t < hook_end else 1 - (t - hook_end) / 0.2
             ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ov.alpha_composite(topgrad)
-            draw_tokens(ov, hook_placed, 70, S.get("hook_y", 300), set(range(len(htoks))), ages=None, stroke=4)  # hook_y: move the hook off a big close-up face (2026-11-26)
+            draw_tokens(ov, hook_placed, 70, S.get("hook_y", 300), set(range(len(htoks))), ages=None, stroke=4,
+                        glow=14 if V2 else 0)  # hook_y: move the hook off a big close-up face (2026-11-26)
+            if V2 and t < 0.27:   # fly-in: hook lands from 112% in 8 frames (readable on frame 0)
+                sc = 1.12 - 0.12 * ease_out(t / 0.27); cyh = S.get("hook_y", 300) + hook_h / 2
+                big = ov.resize((int(W * sc), int(H * sc)))
+                ov = big.crop((int((W * sc - W) / 2), int(cyh * sc - cyh), int((W * sc - W) / 2) + W, int(cyh * sc - cyh) + H))
             if name and 0.3 < t:
-                d = ImageDraw.Draw(ov); y0 = 1500
+                d = ImageDraw.Draw(ov); y0 = S.get("name_y", 1500)
                 d.rectangle((70, y0, 77, y0 + 74), fill=acc + (255,))
                 d.text((96, y0 + 34), name[0], font=font("bold", 46), fill=(255, 255, 255, 255), anchor="ls", stroke_width=2, stroke_fill=(0, 0, 0))
                 if len(name) > 1: d.text((96, y0 + 74), name[1], font=font("med", 34), fill=(225, 225, 225, 255), anchor="ls", stroke_width=2, stroke_fill=(0, 0, 0))
@@ -428,6 +554,8 @@ def main():
             ImageDraw.Draw(ov).text((W / 2, S.get("end_y", 360) + 20 + end_h + 70), "@mictalkclips", font=font("bold", 40),
                                     fill=acc + (255,), anchor="ms")
             img.alpha_composite(ov)
+        if V2 and 1 <= fi <= 3:  # white flash on frames 1-3 (frame 0 stays clean for the cover)
+            img.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(85 * (4 - fi) / 3))))
         out = np.asarray(img.convert("RGB")).astype(np.int16) + grains[fi % len(grains)]
         out = np.clip(out, 0, 255).astype(np.uint8)
         if times:
@@ -439,22 +567,51 @@ def main():
     if times: print("preview frames written"); return
     enc.stdin.close(); enc.wait()
 
-    # ---- audio: voice + low original pad + whoosh on every card / hook exit (all generated, copyright-free)
-    for f in ("whoosh.wav", "pad.wav", "impact.wav"):
-        if not os.path.exists(os.path.join(a.assets, f)):
-            subprocess.run(["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "sfx.py"), a.assets], check=True)
-            break
-    hits = [max(c["t0"] - 0.18, 0) for c in cards] + [hook_end - 0.1]
-    inputs = ["-i", a.aroll, "-stream_loop", "-1", "-i", os.path.join(a.assets, "pad.wav")]
-    for k in hits: inputs += ["-i", os.path.join(a.assets, "whoosh.wav")]
+    # ---- audio (all generated, copyright-free)
+    if any(not os.path.exists(os.path.join(a.assets, f)) for f in
+           ("whoosh.wav", "pad.wav", "impact.wav", "energy.wav", "swish.wav", "hit.wav", "pop.wav", "riser.wav")):
+        subprocess.run(["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "sfx.py"), a.assets], check=True)
     mixed = os.path.join(tmp, "mix.mp4")
-    # (explicit index map: 0 = rendered video, 1 = aroll audio, 2 = pad, 3.. = whooshes)
-    fl = [f"[1:a]aformat=channel_layouts=stereo,aresample=44100[v]",
-          f"[2:a]atrim=0:{dur},volume={S.get('music_db', -27)}dB,afade=t=out:st={max(dur - 1.2, 0)}:d=1.2[m]"]
-    mix = "[v][m]"
-    for k, h0 in enumerate(hits):
-        fl.append(f"[{k + 3}:a]volume=-9dB,adelay={int(h0 * 1000)}|{int(h0 * 1000)}[w{k}]"); mix += f"[w{k}]"
-    fl.append(f"{mix}amix=inputs={len(hits) + 2}:normalize=0:duration=first[a]")
+    if V2:
+        # owner 2026-11-26/12-03: whoosh + hit on frame 0, energetic bed from 0 s, suspense (bed drops + riser) before
+        # the reveal, punchy swish+hit ON every card cut, pops on special words, soft swish on each zoom snap.
+        ev = [("hit.wav", 0.0, -7), ("swish.wav", 0.0, -9)]
+        for c in cards:
+            ev += [("swish.wav", c["t0"] - 0.26, -5), ("hit.wav", c["t0"], -8)]
+        ev += [("swish.wav", t1 - 0.24, -10) for t1 in card_exits]
+        busy = [e[1] for e in ev]; last_pop = -9
+        for ts in spec_times:
+            if ts - last_pop > 0.6 and all(abs(ts - b) > 0.3 for b in busy): ev.append(("pop.wav", ts, -15)); last_pop = ts
+        for st in chunk_starts[1:]:
+            if all(abs(st - e[1]) > 0.35 for e in ev): ev.append(("swish.wav", st - 0.22, -20))
+        reveal = S.get("suspense_t", cards[0]["t0"] if cards else None)
+        mute = ""
+        if reveal and reveal > 1.6:
+            ev.append(("riser.wav", reveal - 1.1, -11)); mute = f",volume='if(between(t,{reveal - 1.1:.2f},{reveal:.2f}),0.07,1)':eval=frame"
+        ev = [(f, max(t0, 0.0), db) for f, t0, db in ev if t0 < dur - 0.1]
+        inputs = ["-i", a.aroll, "-stream_loop", "-1", "-i", os.path.join(a.assets, S.get("music", "energy.wav"))]
+        for f, _, _ in ev: inputs += ["-i", os.path.join(a.assets, f)]
+        fl = [f"[1:a]aformat=channel_layouts=stereo,aresample=44100,asplit=2[v][vsc]",
+              f"[2:a]atrim=0:{dur},aformat=channel_layouts=stereo,aresample=44100,volume={S.get('music_db', -15)}dB{mute},"
+              f"afade=t=out:st={max(dur - 1.2, 0)}:d=1.2[m0]",
+              "[m0][vsc]sidechaincompress=threshold=0.03:ratio=6:attack=10:release=280[m]"]
+        mix = "[v][m]"
+        for k, (f, t0, db) in enumerate(ev):
+            ms = int(t0 * 1000); fl.append(f"[{k + 3}:a]aformat=channel_layouts=stereo,aresample=44100,volume={db}dB,adelay={ms}|{ms}[e{k}]")
+            mix += f"[e{k}]"
+        fl.append(f"{mix}amix=inputs={len(ev) + 2}:normalize=0:duration=first[a]")
+        print("sound events:", len(ev), "reveal", reveal)
+    else:
+        hits = [max(c["t0"] - 0.18, 0) for c in cards] + [hook_end - 0.1]
+        inputs = ["-i", a.aroll, "-stream_loop", "-1", "-i", os.path.join(a.assets, "pad.wav")]
+        for k in hits: inputs += ["-i", os.path.join(a.assets, "whoosh.wav")]
+        # (explicit index map: 0 = rendered video, 1 = aroll audio, 2 = pad, 3.. = whooshes)
+        fl = [f"[1:a]aformat=channel_layouts=stereo,aresample=44100[v]",
+              f"[2:a]atrim=0:{dur},volume={S.get('music_db', -27)}dB,afade=t=out:st={max(dur - 1.2, 0)}:d=1.2[m]"]
+        mix = "[v][m]"
+        for k, h0 in enumerate(hits):
+            fl.append(f"[{k + 3}:a]volume=-9dB,adelay={int(h0 * 1000)}|{int(h0 * 1000)}[w{k}]"); mix += f"[w{k}]"
+        fl.append(f"{mix}amix=inputs={len(hits) + 2}:normalize=0:duration=first[a]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vid] + inputs + ["-filter_complex", ";".join(fl), "-map", "0:v",
                     "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur}", mixed], check=True)
     subprocess.run(["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "loudfix.py"), mixed, a.out], check=True)

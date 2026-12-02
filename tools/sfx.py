@@ -104,6 +104,47 @@ def beat(dur=60, bpm=150):
     return 0.85 * out / np.abs(out).max()
 
 
+# ---- 2026-12-03 v2 sound kit (owner: "sound effects fast, energetic vibe, phir suspense") ----
+def swish(d=0.28):
+    """Fast, bright transition swish - short rising band-passed noise, peak near the end (lands ON the cut)."""
+    n = int(SR * d); t = np.arange(n) / SR
+    noise = np.random.default_rng(11).standard_normal(n)
+    sweep = 800 + 9000 * (t / d) ** 2
+    x = lowpass(noise, sweep) - lowpass(noise, sweep * 0.3)
+    env = (t / d) ** 2.2 * np.exp(-np.maximum(t - d * 0.85, 0) * 60)
+    return 0.95 * x * env / (np.abs(x * env).max() + 1e-9)
+
+
+def hit(d=0.6):
+    """Punchy cinematic hit: fast sub drop + crack + short noise burst."""
+    n = int(SR * d); t = np.arange(n) / SR
+    f = 48 + 160 * np.exp(-t * 40)
+    sub = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 7)
+    crack = np.random.default_rng(12).standard_normal(n) * np.exp(-t * 90)
+    body = lowpass(np.random.default_rng(13).standard_normal(n), 2500) * np.exp(-t * 14) * 0.7
+    x = sub * 1.1 + crack * 0.55 + body
+    return 0.95 * np.tanh(1.6 * x / np.abs(x).max())
+
+
+def pop(d=0.09):
+    """Tiny UI pop for a special word appearing."""
+    n = int(SR * d); t = np.arange(n) / SR
+    f = 1400 - 900 * t / d
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 45)
+    return 0.8 * x / np.abs(x).max()
+
+
+def riser(d=1.1):
+    """Suspense riser: pitch-up tone + noise swell that stops dead (the hit lands after it)."""
+    n = int(SR * d); t = np.arange(n) / SR
+    f = 180 * 2 ** (2.5 * t / d)
+    tone = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.5 * np.sin(2 * np.pi * np.cumsum(f * 1.5) / SR)
+    nz = lowpass(np.random.default_rng(14).standard_normal(n), 1500 + 7000 * t / d)
+    env = (t / d) ** 2
+    x = (0.6 * tone + 0.8 * nz) * env
+    return 0.9 * x / np.abs(x).max()
+
+
 if __name__ == "__main__":
     d = sys.argv[1] if len(sys.argv) > 1 else "assets"
     os.makedirs(d, exist_ok=True)
@@ -111,4 +152,6 @@ if __name__ == "__main__":
     save(f"{d}/impact.wav", impact())
     save(f"{d}/pad.wav", pad(90))
     save(f"{d}/beat.wav", beat(90))
+    save(f"{d}/energy.wav", beat(90, bpm=132))   # podcast reels: energetic bed under the voice
+    save(f"{d}/swish.wav", swish()); save(f"{d}/hit.wav", hit()); save(f"{d}/pop.wav", pop()); save(f"{d}/riser.wav", riser())
     print("assets ok")

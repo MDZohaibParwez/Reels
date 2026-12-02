@@ -1,0 +1,43 @@
+{
+ "hook": "Most homes don't even have ceilings this [tall]",
+ "hook_end": 2.6,
+ "name": [
+  "Paolo Tiramani",
+  "BOXABL founder"
+ ],
+ "accent": "auto",
+ "special": [
+  "boxabl",
+  "nine",
+  "eight",
+  "tall",
+  "big",
+  "lower"
+ ],
+ "cards": [
+  {
+   "t0": 8.4,
+   "t1": 10.0,
+   "style": "paper"
+  },
+  {
+   "t0": 14.35,
+   "t1": 16.45,
+   "style": "paper"
+  },
+  {
+   "t0": 16.45,
+   "t1": 18.35,
+   "style": "pip",
+   "src": "/home/claude/src/casita.mp4",
+   "ss": 13,
+   "speed": 4.6
+  }
+ ],
+ "end_text": "Would 9.5-foot ceilings sell you on it?",
+ "v2": true,
+ "hook_y": 880,
+ "end_y": 860,
+ "cap_low": 1610,
+ "name_y": 215
+}
