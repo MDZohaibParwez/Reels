@@ -589,9 +589,10 @@
       "score": 73,
       "slot": "2026-12-02 09:00 IST",
       "edit": "premium.py",
-      "approved": false,
+      "approved": true,
       "posted": false,
-      "submitted": false
+      "submitted": false,
+      "approved_note": "owner replied 'sab aproval de raha ho mai' (2026-12-02)"
     },
     {
       "id": "2026-12-02_boxabl_unfold_video_luck",
@@ -603,9 +604,10 @@
       "score": 70,
       "slot": "2026-12-02 13:00 IST",
       "edit": "premium.py",
-      "approved": false,
+      "approved": true,
       "posted": false,
-      "submitted": false
+      "submitted": false,
+      "approved_note": "owner replied 'sab aproval de raha ho mai' (2026-12-02)"
     },
     {
       "id": "2026-12-02_carvana_13_years",
@@ -617,9 +619,10 @@
       "score": 72,
       "slot": "2026-12-02 18:00 IST",
       "edit": "premium.py",
-      "approved": false,
+      "approved": true,
       "posted": false,
-      "submitted": false
+      "submitted": false,
+      "approved_note": "owner replied 'sab aproval de raha ho mai' (2026-12-02)"
     },
     {
       "id": "2026-12-02_boxabl_founder_toys",
@@ -631,9 +634,10 @@
       "score": 70,
       "slot": "2026-12-02 21:00 IST",
       "edit": "premium.py",
-      "approved": false,
+      "approved": true,
       "posted": false,
-      "submitted": false
+      "submitted": false,
+      "approved_note": "owner replied 'sab aproval de raha ho mai' (2026-12-02)"
     },
     {
       "id": "2026-12-02_carvana_three_things",
@@ -645,9 +649,10 @@
       "score": 71,
       "slot": "2026-12-03 09:00 IST",
       "edit": "premium.py",
-      "approved": false,
+      "approved": true,
       "posted": false,
-      "submitted": false
+      "submitted": false,
+      "approved_note": "owner replied 'sab aproval de raha ho mai' (2026-12-02)"
     }
   ],
   "auto_submit": true,
