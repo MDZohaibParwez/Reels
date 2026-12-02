@@ -613,10 +613,15 @@
       "edit": "premium.py",
       "approved": true,
       "posted": true,
-      "submitted": false,
+      "submitted": true,
       "approved_note": "owner replied 'sab aproval de raha ho mai' (2026-12-02)",
       "post_url": "https://www.instagram.com/reel/DgcAqWBhH_G/",
-      "posted_at": "2026-12-02T07:24:53Z"
+      "posted_at": "2026-12-02T07:24:53Z",
+      "fb_post_url": "https://www.facebook.com/1373322172540123/videos/2218323845776638",
+      "submitted_platforms": [
+        "instagram"
+      ],
+      "submitted_at": "2026-12-02T07:27:17Z"
     },
     {
       "id": "2026-12-02_carvana_13_years",
