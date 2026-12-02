@@ -590,9 +590,11 @@
       "slot": "2026-12-02 09:00 IST",
       "edit": "premium.py",
       "approved": true,
-      "posted": false,
+      "posted": true,
       "submitted": false,
-      "approved_note": "owner replied 'sab aproval de raha ho mai' (2026-12-02)"
+      "approved_note": "owner replied 'sab aproval de raha ho mai' (2026-12-02)",
+      "post_url": "https://www.instagram.com/reel/DgblNbJheAN/",
+      "posted_at": "2026-12-02T03:25:25Z"
     },
     {
       "id": "2026-12-02_boxabl_unfold_video_luck",
