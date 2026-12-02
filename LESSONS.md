@@ -365,3 +365,5 @@ Scores: man_cave 66, shower 61, factory_disney 50 (profile still caps ~6/15). No
   Shorts 1-6 = faceless voiceover b-roll). Next BOXABL celebrity source needs a new download (Orkun = Turkish).
 - **Test this batch (one variable): new campaign/footage type** - native 9:16 podcast host (Carvana) vs BOXABL
   interview crops. Compare 48h views: Carvana 3 vs BOXABL 2 (baseline face-first median 140).
+- 2026-12-02 (owner, live): approved all 5 + asked to post "phle jaise" → posting task back to 4 slots
+  (CRON_TZ=Asia/Kolkata 52 8,12,17,20 = ~09/13/18/21 IST). Closes M33 (queue no longer backs up at 4-5 reels/day).
