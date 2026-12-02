@@ -73,10 +73,42 @@ def pad(dur=60, bpm=70):
     return 0.8 * out / np.abs(out).max()
 
 
+def beat(dur=60, bpm=150):
+    """Energetic original gaming beat: kick on beats, snare on 2&4, 16th hats, driving bass (copyright-free)."""
+    n = int(SR * dur); out = np.zeros(n); step = 60 / bpm / 4
+    rng = np.random.default_rng(7)
+    def add(x, t0, g):
+        s0 = int(t0 * SR); s1 = min(n, s0 + len(x))
+        if s0 < n: out[s0:s1] += g * x[:s1 - s0]
+    tk = np.arange(int(0.35 * SR)) / SR
+    kick = np.sin(2 * np.pi * np.cumsum(45 + 110 * np.exp(-tk * 30)) / SR) * np.exp(-tk * 9)
+    ts = np.arange(int(0.22 * SR)) / SR
+    snare = rng.standard_normal(len(ts)) * np.exp(-ts * 18) * 0.7 + np.sin(2 * np.pi * 190 * ts) * np.exp(-ts * 25) * 0.4
+    th = np.arange(int(0.05 * SR)) / SR
+    hat = np.diff(np.concatenate([[0], rng.standard_normal(len(th))])) * np.exp(-th * 80)
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+    roots = [45, 45, 41, 43]  # A A F G
+    i = 0; t = 0.0
+    while t < dur:
+        b = i % 16
+        if b % 4 == 0 or b in (10,): add(kick, t, 1.0)
+        if b in (4, 12): add(snare, t, 0.8)
+        add(hat, t, 0.25 if b % 2 else 0.4)
+        if b % 2 == 0:
+            r = roots[(i // 16) % 4]; tb = np.arange(int(step * 2 * SR)) / SR
+            add(np.sign(np.sin(2 * np.pi * hz(r) * tb)) * 0.5 * np.exp(-tb * 6), t, 0.35)
+        t += step; i += 1
+    out = lowpass(out, 6000)
+    tt = np.arange(n) / SR
+    out *= np.minimum(tt / 0.3, 1) * np.minimum((dur - tt) / 1.5, 1)
+    return 0.85 * out / np.abs(out).max()
+
+
 if __name__ == "__main__":
     d = sys.argv[1] if len(sys.argv) > 1 else "assets"
     os.makedirs(d, exist_ok=True)
     save(f"{d}/whoosh.wav", whoosh())
     save(f"{d}/impact.wav", impact())
     save(f"{d}/pad.wav", pad(90))
+    save(f"{d}/beat.wav", beat(90))
     print("assets ok")

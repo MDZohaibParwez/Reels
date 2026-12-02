@@ -165,6 +165,8 @@ def main():
     p.add_argument("--words")
     p.add_argument("--vh", type=int, default=1350)
     p.add_argument("--hook-style", default="big", choices=["big", "classic"])
+    p.add_argument("--music", default="pad.wav", help="music file in assets (gaming: beat.wav)")
+    p.add_argument("--look", default="cinema", choices=["cinema", "game"], help="game = sharp, no grain/vignette (gameplay)")
     p.add_argument("--fix", action="append", default=[], help="wrong=Right word fix, e.g. boxable=BOXABL")
     a = p.parse_args()
     global VH, VTOP, HOOK_STYLE
@@ -193,11 +195,12 @@ def main():
         bg = f"[0:v]{pre}null[vm];color=black:s={W}x{H}:d={total}:r=30[bg];"
     vf = bg + (f"[vm]scale={VW*2}:{VH*2}:force_original_aspect_ratio=increase,crop={VW*2}:{VH*2},setsar=1,fps=30,"
           f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={VW}x{VH}:fps=30,"
-          f"eq=contrast=1.10:saturation=1.06:gamma=0.97,vignette=PI/5,noise=alls=7:allf=t,"
+          + (f"eq=contrast=1.08:saturation=1.15,unsharp=5:5:0.8:5:5:0.0," if a.look == "game" else
+             f"eq=contrast=1.10:saturation=1.06:gamma=0.97,vignette=PI/5,noise=alls=7:allf=t,") +
           f"tpad=stop_mode=clone:stop_duration={linger}[v0];"
           f"[bg][v0]overlay=0:{VTOP}:shortest=1,ass={ass},format=yuv420p[v]")
     inputs = ["-ss", str(a.start), "-to", str(a.end), "-i", a.src,
-              "-i", f"{a.assets}/pad.wav", "-i", f"{a.assets}/whoosh.wav", "-i", f"{a.assets}/impact.wav"]
+              "-i", f"{a.assets}/{a.music}", "-i", f"{a.assets}/whoosh.wav", "-i", f"{a.assets}/impact.wav"]
     af = [f"[0:a]loudnorm=I=-14:TP=-1.5,apad=pad_dur={linger}[voice]",
           f"[1:a]atrim=0:{total},volume={a.music_db}dB,afade=t=in:d=1,afade=t=out:st={total-1.5}:d=1.5[mus]"]
     mix = ["[voice]", "[mus]"]
