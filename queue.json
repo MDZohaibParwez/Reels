@@ -656,9 +656,11 @@
       "slot": "2026-12-02 21:00 IST",
       "edit": "premium.py",
       "approved": true,
-      "posted": false,
+      "posted": true,
       "submitted": false,
-      "approved_note": "owner replied 'sab aproval de raha ho mai' (2026-12-02)"
+      "approved_note": "owner replied 'sab aproval de raha ho mai' (2026-12-02)",
+      "post_url": "https://www.instagram.com/reel/Dgc3nPbB-UK/",
+      "posted_at": "2026-12-02T15:25:03Z"
     },
     {
       "id": "2026-12-02_carvana_three_things",
