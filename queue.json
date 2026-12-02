@@ -612,9 +612,11 @@
       "slot": "2026-12-02 13:00 IST",
       "edit": "premium.py",
       "approved": true,
-      "posted": false,
+      "posted": true,
       "submitted": false,
-      "approved_note": "owner replied 'sab aproval de raha ho mai' (2026-12-02)"
+      "approved_note": "owner replied 'sab aproval de raha ho mai' (2026-12-02)",
+      "post_url": "https://www.instagram.com/reel/DgcAqWBhH_G/",
+      "posted_at": "2026-12-02T07:24:53Z"
     },
     {
       "id": "2026-12-02_carvana_13_years",
