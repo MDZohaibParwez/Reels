@@ -635,11 +635,15 @@
       "edit": "premium.py",
       "approved": true,
       "posted": true,
-      "submitted": false,
+      "submitted": true,
       "approved_note": "owner replied 'sab aproval de raha ho mai' (2026-12-02)",
       "post_url": "https://www.instagram.com/reel/DgcjFd_Sd1H/",
       "fb_post_url": "https://www.facebook.com/1373322172540123/videos/2168065377132172",
-      "posted_at": "2026-12-02T12:26:13Z"
+      "posted_at": "2026-12-02T12:26:13Z",
+      "submitted_platforms": [
+        "instagram"
+      ],
+      "submitted_at": "2026-12-02T12:28:12Z"
     },
     {
       "id": "2026-12-02_boxabl_founder_toys",
