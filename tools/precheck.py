@@ -75,6 +75,29 @@ def opening_stats(f, t1=1.0):
     return round(face, 2), round(motion, 1)
 
 
+def early_motion(f, t1=3.0):
+    """Mean abs frame diff (10 fps, 108x192 gray, below the hook band) over the first t1 seconds."""
+    g = _frames(f, 0, t1, 10, 108, 192, "gray")[:, 65:, :, 0].astype(float)
+    return round(float(abs(g[1:] - g[:-1]).mean()), 1) if len(g) > 1 else 0.0
+
+
+MIN_MOTION_3S = 5.0
+
+
+def motion_checks(f):
+    """2026-12-03 (LESSONS M37). Instagram skip rate (= % who swipe away in the first 3 s, from Metricool) is THE number
+    that decides our views: r = -0.84 vs views over 27 reels. Measured: reels whose 0-3 s movement (this metric) was
+    < 5 had median skip 55.5% / median 111.5 views (n=10, incl. every reel < 70 views); >= 5 had median skip 36% / 140
+    views (n=17). A premium v2 render of static footage measures ~13-20, a v1/static render 2-5 -> FAIL below 5."""
+    try:
+        m = early_motion(f)
+    except Exception as e:
+        yield "movement in 0-3s measurable", False, str(e)
+        return
+    yield f"movement in 0-3s >= {MIN_MOTION_3S} (zoom snaps / cuts / fly-in; static = high skip rate)", \
+        m >= MIN_MOTION_3S, f"motion {m}"
+
+
 def opening_checks(f, spectacle=None):
     """RULE 2 gate (2026-12-02, LESSONS M31). Measured on all 24 posted reels: every reel with a face >= 10% of the
     frame width in its first second got 117-203 views (16/16); all 4 reels under 70 views had no face there
@@ -127,6 +150,8 @@ def main():
     y0 = luma(a.file, 0.0)
     check("frame 0 not black", y0 is not None and y0 > 22, f"YAVG {y0}")
     for name, ok, info in opening_checks(a.file, a.spectacle or (own or {}).get("spectacle")):
+        check(name, ok, info)
+    for name, ok, info in motion_checks(a.file):
         check(name, ok, info)
 
     if a.caption is not None:

@@ -7,7 +7,7 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
 ## RULES (current — apply to every new reel)
 1. **Hook headline on frame 0.** `render2.py --top` is the hook, shown big from frame 0 (v3 layout). ≤ 8 words,
    curiosity/stakes, not a topic label. Mark 1 key word with [brackets] → yellow.
-   Bad: "How heavy is a BOXABL home?", "BOXABL is more than tiny homes". Good: "They dropped a [CAR] on this house",
+   Bad: "How heavy is a BOXABL home?", "BOXABL is more than tiny homes", "The BOXABL video that blew minds" (abstract/meta, skip 59%). Good: "They dropped a [CAR] on this house",
    "Elon Musk [sleeps] in this $50K box", "This house [unfolds] in 1 hour".
 2. **Frame 0 = a FACE talking (celebrity/host, face ≥ 10% of frame width in the first second)** — Measured 2026-12-02 on
    all 24 reels: face-first reels 117-203 views (15/15, median 140); faceless openings median 118 and ALL 4 reels under
@@ -129,6 +129,8 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
        hatchbacks at 35, 175-198 Jenna "Sold! Sold! Sold!", 200-270 3 ways to pay ("inside the house", no babies out
        of driver's ed), 270-282 forgot the show was live, 283-342 Bradley/Chicago teams + "perceive me", 343-397
        Shannon down payment / 35 pairs of shoes, 397-415 producer cut-off.
+       **2026-12-03 (M38): carvana_13_years got 0 reach, mazda 33 → if carvana_three_things has reach < 50 at 24 h, make
+       NO more Carvana reels until the cause is known.**
        Layout: crop wide shots `810:1440:x:250`; on medium shots with the sign behind the caption band use
        `860:1530:110:0` so captions sit on her shirt (white sign kills white captions). Source has native title cards
        ("WHAT DOCUMENTS DO I NEED?") - delete our caption words that fall on them (they duplicate the card).
@@ -156,47 +158,60 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
     d. When the face fills the top (tight shots), set `"hook_y": 880, "end_y": 860, "cap_low": 1610, "name_y": 215`
        (text-over-face gate will tell you). ~3 min render per 22 s reel.
 
-## METRICS (Content Rewards views, read 2026-12-02 01:22 IST; all 26 submissions "Pending", 0 approved, 0 rejected)
-All 24 queue reels are now ≥ 55h old (mature: views of the 25-Nov readings moved by 0-3 since → reels stop at ~48h).
-| group | n | median | range |
+17. **Daily metrics = Metricool, judged on SKIP RATE (2026-12-03, M37).** Metricool brand 8249015 has per-reel views,
+    reach, avg watch time and skip rate (the old note "no IG insights" is outdated). Content Rewards is only for
+    approval status / rejections. Every reel must pass precheck's **0-3 s movement ≥ 5** gate (premium v2 zoom snaps /
+    fly-in / cuts give 13-20; a static v1 talking head gives 2-5). Experiments are judged on median skip rate first,
+    views second.
+
+## METRICS (Instagram via Metricool, read 2026-12-03 01:35 IST; Content Rewards: 30 submissions, all Pending, 0 approved, 0 rejected)
+CR view counts == Instagram views (checked all 27). **Main number now = SKIP RATE** (% who swipe away in the first 3 s):
+r = -0.84 vs views (Measured, 27 reels). Reach is ~100-130 for almost every reel (IG's first test batch); a high skip
+rate cuts that batch short (< 70 reach), a low one fills it - but nothing has earned a 2nd batch yet (best 203).
+Refresh: Metricool call in `tools/metrics.py` docstring → `python3 tools/metrics.py rows.json` (updates queue.json).
+| group | n | median views | median skip |
 |---|---|---|---|
-| Baseline pre-v3 (old layout, 21-24 Nov) | 13 | **131** | 46-160 |
-| v3 / v3+Editer (25 Nov) | 5 | **146** | 141-203 |
-| premium v1 (26 Nov, rule 13) | 6 | **118.5** | 60-148 |
-| face ≥ 10% width in 0-1s (precheck, any layout) | 15 | **140** | 117-203 |
-| faceless 0-1s | 9 | **118** | 46-162 |
-Nothing broke out: best ever 203. 0 approved / 0 paid after 10+ days; $0.50/1K + $1 min → need ~2,000 views per clip.
-| reel | views | age (h) | layout | face 0-1s |
-|---|---|---|---|---|
-| elon_spacex_delivery | 203 | 151 | v3+Editer | 0.17 |
-| house_per_minute | 162 | 148 | v3+Editer | – (spectacle) |
-| elon_guesthouse | 160 | 239 | old | 0.16 |
-| elon_assembly_line | 156 | 223 | old | – |
-| postmalone_kitchen | 153 | 232 | old | 0.29 |
-| faze_man_cave | 148 | 103 | premium | 0.63 |
-| airrack_spacious | 146 | 136 | v3+Editer | 0.12 |
-| faze_backyard | 145 | 160 | v3 | 0.58 |
-| elon_all_three | 144 | 180 | old | 0.22 |
-| fold_race | 141 | 156 | v3 | – (spectacle) |
-| weight_trailer | 140 | 184 | old | 0.17 |
-| elon_nda | 136 | 204 | old | 0.58 |
-| foam_walls | 131 | 175 | old | 0.27 |
-| airrack_night | 130 | 199 | old | 0.19 |
-| faze_giveaway_premium | 128 | 124 | premium | 0.31 |
-| fifty_k_home | 125 | 172 | old | 0.33 |
-| elon_joke_call | 120 | 127 | premium | 0.60 |
-| hours_not_months | 119 | 228 | old | – |
-| car_drop | 118 | 208 | old | – (spectacle) |
-| shower_400 | 117 | 55 | premium | 0.16 |
-| factory_disney_ride | 67 | 79 | premium | – (static doors) |
-| house_in_a_box | 60 | 132 | premium | – (static box) |
-| phase2_future | 52 | 220 | old | – |
-| caruso_30000 | 46 | 196 | old | – (static exterior) |
+| all mature (≥ 48h) | 24 | **133.5** | **38.4%** |
+| 0-3 s movement ≥ 5 (precheck) | 17 | **140** | **36%** |
+| 0-3 s movement < 5 | 10 | **111.5** | **55.5%** |
+| Baseline pre-v3 (21-24 Nov) | 13 | 131 | – |
+| v3 / v3+Editer (25 Nov) | 5 | 146 | 30.5% |
+| premium v1 (26 Nov-2 Dec, incl. < 48h) | 10 | 111.5 | 52% (n=9) |
+| Carvana (2 Dec, < 48h) | 2 | 41 / 0 | 63.6% / – |
+| reel | views | reach | skip % | avg watch s | 0-3s motion |
+|---|---|---|---|---|---|
+| elon_spacex_delivery | 203 | 131 | 30.5 | 12.9 | 5.2 |
+| house_per_minute | 162 | 124 | 36.0 | 8.8 | 11.8 |
+| elon_guesthouse | 160 | 129 | 32.3 | 8.2 | 6.8 |
+| elon_assembly_line | 156 | 130 | 33.8 | 8.6 | 2.2 |
+| postmalone_kitchen | 153 | 130 | 40.8 | 10.1 | 1.9 |
+| faze_man_cave | 148 | 119 | 31.9 | 7.7 | 26.5 |
+| airrack_spacious | 146 | 129 | 28.9 | 6.3 | 8.4 |
+| faze_backyard | 145 | 119 | 22.7 | 8.5 | 26.4 |
+| elon_all_three | 144 | 118 | 51.7 | 8.0 | 11.3 |
+| fold_race | 141 | 128 | 35.2 | 9.4 | 19.5 |
+| weight_trailer | 140 | 115 | 41.6 | 7.8 | 16.4 |
+| elon_nda | 136 | 114 | 33.6 | 10.7 | 5.6 |
+| foam_walls | 131 | 112 | 46.4 | 6.9 | 9.8 |
+| airrack_night | 130 | 111 | 33.9 | 10.1 | 8.9 |
+| faze_giveaway_premium | 128 | 113 | 33.3 | 7.6 | 21.9 |
+| fifty_k_home | 125 | 106 | 51.9 | 6.4 | 9.8 |
+| elon_joke_call | 120 | 109 | 43.5 | 6.8 | 2.5 |
+| hours_not_months | 119 | 109 | 60.0 | 6.8 | 5.5 |
+| founder_toys (5h) | 119 | 108 | 38.5 | 5.6 | 3.0 |
+| car_drop | 118 | 111 | 36.0 | 6.0 | 7.6 |
+| shower_400 | 117 | 104 | 52.0 | 6.4 | 4.7 |
+| unfold_video_luck (13h) | 106 | 101 | 59.0 | 3.5 | 2.8 |
+| factory_disney_ride | 67 | 65 | 81.8 | 2.3 | 1.9 |
+| house_in_a_box | 60 | 55 | 70.9 | 3.8 | 4.8 |
+| phase2_future | 52 | 48 | 70.8 | 4.2 | 6.3 |
+| caruso_30000 | 46 | 40 | 74.4 | 6.6 | 3.9 |
+| carvana_mazda_serenade (17h) | 41 | 33 | 63.6 | 19.9 | 4.5 |
+| carvana_13_years (8h) | **0** | **0** | – | – | – |
 (2 pre-machine reels from 14 Nov also on CR: 115, 124.)
 Topic (Measured, pre-v3): celeb avg 143 (n=7) · product/spectacle avg 127 (n=4) · **business avg 49 (n=2)**.
-**Slot verdict (2026-11-26): 21:00 is NOT the problem — REJECTED.** fifty_k_home (celeb, 21:00) reached 125 and house_per_minute
-(21:00) 159 in 4h; the two 21:00 losers were business topics. Keep the 4 slots; avoid business/abstract topics (rule 3).
-Every reel still stalls at ~50-200 = Instagram's first test batch; nothing broke out. $0.50/1K + $1 min payout → need ~2,000 views per clip to earn anything.
+**Slot verdict (2026-11-26): 21:00 is NOT the problem — REJECTED.** Keep the 4 slots; avoid business/abstract topics (rule 3).
+$0.50-1.50/1K + $1-1.50 min payout → need ~1,000-2,000 views per clip to earn anything.
 
 ## MISTAKE LOG
 ### 2026-11-24 — full audit with creator-audit-master (score of a typical pre-v3 reel: 45/100 — hook 6/20, retention 10/20, edit 12/20, story 9/15, caption 5/10, profile 3/15)
@@ -392,3 +407,34 @@ Scores: man_cave 66, shower 61, factory_disney 50 (profile still caps ~6/15). No
   Re-measured: saturation 2x the source (34→69), warmth +8.9. White-wall footage keeps p5 ~55 (forcing it darker looks fake).
 - **M36 Medium — first v2 previews: name tag collided with the lowered captions; whip blur looked like 3 copies.**
   → name_y option + 5-tap motion blur; caption stroke 4 for white walls.
+
+### 2026-12-03 — daily self-review (01:35 IST). First run with Instagram insights (Metricool). Audited best 48h =
+founder_toys (119 views @5h, skip 38.5%), worst = carvana_13_years (0 views, 0 reach @8h) + carvana_mazda_serenade (41
+@17h, skip 63.6%) + unfold_video_luck (106 @13h, skip 59%). All 4 pass the old precheck. No CR rejections (30 Pending).
+Scores: founder_toys 60, unfold 55, mazda 54, 13_years 57 on content (profile still caps at ~4/15).
+- **M37 High (repeat of M30/rule 14a "start too static" - so CODE gate) — static first 3 s = swipe-away.** Measured
+  (Metricool, 27 reels): skip rate vs views r = -0.84; 0-3 s movement (precheck metric) < 5 → median skip 55.5% / 111.5
+  views (n=10, includes every reel < 70 views); ≥ 5 → 36% / 140 (n=17). All 4 premium v1 reels of 2 Dec measure 2.8-4.5.
+  Rule 14a/16 (v2 constant motion) was only a renderer default; nothing stopped a static render from being queued
+  (carvana_three_things, posting 09:00 today, measures 3.8). → **FIX (code):** precheck.py `motion_checks` FAILS any reel
+  with 0-3 s movement < 5. Tested: premium v2 test render (Carvana a-roll, 9 s) = 19.7 PASS; faze_backyard 26.4 PASS;
+  founder_toys 3.0 FAIL; carvana_three_things 3.8 FAIL. **FIX (code):** `tools/metrics.py` ingests Metricool rows into
+  queue.json (views, reach, skip_rate, avg_watch_s) + rule 17 (judge on skip rate). How we'll know: next 8 reels (all
+  v2 + gate) median skip ≤ 35% and no reel with reach < 70.
+- Observed, same speaker/style/day: "As a kid he [trashed] his toys" (concrete action) skip 38.5% vs "The BOXABL video
+  that [blew] minds" (abstract, talks about a video) skip 59%. Hypothesis (Low, n=1 pair): hooks about a concrete
+  thing the person DID beat meta/abstract hooks → rule 1 bad example added.
+- **M38 High (new) — carvana_13_years got ZERO reach in 8 h** (not even the usual ~100-view test batch); mazda_serenade
+  only 33 reach in 17 h vs 101-108 for the two BOXABL reels posted the same day. Both Carvana reels carry
+  `#paidad @gocarvana #carvanapartner` (campaign-required) and are re-cuts of Carvana's own published podcast.
+  Hypotheses (Low-Medium, can't see IG's reason from here): (a) IG treats it as branded content without the
+  "Paid partnership" label → limited, (b) unoriginal-content match with Carvana's own upload, (c) non-celebrity host
+  (mazda's 63.6% skip fits that). Alternative: IG delay (re-read at 24h). → **FIX (code):** metrics.py prints
+  "ZERO REACH after Nh" for any reel with reach 0 after 3 h. **Owner action:** open that reel in the IG app → any
+  "limited / not eligible for recommendation" note + Settings → Account status. **Rule (15a):** if carvana_three_things
+  also has reach < 50 at 24 h, stop making Carvana reels until the cause is known.
+- Process: all approved reels posted on slot (±2 min) and submitted within 2-3 min; no render failures; Cal.com still
+  not made (Drive quota). No posting/submission misses.
+- Experiments: **Carvana vs BOXABL (2 Dec)** - early, clearly losing (41 / 0 vs 106 / 119); verdict at 48h (4 Dec run).
+  **Premium v1 → v2:** v1 verdict = REVERT (median skip 52% vs v3 30.5%); v2 is the next one-variable test (constant
+  motion, everything else as v1). Success = median skip ≤ 35% and median views > 140 over the next 8 reels.
