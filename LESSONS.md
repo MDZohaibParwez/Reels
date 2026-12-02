@@ -140,6 +140,19 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
        @baileypumfleet (company @cal.com.inc only when the clip is about the company). 2 Dec: every file "Quota exceeded"
        on Drive (launch-day traffic) - retry each run.
 
+    c. **Jo Koy: Blue in the Face (Eclipse)** joined 2026-12-03 (https://contentrewards.com/c/campaigns/4a70ba91-44be-4dc8-946c-47e45a2403ea),
+       IG Reels ONLY $1.25/1K, $3.1K of $17.5K left. Brief: Google Doc 1JFoRI0fTW76CZ-BmlegrwO-jUH6twKiA-n_AauW7yEM (12 special
+       pieces with timestamps + 11-min Variety interview; best: Variety 0:34-0:58 Pryor origin, 2:27-3:11 Fred + Dodgers,
+       8:04-8:34 title; ❤️ pieces 04, 09-12). Footage Drive folder 1iN45R_UoW0PPpBEmhjkpnt6GxhdtSwf_ (Variety
+       1dds8BUJwBMeLRm6IRaYvqslQvrC3tc_E, 01 Full Special subfolder 1nolakq-I8SBAAr7fyj8W0Zx6M-66pdYx). **ORIGINAL AUDIO ONLY - no
+       music, no AI voice** → scenes.json `"original_audio": true` (premium.py: no bed, no SFX). Caption must name "Blue in the
+       Face, on Netflix", no hashtags needed, positive + true only, no comparisons to other comedians. 70%+ of views must be
+       US, 0.20% engagement, keep 30 days. Brief also asks to join their Whop community (owner action). Queue entry needs
+       `"platforms": ["instagram"]` (IG only). 3 Dec: every file "Quota exceeded" on Drive all night → retry each run.
+    d. **Cal.com:** Drive quota cleared 3 Dec. "AI subs" (1h-4jX9KyfxqJ_jMBmRlp_reRQYmPK9ea, 54 s native 4K 9:16, Bailey in a
+       cream hoodie) used 8.06-52.85 (cal_claude_codex). Other 6 files untouched. Tag @baileypumfleet only (company tag only
+       when the clip is about Cal.com). Music allowed if voice stays clear.
+
 16. **PREMIUM v2 = DEFAULT EDIT (owner go-ahead 2026-12-03 00:44: "fast karo, face tracking, movement honi hi chahiye,
     dekhne wale ka dimag na ruke" + all of rule 14 a-e).** Built and tested 3 Dec (test reel ceilings_v2, precheck PASS).
     a. **Face tracking:** assemble 16:9 sources with `"size": [1920,1080]` (NO crop; trim burned subs later with
@@ -438,3 +451,29 @@ Scores: founder_toys 60, unfold 55, mazda 54, 13_years 57 on content (profile st
 - Experiments: **Carvana vs BOXABL (2 Dec)** - early, clearly losing (41 / 0 vs 106 / 119); verdict at 48h (4 Dec run).
   **Premium v1 → v2:** v1 verdict = REVERT (median skip 52% vs v3 30.5%); v2 is the next one-variable test (constant
   motion, everything else as v1). Success = median skip ≤ 35% and median views > 140 over the next 8 reels.
+
+### 2026-12-03 — daily batch run (5 premium v2 reels: 4 BOXABL + 1 Cal.com, scores 70-74, all precheck PASS)
+- Campaigns: joined **Jo Koy: Blue in the Face** (Netflix special, stand-up = fits a "mic talk" page; rule 15c). Footage
+  Drive quota-blocked all run → 0 Jo Koy reels. Skipped Reddit Reviews (product demo, Pak/Ind/Ban not paid) and GTA/music.
+  No Carvana reel today (M38 rule: wait for three_things reach). Cal.com footage finally downloaded → first Cal reel.
+- BOXABL moments used (touring_elon): 181.9-198 wall "break your foot", 467.8-495.1 queen bed/TV/appliances, 10.1-12.5 +
+  71.3-90.5 Elon + $60K + 160,000 wait list; (inside_elon) 289-315 six steel I-beams "beyond overkill".
+- **M39 High — reel opened on BLACK frames.** wall_kick piece started at touring_elon 181.3 = inside a fade from black
+  (first 0.4 s black). precheck PASSED it: "frame 0 not black" read YAVG 38 because the hook text lifts the average,
+  and the face gate looks at the whole 0-1 s. Caught only by eye on the contact sheet. → **FIX (code):** assemble.py
+  refuses any piece whose first frame is near-black ("BLACK FRAMES: piece N ... set s to X"); tested: 181.3 → FAIL with
+  181.86, 181.9 → PASS. Re-cut at 181.9.
+- **M40 Medium — white captions vanished on a cream hoodie** (Cal.com, white glow on white cloth). → **FIX (code):**
+  premium.py measures the caption band; luma > 165 → dark glow + stroke 6 automatically (`cap_dark_glow`/`cap_stroke` in
+  scenes.json to force). Tested: Cal a-roll triggers (175), factory a-roll doesn't.
+- **M41 Medium — wide 16:9 tours (touring_elon / inside_elon) fail the face gate after face tracking** (face 0.08-0.09 of
+  width in a 607 px window). Fix used: `facetrack.py --zoom 1.1-1.2` (face 0.11-0.24) and start pieces on the speaker who
+  is closest to camera. A 3rd piece (TV/bed) opened on a faceless bed shot → reordered so Paolo's face is frame 0.
+- M42 Low — a 14.5 s reel failed the 15 s minimum after the full render (r3) → extended with the "all appliances
+  included" line. Check aroll length ≥ 15.5 s before rendering.
+- M43 Low (process) — a background "wait until render.sh is done" loop used `pgrep -f "render.sh"`, which matched its own
+  command line → would wait forever. Use `kill -0 <pid>` on the real PID.
+- Facetrack follows the BIGGEST face: in nothing_small the host's face fills the screen while Paolo (off-frame) talks.
+  Hypothesis: lower retention than reels where the speaker is on screen; compare at 48 h.
+- **Test this batch:** first Cal.com reel (tech/AI founder, native 9:16 close-up, 31 s) vs BOXABL face-first median.
+

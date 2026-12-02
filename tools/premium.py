@@ -97,7 +97,7 @@ def layout_tokens(tokens, maxw, gap=0.28, lead=1.18, align="center"):
     return out, y
 
 
-def draw_tokens(img, placed, ox, oy, visible, shadow=True, ages=None, box=None, stroke=0, glow=0):
+def draw_tokens(img, placed, ox, oy, visible, shadow=True, ages=None, box=None, stroke=0, glow=0, dark_glow=False):
     """Draw revealed tokens. ages[i] = frames since the word appeared -> 3-frame rise + fade."""
     lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     gl = Image.new("RGBA", img.size, (0, 0, 0, 0)) if glow else None; dg = ImageDraw.Draw(gl) if glow else None
@@ -112,7 +112,8 @@ def draw_tokens(img, placed, ox, oy, visible, shadow=True, ages=None, box=None, 
             d.rounded_rectangle((l - 14, tp - 6, r + 14, b + 12), 10, fill=box[i] + (al,))
         if shadow: ds.text((X, Y + 4), t, font=f, fill=(0, 0, 0, int(al * 0.85)), anchor="ls", stroke_width=stroke + 4)
         if glow:  # 2026-12-03 owner: captions "thoda glowing" - soft outer glow in the word's own colour
-            dg.text((X, Y), t, font=f, fill=c + (int(al * (0.95 if c != (255, 255, 255) else 0.55)),), anchor="ls",
+            gc = (0, 0, 0) if dark_glow and c == (255, 255, 255) else c  # 2026-12-03: white glow vanished on a cream hoodie
+            dg.text((X, Y), t, font=f, fill=gc + (int(al * (0.95 if c != (255, 255, 255) or dark_glow else 0.55)),), anchor="ls",
                     stroke_width=stroke + 5)
         d.text((X, Y), t, font=f, fill=c + (al,), anchor="ls", stroke_width=stroke, stroke_fill=(10, 10, 14, al))
     if shadow:
@@ -313,6 +314,19 @@ def main():
                              " -> start the a-roll on the speaker's face (reorder pieces / later 'vs'), or a real spectacle")
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", a.aroll],
                                capture_output=True, text=True).stdout)
+    if "cap_dark_glow" not in S:
+        # 2026-12-03 (LESSONS M40): white captions + white glow vanished on a cream hoodie (Cal.com reel) and needed a
+        # manual fix. Bright caption band (mean luma > 165 on sampled frames) -> dark glow + thicker stroke automatically.
+        lums = []
+        for k in range(5):
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{dur * (k + 0.5) / 5:.2f}", "-i", a.aroll, "-frames:v", "1",
+                                  "-vf", "format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+            if len(raw) >= 1080 * 1920:
+                g = np.frombuffer(raw[:1080 * 1920], np.uint8).reshape(1920, 1080)
+                lo = int(S.get("cap_low", 1330)); lums.append(g[max(lo - 380, 0):lo, 160:920].mean())
+        if lums and float(np.mean(lums)) > 165:
+            S["cap_dark_glow"] = True; S.setdefault("cap_stroke", 6)
+            print(f"bright caption band (luma {np.mean(lums):.0f}) -> dark glow captions")
     acc = hexrgb(S["accent"]) if S.get("accent", "auto") != "auto" else auto_accent(a.aroll, dur)
     print("accent", "#%02X%02X%02X" % acc)
     forced = [clean(x) for x in S.get("special", [])]
@@ -527,7 +541,8 @@ def main():
                     ages = {j: int((t - w["s"]) * FPS) for j, w in enumerate(c)}
                     # captions drop to the lower band while a low hook / end question uses the middle (scenes "cap_low")
                     cy0 = S.get("cap_low", 1330) if (t < hook_end + 0.2 or (end_placed and t >= end_t)) else 1330
-                    draw_tokens(img, placed, 60, cy0 - hgt, vis, ages=ages, stroke=4 if V2 else 3, glow=12 if V2 else 0)
+                    draw_tokens(img, placed, 60, cy0 - hgt, vis, ages=ages, stroke=S.get("cap_stroke", 4 if V2 else 3), glow=12 if V2 else 0,
+                                dark_glow=S.get("cap_dark_glow", False))
                     break
         # ---- hook (frame 0, fully visible on frame 0)
         if t < hook_end + 0.2:
@@ -572,7 +587,12 @@ def main():
            ("whoosh.wav", "pad.wav", "impact.wav", "energy.wav", "swish.wav", "hit.wav", "pop.wav", "riser.wav")):
         subprocess.run(["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "sfx.py"), a.assets], check=True)
     mixed = os.path.join(tmp, "mix.mp4")
-    if V2:
+    if S.get("original_audio"):
+        # 2026-12-03: campaigns that say "original audio only, no music" (Jo Koy / Eclipse) -> no bed, no SFX.
+        inputs = ["-i", a.aroll]
+        fl = ["[1:a]aformat=channel_layouts=stereo,aresample=44100[a]"]
+        print("original_audio: no music, no SFX")
+    elif V2:
         # owner 2026-11-26/12-03: whoosh + hit on frame 0, energetic bed from 0 s, suspense (bed drops + riser) before
         # the reveal, punchy swish+hit ON every card cut, pops on special words, soft swish on each zoom snap.
         ev = [("hit.wav", 0.0, -7), ("swish.wav", 0.0, -9)]

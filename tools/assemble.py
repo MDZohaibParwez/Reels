@@ -33,6 +33,19 @@ for i, p in enumerate(plan["pieces"]):
                     "-map", "0:v", "-map", "1:a", "-vf", vf, "-af", "aresample=44100,aformat=channel_layouts=stereo",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-c:a", "aac", "-b:a", "192k",
                     "-t", str(d), f], check=True)
+# 2026-12-03 (LESSONS M39): touring_elon 181.3 began on 4 black fade frames -> reel opened on black for 0.13 s and
+# precheck still passed (hook text lifts YAVG, face check looks at the whole 0-1 s). Refuse any piece whose first
+# frame is near-black; print where the picture really starts.
+blk = []
+for i, f in enumerate(parts):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-t", "1.0", "-vf", "scale=32:18,format=gray", "-f", "rawvideo", "-"],
+                         capture_output=True).stdout
+    lum = [sum(raw[k:k + 576]) / 576 for k in range(0, len(raw) - 575, 576)]
+    if lum and lum[0] < 25:  # piece OPENS on black (a fade/transition in the source)
+        p = plan["pieces"][i]; first = next((k for k, v in enumerate(lum) if v >= 25), len(lum)); ok = first / 30
+        blk.append(f"piece {i} starts on {first} black frames -> set s (and vs) to {p.get('vs', p['s']) + ok + 0.03:.2f}")
+if blk and os.environ.get("ALLOW_BLACK") != "1":
+    raise SystemExit("BLACK FRAMES: " + "; ".join(blk) + "  (fade-in from the source; ALLOW_BLACK=1 to override)")
 lst = os.path.join(tmp, "l.txt")
 open(lst, "w").write("".join(f"file '{x}'\n" for x in parts))
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", out], check=True)
