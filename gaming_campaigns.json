@@ -1,0 +1,28 @@
+[
+ {
+  "name": "Boeshi GTA 6 Clipping",
+  "link": "https://contentrewards.com/c/campaigns/5c01ecdb-a148-4489-ba26-5aadbbb5bf69",
+  "joined": "before 2026-11-14 (already joined)",
+  "cpm": "$1.00/1K, min $3, max $300/clip",
+  "platforms": [
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "budget_2026-12-03": "$1,585/$1,750 used - almost full, may fill before review",
+  "rules": "Boeshi GTA 6 Twitch moments only (funny reactions, police chases, chaotic gameplay); drive viewers to twitch.tv/darealboeshi. Full brief: https://app.notion.com/p/Boeshi-Clipping-Full-Rules-Brief-4158e335832381febd29c4548e838f42",
+  "footage": "Boeshi Twitch VODs/clips https://www.twitch.tv/darealboeshi/videos (yt-dlp works on Twitch; clips page sorted by views = moment finder)"
+ },
+ {
+  "name": "GTA 6 x Foltyn",
+  "link": "https://contentrewards.com/c/campaigns/ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
+  "joined": "2026-11-26",
+  "cpm": "$1.50/1K TikTok+YouTube only (YT budget $1,491/$1,500 = full on 3 Dec)",
+  "platforms": [
+   "tiktok",
+   "youtube"
+  ],
+  "rules": "GTA 6 only from Foltyn YouTube; tag Foltyn first line (IG @realfoltyn, YT @FoltynFamily, TT @klfoltyn); 0.75% engagement min; no negativity; no external logos",
+  "footage": "YouTube only -> NOT usable here (YouTube bot block), skip unless Drive link"
+ }
+]
