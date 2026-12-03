@@ -843,10 +843,12 @@
       "slot": "2026-12-03 21:00 IST",
       "edit": "premium.py",
       "approved": true,
-      "posted": false,
+      "posted": true,
       "submitted": false,
       "precheck": "PASS 2026-12-03",
-      "approved_note": "owner replied 'Approved' (2026-12-03)"
+      "approved_note": "owner replied 'Approved' (2026-12-03)",
+      "post_url": "https://www.instagram.com/reel/DgfcdFmhoRf/",
+      "posted_at": "2026-12-03T15:26:04Z"
     },
     {
       "id": "2026-12-03_boxabl_steel_overkill",
