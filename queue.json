@@ -820,10 +820,12 @@
       "slot": "2026-12-03 18:00 IST",
       "edit": "premium.py",
       "approved": true,
-      "posted": false,
+      "posted": true,
       "submitted": false,
       "precheck": "PASS 2026-12-03",
-      "approved_note": "owner replied 'Approved' (2026-12-03)"
+      "approved_note": "owner replied 'Approved' (2026-12-03)",
+      "post_url": "https://www.instagram.com/reel/DgfHztqR_wC/",
+      "posted_at": "2026-12-03T12:25:21Z"
     },
     {
       "id": "2026-12-03_cal_claude_codex",
