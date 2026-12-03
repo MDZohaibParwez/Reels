@@ -9,6 +9,10 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
    curiosity/stakes, not a topic label. Mark 1 key word with [brackets] → yellow.
    Bad: "How heavy is a BOXABL home?", "BOXABL is more than tiny homes", "The BOXABL video that blew minds" (abstract/meta, skip 59%). Good: "They dropped a [CAR] on this house",
    "Elon Musk [sleeps] in this $50K box", "This house [unfolds] in 1 hour".
+   **(2026-12-04, M45) If the hook NAMES a person, that person must be the one on screen and talking for most of the
+   reel.** Measured on v3+ skip rate: celeb named + on screen = median 30.5% (n=5, 22.7-33.3); celeb named but absent /
+   gone after 2.5 s = 43.5% (elon_joke_call, Elon never shown) and 52.2% (elon_waitlist, Elon 0-2.5 s then the host);
+   no celeb named = 47.9% (n=10). Elon only in a teaser shot → name the person who IS talking, or a concrete action.
 2. **Frame 0 = a FACE talking (celebrity/host, face ≥ 10% of frame width in the first second)** — Measured 2026-12-02 on
    all 24 reels: face-first reels 117-203 views (15/15, median 140); faceless openings median 118 and ALL 4 reels under
    70 views (static doors, building, exterior). **Code-enforced:** precheck.py + premium.py (before render) FAIL a
@@ -129,8 +133,8 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
        hatchbacks at 35, 175-198 Jenna "Sold! Sold! Sold!", 200-270 3 ways to pay ("inside the house", no babies out
        of driver's ed), 270-282 forgot the show was live, 283-342 Bradley/Chicago teams + "perceive me", 343-397
        Shannon down payment / 35 pairs of shoes, 397-415 producer cut-off.
-       **2026-12-03 (M38): carvana_13_years got 0 reach, mazda 33 → if carvana_three_things has reach < 50 at 24 h, make
-       NO more Carvana reels until the cause is known.**
+       **PAUSED 2026-12-04 (M44, code): 3/3 reels not distributed (reach 0 / 0 / 33). precheck.py FAILS any Carvana
+       reel (campaign_status.json). Make NO Carvana reels until the owner finds the cause in the IG app.**
        Layout: crop wide shots `810:1440:x:250`; on medium shots with the sign behind the caption band use
        `860:1530:110:0` so captions sit on her shirt (white sign kills white captions). Source has native title cards
        ("WHAT DOCUMENTS DO I NEED?") - delete our caption words that fall on them (they duplicate the card).
@@ -177,20 +181,30 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
     fly-in / cuts give 13-20; a static v1 talking head gives 2-5). Experiments are judged on median skip rate first,
     views second.
 
-## METRICS (Instagram via Metricool, read 2026-12-03 01:35 IST; Content Rewards: 30 submissions, all Pending, 0 approved, 0 rejected)
-CR view counts == Instagram views (checked all 27). **Main number now = SKIP RATE** (% who swipe away in the first 3 s):
+18. **Campaign gate (2026-12-04, M44):** `campaign_status.json` lists paused campaigns; precheck.py FAILS their reels and
+    `metrics.py` auto-pauses a campaign when >= 2 AND >= half of its reels have reach < 50 after 12 h (= IG is not
+    distributing it). Before joining/making reels for a campaign, check it is not paused there. Un-pause only with
+    evidence (owner found + fixed the cause).
+
+## METRICS (Instagram via Metricool, read 2026-12-04 01:20 IST; Content Rewards: 34 submissions, all Pending, 0 approved, 0 rejected)
+CR view counts == Instagram views (re-checked 4 Dec). **Main number = SKIP RATE** (% who swipe away in the first 3 s):
 r = -0.84 vs views (Measured, 27 reels). Reach is ~100-130 for almost every reel (IG's first test batch); a high skip
 rate cuts that batch short (< 70 reach), a low one fills it - but nothing has earned a 2nd batch yet (best 203).
-Refresh: Metricool call in `tools/metrics.py` docstring → `python3 tools/metrics.py rows.json` (updates queue.json).
+Refresh: Metricool call in `tools/metrics.py` docstring → `python3 tools/metrics.py rows.json` (updates queue.json,
+auto-pauses non-distributed campaigns).
 | group | n | median views | median skip |
 |---|---|---|---|
 | all mature (≥ 48h) | 24 | **133.5** | **38.4%** |
-| 0-3 s movement ≥ 5 (precheck) | 17 | **140** | **36%** |
-| 0-3 s movement < 5 | 10 | **111.5** | **55.5%** |
+| 0-3 s movement ≥ 5 (precheck) | 20 | **138** | **36%** |
+| 0-3 s movement < 5 | 11 | **107** | **55.2%** (n=10) |
+| hook names a celeb who is ON screen (v3+) | 5 | 146 | **30.5%** |
+| hook names a celeb who is NOT on screen (v3+) | 2 | 101.5 | 47.9% |
+| no celeb in hook (v3+) | 10 | 118 | 47.9% |
 | Baseline pre-v3 (21-24 Nov) | 13 | 131 | – |
 | v3 / v3+Editer (25 Nov) | 5 | 146 | 30.5% |
-| premium v1 (26 Nov-2 Dec, incl. < 48h) | 10 | 111.5 | 52% (n=9) |
-| Carvana (2 Dec, < 48h) | 2 | 41 / 0 | 63.6% / – |
+| premium v1 (26 Nov-2 Dec) | 10 | 111.5 | 52% (n=9) → REVERTED |
+| premium v2 (3 Dec, all < 24h) | 3 | 128 | 43.8% (37.6 / 43.8 / 52.2) - early |
+| Carvana (2-3 Dec) | 3 | 41 / 0 / 0 | reach 33 / 0 / 0 → PAUSED |
 | reel | views | reach | skip % | avg watch s | 0-3s motion |
 |---|---|---|---|---|---|
 | elon_spacex_delivery | 203 | 131 | 30.5 | 12.9 | 5.2 |
@@ -198,6 +212,7 @@ Refresh: Metricool call in `tools/metrics.py` docstring → `python3 tools/metri
 | elon_guesthouse | 160 | 129 | 32.3 | 8.2 | 6.8 |
 | elon_assembly_line | 156 | 130 | 33.8 | 8.6 | 2.2 |
 | postmalone_kitchen | 153 | 130 | 40.8 | 10.1 | 1.9 |
+| wall_kick (v2, 7h) | 153 | 117 | 37.6 | 7.8 | 21.9 |
 | faze_man_cave | 148 | 119 | 31.9 | 7.7 | 26.5 |
 | airrack_spacious | 146 | 129 | 28.9 | 6.3 | 8.4 |
 | faze_backyard | 145 | 119 | 22.7 | 8.5 | 26.4 |
@@ -208,19 +223,22 @@ Refresh: Metricool call in `tools/metrics.py` docstring → `python3 tools/metri
 | foam_walls | 131 | 112 | 46.4 | 6.9 | 9.8 |
 | airrack_night | 130 | 111 | 33.9 | 10.1 | 8.9 |
 | faze_giveaway_premium | 128 | 113 | 33.3 | 7.6 | 21.9 |
+| cal_claude_codex (v2, 4h) | 128 | 112 | 43.8 | 9.7 | 8.5 |
 | fifty_k_home | 125 | 106 | 51.9 | 6.4 | 9.8 |
 | elon_joke_call | 120 | 109 | 43.5 | 6.8 | 2.5 |
 | hours_not_months | 119 | 109 | 60.0 | 6.8 | 5.5 |
-| founder_toys (5h) | 119 | 108 | 38.5 | 5.6 | 3.0 |
+| founder_toys (28h) | 119 | 108 | 38.5 | 5.6 | 3.0 |
 | car_drop | 118 | 111 | 36.0 | 6.0 | 7.6 |
 | shower_400 | 117 | 104 | 52.0 | 6.4 | 4.7 |
-| unfold_video_luck (13h) | 106 | 101 | 59.0 | 3.5 | 2.8 |
+| unfold_video_luck (36h) | 107 | 101 | 58.4 | 3.5 | 2.8 |
+| elon_waitlist (v2, 12h) | 83 | 66 | 52.2 | 7.2 | 11.5 |
 | factory_disney_ride | 67 | 65 | 81.8 | 2.3 | 1.9 |
 | house_in_a_box | 60 | 55 | 70.9 | 3.8 | 4.8 |
 | phase2_future | 52 | 48 | 70.8 | 4.2 | 6.3 |
 | caruso_30000 | 46 | 40 | 74.4 | 6.6 | 3.9 |
-| carvana_mazda_serenade (17h) | 41 | 33 | 63.6 | 19.9 | 4.5 |
-| carvana_13_years (8h) | **0** | **0** | – | – | – |
+| carvana_mazda_serenade (40h) | 41 | 33 | 63.6 | 19.9 | 4.5 |
+| carvana_13_years (31h) | **0** | **0** | – | – | – |
+| carvana_three_things (16h) | **0** | **0** | – | – | 3.8 |
 (2 pre-machine reels from 14 Nov also on CR: 115, 124.)
 Topic (Measured, pre-v3): celeb avg 143 (n=7) · product/spectacle avg 127 (n=4) · **business avg 49 (n=2)**.
 **Slot verdict (2026-11-26): 21:00 is NOT the problem — REJECTED.** Keep the 4 slots; avoid business/abstract topics (rule 3).
@@ -477,3 +495,30 @@ Scores: founder_toys 60, unfold 55, mazda 54, 13_years 57 on content (profile st
   Hypothesis: lower retention than reels where the speaker is on screen; compare at 48 h.
 - **Test this batch:** first Cal.com reel (tech/AI founder, native 9:16 close-up, 31 s) vs BOXABL face-first median.
 
+### 2026-12-04 — daily self-review (01:20 IST). Audited best 48h = wall_kick (153 views @7h, skip 37.6%, v2), worst =
+elon_waitlist (83 @12h, skip 52.2%, reach 66, v2) + carvana_three_things (0 reach @16h). Also looked at cal_claude_codex
+(128 @4h, 43.8%). No CR rejections (34 Pending, 0 approved). Scores: wall_kick 72, cal 68, waitlist 58, three_things 50
+(v1 static 3.8 motion, ends on a native black title card; profile still caps ~4/15).
+- **M44 High (repeat of M38 - written rule → CODE) — Carvana is not distributed.** Measured: carvana_three_things reach 0
+  @16h (the M38 rule's trigger: < 50 at 24 h), 13_years 0 @31h, mazda 33 @40h, while every BOXABL/Cal reel of the same
+  days got 66-117. All 3 carry campaign-required `#paidad @gocarvana #carvanapartner` and re-cut Carvana's own podcast;
+  cal_claude_codex (same agency, no #paidad) got 112 reach in 4 h → Hypothesis (Medium): the #paidad/brand-partner tags
+  or an unoriginal-content match, not our account. Experiment "Carvana vs BOXABL" verdict = **LOST → STOP**. M38's fix
+  was only a sentence in LESSONS → **FIX (code):** `campaign_status.json` (Carvana paused) + precheck.py
+  `campaign_checks` FAILS any reel of a paused campaign; metrics.py auto-pauses any campaign with >= 2 and >= half of its
+  reels at reach < 50 after 12 h. Tested: three_things FAIL, wall_kick + cal PASS; auto-pause on a clean status file
+  pauses carvana only (BOXABL's 2 low reels out of 29 don't trigger). How we'll know: no new reel of a paused campaign is
+  ever queued. **Owner action:** open the 3 Carvana reels in the IG app → any "not eligible / limited" note, and
+  Settings → Account status.
+- **M45 Medium (new, rule) — hook names a person who is not on screen.** Observed: elon_waitlist frames 0-2.5 s = Elon
+  (podcast, eyes closed at frame 0), then 2.5 s → end = the BOXABL host in the factory; hook "Elon has one. [160,000]
+  people are waiting". elon_joke_call: Elon never on screen. Measured (skip, v3+): celeb named + on screen 30.5% (n=5) vs
+  named but absent 43.5 / 52.2 vs no celeb 47.9% (n=10). wall_kick (best): hook = a concrete physical claim about the
+  wall that is on screen, host touching it - visual = spoken promise. Hypothesis (Medium, n=2 mismatches): a celeb
+  name the reel doesn't deliver = bait → swipe. → **FIX (rule 1 addition).** If it repeats → code (face identity check
+  frame 0 vs rest; SFace model could not be downloaded here - GitHub LFS blocked).
+- Process: Dec 2-3 all 8 slots posted on time (±2 min) and submitted to CR within 2-5 min; steel_overkill (09:00) +
+  nothing_small (13:00) approved and queued; gta_lucia_windshield waits for owner approval. No render failures.
+- Experiments: **premium v2** (constant motion) n=3, all < 24 h: median skip 43.8% (target ≤ 35%) - early, verdict at
+  6 Dec once ≥ 5 reels are ≥ 48 h. **Next one-variable test (after v2 verdict):** hook names the person who talks on
+  screen the whole reel (Jo Koy / FaZe / Airrack) vs host/founder reels - same v2 edit, judge median skip.

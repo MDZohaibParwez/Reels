@@ -118,8 +118,27 @@ def opening_checks(f, spectacle=None):
         yield "face on screen in 0-1s (>= 10% width) - or pass --spectacle \"<what moves on frame 0>\"", False, info
 
 
+def campaign_checks(caption, campaign, status_file="campaign_status.json"):
+    """FAIL a reel for a campaign marked 'paused' in campaign_status.json (e.g. Carvana: 0 reach on IG, M44)."""
+    try:
+        camps = json.load(open(status_file))["campaigns"]
+    except Exception:
+        return [("campaign_status.json readable", False, f"cannot read {status_file}")]
+    text = f"{caption}\n{campaign}".lower()
+    out = []
+    for key, c in camps.items():
+        hit = [m for m in c.get("match", []) if m.lower() in text]
+        if hit and c.get("status") == "paused":
+            out.append((f"campaign not paused ({key})", False,
+                        f"PAUSED since {c.get('since')}: {c.get('reason', '')[:140]}..."))
+    if not out:
+        out.append(("campaign not paused", True, ""))
+    return out
+
+
 def main():
     p = argparse.ArgumentParser()
+    p.add_argument("--campaign-status", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "campaign_status.json"))
     p.add_argument("file"); p.add_argument("--caption"); p.add_argument("--queue", default="queue.json")
     p.add_argument("--hook", help="the --top hook text given to render2.py (default: queue.json entry's 'hook')")
     p.add_argument("--spectacle", help="faceless opening on purpose: say what moves on frame 0 (default: queue 'spectacle')")
@@ -179,6 +198,11 @@ def main():
     else:
         for name, ok, info in hook_checks(hook):
             check(name, ok, info)
+
+    # Campaign gate (2026-12-04, M44): campaigns whose reels IG does not distribute are paused in campaign_status.json.
+    for name, ok, info in campaign_checks(a.caption or (own or {}).get("caption", ""), (own or {}).get("campaign", ""),
+                                          a.campaign_status):
+        check(name, ok, info)
 
     print("RESULT:", "PASS" if all(res) else "FAIL")
     sys.exit(0 if all(res) else 1)
