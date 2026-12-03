@@ -312,6 +312,13 @@ def main():
     bad = [f"{n} ({d})" for n, ok, d in opening_checks(a.aroll, S.get("spectacle")) if not ok]
     if bad: raise SystemExit("OPENING FAIL before render: " + "; ".join(bad) +
                              " -> start the a-roll on the speaker's face (reorder pieces / later 'vs'), or a real spectacle")
+    # 2026-12-04 (LESSONS M46): a BOXABL cut almost kept the founder's "that's bulls**t" (brand campaigns = positive /
+    # clean). Whisper writes swears as "f**k" / "bulls**t" or plain. Refuse before render unless the campaign allows the
+    # speaker's own strong language (scenes.json "allow_profanity": true, e.g. Jo Koy).
+    swear = re.compile(r"\*\*|fuck|shit|bitch|asshole|\bdamn|\bcrap\b|motherf", re.I)
+    bad = [w["w"] for w in words if swear.search(w["w"])]
+    if bad and not S.get("allow_profanity"):
+        raise SystemExit(f"PROFANITY before render: {bad} -> cut that word out of the plan (new piece boundaries) or set allow_profanity")
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", a.aroll],
                                capture_output=True, text=True).stdout)
     if "cap_dark_glow" not in S:
@@ -398,6 +405,23 @@ def main():
     topgrad = gradient_top()
     mask_pip = rounded_mask(900, 1000, 40); mask_wide = rounded_mask(940, 530, 34)
     name = S.get("name")
+    # 2026-12-04: campaigns that require a brand logo/watermark on screen the WHOLE clip (Aspire/Emma Grede, The Inside
+    # Deal). scenes.json "logo": {"src": png, "w": 300, "y": 232, "white": true} -> drawn on every frame (cards too),
+    # centred, with a soft shadow so it reads on any footage.
+    logo_im = None
+    if S.get("logo"):
+        L = S["logo"]; li = Image.open(L["src"]).convert("RGBA")
+        li = li.resize((int(L.get("w", 300)), int(li.height * L.get("w", 300) / li.width)), Image.LANCZOS)
+        al = li.getchannel("A")
+        amax = max(al.getextrema()[1], 1)   # Aspire's PNG ships at 40% alpha -> normalise so the mark is fully opaque
+        if amax < 250: al = al.point(lambda v: min(255, int(v * 255 / amax)))
+        wl = Image.new("RGBA", li.size, (255, 255, 255, 255)); wl.putalpha(al)   # white on footage
+        dl = Image.new("RGBA", li.size, (20, 20, 20, 255)); dl.putalpha(al)       # dark on light paper cards
+        sh = Image.new("RGBA", (li.width + 40, li.height + 40), (0, 0, 0, 0))
+        blk = Image.new("RGBA", li.size, (0, 0, 0, 255)); blk.putalpha(al.point(lambda v: int(v * 0.75)))
+        sh.alpha_composite(blk, (20, 22)); sh = sh.filter(ImageFilter.GaussianBlur(7)); sh.alpha_composite(wl, (20, 20))
+        dk = Image.new("RGBA", sh.size, (0, 0, 0, 0)); dk.alpha_composite(dl, (20, 20))
+        logo_im = (sh, (W - sh.width) // 2 if "x" not in L else int(L["x"]), int(L.get("y", 232)) - 20, dk)
     # ---- v2 (2026-12-03, owner: "fast karo, movement honi hi chahiye, dekhne wale ka dimag na ruke")
     V2 = S.get("v2", True)
     G = {"sat": 1.65, "warm": 1.7, "lift": 0.10, "gain": 1.18, "bloom": 0.20, "auto": True}; G.update(S.get("grade", {}))
@@ -569,6 +593,9 @@ def main():
             ImageDraw.Draw(ov).text((W / 2, S.get("end_y", 360) + 20 + end_h + 70), "@mictalkclips", font=font("bold", 40),
                                     fill=acc + (255,), anchor="ms")
             img.alpha_composite(ov)
+        if logo_im is not None:
+            lightbg = card is not None and card.get("style", "paper") != "ink" and (not V2 or t - card["t0"] >= 0.23)
+            img.alpha_composite(logo_im[3] if lightbg else logo_im[0], (logo_im[1], logo_im[2]))
         if V2 and 1 <= fi <= 3:  # white flash on frames 1-3 (frame 0 stays clean for the cover)
             img.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(85 * (4 - fi) / 3))))
         out = np.asarray(img.convert("RGB")).astype(np.int16) + grains[fi % len(grains)]

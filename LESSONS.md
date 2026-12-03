@@ -157,6 +157,25 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
        cream hoodie) used 8.06-52.85 (cal_claude_codex). Other 6 files untouched. Tag @baileypumfleet only (company tag only
        when the clip is about Cal.com). Music allowed if voice stays clear.
 
+    e. **Aspire with Emma Grede - IShowSpeed episode** (Clipping Culture, joined 2026-12-04,
+       https://contentrewards.com/c/campaigns/0f79433b-d984-4064-9ec0-2bda8c3f22b5) - IG up to $0.75/1K, paid on the PAGE's
+       follower countries (Pak/Ind/Ban not paid; < 100 followers = lowest rate), $10.5K budget. Brief: Google Doc
+       1Gdt919FJMZ6gHhIi115pVGfttwrMOzahoaL_jo38IFI. Footage = ONE 60-min Frame.io file (f.io/0wk6hURW): open it in the
+       TinyFish browser, capture the graphql responses, take the `sahls.frame.io/.../main.m3u8` URL and ffmpeg-copy
+       `h264_1080_best/media-vid.m3u8` + `aac_cha2/media-aud.m3u8` (separate audio! mux them before assemble.py); the
+       "original.mp4" is 17.8 GB - never download it. Local copy name: `speed.mp4`. **Logo required on every clip** →
+       scenes.json `"logo": {"src": <Aspire PNG from the CR reference>, "w": 300, "y": 160}` (premium.py draws it white on
+       footage, dark on paper cards, alpha normalised). Caption MUST tag `@aspirewithemmagrede @emmagrede`; CTA rotate
+       (none / "Full episode on YouTube, Apple Podcasts, Spotify or wherever you listen." / "Watch the full conversation on
+       YouTube."). No AI voice; music allowed under clear voice; 0.5% engagement; keep 30 days. Used 4 Dec: 1084-1111 gum,
+       2001-2043 million subs, 2300-2391 six figures, 794-831 barking, 1755-1793 + 2101-2105 rules. Free: lonely in hotel
+       19:11-19:38, got kicked out of school 5:32-5:55, 100 countries/stay humble 23:26-23:56, 3 boxes for brand deals
+       36:01-36:24, risk taker / own brand 45:15-45:34, Emma's product+customer advice 49:46-51:32, wants to act 55:50-56:11.
+    f. **The Inside Deal x Ryan Serhant** (ClipUp Official, joined 2026-12-04, $1.25/1K Tier-1 viewers, $5K): needs an
+       on-screen IG logo + @insidedealpodcast watermark (not in a corner), `#TheInsideDeal #SamSchneider`, 2,000 views
+       minimum, 0.8% engagement, AND for Instagram a screen-recording of the reel's analytics uploaded to a Google Form by
+       the owner → not made yet; footage Drive 1glTrGbI_bcBmnQ1nrG937jTjr_9hycmW. Ask owner before making these.
+
 16. **PREMIUM v2 = DEFAULT EDIT (owner go-ahead 2026-12-03 00:44: "fast karo, face tracking, movement honi hi chahiye,
     dekhne wale ka dimag na ruke" + all of rule 14 a-e).** Built and tested 3 Dec (test reel ceilings_v2, precheck PASS).
     a. **Face tracking:** assemble 16:9 sources with `"size": [1920,1080]` (NO crop; trim burned subs later with
@@ -522,3 +541,19 @@ elon_waitlist (83 @12h, skip 52.2%, reach 66, v2) + carvana_three_things (0 reac
 - Experiments: **premium v2** (constant motion) n=3, all < 24 h: median skip 43.8% (target ≤ 35%) - early, verdict at
   6 Dec once ≥ 5 reels are ≥ 48 h. **Next one-variable test (after v2 verdict):** hook names the person who talks on
   screen the whole reel (Jo Koy / FaZe / Airrack) vs host/founder reels - same v2 edit, judge median skip.
+
+### 2026-12-04 — daily batch run (6 premium v2 reels: 5 IShowSpeed/Aspire + 1 BOXABL, scores 71-76, all precheck PASS)
+- Campaigns: joined **Aspire with Emma Grede - IShowSpeed** (celebrity on screen the whole reel = the M45 test we wanted)
+  and **The Inside Deal x Ryan Serhant** (not made: owner must upload IG analytics recordings to a Google Form). Jo Koy +
+  Cal.com: every Drive file still "Too many users" (3rd day) → 0 reels. Carvana paused (M44). BOXABL library: FaZe tour
+  has no free celebrity moment that isn't a repeat topic (Elon "all three", car drop, waitlist all used).
+- **M46 Medium (new, caught in transcript) — a BOXABL founder line contained "that's bulls**t"** (brand campaign: positive
+  only). Cut at the word boundary (verified by re-transcribing the cut). → **FIX (code):** premium.py refuses to render if
+  words.json has a swear ("**", fuck, shit...) unless scenes.json `"allow_profanity": true`. Tested: inserted word → FAIL.
+- **M47 Low — required brand logo came out faint** (Aspire's PNG ships at 40% alpha) → 1 re-render. → **FIX (code):**
+  premium.py `"logo"` option (new) normalises alpha, white on footage, dark on paper cards. Rule 15e.
+- M48 Low — Frame.io HLS video has no audio track (assemble.py "Stream map 1:a matches no streams") → mux audio first
+  (rule 15e). M49 Low (process) — started a whisper scan on an audio file still downloading → scan of a partial file;
+  wait for the ffmpeg PID to exit first. tiny.en scans a 60-min episode in ~2 min (base took ~1.5x realtime).
+- **Test this batch (one variable): celebrity talking on screen the whole reel, named in the hook (Speed x5)** vs v2
+  BOXABL founder/host reels. Same premium v2 edit. Judge median skip at 48 h (target ≤ 32%) and views.
