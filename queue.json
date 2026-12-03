@@ -775,12 +775,16 @@
       "edit": "premium.py",
       "approved": true,
       "posted": true,
-      "submitted": false,
+      "submitted": true,
       "approved_note": "owner replied 'sab aproval de raha ho mai' (2026-12-02)",
       "precheck_note": "2026-12-03 self-review: made before the 0-3s movement gate (M37) - measures 3.8 (< 5, would FAIL now). Approved by owner, left to post; compare its skip rate.",
       "post_url": "https://www.instagram.com/reel/DgeKDMMKczm/",
       "posted_at": "2026-12-03T03:25:34Z",
-      "fb_post_url": "https://www.facebook.com/1373322172540123/videos/1763875135453590"
+      "fb_post_url": "https://www.facebook.com/1373322172540123/videos/1763875135453590",
+      "submitted_platforms": [
+        "instagram"
+      ],
+      "submitted_at": "2026-12-03T03:28:02Z"
     },
     {
       "id": "2026-12-03_boxabl_elon_waitlist",
