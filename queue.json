@@ -789,10 +789,11 @@
       "score": 74,
       "slot": "2026-12-03 13:00 IST",
       "edit": "premium.py",
-      "approved": false,
+      "approved": true,
       "posted": false,
       "submitted": false,
-      "precheck": "PASS 2026-12-03"
+      "precheck": "PASS 2026-12-03",
+      "approved_note": "owner replied 'Approved' (2026-12-03)"
     },
     {
       "id": "2026-12-03_boxabl_wall_kick",
@@ -804,10 +805,11 @@
       "score": 72,
       "slot": "2026-12-03 18:00 IST",
       "edit": "premium.py",
-      "approved": false,
+      "approved": true,
       "posted": false,
       "submitted": false,
-      "precheck": "PASS 2026-12-03"
+      "precheck": "PASS 2026-12-03",
+      "approved_note": "owner replied 'Approved' (2026-12-03)"
     },
     {
       "id": "2026-12-03_cal_claude_codex",
@@ -819,10 +821,11 @@
       "score": 70,
       "slot": "2026-12-03 21:00 IST",
       "edit": "premium.py",
-      "approved": false,
+      "approved": true,
       "posted": false,
       "submitted": false,
-      "precheck": "PASS 2026-12-03"
+      "precheck": "PASS 2026-12-03",
+      "approved_note": "owner replied 'Approved' (2026-12-03)"
     },
     {
       "id": "2026-12-03_boxabl_steel_overkill",
@@ -834,10 +837,11 @@
       "score": 71,
       "slot": "2026-12-04 09:00 IST",
       "edit": "premium.py",
-      "approved": false,
+      "approved": true,
       "posted": false,
       "submitted": false,
-      "precheck": "PASS 2026-12-03"
+      "precheck": "PASS 2026-12-03",
+      "approved_note": "owner replied 'Approved' (2026-12-03)"
     },
     {
       "id": "2026-12-03_boxabl_nothing_small",
@@ -849,10 +853,11 @@
       "score": 70,
       "slot": "2026-12-04 13:00 IST",
       "edit": "premium.py",
-      "approved": false,
+      "approved": true,
       "posted": false,
       "submitted": false,
-      "precheck": "PASS 2026-12-03"
+      "precheck": "PASS 2026-12-03",
+      "approved_note": "owner replied 'Approved' (2026-12-03)"
     }
   ],
   "auto_submit": true,
