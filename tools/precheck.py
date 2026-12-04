@@ -98,6 +98,39 @@ def motion_checks(f):
         m >= MIN_MOTION_3S, f"motion {m}"
 
 
+ACTION_MOTION_3S = 16.0
+MAX_SEATED_PER_DAY = 2
+
+
+def action_checks(f, seated, day, others, gaming=False):
+    """2026-12-05 (LESSONS M52, repeat of M30/M37 "static start" -> stronger gate). Measured on all 15 premium-style
+    reels (v1 + v2) with Instagram skip data: 0-3 s movement >= 16 -> skip 31.9 / 33.3 / 33.3 / 37.0 (median 33.3,
+    n=4: wall_kick, steel_overkill, faze_man_cave, faze_giveaway = people walking / kicking / moving in the footage);
+    < 16 -> skip 38.5-81.8 (median 54.4, n=11), incl. v2 zoom-snap talking heads at 11.5-14.9 (waitlist 54.4,
+    nothing_small 52.6, speed_million_week 59.4). The old >= 5 gate passed all of those. Zoom snaps alone do not save a
+    seated talking head -> the MOMENT must have action. A seated/low-motion reel is allowed only when declared
+    (--seated "<why this moment still works>" / queue 'seated') and max MAX_SEATED_PER_DAY per batch day, so podcast
+    campaigns can still be tested while the data comes in. Gaming channel (no skip data yet) is exempt."""
+    if gaming:
+        return
+    try:
+        m = early_motion(f)
+    except Exception as e:
+        yield "action in 0-3s measurable", False, str(e)
+        return
+    if m >= ACTION_MOTION_3S:
+        yield f"action in 0-3s: movement >= {ACTION_MOTION_3S} (walking / doing something, not seated)", True, f"motion {m}"
+        return
+    if not seated:
+        yield (f"action in 0-3s: movement >= {ACTION_MOTION_3S} - or pick a moment where people move / do something, "
+               f"or declare --seated \"<why>\" (max {MAX_SEATED_PER_DAY}/day)"), False, \
+            f"motion {m}; premium reels < 16 = median skip 54% vs 33% (M52)"
+        return
+    used = [r.get("id") for r in others if str(r.get("id", "")).startswith(day) and r.get("seated")]
+    yield f"seated/low-motion reel declared, max {MAX_SEATED_PER_DAY} per day", len(used) < MAX_SEATED_PER_DAY, \
+        f"motion {m}; seated: {seated}; already today: {used or 'none'}"
+
+
 def opening_checks(f, spectacle=None):
     """RULE 2 gate (2026-12-02, LESSONS M31). Measured on all 24 posted reels: every reel with a face >= 10% of the
     frame width in its first second got 117-203 views (16/16); all 4 reels under 70 views had no face there
@@ -142,6 +175,7 @@ def main():
     p.add_argument("file"); p.add_argument("--caption"); p.add_argument("--queue", default="queue.json")
     p.add_argument("--hook", help="the --top hook text given to render2.py (default: queue.json entry's 'hook')")
     p.add_argument("--spectacle", help="faceless opening on purpose: say what moves on frame 0 (default: queue 'spectacle')")
+    p.add_argument("--seated", help="low-motion (seated talking head) reel on purpose: say why (max 2/day, M52)")
     a = p.parse_args()
     try:
         reels = json.load(open(a.queue))["reels"]
@@ -171,6 +205,10 @@ def main():
     for name, ok, info in opening_checks(a.file, a.spectacle or (own or {}).get("spectacle")):
         check(name, ok, info)
     for name, ok, info in motion_checks(a.file):
+        check(name, ok, info)
+    gaming = "gaming" in os.path.abspath(a.file).lower() or "gaming" in os.path.basename(a.queue).lower()
+    day = (own or {}).get("id", "")[:10] or me[:10]
+    for name, ok, info in action_checks(a.file, a.seated or (own or {}).get("seated"), day, others, gaming):
         check(name, ok, info)
     # 2026-12-05 owner: "colour grading video ko aur kharab kar rahi hai" -> scope gate on EVERY reel (rule 17).
     # Reads <reel>.mp4.grade.json written by premium.py / render2.py (scopes of the GRADED footage, before text).

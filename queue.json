@@ -17,11 +17,13 @@
    ],
    "views": 160,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 129,
    "skip_rate": 32.3,
    "avg_watch_s": 8.157,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-11-22_boxabl_postmalone_kitchen",
@@ -41,11 +43,13 @@
    "submitted_at": "2026-11-22T03:28:00Z",
    "views": 153,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 130,
    "skip_rate": 40.8,
    "avg_watch_s": 10.064,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-11-22_boxabl_hours_not_months",
@@ -65,11 +69,13 @@
    "submitted_at": "2026-11-22T07:28:30Z",
    "views": 119,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 109,
    "skip_rate": 60.0,
    "avg_watch_s": 6.786,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-11-22_boxabl_elon_assembly_line",
@@ -89,11 +95,13 @@
    "submitted_at": "2026-11-22T12:27:23Z",
    "views": 156,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 130,
    "skip_rate": 33.8,
    "avg_watch_s": 8.638,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-11-22_boxabl_phase2_future",
@@ -113,11 +121,13 @@
    "submitted_at": "2026-11-22T15:29:00Z",
    "views": 52,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 48,
    "skip_rate": 70.8,
    "avg_watch_s": 4.151,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-11-23_boxabl_car_drop",
@@ -138,11 +148,13 @@
    "submitted_at": "2026-11-23T03:27:42Z",
    "views": 118,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 111,
    "skip_rate": 36.0,
    "avg_watch_s": 5.992,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-11-23_boxabl_elon_nda",
@@ -163,11 +175,13 @@
    "submitted_at": "2026-11-23T07:29:01Z",
    "views": 136,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 114,
    "skip_rate": 33.6,
    "avg_watch_s": 10.719,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-11-23_boxabl_airrack_night",
@@ -188,11 +202,13 @@
    "submitted_at": "2026-11-23T12:31:30Z",
    "views": 130,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 111,
    "skip_rate": 33.9,
    "avg_watch_s": 10.141,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-11-23_boxabl_caruso_30000",
@@ -214,11 +230,13 @@
    "submitted_at": "2026-11-23T15:32:00Z",
    "views": 46,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 40,
    "skip_rate": 74.4,
    "avg_watch_s": 6.563,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-11-23_timwhite_brad_pitt",
@@ -257,11 +275,13 @@
    "submitted_at": "2026-11-24T03:31:00Z",
    "views": 140,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 115,
    "skip_rate": 41.6,
    "avg_watch_s": 7.78,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-11-24_boxabl_elon_all_three",
@@ -283,11 +303,13 @@
    "submitted_at": "2026-11-24T07:27:03Z",
    "views": 144,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 118,
    "skip_rate": 51.7,
    "avg_watch_s": 8.02,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-11-24_boxabl_foam_walls",
@@ -309,11 +331,13 @@
    "submitted_at": "2026-11-24T12:28:44Z",
    "views": 131,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 112,
    "skip_rate": 46.4,
    "avg_watch_s": 6.874,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-11-24_boxabl_fifty_k_home",
@@ -335,11 +359,13 @@
    "submitted_at": "2026-11-24T15:27:28Z",
    "views": 125,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 106,
    "skip_rate": 51.9,
    "avg_watch_s": 6.421,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-11-25_boxabl_faze_backyard",
@@ -353,7 +379,7 @@
    "approved": true,
    "posted": true,
    "submitted": true,
-   "approved_note": "owner replied \u2705 (= sab approve)",
+   "approved_note": "owner replied ✅ (= sab approve)",
    "post_url": "https://www.instagram.com/reel/DgJjuE0CNmE/",
    "ig_media_id": "18184791277439897",
    "fb_post_url": "https://www.facebook.com/1373322172540123/videos/1678218613750619",
@@ -365,11 +391,13 @@
    "fb_note": "Campaign pays YouTube/TikTok/Instagram/X only, FB not submitted",
    "views": 145,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 119,
    "skip_rate": 22.7,
    "avg_watch_s": 8.522,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-11-25_boxabl_fold_race",
@@ -383,7 +411,7 @@
    "approved": true,
    "posted": true,
    "submitted": true,
-   "approved_note": "owner replied \u2705 (= sab approve)",
+   "approved_note": "owner replied ✅ (= sab approve)",
    "post_url": "https://www.instagram.com/reel/DgJ_GFCSsVC/",
    "ig_media_id": "18135391081684122",
    "fb_post_url": "https://www.facebook.com/1373322172540123/videos/3313642725513693",
@@ -395,11 +423,13 @@
    "fb_note": "Campaign pays YouTube/TikTok/Instagram/X only, FB not submitted",
    "views": 141,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 128,
    "skip_rate": 35.2,
    "avg_watch_s": 9.384,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-11-25_boxabl_elon_spacex_delivery",
@@ -413,7 +443,7 @@
    "approved": true,
    "posted": true,
    "submitted": true,
-   "approved_note": "owner replied \u2705 (= sab approve)",
+   "approved_note": "owner replied ✅ (= sab approve)",
    "edit": "Just See (Editer) transitions + sfx on v3 base; first 15s Editer render + original tail (local renderer goes black after 15.3s)",
    "post_url": "https://www.instagram.com/reel/DgKhjIWRCFt/",
    "ig_media_id": "18134547151695116",
@@ -426,11 +456,13 @@
    "fb_note": "Campaign pays YouTube/TikTok/Instagram/X only, FB not submitted",
    "views": 203,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 131,
    "skip_rate": 30.5,
    "avg_watch_s": 12.893,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-11-25_boxabl_house_per_minute",
@@ -444,7 +476,7 @@
    "approved": true,
    "posted": true,
    "submitted": true,
-   "approved_note": "owner replied \u2705 (= sab approve)",
+   "approved_note": "owner replied ✅ (= sab approve)",
    "edit": "Just See (Editer) whip + zoom-blur transitions + \"1 CAR / MINUTE\" label on v3 base; first 15s Editer render + original tail",
    "post_url": "https://www.instagram.com/reel/DgK2KPXhjni/",
    "ig_media_id": "17937800631141959",
@@ -457,11 +489,13 @@
    "fb_note": "Campaign pays YouTube/TikTok/Instagram/X only, FB not submitted",
    "views": 162,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 124,
    "skip_rate": 36.0,
    "avg_watch_s": 8.762,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-11-25_boxabl_airrack_spacious",
@@ -475,7 +509,7 @@
    "approved": true,
    "posted": true,
    "submitted": true,
-   "approved_note": "owner replied \u2705 (= sab approve)",
+   "approved_note": "owner replied ✅ (= sab approve)",
    "edit": "Just See (Editer) whip + zoom-blur transitions + QUEEN BED / FULL KITCHEN labels on v3 base; first 15s Editer render + original tail",
    "post_url": "https://www.instagram.com/reel/DgMIhEASXH8/",
    "ig_media_id": "18109893200316241",
@@ -488,18 +522,20 @@
    "fb_note": "Campaign pays YouTube/TikTok/Instagram/X only, FB not submitted",
    "views": 146,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 129,
    "skip_rate": 28.9,
    "avg_watch_s": 6.334,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-11-25_boxabl_faze_giveaway_premium",
    "file": "clips/2026-11-25_boxabl_faze_giveaway_premium.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-11-25_boxabl_faze_giveaway_premium.mp4",
    "campaign": "BOXABL (Clip Farm) - https://contentrewards.com/c/campaigns/188c3e39-7850-4896-94df-e7a5be0cfec3",
-   "caption": "FaZe Rug wants to gift one fan a whole BOXABL home \ud83c\udfe0\nHe'd even unpack it live for the winner.\nFree BOXABL or $50K cash \u2014 which one are you taking?\n@boxabl @fazerug\n#boxabl #tinyhome #prefabhome #fazerug",
+   "caption": "FaZe Rug wants to gift one fan a whole BOXABL home 🏠\nHe'd even unpack it live for the winner.\nFree BOXABL or $50K cash — which one are you taking?\n@boxabl @fazerug\n#boxabl #tinyhome #prefabhome #fazerug",
    "hook": "FaZe Rug wants to [gift] this house",
    "score": 70,
    "slot": "2026-11-26 21:00 IST",
@@ -519,18 +555,20 @@
    "fb_note": "Campaign pays YouTube/TikTok/Instagram/X only, FB not submitted",
    "views": 128,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 113,
    "skip_rate": 33.3,
    "avg_watch_s": 7.575,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-11-26_boxabl_house_in_a_box",
    "file": "clips/2026-11-26_boxabl_house_in_a_box.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-11-26_boxabl_house_in_a_box.mp4",
    "campaign": "BOXABL (Clip Farm) - https://contentrewards.com/c/campaigns/188c3e39-7850-4896-94df-e7a5be0cfec3",
-   "caption": "A whole house is folded inside this box \ud83d\udce6\nThe BOXABL Casita is 8.5 ft wide, so it ships on a trailer, then unfolds on site with a full-size kitchen and bathroom inside.\nKitchen + bathroom in a box: genius or crazy?\n\n@boxabl #boxabl #casita #foldablehome #prefabhomes #tinyhome",
+   "caption": "A whole house is folded inside this box 📦\nThe BOXABL Casita is 8.5 ft wide, so it ships on a trailer, then unfolds on site with a full-size kitchen and bathroom inside.\nKitchen + bathroom in a box: genius or crazy?\n\n@boxabl #boxabl #casita #foldablehome #prefabhomes #tinyhome",
    "hook": "A whole house is folded [inside] this",
    "score": 74,
    "slot": "2026-11-26 13:00 IST",
@@ -538,7 +576,7 @@
    "posted": true,
    "submitted": true,
    "edit": "premium.py",
-   "approved_note": "owner replied \u2705 (= sab approve)",
+   "approved_note": "owner replied ✅ (= sab approve)",
    "post_url": "https://www.instagram.com/reel/DgMj387TRMQ/",
    "ig_media_id": "18130691716848207",
    "fb_post_url": "https://www.facebook.com/1373322172540123/videos/963745713267326",
@@ -550,11 +588,13 @@
    "fb_note": "Campaign pays YouTube/TikTok/Instagram/X only, FB not submitted",
    "views": 60,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 55,
    "skip_rate": 70.9,
    "avg_watch_s": 3.775,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-11-26_boxabl_elon_joke_call",
@@ -569,7 +609,7 @@
    "posted": true,
    "submitted": true,
    "edit": "premium.py",
-   "approved_note": "owner replied \u2705 (= sab approve)",
+   "approved_note": "owner replied ✅ (= sab approve)",
    "post_url": "https://www.instagram.com/reel/DgNGYevAmBF/",
    "ig_media_id": "18117560864129318",
    "fb_post_url": "https://www.facebook.com/1373322172540123/videos/4756237531275428",
@@ -581,18 +621,20 @@
    "fb_note": "Campaign pays YouTube/TikTok/Instagram/X only, FB not submitted",
    "views": 120,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 109,
    "skip_rate": 43.5,
    "avg_watch_s": 6.82,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-11-26_boxabl_faze_man_cave",
    "file": "clips/2026-11-26_boxabl_faze_man_cave.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-11-26_boxabl_faze_man_cave.mp4",
    "campaign": "BOXABL (Clip Farm) - https://contentrewards.com/c/campaigns/188c3e39-7850-4896-94df-e7a5be0cfec3",
-   "caption": "FaZe Rug would turn this BOXABL into a man cave \ud83c\udfae\nAt the Las Vegas Motor Speedway he toured a BOXABL Casita: keep the kitchen or skip it, make it a barber shop, a gaming setup or a backyard guest house. Elon Musk has one in his backyard.\nMan cave, barber shop or guest house?\n\n@boxabl #boxabl #fazerug #casita #mancave #tinyhome",
+   "caption": "FaZe Rug would turn this BOXABL into a man cave 🎮\nAt the Las Vegas Motor Speedway he toured a BOXABL Casita: keep the kitchen or skip it, make it a barber shop, a gaming setup or a backyard guest house. Elon Musk has one in his backyard.\nMan cave, barber shop or guest house?\n\n@boxabl #boxabl #fazerug #casita #mancave #tinyhome",
    "hook": "FaZe would turn this into a [man cave]",
    "score": 72,
    "slot": "2026-11-26 21:00 IST",
@@ -600,7 +642,7 @@
    "posted": true,
    "submitted": true,
    "edit": "premium.py",
-   "approved_note": "owner replied \u2705 (= sab approve)",
+   "approved_note": "owner replied ✅ (= sab approve)",
    "post_url": "https://www.instagram.com/reel/DgPrF4EtZQz/",
    "ig_media_id": "17875107210641591",
    "posted_at": "2026-11-27T12:27:00Z",
@@ -612,18 +654,20 @@
    "submitted_at": "2026-11-27T12:30:00Z",
    "views": 148,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 119,
    "skip_rate": 31.9,
    "avg_watch_s": 7.721,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-11-26_boxabl_factory_disney_ride",
    "file": "clips/2026-11-26_boxabl_factory_disney_ride.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-11-26_boxabl_factory_disney_ride.mp4",
    "campaign": "BOXABL (Clip Farm) - https://contentrewards.com/c/campaigns/188c3e39-7850-4896-94df-e7a5be0cfec3",
-   "caption": "This factory tour is a Disney ride \ud83c\udfa2\nAt BOXABL's Las Vegas factory the doors open automatically, you ride in in a little car, gear up in PPE, then walk 172,000 sq ft where the homes get built.\nWould you book this factory tour?\n\n@boxabl #boxabl #factorytour #casita #prefabhomes #lasvegas",
+   "caption": "This factory tour is a Disney ride 🎢\nAt BOXABL's Las Vegas factory the doors open automatically, you ride in in a little car, gear up in PPE, then walk 172,000 sq ft where the homes get built.\nWould you book this factory tour?\n\n@boxabl #boxabl #factorytour #casita #prefabhomes #lasvegas",
    "hook": "This factory tour is a [Disney] ride",
    "score": 70,
    "slot": "2026-11-27 09:00 IST",
@@ -631,7 +675,7 @@
    "posted": true,
    "submitted": true,
    "edit": "premium.py",
-   "approved_note": "owner replied \u2705 (= sab approve)",
+   "approved_note": "owner replied ✅ (= sab approve)",
    "post_url": "https://www.instagram.com/reel/DgSP22WBt0i/",
    "posted_at": "2026-11-28T12:25:11Z",
    "fb_post_url": "https://www.facebook.com/1373322172540123/videos/2109374519713457",
@@ -640,18 +684,20 @@
    ],
    "views": 67,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 65,
    "skip_rate": 81.8,
    "avg_watch_s": 2.279,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-11-26_boxabl_shower_400",
    "file": "clips/2026-11-26_boxabl_shower_400.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-11-26_boxabl_shower_400.mp4",
    "campaign": "BOXABL (Clip Farm) - https://contentrewards.com/c/campaigns/188c3e39-7850-4896-94df-e7a5be0cfec3",
-   "caption": "BOXABL built a $1,000 shower for $400 \ud83d\udebf\nFounder Paolo Tiramani couldn't find a shower he liked, so BOXABL designed its own: 8 ft tall, glass door, logo on the wall. Home Depot ones run $800-1,000; theirs costs under $400.\n$400 shower or $1,000 Home Depot one?\n\n@boxabl #boxabl #casita #tinyhome #bathroomdesign #prefabhomes",
+   "caption": "BOXABL built a $1,000 shower for $400 🚿\nFounder Paolo Tiramani couldn't find a shower he liked, so BOXABL designed its own: 8 ft tall, glass door, logo on the wall. Home Depot ones run $800-1,000; theirs costs under $400.\n$400 shower or $1,000 Home Depot one?\n\n@boxabl #boxabl #casita #tinyhome #bathroomdesign #prefabhomes",
    "hook": "BOXABL built a $1,000 shower for [$400]",
    "score": 70,
    "slot": "2026-11-27 13:00 IST",
@@ -659,7 +705,7 @@
    "posted": true,
    "submitted": true,
    "edit": "premium.py",
-   "approved_note": "owner replied \u2705 (= sab approve)",
+   "approved_note": "owner replied ✅ (= sab approve)",
    "post_url": "https://www.instagram.com/reel/DgU0sBUxNg5/",
    "posted_at": "2026-11-29T12:25:34Z",
    "fb_post_url": "https://www.facebook.com/1373322172540123/videos/1465667562300841",
@@ -669,18 +715,20 @@
    "submitted_at": "2026-11-29T12:27:51Z",
    "views": 117,
    "status": "Pending",
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "reach": 104,
    "skip_rate": 52.0,
    "avg_watch_s": 6.368,
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-12-02_carvana_mazda_serenade",
    "file": "clips/2026-12-02_carvana_mazda_serenade.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-02_carvana_mazda_serenade.mp4",
    "campaign": "Carvana Radiovana (Clipping Culture, IG $1.50/1K USA views) - https://contentrewards.com/c/campaigns/9def638b-24f1-4610-b520-c78ad7908f64",
-   "caption": "She almost sang to a Mazda on air \ud83d\udc80\nAgatha pulled up a Mazda CX-50 on Carvana, called it her \"future four-wheel love affair\" and then: \"basically a lifted hatchback.\"\nRate her Mazda serenade from 1 to 10?\n\n@gocarvana #carvanapartner #paidad #radiovana #mazdacx50",
+   "caption": "She almost sang to a Mazda on air 💀\nAgatha pulled up a Mazda CX-50 on Carvana, called it her \"future four-wheel love affair\" and then: \"basically a lifted hatchback.\"\nRate her Mazda serenade from 1 to 10?\n\n@gocarvana #carvanapartner #paidad #radiovana #mazdacx50",
    "hook": "She almost [sang] to a Mazda on air",
    "score": 73,
    "slot": "2026-12-02 09:00 IST",
@@ -700,16 +748,18 @@
    "reach": 33,
    "skip_rate": 63.6,
    "avg_watch_s": 19.901,
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "status": "Pending",
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-12-02_boxabl_unfold_video_luck",
    "file": "clips/2026-12-02_boxabl_unfold_video_luck.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-02_boxabl_unfold_video_luck.mp4",
    "campaign": "BOXABL (Clip Farm) - https://contentrewards.com/c/campaigns/188c3e39-7850-4896-94df-e7a5be0cfec3",
-   "caption": "The BOXABL video that blew everyone's minds \ud83e\udd2f\nFounder Paolo Tiramani: for the engineers, the unpacking was just fixing a problem. For the audience it blew their minds, and then they wanted to learn more.\nTalent or luck: what matters more for a startup?\n\n@boxabl #boxabl #casita #foldablehome #startup",
+   "caption": "The BOXABL video that blew everyone's minds 🤯\nFounder Paolo Tiramani: for the engineers, the unpacking was just fixing a problem. For the audience it blew their minds, and then they wanted to learn more.\nTalent or luck: what matters more for a startup?\n\n@boxabl #boxabl #casita #foldablehome #startup",
    "hook": "The BOXABL video that [blew] minds",
    "score": 70,
    "slot": "2026-12-02 13:00 IST",
@@ -729,16 +779,18 @@
    "reach": 101,
    "skip_rate": 58.4,
    "avg_watch_s": 3.487,
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "status": "Pending",
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-12-02_carvana_13_years",
    "file": "clips/2026-12-02_carvana_13_years.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-02_carvana_13_years.mp4",
    "campaign": "Carvana Radiovana (Clipping Culture, IG $1.50/1K USA views) - https://contentrewards.com/c/campaigns/9def638b-24f1-4610-b520-c78ad7908f64",
-   "caption": "She's driven the same car for 13 years \ud83d\ude2d\nAgatha says if you like your Carvana offer, don't wait... then admits she'd be selling her own car ASAP if she took her own advice. Commitment issues.\nShould Agatha finally sell her car?\n\n@gocarvana #carvanapartner #paidad #radiovana #carvana #carbuying",
+   "caption": "She's driven the same car for 13 years 😭\nAgatha says if you like your Carvana offer, don't wait... then admits she'd be selling her own car ASAP if she took her own advice. Commitment issues.\nShould Agatha finally sell her car?\n\n@gocarvana #carvanapartner #paidad #radiovana #carvana #carbuying",
    "hook": "She's driven one car for [13] years",
    "score": 72,
    "slot": "2026-12-02 18:00 IST",
@@ -758,16 +810,18 @@
    "reach": 0,
    "skip_rate": null,
    "avg_watch_s": 0.0,
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "status": "Pending",
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-12-02_boxabl_founder_toys",
    "file": "clips/2026-12-02_boxabl_founder_toys.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-02_boxabl_founder_toys.mp4",
    "campaign": "BOXABL (Clip Farm) - https://contentrewards.com/c/campaigns/188c3e39-7850-4896-94df-e7a5be0cfec3",
-   "caption": "As a kid, BOXABL's founder threw away his toys \ud83e\uddf8\nPaolo Tiramani says he'd cut up paper with sticky tape and put it together instead. A rebel against authority, not a good employee, so he went down the path of entrepreneurship.\nToy kid or builder kid: which were you?\n\n@boxabl #boxabl #founderstory #entrepreneur #casita",
+   "caption": "As a kid, BOXABL's founder threw away his toys 🧸\nPaolo Tiramani says he'd cut up paper with sticky tape and put it together instead. A rebel against authority, not a good employee, so he went down the path of entrepreneurship.\nToy kid or builder kid: which were you?\n\n@boxabl #boxabl #founderstory #entrepreneur #casita",
    "hook": "As a kid he [trashed] his toys",
    "score": 70,
    "slot": "2026-12-02 21:00 IST",
@@ -787,16 +841,18 @@
    "reach": 108,
    "skip_rate": 38.5,
    "avg_watch_s": 5.576,
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "status": "Pending",
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-12-02_carvana_three_things",
    "file": "clips/2026-12-02_carvana_three_things.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-02_carvana_three_things.mp4",
    "campaign": "Carvana Radiovana (Clipping Culture, IG $1.50/1K USA views) - https://contentrewards.com/c/campaigns/9def638b-24f1-4610-b520-c78ad7908f64",
-   "caption": "Only 3 things to sell your car to Carvana \ud83d\udcf8\nAgatha: a snapshot of your driver's license, the title and a pic of the current odometer. Then the DMV photo rant starts.\nLicense, title or odometer: which one would you lose first?\n\n@gocarvana #carvanapartner #paidad #radiovana #sellmycar",
+   "caption": "Only 3 things to sell your car to Carvana 📸\nAgatha: a snapshot of your driver's license, the title and a pic of the current odometer. Then the DMV photo rant starts.\nLicense, title or odometer: which one would you lose first?\n\n@gocarvana #carvanapartner #paidad #radiovana #sellmycar",
    "hook": "Only [3] things to sell your car",
    "score": 71,
    "slot": "2026-12-03 09:00 IST",
@@ -817,16 +873,18 @@
    "reach": 0,
    "skip_rate": null,
    "avg_watch_s": 0.0,
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "status": "Pending",
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-12-03_boxabl_elon_waitlist",
    "file": "clips/2026-12-03_boxabl_elon_waitlist.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-03_boxabl_elon_waitlist.mp4",
    "campaign": "BOXABL (Clip Farm) - https://contentrewards.com/c/campaigns/188c3e39-7850-4896-94df-e7a5be0cfec3",
-   "caption": "Elon has one. 160,000 people are waiting \ud83c\udfe0\nElon Musk has a BOXABL prototype down in South Texas. The last BOXABL Casita sold at $60,000 for a 400 sq ft studio with kitchen, bath, bed and couch, and the wait list has over 160,000 names.\n$60K for 400 sq ft: deal or no deal?\n\n@boxabl #boxabl #elonmusk #casita #tinyhome",
+   "caption": "Elon has one. 160,000 people are waiting 🏠\nElon Musk has a BOXABL prototype down in South Texas. The last BOXABL Casita sold at $60,000 for a 400 sq ft studio with kitchen, bath, bed and couch, and the wait list has over 160,000 names.\n$60K for 400 sq ft: deal or no deal?\n\n@boxabl #boxabl #elonmusk #casita #tinyhome",
    "hook": "Elon has one. [160,000] people are waiting",
    "score": 74,
    "slot": "2026-12-03 13:00 IST",
@@ -843,20 +901,22 @@
     "instagram"
    ],
    "submitted_at": "2026-12-03T07:27:21Z",
-   "views": 83,
-   "reach": 66,
-   "skip_rate": 52.2,
-   "avg_watch_s": 7.236,
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views": 119,
+   "reach": 102,
+   "skip_rate": 54.4,
+   "avg_watch_s": 6.619,
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "status": "Pending",
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-12-03_boxabl_wall_kick",
    "file": "clips/2026-12-03_boxabl_wall_kick.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-03_boxabl_wall_kick.mp4",
    "campaign": "BOXABL (Clip Farm) - https://contentrewards.com/c/campaigns/188c3e39-7850-4896-94df-e7a5be0cfec3",
-   "caption": "You'd break your foot kicking this BOXABL wall \ud83e\uddb6\nInside the BOXABL factory the wall panels feel rock solid: regular sheetrock you could kick through, this one you'd break your foot first. And inside? Pretty much foam.\nWould you try to kick through it?\n\n@boxabl #boxabl #prefabhomes #foldablehome #tinyhome",
+   "caption": "You'd break your foot kicking this BOXABL wall 🦶\nInside the BOXABL factory the wall panels feel rock solid: regular sheetrock you could kick through, this one you'd break your foot first. And inside? Pretty much foam.\nWould you try to kick through it?\n\n@boxabl #boxabl #prefabhomes #foldablehome #tinyhome",
    "hook": "You'd [break] your foot kicking this wall",
    "score": 72,
    "slot": "2026-12-03 18:00 IST",
@@ -873,20 +933,22 @@
     "instagram"
    ],
    "submitted_at": "2026-12-03T12:29:49Z",
-   "views": 153,
-   "reach": 117,
-   "skip_rate": 37.6,
-   "avg_watch_s": 7.772,
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views": 155,
+   "reach": 119,
+   "skip_rate": 37.0,
+   "avg_watch_s": 7.799,
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "status": "Pending",
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-12-03_cal_claude_codex",
    "file": "clips/2026-12-03_cal_claude_codex.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-03_cal_claude_codex.mp4",
    "campaign": "Cal.com Bailey Pumfleet (Clipping Culture, IG up to $1.50/1K, paid on page's US/CA/UK/AU audience) - https://contentrewards.com/c/campaigns/91e81c1b-126d-4449-84da-c4eecd21efbe",
-   "caption": "He pays for both Claude Code and Codex \ud83e\udd16\nCal.com CEO Bailey Pumfleet runs the $100 Codex plan and the $100 Claude Code plan and pits them against each other: Codex for back-end and tests, Claude Code for front-end UI.\nClaude Code, Codex or both?\n\n@baileypumfleet #claudecode #codex #aicoding #buildinpublic",
+   "caption": "He pays for both Claude Code and Codex 🤖\nCal.com CEO Bailey Pumfleet runs the $100 Codex plan and the $100 Claude Code plan and pits them against each other: Codex for back-end and tests, Claude Code for front-end UI.\nClaude Code, Codex or both?\n\n@baileypumfleet #claudecode #codex #aicoding #buildinpublic",
    "hook": "He pays for [both] Claude Code and Codex",
    "score": 70,
    "slot": "2026-12-03 21:00 IST",
@@ -906,16 +968,18 @@
    "reach": 112,
    "skip_rate": 43.8,
    "avg_watch_s": 9.692,
-   "views_checked_at": "2026-12-03T19:50:07Z",
+   "views_checked_at": "2026-12-04T19:49:57Z",
    "status": "Pending",
-   "cr_status_checked_at": "2026-12-03T19:55:00Z"
+   "cr_status_checked_at": "2026-12-03T19:55:00Z",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-12-03_boxabl_steel_overkill",
    "file": "clips/2026-12-03_boxabl_steel_overkill.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-03_boxabl_steel_overkill.mp4",
    "campaign": "BOXABL (Clip Farm) - https://contentrewards.com/c/campaigns/188c3e39-7850-4896-94df-e7a5be0cfec3",
-   "caption": "Six steel I-beams in a tiny home \ud83c\udfd7\ufe0f\nInside the BOXABL factory: every 20 x 20 ft Casita gets six huge steel I-beams. Their words: \"beyond overkill, in such a positive way.\"\nSteel beams in a tiny home: overkill or smart?\n\n@boxabl #boxabl #casita #modularhome #tinyhome",
+   "caption": "Six steel I-beams in a tiny home 🏗️\nInside the BOXABL factory: every 20 x 20 ft Casita gets six huge steel I-beams. Their words: \"beyond overkill, in such a positive way.\"\nSteel beams in a tiny home: overkill or smart?\n\n@boxabl #boxabl #casita #modularhome #tinyhome",
    "hook": "Six steel I-beams in a [tiny] home",
    "score": 71,
    "slot": "2026-12-04 09:00 IST",
@@ -930,14 +994,22 @@
    "fb_post_url": "https://www.facebook.com/1373322172540123/videos/982798127975356",
    "submitted_platforms": [
     "instagram"
-   ]
+   ],
+   "views": 124,
+   "reach": 102,
+   "skip_rate": 33.3,
+   "avg_watch_s": 9.74,
+   "views_checked_at": "2026-12-04T19:49:57Z",
+   "status": "Pending",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-12-03_boxabl_nothing_small",
    "file": "clips/2026-12-03_boxabl_nothing_small.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-03_boxabl_nothing_small.mp4",
    "campaign": "BOXABL (Clip Farm) - https://contentrewards.com/c/campaigns/188c3e39-7850-4896-94df-e7a5be0cfec3",
-   "caption": "Nothing in this tiny home is small \ud83d\udecf\ufe0f\nBOXABL founder Paolo Tiramani shows the Casita: full-size queen bed, a closet that divides the space, a TV you turn around when you get sleepy, and all the appliances included.\nWhich sells you: the bed, TV or appliances?\n\n@boxabl #boxabl #casita #tinyhouse #smallspaceliving",
+   "caption": "Nothing in this tiny home is small 🛏️\nBOXABL founder Paolo Tiramani shows the Casita: full-size queen bed, a closet that divides the space, a TV you turn around when you get sleepy, and all the appliances included.\nWhich sells you: the bed, TV or appliances?\n\n@boxabl #boxabl #casita #tinyhouse #smallspaceliving",
    "hook": "Nothing in this tiny home is [small]",
    "score": 70,
    "slot": "2026-12-04 13:00 IST",
@@ -953,14 +1025,22 @@
    "submitted_platforms": [
     "instagram"
    ],
-   "submitted_at": "2026-12-04T07:28:00Z"
+   "submitted_at": "2026-12-04T07:28:00Z",
+   "views": 71,
+   "reach": 57,
+   "skip_rate": 52.6,
+   "avg_watch_s": 6.906,
+   "views_checked_at": "2026-12-04T19:49:57Z",
+   "status": "Pending",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-12-04_speed_million_week",
    "file": "clips/2026-12-04_speed_million_week.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-04_speed_million_week.mp4",
    "campaign": "Aspire With Emma Grede - IShowSpeed (Clipping Culture, IG up to $0.75/1K by page follower country) - https://contentrewards.com/c/campaigns/0f79433b-d984-4064-9ec0-2bda8c3f22b5",
-   "caption": "Speed hit a million subs in one week \ud83e\udd2f\nIShowSpeed tells Emma Grede he was 16 when it happened, and two million came about a month later. Watch the full conversation on YouTube.\nWhat got him there: talent, timing or discipline?\n\n@aspirewithemmagrede @emmagrede #ishowspeed #speed #streamer #aspirewithemmagrede",
+   "caption": "Speed hit a million subs in one week 🤯\nIShowSpeed tells Emma Grede he was 16 when it happened, and two million came about a month later. Watch the full conversation on YouTube.\nWhat got him there: talent, timing or discipline?\n\n@aspirewithemmagrede @emmagrede #ishowspeed #speed #streamer #aspirewithemmagrede",
    "hook": "Speed hit a [million] subs in one week",
    "score": 76,
    "slot": "2026-12-04 18:00 IST",
@@ -969,21 +1049,29 @@
    "posted": true,
    "submitted": true,
    "precheck": "PASS 2026-12-04",
-   "approved_note": "owner replied '\u2705' (2026-12-04)",
+   "approved_note": "owner replied '✅' (2026-12-04)",
    "post_url": "https://www.instagram.com/reel/DghssCQN-EN/",
    "posted_at": "2026-12-04T12:25:48Z",
    "fb_post_url": "https://www.facebook.com/1373322172540123/videos/1884908022694538",
    "submitted_platforms": [
     "instagram"
    ],
-   "submitted_at": "2026-12-04T12:28:36Z"
+   "submitted_at": "2026-12-04T12:28:36Z",
+   "views": 125,
+   "reach": 106,
+   "skip_rate": 59.4,
+   "avg_watch_s": 6.411,
+   "views_checked_at": "2026-12-04T19:49:57Z",
+   "status": "Pending",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-12-04_boxabl_copycats",
    "file": "clips/2026-12-04_boxabl_copycats.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-04_boxabl_copycats.mp4",
    "campaign": "BOXABL (Clip Farm) - https://contentrewards.com/c/campaigns/188c3e39-7850-4896-94df-e7a5be0cfec3",
-   "caption": "BOXABL's founder isn't scared of copycats \ud83c\udfe0\nPaolo Tiramani says if someone claimed \"no competition\" he'd call it hubris, but most people still don't understand what BOXABL is doing: houses that fold up so they ship highway legal at the lowest possible cost.\nCould anyone copy BOXABL tomorrow, or are they years ahead?\n\n@boxabl #boxabl #tinyhome #prefabhomes #casita",
+   "caption": "BOXABL's founder isn't scared of copycats 🏠\nPaolo Tiramani says if someone claimed \"no competition\" he'd call it hubris, but most people still don't understand what BOXABL is doing: houses that fold up so they ship highway legal at the lowest possible cost.\nCould anyone copy BOXABL tomorrow, or are they years ahead?\n\n@boxabl #boxabl #tinyhome #prefabhomes #casita",
    "hook": "BOXABL's founder isn't scared of [copycats]",
    "score": 71,
    "slot": "2026-12-04 21:00 IST",
@@ -992,21 +1080,29 @@
    "posted": true,
    "submitted": true,
    "precheck": "PASS 2026-12-04",
-   "approved_note": "owner replied '\u2705' (2026-12-04)",
+   "approved_note": "owner replied '✅' (2026-12-04)",
    "post_url": "https://www.instagram.com/reel/DgiBbpYBrBR/",
    "ig_media_id": "17914475295589524",
    "posted_at": "2026-12-04T15:27:10Z",
    "fb_post_url": "https://www.facebook.com/1373322172540123/videos/2397076204396199",
    "submitted_platforms": [
     "instagram"
-   ]
+   ],
+   "views": 0,
+   "reach": 0,
+   "skip_rate": null,
+   "avg_watch_s": 0.0,
+   "views_checked_at": "2026-12-04T19:49:57Z",
+   "status": "Pending",
+   "cr_status": "Pending",
+   "cr_checked_at": "2026-12-04T19:51:25Z"
   },
   {
    "id": "2026-12-04_speed_pack_of_gum",
    "file": "clips/2026-12-04_speed_pack_of_gum.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-04_speed_pack_of_gum.mp4",
    "campaign": "Aspire With Emma Grede - IShowSpeed (Clipping Culture, IG up to $0.75/1K by page follower country) - https://contentrewards.com/c/campaigns/0f79433b-d984-4064-9ec0-2bda8c3f22b5",
-   "caption": "Speed can't even buy a pack of gum \ud83d\ude2d\nIShowSpeed tells Emma Grede the real trade-off of fame: one person spots him and it turns into a domino effect, everywhere on earth. Full episode on YouTube, Apple Podcasts, Spotify or wherever you listen.\nWould you trade your privacy for this level of fame?\n\n@aspirewithemmagrede @emmagrede #ishowspeed #speed #fame #aspirewithemmagrede",
+   "caption": "Speed can't even buy a pack of gum 😭\nIShowSpeed tells Emma Grede the real trade-off of fame: one person spots him and it turns into a domino effect, everywhere on earth. Full episode on YouTube, Apple Podcasts, Spotify or wherever you listen.\nWould you trade your privacy for this level of fame?\n\n@aspirewithemmagrede @emmagrede #ishowspeed #speed #fame #aspirewithemmagrede",
    "hook": "Speed can't even buy a pack of [gum]",
    "score": 75,
    "slot": "2026-12-05 09:00 IST",
@@ -1015,14 +1111,14 @@
    "posted": false,
    "submitted": false,
    "precheck": "PASS 2026-12-04",
-   "approved_note": "owner replied '\u2705' (2026-12-04)"
+   "approved_note": "owner replied '✅' (2026-12-04)"
   },
   {
    "id": "2026-12-04_speed_six_figures",
    "file": "clips/2026-12-04_speed_six_figures.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-04_speed_six_figures.mp4",
    "campaign": "Aspire With Emma Grede - IShowSpeed (Clipping Culture, IG up to $0.75/1K by page follower country) - https://contentrewards.com/c/campaigns/0f79433b-d984-4064-9ec0-2bda8c3f22b5",
-   "caption": "At 15, Speed was making six figures \ud83d\udcb8\nIShowSpeed tells Emma Grede he put that money into a better PC to stream better, has only bought two cars, and his first big purchase was a house for his mom and a car for his dad.\nWhat would your first big purchase be?\n\n@aspirewithemmagrede @emmagrede #ishowspeed #speed #money #aspirewithemmagrede",
+   "caption": "At 15, Speed was making six figures 💸\nIShowSpeed tells Emma Grede he put that money into a better PC to stream better, has only bought two cars, and his first big purchase was a house for his mom and a car for his dad.\nWhat would your first big purchase be?\n\n@aspirewithemmagrede @emmagrede #ishowspeed #speed #money #aspirewithemmagrede",
    "hook": "At 15, Speed was making [six figures]",
    "score": 73,
    "slot": "2026-12-05 13:00 IST",
@@ -1031,14 +1127,14 @@
    "posted": false,
    "submitted": false,
    "precheck": "PASS 2026-12-04",
-   "approved_note": "owner replied '\u2705' (2026-12-04)"
+   "approved_note": "owner replied '✅' (2026-12-04)"
   },
   {
    "id": "2026-12-04_speed_barking",
    "file": "clips/2026-12-04_speed_barking.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-04_speed_barking.mp4",
    "campaign": "Aspire With Emma Grede - IShowSpeed (Clipping Culture, IG up to $0.75/1K by page follower country) - https://contentrewards.com/c/campaigns/0f79433b-d984-4064-9ec0-2bda8c3f22b5",
-   "caption": "Speed has been barking since he was 11 \ud83d\udc36\nIShowSpeed tells Emma Grede he has videos of himself barking at 11, 12 years old, he was always an expressive kid, and the name \"Speed\" came from being fast in football.\nWhat was your childhood nickname, and where did it come from?\n\n@aspirewithemmagrede @emmagrede #ishowspeed #speed #streamer #aspirewithemmagrede",
+   "caption": "Speed has been barking since he was 11 🐶\nIShowSpeed tells Emma Grede he has videos of himself barking at 11, 12 years old, he was always an expressive kid, and the name \"Speed\" came from being fast in football.\nWhat was your childhood nickname, and where did it come from?\n\n@aspirewithemmagrede @emmagrede #ishowspeed #speed #streamer #aspirewithemmagrede",
    "hook": "Speed has been [barking] since he was 11",
    "score": 74,
    "slot": "2026-12-05 18:00 IST",
@@ -1047,14 +1143,14 @@
    "posted": false,
    "submitted": false,
    "precheck": "PASS 2026-12-04",
-   "approved_note": "owner replied '\u2705' (2026-12-04)"
+   "approved_note": "owner replied '✅' (2026-12-04)"
   },
   {
    "id": "2026-12-04_speed_discipline_rules",
    "file": "clips/2026-12-04_speed_discipline_rules.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-04_speed_discipline_rules.mp4",
    "campaign": "Aspire With Emma Grede - IShowSpeed (Clipping Culture, IG up to $0.75/1K by page follower country) - https://contentrewards.com/c/campaigns/0f79433b-d984-4064-9ec0-2bda8c3f22b5",
-   "caption": "Speed's 4 rules for blowing up online \ud83d\udcc8\nIShowSpeed breaks it down for Emma Grede: discipline (show up, put the reps in), find yourself, be comfortable with your fans, and know it's not easy. Discipline beats motivation.\nWhich of the 4 rules is hardest for you?\n\n@aspirewithemmagrede @emmagrede #ishowspeed #contentcreator #streamer #aspirewithemmagrede",
+   "caption": "Speed's 4 rules for blowing up online 📈\nIShowSpeed breaks it down for Emma Grede: discipline (show up, put the reps in), find yourself, be comfortable with your fans, and know it's not easy. Discipline beats motivation.\nWhich of the 4 rules is hardest for you?\n\n@aspirewithemmagrede @emmagrede #ishowspeed #contentcreator #streamer #aspirewithemmagrede",
    "hook": "Speed's [4] rules for blowing up online",
    "score": 72,
    "slot": "2026-12-05 21:00 IST",
@@ -1063,7 +1159,7 @@
    "posted": false,
    "submitted": false,
    "precheck": "PASS 2026-12-04",
-   "approved_note": "owner replied '\u2705' (2026-12-04)"
+   "approved_note": "owner replied '✅' (2026-12-04)"
   }
  ],
  "auto_submit": true,

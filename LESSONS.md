@@ -205,6 +205,15 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
     distributing it). Before joining/making reels for a campaign, check it is not paused there. Un-pause only with
     evidence (owner found + fixed the cause).
 
+19. **ACTION in the first 3 s (2026-12-05, M52, code gate).** Pick moments where the people on screen MOVE or DO
+    something (walking through the factory, kicking the wall, unfolding, reacting big) - not a seated talking head.
+    precheck.py FAILS any main-channel reel with 0-3 s movement < 16 (premium reels: ≥ 16 → median skip 33%, n=4;
+    < 16 → 54%, n=11; zoom snaps on a seated head only reach 11-15). A seated reel (podcast campaigns: Speed, Cal, Jo Koy
+    sit-downs) is allowed only declared: `precheck.py ... --seated "<why this moment still works>"` AND queue entry
+    `"seated": "<why>"`, max 2 per batch day. Also: the person in the hook / the SPEAKER stays on screen for 0-3 s -
+    never cut to a silent listener (nothing_small) or grainy archive footage (speed_million_week 1.7 s) before 3 s.
+    Gaming channel is exempt (no skip data yet).
+
 17. **COLOUR GRADING = tools/grade.py, LIVE FROM 2026-12-05 06:00 IST on EVERY reel of EVERY channel** (owner 2026-12-05:
     "colour grading video ko aur kharab kar rahi hai ... master karo, har reel mein, har channel mein"; source = his two
     Colour Grading courses: correct before stylize, scopes not eyes, protect skin first, match shots, no neon / crushed
@@ -226,7 +235,7 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
        (clip 24.5 %, colour 1.83x, skin error 20.9°). Gate first measured HSV saturation on the final reel - wrong
        (dark pixels and white text) - fixed to vectorscope chroma on graded footage vs source.
 
-## METRICS (Instagram via Metricool, read 2026-12-04 01:20 IST; Content Rewards: 34 submissions, all Pending, 0 approved, 0 rejected)
+## METRICS (Instagram via Metricool, read 2026-12-05 01:20 IST; Content Rewards: 38 submissions, all Pending, 0 approved, 0 rejected)
 CR view counts == Instagram views (re-checked 4 Dec). **Main number = SKIP RATE** (% who swipe away in the first 3 s):
 r = -0.84 vs views (Measured, 27 reels). Reach is ~100-130 for almost every reel (IG's first test batch); a high skip
 rate cuts that batch short (< 70 reach), a low one fills it - but nothing has earned a 2nd batch yet (best 203).
@@ -234,7 +243,7 @@ Refresh: Metricool call in `tools/metrics.py` docstring → `python3 tools/metri
 auto-pauses non-distributed campaigns).
 | group | n | median views | median skip |
 |---|---|---|---|
-| all mature (≥ 48h) | 24 | **133.5** | **38.4%** |
+| all mature (≥ 48h) | 27 | **130** | **40.8%** |
 | 0-3 s movement ≥ 5 (precheck) | 20 | **138** | **36%** |
 | 0-3 s movement < 5 | 11 | **107** | **55.2%** (n=10) |
 | hook names a celeb who is ON screen (v3+) | 5 | 146 | **30.5%** |
@@ -243,7 +252,9 @@ auto-pauses non-distributed campaigns).
 | Baseline pre-v3 (21-24 Nov) | 13 | 131 | – |
 | v3 / v3+Editer (25 Nov) | 5 | 146 | 30.5% |
 | premium v1 (26 Nov-2 Dec) | 10 | 111.5 | 52% (n=9) → REVERTED |
-| premium v2 (3 Dec, all < 24h) | 3 | 128 | 43.8% (37.6 / 43.8 / 52.2) - early |
+| premium v2 (3-4 Dec, all < 48h) | 6 | 124.5 | **48.2%** (33.3 / 37.0 / 43.8 / 52.6 / 54.4 / 59.4) - early, losing |
+| **premium (v1+v2), 0-3 s motion ≥ 16** (people walk / act) | 4 | 138 | **33.3%** (31.9-37.0) |
+| **premium (v1+v2), 0-3 s motion < 16** (seated / static) | 11 | 117 | **54.4%** (38.5-81.8) |
 | Carvana (2-3 Dec) | 3 | 41 / 0 / 0 | reach 33 / 0 / 0 → PAUSED |
 | reel | views | reach | skip % | avg watch s | 0-3s motion |
 |---|---|---|---|---|---|
@@ -252,7 +263,8 @@ auto-pauses non-distributed campaigns).
 | elon_guesthouse | 160 | 129 | 32.3 | 8.2 | 6.8 |
 | elon_assembly_line | 156 | 130 | 33.8 | 8.6 | 2.2 |
 | postmalone_kitchen | 153 | 130 | 40.8 | 10.1 | 1.9 |
-| wall_kick (v2, 7h) | 153 | 117 | 37.6 | 7.8 | 21.9 |
+| wall_kick (v2, 31h) | 155 | 119 | 37.0 | 7.8 | 21.9 |
+| steel_overkill (v2, 16h) | 124 | 102 | 33.3 | 9.7 | 31.9 |
 | faze_man_cave | 148 | 119 | 31.9 | 7.7 | 26.5 |
 | airrack_spacious | 146 | 129 | 28.9 | 6.3 | 8.4 |
 | faze_backyard | 145 | 119 | 22.7 | 8.5 | 26.4 |
@@ -263,22 +275,25 @@ auto-pauses non-distributed campaigns).
 | foam_walls | 131 | 112 | 46.4 | 6.9 | 9.8 |
 | airrack_night | 130 | 111 | 33.9 | 10.1 | 8.9 |
 | faze_giveaway_premium | 128 | 113 | 33.3 | 7.6 | 21.9 |
-| cal_claude_codex (v2, 4h) | 128 | 112 | 43.8 | 9.7 | 8.5 |
+| cal_claude_codex (v2, 28h) | 128 | 112 | 43.8 | 9.7 | 8.5 |
+| speed_million_week (v2, 7h) | 125 | 106 | 59.4 | 6.4 | 14.9 |
 | fifty_k_home | 125 | 106 | 51.9 | 6.4 | 9.8 |
 | elon_joke_call | 120 | 109 | 43.5 | 6.8 | 2.5 |
 | hours_not_months | 119 | 109 | 60.0 | 6.8 | 5.5 |
-| founder_toys (28h) | 119 | 108 | 38.5 | 5.6 | 3.0 |
+| founder_toys (52h) | 119 | 108 | 38.5 | 5.6 | 3.0 |
 | car_drop | 118 | 111 | 36.0 | 6.0 | 7.6 |
 | shower_400 | 117 | 104 | 52.0 | 6.4 | 4.7 |
-| unfold_video_luck (36h) | 107 | 101 | 58.4 | 3.5 | 2.8 |
-| elon_waitlist (v2, 12h) | 83 | 66 | 52.2 | 7.2 | 11.5 |
+| unfold_video_luck (60h) | 107 | 101 | 58.4 | 3.5 | 2.8 |
+| elon_waitlist (v2, 36h) | 119 | 102 | 54.4 | 6.6 | 11.5 |
+| nothing_small (v2, 12h) | 71 | 57 | 52.6 | 6.9 | 13.0 |
 | factory_disney_ride | 67 | 65 | 81.8 | 2.3 | 1.9 |
 | house_in_a_box | 60 | 55 | 70.9 | 3.8 | 4.8 |
 | phase2_future | 52 | 48 | 70.8 | 4.2 | 6.3 |
 | caruso_30000 | 46 | 40 | 74.4 | 6.6 | 3.9 |
-| carvana_mazda_serenade (40h) | 41 | 33 | 63.6 | 19.9 | 4.5 |
-| carvana_13_years (31h) | **0** | **0** | – | – | – |
-| carvana_three_things (16h) | **0** | **0** | – | – | 3.8 |
+| carvana_mazda_serenade (64h) | 41 | 33 | 63.6 | 19.9 | 4.5 |
+| carvana_13_years (55h) | **0** | **0** | – | – | – |
+| carvana_three_things (40h) | **0** | **0** | – | – | 3.8 |
+| boxabl_copycats (v2, 4h) | **0** | **0** | – | – | 6.5 |
 (2 pre-machine reels from 14 Nov also on CR: 115, 124.)
 Topic (Measured, pre-v3): celeb avg 143 (n=7) · product/spectacle avg 127 (n=4) · **business avg 49 (n=2)**.
 **Slot verdict (2026-11-26): 21:00 is NOT the problem — REJECTED.** Keep the 4 slots; avoid business/abstract topics (rule 3).
@@ -586,3 +601,38 @@ elon_waitlist (83 @12h, skip 52.2%, reach 66, v2) + carvana_three_things (0 reac
   never read the scopes. → **FIX (code, strongest level):** tools/grade.py per-shot correction + skin protection + roll-off,
   wired into premium.py AND render2.py, and a precheck scope gate that blocks the reel. Live from 5 Dec 06:00 IST (owner: "kal se"; the 02:45 batch that night keeps the old grade).
 - **M51 Low — his course .html arrived corrupted** (gzip bytes turned into U+FFFD by the upload) → used the two .txt courses.
+
+### 2026-12-05 — daily self-review (01:20 IST). Audited best 48h = steel_overkill (124 views @16h, skip 33.3%, best skip
+of the week) + wall_kick (155 @31h, 37.0%), worst = speed_million_week (125 @7h, skip 59.4%), nothing_small (71 @12h, 52.6%,
+reach 57) and boxabl_copycats (0 views / 0 reach @4h). No CR rejections (38 Pending, 0 approved). All 4 audited reels PASS
+the old precheck. Scores: steel_overkill 74, wall_kick 72, speed_million_week 60, nothing_small 56, copycats 58 (content;
+profile still caps ~4/15).
+- Observed (frames 0-4 s every 0.5 s): steel_overkill = one continuous walking shot, host + guest both moving, hook over
+  them, speaker on screen. nothing_small = Paolo talks 0-2.5 s, then a silent listener's side profile fills the screen
+  while Paolo's voice continues. speed_million_week = Speed looking down 0-1.5 s, then at 1.7 s a grainy, orange,
+  upscaled old-webcam clip of him (archive insert) under the hook. elon_waitlist (54.4%) = Elon 0-2.4 s then the host.
+- **M52 High (3rd time "static start": M30 → M37 gate ≥ 5 → now stronger) — seated talking heads lose the first 3 s
+  even with v2 zoom snaps.** Measured on all 15 premium reels with skip data: 0-3 s movement ≥ 16 → skip 31.9 / 33.3 /
+  33.3 / 37.0 (median 33.3%, views 138, n=4 - all footage where people walk/act); < 16 → 38.5-81.8 (median 54.4%,
+  views 117, n=11) - zero overlap. The 3 v2 talking heads with snaps measured 11.5-14.9 and still skipped 52-59%, so the
+  renderer can't fix a static MOMENT. Caveat (Hypothesis): the ≥ 16 group is also FaZe/factory-walk content, so topic is
+  confounded; 3 of the new reels are < 24 h old. → **FIX (code):** precheck.py `action_checks` FAILS a main-channel reel
+  with 0-3 s movement < 16 unless declared `--seated "<why>"` / queue `"seated"`, max 2 seated per batch day (rule 19).
+  Tested on real reels: steel_overkill 31.9 + wall_kick 21.9 PASS, nothing_small 13.0 + speed_million_week 14.9 FAIL,
+  --seated PASS, a 3rd seated reel on the same day FAIL, gaming exempt. How we'll know: next 8 main-channel reels median
+  skip ≤ 38% and no new reel > 50% unless it is a declared seated one.
+- **M53 Medium (new, rule) — cut away from the speaker inside the first 3 s** (silent listener / archive webcam). Not
+  measurable reliably yet (a histogram cut detector missed the same-room listener cut) → rule 19 sentence; mostly
+  caught by M52's gate anyway (both reels < 16). If it repeats on a ≥ 16 reel → code (speaker-on-screen check).
+- **M54 Watch — boxabl_copycats 0 reach after 4.4 h** (every other BOXABL/Speed reel had 100+ reach by 4-7 h). Same
+  account, same day, no #paidad. Carvana-like pattern but n=1 and young (Metricool/IG delay possible). Business topic
+  (competition/"hubris", rule 3) and motion 6.5. Next run: if still < 50 reach @24 h → owner checks the reel in the IG
+  app (not eligible for recommendation? audio/music flag?). metrics.py auto-pause would NOT trigger for BOXABL (1 of 33).
+- Process: all 4 Dec slots posted on time (±2 min) and submitted to CR within 3 min. 4 Speed reels approved for today
+  (09/13/18/21) - all measure 9.3-14.4 → they are the seated-podcast test (Prediction from M52: skip ≥ 45%).
+  **Gaming: 2 GTA reels posted to YouTube + Facebook at 00:58 IST could not be submitted (Content Rewards has no linked
+  YouTube; 30-min submit window passed) → owner must link YouTube in CR Settings before the next gaming post.**
+  metrics.py wrote queue.json with indent 2 (huge noisy diffs) → fixed to indent 1 like every other writer.
+- **Experiments:** premium v2 (target median skip ≤ 35%, views > 140): early 48.2% / 124.5 (n=6, none ≥ 48 h) → trending
+  LOST; the only v2 winners are the two action moments. Verdict at 6-7 Dec. **Next one-variable test = the M52 gate:**
+  same v2 edit, action moments only (≥ 16) vs today's 4 seated Speed reels. Success = action reels median skip ≤ 35%.

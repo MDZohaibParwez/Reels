@@ -92,7 +92,7 @@ def main():
     for al in alerts:
         print(al)
     if not a.dry:
-        open(a.queue, "w").write(json.dumps(q, indent=2, ensure_ascii=False) + "\n")
+        open(a.queue, "w").write(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
         print("queue.json updated")
 
 
