@@ -958,10 +958,11 @@
    "score": 76,
    "slot": "2026-12-04 18:00 IST",
    "edit": "premium.py",
-   "approved": false,
+   "approved": true,
    "posted": false,
    "submitted": false,
-   "precheck": "PASS 2026-12-04"
+   "precheck": "PASS 2026-12-04",
+   "approved_note": "owner replied '✅' (2026-12-04)"
   },
   {
    "id": "2026-12-04_boxabl_copycats",
@@ -973,10 +974,11 @@
    "score": 71,
    "slot": "2026-12-04 21:00 IST",
    "edit": "premium.py",
-   "approved": false,
+   "approved": true,
    "posted": false,
    "submitted": false,
-   "precheck": "PASS 2026-12-04"
+   "precheck": "PASS 2026-12-04",
+   "approved_note": "owner replied '✅' (2026-12-04)"
   },
   {
    "id": "2026-12-04_speed_pack_of_gum",
@@ -988,10 +990,11 @@
    "score": 75,
    "slot": "2026-12-05 09:00 IST",
    "edit": "premium.py",
-   "approved": false,
+   "approved": true,
    "posted": false,
    "submitted": false,
-   "precheck": "PASS 2026-12-04"
+   "precheck": "PASS 2026-12-04",
+   "approved_note": "owner replied '✅' (2026-12-04)"
   },
   {
    "id": "2026-12-04_speed_six_figures",
@@ -1003,10 +1006,11 @@
    "score": 73,
    "slot": "2026-12-05 13:00 IST",
    "edit": "premium.py",
-   "approved": false,
+   "approved": true,
    "posted": false,
    "submitted": false,
-   "precheck": "PASS 2026-12-04"
+   "precheck": "PASS 2026-12-04",
+   "approved_note": "owner replied '✅' (2026-12-04)"
   },
   {
    "id": "2026-12-04_speed_barking",
@@ -1018,10 +1022,11 @@
    "score": 74,
    "slot": "2026-12-05 18:00 IST",
    "edit": "premium.py",
-   "approved": false,
+   "approved": true,
    "posted": false,
    "submitted": false,
-   "precheck": "PASS 2026-12-04"
+   "precheck": "PASS 2026-12-04",
+   "approved_note": "owner replied '✅' (2026-12-04)"
   },
   {
    "id": "2026-12-04_speed_discipline_rules",
@@ -1033,10 +1038,11 @@
    "score": 72,
    "slot": "2026-12-05 21:00 IST",
    "edit": "premium.py",
-   "approved": false,
+   "approved": true,
    "posted": false,
    "submitted": false,
-   "precheck": "PASS 2026-12-04"
+   "precheck": "PASS 2026-12-04",
+   "approved_note": "owner replied '✅' (2026-12-04)"
   }
  ],
  "auto_submit": true,
