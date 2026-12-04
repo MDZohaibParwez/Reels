@@ -205,6 +205,21 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
     distributing it). Before joining/making reels for a campaign, check it is not paused there. Un-pause only with
     evidence (owner found + fixed the cause).
 
+17. **COLOUR GRADING = tools/grade.py, LIVE FROM 2026-12-06 on EVERY reel of EVERY channel** (owner 2026-12-05:
+    "colour grading video ko aur kharab kar rahi hai ... master karo, har reel mein, har channel mein"; source = his two
+    Colour Grading courses: correct before stylize, scopes not eyes, protect skin first, match shots, no neon / crushed
+    blacks / clipped highlights, restrained). Pipeline per SHOT: analyse scopes → white balance (≤±8 %) + black/white
+    point + half-way exposure match → filmic S-curve, vibrance (not saturation), subtle split tone → skin mask: no extra
+    saturation + hue pulled to the skin-tone line → highlight roll-off, toe, light halation, gentle sharpening.
+    a. premium.py uses it automatically (scenes `"look": "podcast"` default; `"natural"` for already-pretty footage).
+       It REPLACES grade_v2 (rule 16b grade part is dead: 1.65x saturation + warmth + bloom = orange skin, neon, 8 % clip).
+    b. render2.py (gaming + v3) pre-grades the segment automatically (`--look game` → "gaming" look); its old eq boosts
+       are off when graded.
+    c. GATE: precheck now FAILS a reel if clipped whites ≥ 2 %, crushed blacks ≥ 3 %, saturation mean outside 45-115 or
+       p95 ≥ 215, or skin hue error ≥ 12°. `python3 tools/grade.py check final.mp4` prints the scopes; `grade.py compare
+       src.mp4 out.png` shows before|after. Never "fix" a FAIL by turning grading off - fix the look values.
+    d. Test 5 Dec (Paolo ceilings stills): clipped 9.1 % → 0 %, skin hue error 10.5° → 6.1°, saturation 46 → 77.
+
 ## METRICS (Instagram via Metricool, read 2026-12-04 01:20 IST; Content Rewards: 34 submissions, all Pending, 0 approved, 0 rejected)
 CR view counts == Instagram views (re-checked 4 Dec). **Main number = SKIP RATE** (% who swipe away in the first 3 s):
 r = -0.84 vs views (Measured, 27 reels). Reach is ~100-130 for almost every reel (IG's first test batch); a high skip
@@ -557,3 +572,11 @@ elon_waitlist (83 @12h, skip 52.2%, reach 66, v2) + carvana_three_things (0 reac
   wait for the ffmpeg PID to exit first. tiny.en scans a 60-min episode in ~2 min (base took ~1.5x realtime).
 - **Test this batch (one variable): celebrity talking on screen the whole reel, named in the hook (Speed x5)** vs v2
   BOXABL founder/host reels. Same premium v2 edit. Judge median skip at 48 h (target ≤ 32%) and views.
+
+### 2026-12-05 — owner: v2 colour grading made reels WORSE → colourist pipeline (rule 17)
+- **M50 High — grade_v2 applied 1.65x saturation + warmth + bloom to every pixel** (Measured on 12 frames of 4 reels from
+  3-4 Dec: steel_overkill 7.9 % pure white; skies/jackets saturation 141; Paolo and Speed skin pushed orange/red; already
+  warm Aspire studio pushed further). Root cause: I stylized without correcting, never protected skin, and the self-score
+  never read the scopes. → **FIX (code, strongest level):** tools/grade.py per-shot correction + skin protection + roll-off,
+  wired into premium.py AND render2.py, and a precheck scope gate that blocks the reel. Live from 6 Dec (owner: "kal se").
+- **M51 Low — his course .html arrived corrupted** (gzip bytes turned into U+FFFD by the upload) → used the two .txt courses.

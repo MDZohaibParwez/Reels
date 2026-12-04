@@ -25,7 +25,7 @@ Style fundamentals (from the references): 2 fonts only (thin sans Inter Light + 
 one accent colour from the footage (+ dark version, cream, near-black), textures (paper / halftone / film grain),
 A-roll for talking & resting, full-screen cards for value lines, pip card (text top + video inset), SFX on every card.
 """
-import argparse, json, os, re, subprocess, tempfile, colorsys
+import argparse, json, os, re, subprocess, sys, tempfile, colorsys
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -425,17 +425,15 @@ def main():
     # ---- v2 (2026-12-03, owner: "fast karo, movement honi hi chahiye, dekhne wale ka dimag na ruke")
     V2 = S.get("v2", True)
     G = {"sat": 1.65, "warm": 1.7, "lift": 0.10, "gain": 1.18, "bloom": 0.20, "auto": True}; G.update(S.get("grade", {}))
-    if V2 and G.get("auto"):
-        # measure the a-roll: luma p2 / p98 over 10 frames -> per-reel black & white point (any footage lands on the
-        # reference look: p5 L ~25-30, p95 L ~210-225)
-        ys = []
-        for tt in np.linspace(0.3, max(dur - 0.3, 0.4), 10):
-            raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{tt:.2f}", "-i", a.aroll, "-frames:v", "1", "-vf", "scale=108:192",
-                                  "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
-            if len(raw) == 108 * 192 * 3: ys.append((np.frombuffer(raw, np.uint8).reshape(-1, 3) / 255.0) @ _LW)
-        if ys:
-            yy_ = np.concatenate(ys); G["lo"], G["hi"] = float(np.percentile(yy_, 2)), float(np.percentile(yy_, 98))
-            print(f"auto levels lo {G['lo']:.2f} hi {G['hi']:.2f}")
+    GR = None
+    if V2:
+        # 2026-12-05: grade_v2 (1.65x saturation + warmth + bloom on everything) made reels look WORSE (orange skin,
+        # neon skies, 8 % clipped whites). Now the colourist pipeline from the owner's grading courses: per-shot
+        # correction + shot matching + restrained look + skin protection + roll-off (tools/grade.py).
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import grade as _grade
+        if S.get("grade_engine", _grade.active()):
+            GR = _grade.Grader(a.aroll, S.get("look", "podcast"))
     track = json.load(open(a.track)) if a.track else None
     chunk_starts = [c[0]["s"] for c, _, _ in caps]
     for i, c in enumerate(cards):
@@ -443,7 +441,7 @@ def main():
     card_exits = [c["t1"] for c in cards if not any(d is not c and abs(d["t0"] - c["t1"]) < 0.08 for d in cards)]
     shakes = sorted([0.0] + [c["t0"] for c in cards] + card_exits)
     ALT = S.get("alt_zoom", 1.08)
-    vign_l = 1 - 0.45 * (1 - vign)  # lighter vignette under the v2 grade
+    vign_l = 1 - 0.30 * (1 - vign)  # very light vignette (course: avoid excessive vignettes)
 
     def motion_zoom(t):
         """Jump-cut feel: alternate wide/tight on every caption phrase (snap in 4 frames), slow push inside the phrase,
@@ -500,7 +498,7 @@ def main():
                 bx, by = track[fi][0], track[fi][1]; ctr = (float(np.clip(bx, W * 0.3, W * 0.7)), float(np.clip(by, H * 0.2, H * 0.6)))
             M = cv2.getRotationMatrix2D(ctr, 0, z); sx, sy = shake(t); M[0, 2] += sx; M[1, 2] += sy
             fr = cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-            base = grade_v2(fr, G) * vign_l
+            base = (GR.apply(fr, fi) if GR is not None else grade_v2(fr, G)) * vign_l
         else:
             if 0 <= since < 0.22: z *= 1 + 0.07 * (1 - since / 0.22) ** 2
             if z != 1.0:

@@ -13,6 +13,7 @@ python3 render2.py SRC OUT START END --top "Manifested it, Said it, Achieved it!
 - original cinematic pad (low) + whoosh/impact on big words, loudnorm voice
 - ending: last frame lingers 1.2s with final statement
 """
+import sys
 import argparse, json, os, subprocess, tempfile, re
 import numpy as np
 
@@ -168,6 +169,8 @@ def main():
     p.add_argument("--music", default="pad.wav", help="music file in assets (gaming: beat.wav)")
     p.add_argument("--look", default="cinema", choices=["cinema", "game"], help="game = sharp, no grain/vignette (gameplay)")
     p.add_argument("--fix", action="append", default=[], help="wrong=Right word fix, e.g. boxable=BOXABL")
+    p.add_argument("--grade", default="auto", choices=["auto", "on", "off"],
+                   help="colourist pipeline tools/grade.py (auto = on from 2026-12-06); look follows --look")
     a = p.parse_args()
     global VH, VTOP, HOOK_STYLE
     HOOK_STYLE = a.hook_style
@@ -183,6 +186,16 @@ def main():
         for bad, good in fixes:
             w["w"] = re.sub(bad, good, w["w"], flags=re.I)
     json.dump(words, open(a.out + ".words.json", "w"))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import grade as _grade
+    graded = a.grade == "on" or (a.grade == "auto" and _grade.active())
+    if graded:   # 2026-12-05: same per-shot correction / match / look / skin protection as premium.py
+        gdir = tempfile.mkdtemp(); seg = os.path.join(gdir, "seg.mp4"); gsrc = os.path.join(gdir, "seg_g.mp4")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a.start), "-to", str(a.end), "-i", a.src, "-c:v", "libx264",
+                        "-preset", "veryfast", "-crf", "14", "-c:a", "aac", "-b:a", "192k", seg], check=True)
+        subprocess.run(["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "grade.py"), "apply", seg, gsrc,
+                        "--look", "gaming" if a.look == "game" else "podcast"], check=True)
+        a.src, a.start, a.end = gsrc, 0.0, dur
     tmp = tempfile.mkdtemp(); ass = os.path.join(tmp, "c.ass")
     sfx = build_ass(words, a.top, dur, a.end_text, ass)
     linger = 1.4 if a.end_text else 0.6
@@ -195,8 +208,9 @@ def main():
         bg = f"[0:v]{pre}null[vm];color=black:s={W}x{H}:d={total}:r=30[bg];"
     vf = bg + (f"[vm]scale={VW*2}:{VH*2}:force_original_aspect_ratio=increase,crop={VW*2}:{VH*2},setsar=1,fps=30,"
           f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={VW}x{VH}:fps=30,"
-          + (f"eq=contrast=1.08:saturation=1.15,unsharp=5:5:0.8:5:5:0.0," if a.look == "game" else
-             f"eq=contrast=1.10:saturation=1.06:gamma=0.97,vignette=PI/5,noise=alls=7:allf=t,") +
+          + (("unsharp=5:5:0.4:5:5:0.0," if a.look == "game" else "vignette=PI/6,noise=alls=5:allf=t,") if graded else
+             (f"eq=contrast=1.08:saturation=1.15,unsharp=5:5:0.8:5:5:0.0," if a.look == "game" else
+              f"eq=contrast=1.10:saturation=1.06:gamma=0.97,vignette=PI/5,noise=alls=7:allf=t,")) +
           f"tpad=stop_mode=clone:stop_duration={linger}[v0];"
           f"[bg][v0]overlay=0:{VTOP}:shortest=1,ass={ass},format=yuv420p[v]")
     inputs = ["-ss", str(a.start), "-to", str(a.end), "-i", a.src,

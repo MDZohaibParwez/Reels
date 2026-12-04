@@ -172,6 +172,23 @@ def main():
         check(name, ok, info)
     for name, ok, info in motion_checks(a.file):
         check(name, ok, info)
+    # 2026-12-05 owner: "colour grading video ko aur kharab kar rahi hai" -> scopes gate on EVERY reel (tools/grade.py)
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from grade import scope_check, active as _grade_active
+        _, sc = scope_check(a.file, verbose=False)
+        if not _grade_active():   # gate goes live with the new grading engine (6 Dec); before that: report only
+            print("INFO grade scopes (gate live from 2026-12-06):", sc); raise StopIteration
+        check("grade: highlights not clipped (< 2 % pure white)", sc["clipped_pct"] < 2.0, f'{sc["clipped_pct"]} %')
+        check("grade: blacks not crushed (< 3 % pure black)", sc["crushed_pct"] < 3.0, f'{sc["crushed_pct"]} %')
+        check("grade: saturation natural (mean 45-115, p95 < 215)", 45 <= sc["sat_mean"] <= 115 and sc["sat_p95"] < 215,
+              f'mean {sc["sat_mean"]} p95 {sc["sat_p95"]}')
+        check("grade: skin on the skin-tone line (< 12 deg)", sc["skin_hue_err_deg"] is None or sc["skin_hue_err_deg"] < 12,
+              f'{sc["skin_hue_err_deg"]} deg')
+    except StopIteration:
+        pass
+    except Exception as e:
+        check("grade scopes ran", False, str(e)[:80])
 
     if a.caption is not None:
         c = a.caption
