@@ -997,5 +997,59 @@
 "src": "speed.mp4",
 "s": 1791.0,
 "e": 1793.55
+},
+{
+"reel": "gta_dog_kill",
+"src": "dog.mp4",
+"s": 7.8,
+"e": 9.8
+},
+{
+"reel": "gta_dog_kill",
+"src": "dog.mp4",
+"s": 10.8,
+"e": 13.4
+},
+{
+"reel": "gta_dog_kill",
+"src": "dog.mp4",
+"s": 14.0,
+"e": 16.0
+},
+{
+"reel": "gta_dog_kill",
+"src": "dog.mp4",
+"s": 18.5,
+"e": 20.3
+},
+{
+"reel": "gta_dog_kill",
+"src": "dog.mp4",
+"s": 22.3,
+"e": 24.1
+},
+{
+"reel": "gta_dog_kill",
+"src": "dog.mp4",
+"s": 24.1,
+"e": 25.1
+},
+{
+"reel": "gta_dog_kill",
+"src": "dog.mp4",
+"s": 25.8,
+"e": 27.0
+},
+{
+"reel": "gta_dog_kill",
+"src": "dog.mp4",
+"s": 27.0,
+"e": 28.7
+},
+{
+"reel": "gta_dog_kill",
+"src": "dog.mp4",
+"s": 28.7,
+"e": 31.0
 }
 ]
