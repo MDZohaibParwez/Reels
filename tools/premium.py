@@ -666,6 +666,7 @@ def main():
     subprocess.run(["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "loudfix.py"), mixed, a.out], check=True)
     if GR is not None and gr_samples:
         rep = _grade.check_frames(gr_samples, S.get("look", "podcast"), src_samples); json.dump(rep, open(a.out + ".grade.json", "w"), indent=1)
+        _grade.embed(a.out, rep)
         print("grade scopes:", "PASS" if rep["pass"] else "FAIL", {k: v for k, v in rep.items() if k != "checks"})
     print("rendered", a.out)
 

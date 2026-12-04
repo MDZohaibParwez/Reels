@@ -238,6 +238,8 @@ def main():
            "-map", "[v]", "-map", "[a]", "-t", str(total), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-maxrate", f"{vkbps}k", "-bufsize", f"{2*vkbps}k",
            "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart", a.out]
     subprocess.run(cmd, check=True)
+    if graded and os.path.exists(a.out + ".grade.json"):
+        _grade.embed(a.out, json.load(open(a.out + ".grade.json")))
     print("ok", a.out, f"{total:.1f}s", f"sfx={len(sfx)}")
 
 

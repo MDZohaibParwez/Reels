@@ -228,6 +228,22 @@ def video_frames(path, n=12):
     return out
 
 
+def embed(path, rep):
+    """Store the scope report INSIDE the mp4 (comment tag) so it survives copying the clip into clips/."""
+    tmp = path + ".meta.mp4"
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-map", "0", "-c", "copy", "-movflags", "+faststart",
+                        "-metadata", "comment=GRADE " + json.dumps(rep, separators=(",", ":")), tmp])
+    if r.returncode == 0: subprocess.run(["mv", tmp, path])
+
+
+def read_report(path):
+    import os
+    if os.path.exists(path + ".grade.json"): return json.load(open(path + ".grade.json"))
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format_tags=comment", "-of", "default=nw=1:nk=1", path],
+                         capture_output=True, text=True).stdout.strip()
+    return json.loads(out[6:]) if out.startswith("GRADE ") else None
+
+
 def scope_check(path, n=12, verbose=True, look="podcast", src=None):
     """Scopes of a GRADED clip without overlays (e.g. render2's graded segment). Final reels: use the .grade.json."""
     rep = check_frames(video_frames(path, n), look, video_frames(src, n) if src else None)

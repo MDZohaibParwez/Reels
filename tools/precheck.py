@@ -176,14 +176,13 @@ def main():
     # Reads <reel>.mp4.grade.json written by premium.py / render2.py (scopes of the GRADED footage, before text).
     try:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        from grade import active as _grade_active
-        gj = a.file + ".grade.json"
+        from grade import active as _grade_active, read_report
+        sc = read_report(a.file)   # <reel>.mp4.grade.json or the report embedded in the mp4 itself
         if not _grade_active():
-            print("INFO grade gate live from 2026-12-06")
-        elif not os.path.exists(gj):
-            check("grade report exists (render with premium.py / render2.py, keep <reel>.mp4.grade.json)", False, "missing")
+            print("INFO grade gate live from 2026-12-06", "" if sc is None else sc.get("pass"))
+        elif sc is None:
+            check("grade report exists (render with premium.py / render2.py after 2026-12-06)", False, "missing")
         else:
-            sc = json.load(open(gj))
             for name, ok in sc["checks"].items():
                 check("grade: " + name, ok, f'clip {sc["clipped_pct"]}% crush {sc["crushed_pct"]}% chroma {sc["sat_mean"]}/{sc["sat_p95"]} skin {sc["skin_hue_err_deg"]}')
     except Exception as e:

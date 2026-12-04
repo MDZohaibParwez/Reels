@@ -218,8 +218,9 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
     c. GATE (from 6 Dec): premium.py / render2.py write `<reel>.mp4.grade.json` = scopes of the GRADED FOOTAGE before any
        text (white captions / accent words must not count). precheck FAILS the reel if: clipped whites ≥ 2 %, crushed
        blacks ≥ 3 %, skin hue error ≥ 12°, chroma mean too high, or the grade boosted colour vs the ungraded source more
-       than podcast 1.35x mean / 1.25x p95 (gaming 1.60x / 1.30x). Missing report after 6 Dec = FAIL. Keep the json next
-       to the clip. `grade.py compare src.mp4 out.png` = before|after; `grade.py check graded.mp4 --look ... ` = scopes.
+       than podcast 1.35x mean / 1.25x p95 (gaming 1.60x / 1.30x). Missing report after 6 Dec = FAIL. The report is also
+       EMBEDDED in the mp4 (comment tag) so it survives copying into clips/. Reels made BEFORE 6 Dec have no report -
+       self-review: ignore only that one FAIL on old reels. `grade.py compare src.mp4 out.png` = before|after; `grade.py check graded.mp4 --look ... ` = scopes.
        Never "fix" a FAIL by turning grading off - change the look values.
     d. Proof 5 Dec, same Paolo frames: NEW grade PASS (clip 0.01 %, colour 1.26x, skin error 6.5°) vs OLD v2 FAIL
        (clip 24.5 %, colour 1.83x, skin error 20.9°). Gate first measured HSV saturation on the final reel - wrong
