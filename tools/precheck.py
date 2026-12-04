@@ -179,9 +179,9 @@ def main():
         from grade import active as _grade_active, read_report
         sc = read_report(a.file)   # <reel>.mp4.grade.json or the report embedded in the mp4 itself
         if not _grade_active():
-            print("INFO grade gate live from 2026-12-06", "" if sc is None else sc.get("pass"))
+            print("INFO grade gate live from 2026-12-05 06:00 IST", "" if sc is None else sc.get("pass"))
         elif sc is None:
-            check("grade report exists (render with premium.py / render2.py after 2026-12-06)", False, "missing")
+            check("grade report exists (render with premium.py / render2.py after 2026-12-05 06:00 IST)", False, "missing")
         else:
             for name, ok in sc["checks"].items():
                 check("grade: " + name, ok, f'clip {sc["clipped_pct"]}% crush {sc["crushed_pct"]}% chroma {sc["sat_mean"]}/{sc["sat_p95"]} skin {sc["skin_hue_err_deg"]}')

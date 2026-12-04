@@ -170,7 +170,7 @@ def main():
     p.add_argument("--look", default="cinema", choices=["cinema", "game"], help="game = sharp, no grain/vignette (gameplay)")
     p.add_argument("--fix", action="append", default=[], help="wrong=Right word fix, e.g. boxable=BOXABL")
     p.add_argument("--grade", default="auto", choices=["auto", "on", "off"],
-                   help="colourist pipeline tools/grade.py (auto = on from 2026-12-06); look follows --look")
+                   help="colourist pipeline tools/grade.py (auto = on from 2026-12-05 06:00 IST); look follows --look")
     a = p.parse_args()
     global VH, VTOP, HOOK_STYLE
     HOOK_STYLE = a.hook_style

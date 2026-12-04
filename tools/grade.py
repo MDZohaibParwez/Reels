@@ -40,12 +40,14 @@ _skY = _SK @ LW
 SKIN_ANGLE = float(np.mean(np.arctan2((_SK[:, 0] - _skY) * 0.713, (_SK[:, 2] - _skY) * 0.564)))
 
 
-GO_LIVE = date(2026, 12, 6)   # owner 2026-12-05 00:54: "kal se colour grading usmai se hi karna"
+IST = timezone(timedelta(hours=5, minutes=30))
+GO_LIVE = datetime(2026, 12, 5, 6, 0, tzinfo=IST)   # owner 2026-12-05 00:54: "kal se colour grading usmai se hi karna"
+# (the 02:45 batch that night keeps the old grade; everything from 5 Dec 06:00 IST uses this pipeline)
 
 
 def active():
-    """True from 6 Dec 2026 (IST): every renderer switches to this pipeline."""
-    return datetime.now(timezone(timedelta(hours=5, minutes=30))).date() >= GO_LIVE
+    """True from 5 Dec 2026 06:00 IST: every renderer switches to this pipeline."""
+    return datetime.now(IST) >= GO_LIVE
 
 
 def probe(path):

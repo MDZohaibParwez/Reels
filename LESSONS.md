@@ -205,7 +205,7 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
     distributing it). Before joining/making reels for a campaign, check it is not paused there. Un-pause only with
     evidence (owner found + fixed the cause).
 
-17. **COLOUR GRADING = tools/grade.py, LIVE FROM 2026-12-06 on EVERY reel of EVERY channel** (owner 2026-12-05:
+17. **COLOUR GRADING = tools/grade.py, LIVE FROM 2026-12-05 06:00 IST on EVERY reel of EVERY channel** (owner 2026-12-05:
     "colour grading video ko aur kharab kar rahi hai ... master karo, har reel mein, har channel mein"; source = his two
     Colour Grading courses: correct before stylize, scopes not eyes, protect skin first, match shots, no neon / crushed
     blacks / clipped highlights, restrained). Pipeline per SHOT: analyse scopes → white balance (≤±8 %) + black/white
@@ -215,11 +215,11 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
        It REPLACES grade_v2 (rule 16b grade part is dead: 1.65x saturation + warmth + bloom = orange skin, neon, 8 % clip).
     b. render2.py (gaming + v3) pre-grades the segment automatically (`--look game` → "gaming" look); its old eq boosts
        are off when graded.
-    c. GATE (from 6 Dec): premium.py / render2.py write `<reel>.mp4.grade.json` = scopes of the GRADED FOOTAGE before any
+    c. GATE (from 5 Dec 06:00 IST): premium.py / render2.py write `<reel>.mp4.grade.json` = scopes of the GRADED FOOTAGE before any
        text (white captions / accent words must not count). precheck FAILS the reel if: clipped whites ≥ 2 %, crushed
        blacks ≥ 3 %, skin hue error ≥ 12°, chroma mean too high, or the grade boosted colour vs the ungraded source more
-       than podcast 1.35x mean / 1.25x p95 (gaming 1.60x / 1.30x). Missing report after 6 Dec = FAIL. The report is also
-       EMBEDDED in the mp4 (comment tag) so it survives copying into clips/. Reels made BEFORE 6 Dec have no report -
+       than podcast 1.35x mean / 1.25x p95 (gaming 1.60x / 1.30x). Missing report after 5 Dec 06:00 = FAIL. The report is also
+       EMBEDDED in the mp4 (comment tag) so it survives copying into clips/. Reels made BEFORE 5 Dec 06:00 have no report -
        self-review: ignore only that one FAIL on old reels. `grade.py compare src.mp4 out.png` = before|after; `grade.py check graded.mp4 --look ... ` = scopes.
        Never "fix" a FAIL by turning grading off - change the look values.
     d. Proof 5 Dec, same Paolo frames: NEW grade PASS (clip 0.01 %, colour 1.26x, skin error 6.5°) vs OLD v2 FAIL
@@ -584,5 +584,5 @@ elon_waitlist (83 @12h, skip 52.2%, reach 66, v2) + carvana_three_things (0 reac
   3-4 Dec: steel_overkill 7.9 % pure white; skies/jackets saturation 141; Paolo and Speed skin pushed orange/red; already
   warm Aspire studio pushed further). Root cause: I stylized without correcting, never protected skin, and the self-score
   never read the scopes. → **FIX (code, strongest level):** tools/grade.py per-shot correction + skin protection + roll-off,
-  wired into premium.py AND render2.py, and a precheck scope gate that blocks the reel. Live from 6 Dec (owner: "kal se").
+  wired into premium.py AND render2.py, and a precheck scope gate that blocks the reel. Live from 5 Dec 06:00 IST (owner: "kal se"; the 02:45 batch that night keeps the old grade).
 - **M51 Low — his course .html arrived corrupted** (gzip bytes turned into U+FFFD by the upload) → used the two .txt courses.
