@@ -31,7 +31,13 @@ def main():
     ap.add_argument("--face-y", type=float, default=0.36, help="where the face centre sits in the output (0=top)")
     ap.add_argument("--bottom-cut", type=float, default=0.0, help="ignore the bottom fraction of the source")
     ap.add_argument("--track", help="write per-frame face boxes (output coords) to this json")
+    # 2026-12-05 (LESSONS M55): "biggest face" followed the silent LISTENER (Enes) while Paolo talked (hinge_move).
+    # --follow "0-16.2:right,16.2-30:left" = follow the left-/right-most face (among faces >= 25% of the biggest)
+    # in those aroll seconds -> the SPEAKER stays on screen.
+    ap.add_argument("--follow", default="", help='speaker side per time range, e.g. "0-9:left,9-22:right" (or center)')
     a = ap.parse_args()
+    follow = [(float(r.split(":")[0].split("-")[0]), float(r.split(":")[0].split("-")[1]), r.split(":")[1])
+              for r in a.follow.split(",") if r.strip()]
     sw, sh, dur = probe(a.src)
     usable_h = sh * (1 - a.bottom_cut)
     wh = min(usable_h, sw * 16 / 9) / a.zoom          # window height in source px
@@ -69,7 +75,14 @@ def main():
                     # biggest face, but prefer staying on the same person (within 25% of frame width) unless cut
                     fs.sort(key=lambda f: -f[2] * f[3])
                     face = fs[0]
-                    if last_face is not None and not cut:
+                    side = next((sd for t0, t1, sd in follow if t0 <= fi / FPS < t1), None)
+                    if side in ("left", "right", "center"):
+                        big = [f for f in fs if f[2] * f[3] >= 0.25 * fs[0][2] * fs[0][3]]
+                        if side == "center":
+                            face = min(big, key=lambda f: abs((f[0] + f[2] / 2) * k - sw / 2))
+                        else:
+                            face = (max if side == "right" else min)(big, key=lambda f: f[0] + f[2] / 2)
+                    elif last_face is not None and not cut:
                         near = [f for f in fs if abs((f[0] + f[2] / 2) * k - last_face[0]) < sw * 0.25
                                 and f[2] * f[3] > 0.5 * fs[0][2] * fs[0][3]]
                         if near: face = near[0]

@@ -101,10 +101,28 @@ class Grader:
         for f0, f1 in self.shots:
             idx = np.linspace(f0, f1 - 1, min(8, f1 - f0)).astype(int)
             st = shot_stats(sm[idx]); self.stats.append(st); self.params.append(self._params(st))
+        # 2026-12-05 (LESSONS M56): the podcast look FAILED its own gate on grey factory footage (orange vests +
+        # vibrance + S-curve = colour boost p95 1.31x > 1.25x; boxabl_scooter_lego). The grader now calibrates
+        # itself: measure the boost vs source on sampled frames and tone the LOOK down (vibrance, sat, split, then
+        # contrast) until it sits under 96 % of the look's gate limits. Never turns grading off.
+        self.calibration = []
+        if len(sm):
+            lim = LIM.get(look, LIM["podcast"])
+            sidx = np.linspace(0, len(sm) - 1, min(24, len(sm))).astype(int)
+            src = [cv2.resize(sm[i], (216, 384), interpolation=cv2.INTER_CUBIC) for i in sidx]
+            sm_, sp_ = _chroma_stats(src)
+            for _ in range(8):
+                out = [self.apply(f, int(i)).astype(np.uint8) for f, i in zip(src, sidx)]
+                gm, gp = _chroma_stats(out)
+                bm, bp = gm / max(sm_, 1e-3), gp / max(sp_, 1e-3)
+                self.calibration.append((round(bm, 3), round(bp, 3)))
+                if bm <= 0.96 * lim[2] and bp <= 0.96 * lim[3]: break
+                L = self.L
+                L["vib"] *= 0.6; L["split"] *= 0.6; L["sat"] = 1 + (L["sat"] - 1) * 0.5; L["contrast"] *= 0.85
         if verbose:
             print(f"grade: look={look} shots={len(self.shots)} " + " | ".join(
                 f"[{a}-{b}] p50 {s['p50']:.2f} wb {np.round(p['wb'], 3).tolist()} g {p['gamma']:.2f}"
-                for (a, b), s, p in zip(self.shots, self.stats, self.params)))
+                for (a, b), s, p in zip(self.shots, self.stats, self.params)) + f" | calib {self.calibration}")
 
     def _params(self, st):
         L = self.L

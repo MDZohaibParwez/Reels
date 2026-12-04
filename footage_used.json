@@ -1051,5 +1051,59 @@
 "src": "dog.mp4",
 "s": 28.7,
 "e": 31.0
+},
+{
+"reel": "2026-12-05_boxabl_scooter_lego",
+"src": "inside_elon.mp4",
+"s": 554.6,
+"e": 574.95
+},
+{
+"reel": "2026-12-05_boxabl_hinge_move",
+"src": "inside_elon.mp4",
+"s": 362.45,
+"e": 378.65
+},
+{
+"reel": "2026-12-05_boxabl_ceilings_tall",
+"src": "touring_elon.mp4",
+"s": 392.6,
+"e": 395.6
+},
+{
+"reel": "2026-12-05_boxabl_ceilings_tall",
+"src": "touring_elon.mp4",
+"s": 397.7,
+"e": 405.9
+},
+{
+"reel": "2026-12-05_boxabl_ceilings_tall",
+"src": "touring_elon.mp4",
+"s": 409.8,
+"e": 415.1
+},
+{
+"reel": "2026-12-05_boxabl_ceilings_tall",
+"src": "touring_elon.mp4",
+"s": 415.1,
+"e": 417.05
+},
+{
+"reel": "2026-12-05_boxabl_ceilings_tall",
+"src": "touring_elon.mp4",
+"s": 423.5,
+"e": 427.62
+},
+{
+"reel": "2026-12-05_boxabl_fifteen_min",
+"src": "inside_elon.mp4",
+"s": 472.8,
+"e": 473.84
+},
+{
+"reel": "2026-12-05_boxabl_fifteen_min",
+"src": "inside_elon.mp4",
+"s": 473.84,
+"e": 489.4
 }
 ]

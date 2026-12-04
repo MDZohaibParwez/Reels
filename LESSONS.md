@@ -181,6 +181,8 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
     a. **Face tracking:** assemble 16:9 sources with `"size": [1920,1080]` (NO crop; trim burned subs later with
        `--bottom-cut`), then `python3 tools/facetrack.py wide.mp4 aroll.mp4 --track track.json [--face-y 0.36]
        [--bottom-cut 0.12]` → 1080x1920 window that follows the biggest face (YuNet + spring smoothing, jumps on cuts).
+       **Two people in the shot → `--follow "0-30:right"` (or left / center, per time range) so the window stays on the
+       SPEAKER** - biggest-face tracking followed the silent host for 4 s in hinge_move's first try (M55).
        Native 9:16 sources (Carvana) can skip it or use `--zoom 1.1`. Always pass `--track track.json` to premium.py.
     b. **premium.py v2 is on by default** (`"v2": false` in scenes.json = old look): per-reel auto levels + ~1.65x
        saturation + warm midtones + highlight bloom (the owner's grading reference); constant movement = wide/tight zoom
@@ -213,6 +215,9 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
     `"seated": "<why>"`, max 2 per batch day. Also: the person in the hook / the SPEAKER stays on screen for 0-3 s -
     never cut to a silent listener (nothing_small) or grainy archive footage (speed_million_week 1.7 s) before 3 s.
     Gaming channel is exempt (no skip data yet).
+    (2026-12-05, M58) The metric is blind to TRACKING shots: a walk (hinge_move 14.4) or scooter ride (scooter_lego 9.3)
+    where the camera moves with the people measures low. Those two used the day's 2 `--seated` slots - compare their skip
+    with the >= 16 reels before changing the gate.
 
 17. **COLOUR GRADING = tools/grade.py, LIVE FROM 2026-12-05 06:00 IST on EVERY reel of EVERY channel** (owner 2026-12-05:
     "colour grading video ko aur kharab kar rahi hai ... master karo, har reel mein, har channel mein"; source = his two
@@ -636,3 +641,31 @@ profile still caps ~4/15).
 - **Experiments:** premium v2 (target median skip ≤ 35%, views > 140): early 48.2% / 124.5 (n=6, none ≥ 48 h) → trending
   LOST; the only v2 winners are the two action moments. Verdict at 6-7 Dec. **Next one-variable test = the M52 gate:**
   same v2 edit, action moments only (≥ 16) vs today's 4 seated Speed reels. Success = action reels median skip ≤ 35%.
+
+### 2026-12-05 — daily batch run (4 BOXABL premium reels from the Enes factory tour + Paolo Casita tour, scores 70-72, all precheck PASS)
+- Campaigns (Discover 02:55 IST): nothing new fits a talk/business page (TJR trading, GTA/music, Samsung UGC without footage,
+  Mad Honey doc). BOXABL $59.4K left ($1/1K), Jo Koy $2.0K left, Aspire/Speed $10.4K left. Jo Koy Drive files still
+  "Too many users" (5th day) → 0 Jo Koy reels. No Speed reels: Dec 5 already runs 4 seated Speed reels (the M52 test).
+- New moments (inside_elon): 554.6-574.95 scooter ride "Legos / five stories", 362.45-378.65 hinges "pack + unpack hundreds of
+  times", 463.75 (video) + 472.8-489.4 "house every 90 min → 15 min"; (touring_elon) 392.6-427.6 9.5 ft ceilings (was only the
+  v2 test reel, never posted). Still free in inside_elon: forklift pockets 262-280 (Paolo standing, low motion), drywall/
+  ceramic panels 393-413, outdoor prototype + forklift 578-605, Casita kitchen 887-1003, Enes intro 0-50.
+- Grade: used the new grade engine already (`"grade_engine": true`) - reels post on 6 Dec, after the 06:00 go-live, and an
+  old-grade reel has no scope report → precheck FAIL at post time.
+- **M55 Medium (repeat of M53 "speaker off screen") — facetrack followed the silent listener.** hinge_move: Paolo talks the
+  whole piece, biggest-face tracking sat on the host 6-10 s; fifteen_min frame 0 sat on a worker. M53 was a sentence →
+  **FIX (code):** `facetrack.py --follow "t0-t1:left|right|center"` picks the speaker's face by side; tested on both reels
+  (Paolo on screen in every sampled frame).
+- **M56 High (new, caught by the new gate on its first real footage) — the podcast look FAILED its own colour gate** on grey
+  factory footage with orange vests (boost p95 1.31x > 1.25x; vibrance + S-curve). → **FIX (code):** grade.py `Grader`
+  self-calibrates: measures boost vs source on 24 sampled frames and tones the look down (vibrance/sat/split, then contrast)
+  until it is under 96 % of the look's limits (prints `calib [...]`). Re-render: 1.10x / PASS; other 3 reels PASS first try.
+- **M57 Medium (repeat of rule 13e, written rule → code) — card text longer than one chunk** ("up to *five* stories",
+  "build almost *anything*") showed a lone leftover word ("stories"). Caught on the final frames → 1 re-render. → **FIX
+  (code):** premium.py exits "CARD TEXT FAIL before render" when a text card splits into > 1 chunk. Tested: bad text FAIL,
+  fixed text PASS.
+- **M58 Watch — action gate vs tracking shots** (see rule 19 note): scooter_lego 9.3 + hinge_move 14.4 declared `seated`.
+  Prediction (Hypothesis): their skip lands between the seated Speed reels and the >= 16 walkers. Measure at 48 h.
+- Process: 3 plan_words runs launched in parallel died silently (7 GB RAM, medium model x4) → run them one after another.
+- **Test this batch:** factory/tour "action" moments, no celebrity, Paolo on screen (hinge_move, ceilings_tall,
+  fifteen_min, scooter_lego) vs the seated Speed reels of 5 Dec. Judge median skip at 48 h.

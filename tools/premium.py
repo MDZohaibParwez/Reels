@@ -382,6 +382,11 @@ def main():
         ink = (255, 255, 255) if st == "ink" else (18, 18, 18)
         size = {"paper": 118, "pip": 98, "ink": 104}[st]
         groups = []
+        # 2026-12-05 (LESSONS M57, repeat of rule 13e): "up to *five* stories" / "build almost *anything*" split into
+        # two chunks -> the card showed a lone leftover word ("stories"). A text card must be ONE chunk.
+        if c.get("text") and len(chunk_words([dict(w) for w in cw])) > 1 and not S.get("allow_card_chunks"):
+            raise SystemExit(f"CARD TEXT FAIL before render: '{c['text']}' splits into "
+                             f"{len(chunk_words([dict(w) for w in cw]))} chunks - keep it to <= 3 words / 15 chars")
         for ch in chunk_words([dict(w) for w in cw]):
             spj = next((j for j, w in enumerate(ch) if w.get("sp")), None)
             if spj is None: spj = pick_special(ch, forced)
