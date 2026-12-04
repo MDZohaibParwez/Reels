@@ -17,7 +17,8 @@ Pipeline (per SHOT — cuts are detected, every shot gets its own correction so 
 
 CLI:
   python3 tools/grade.py apply in.mp4 out.mp4 [--look podcast|gaming|natural]   # grade a clip (any renderer)
-  python3 tools/grade.py check video.mp4                                          # scope gate on a final render
+  python3 tools/grade.py check graded.mp4                                         # scope gate on graded footage
+  (renderers write <reel>.mp4.grade.json with the scopes of the graded a-roll; precheck reads it)
   python3 tools/grade.py compare in.mp4 out.png --look podcast --at 1,5,9         # before|after stills
 In code: G = Grader(path, look); then G.apply(rgb_uint8_frame, frame_index) -> float32 0..255 RGB.
 """
@@ -30,7 +31,7 @@ LOOKS = {
     # contrast = S-curve strength, vib = vibrance, sat = global chroma (kept ~1), split = split-tone amount,
     # hal = halation, wb = how much of the measured cast we remove, mid = target midtone luma
     "podcast": dict(contrast=0.16, vib=0.20, sat=1.03, split=0.020, hal=0.05, wb=0.75, mid=0.44, sharp=0.25),
-    "gaming":  dict(contrast=0.22, vib=0.32, sat=1.08, split=0.028, hal=0.04, wb=0.45, mid=0.45, sharp=0.35),
+    "gaming":  dict(contrast=0.22, vib=0.24, sat=1.05, split=0.028, hal=0.04, wb=0.45, mid=0.45, sharp=0.35),
     "natural": dict(contrast=0.08, vib=0.10, sat=1.00, split=0.0, hal=0.0, wb=0.75, mid=0.45, sharp=0.15),
 }
 # skin-tone line: mean Cb/Cr hue angle of light / medium / deep skin references
@@ -166,49 +167,85 @@ class Grader:
         return np.clip(x, 0, 1) * 255
 
 
-def scope_check(path, n=12, verbose=True):
-    """6 GATE — read the scopes on the FINAL render (text/cards included, so limits are realistic)."""
-    _, _, dur = probe(path)
-    rows, skin_err = [], []
-    for t in np.linspace(0.4, dur - 0.4, n):
-        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", path, "-frames:v", "1", "-vf",
-                              "scale=216:384", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
-        if len(raw) < 216 * 384 * 3: continue
-        f = np.frombuffer(raw, np.uint8).reshape(384, 216, 3)
+# (chroma mean max, chroma p95 max without source, boost-vs-source mean max, boost p95 max)
+LIM = {"podcast": (0.085, 0.33, 1.35, 1.25), "natural": (0.075, 0.30, 1.20, 1.15), "gaming": (0.11, 0.36, 1.60, 1.30)}
+
+
+def _chroma_stats(fs):
+    m, p = [], []
+    for f in fs:
+        f = cv2.resize(f, (216, 384), interpolation=cv2.INTER_AREA) if f.shape[:2] != (384, 216) else f
         x = f.astype(np.float32) / 255; y = x @ LW
-        hsv = cv2.cvtColor(f, cv2.COLOR_RGB2HSV)
-        rows.append([(f.max(2) >= 252).mean() * 100, (f.max(2) <= 4).mean() * 100, hsv[..., 1].mean(),
-                     np.percentile(hsv[..., 1], 95), np.median(y)])
+        ch = np.sqrt(((x[..., 2] - y) * 0.564) ** 2 + ((x[..., 0] - y) * 0.713) ** 2)
+        m.append(ch.mean()); p.append(np.percentile(ch, 95))
+    return float(np.mean(m)), float(np.mean(p))
+
+
+def check_frames(frames, look="podcast", src_frames=None):
+    """6 GATE on GRADED FOOTAGE (before captions/cards - text is pure white / accent on purpose and must not count).
+    frames: list of uint8 RGB arrays (any size)."""
+    rows, skin_err = [], []
+    for f in frames:
+        f = cv2.resize(f, (216, 384), interpolation=cv2.INTER_AREA) if f.shape[:2] != (384, 216) else f
+        x = f.astype(np.float32) / 255; y = x @ LW
+        # vectorscope chroma (not HSV S, which calls every dark pixel "saturated")
+        ch = np.sqrt(((x[..., 2] - y) * 0.564) ** 2 + ((x[..., 0] - y) * 0.713) ** 2)
+        rows.append([(f.max(2) >= 252).mean() * 100, (f.max(2) <= 4).mean() * 100, ch.mean(), np.percentile(ch, 95)])
         m = skin_mask_small(f) > 0.5
         if m.mean() > 0.03:
             cb = (x[..., 2] - y) * 0.564; cr = (x[..., 0] - y) * 0.713
             a = np.arctan2(cr[m], cb[m]); d = (a - SKIN_ANGLE + np.pi) % (2 * np.pi) - np.pi
             skin_err.append(float(np.degrees(np.median(np.abs(d)))))
     r = np.array(rows)
-    rep = dict(clipped_pct=round(float(np.percentile(r[:, 0], 90)), 2), crushed_pct=round(float(np.percentile(r[:, 1], 90)), 2),
-               sat_mean=round(float(r[:, 2].mean()), 1), sat_p95=round(float(np.percentile(r[:, 3], 90)), 1),
+    rep = dict(frames=len(rows), clipped_pct=round(float(np.percentile(r[:, 0], 90)), 2),
+               crushed_pct=round(float(np.percentile(r[:, 1], 90)), 2), sat_mean=round(float(r[:, 2].mean()), 3),
+               sat_p95=round(float(np.percentile(r[:, 3], 90)), 3), look=look,
                skin_hue_err_deg=round(float(np.median(skin_err)), 1) if skin_err else None)
-    checks = [("highlights not clipped (90th pct frame < 2 % pure white)", rep["clipped_pct"] < 2.0),
-              ("blacks not crushed (< 3 % pure black)", rep["crushed_pct"] < 3.0),
-              ("saturation natural (mean 45-115)", 45 <= rep["sat_mean"] <= 115),
-              ("no neon colours (p95 saturation < 215)", rep["sat_p95"] < 215),
-              ("skin on the skin-tone line (median error < 12 deg)", rep["skin_hue_err_deg"] is None or rep["skin_hue_err_deg"] < 12)]
-    ok = all(c for _, c in checks)
+    rep["checks"] = {
+        "highlights not clipped (< 2 % pure white)": rep["clipped_pct"] < 2.0,
+        "blacks not crushed (< 3 % pure black)": rep["crushed_pct"] < 3.0,
+        # absolute ceiling (real colourful objects allowed): chroma mean / p95
+        "not oversaturated (chroma mean <= %.3f)" % LIM[look][0]: rep["sat_mean"] <= LIM[look][0],
+        "skin on the skin-tone line (< 12 deg)": rep["skin_hue_err_deg"] is None or rep["skin_hue_err_deg"] < 12}
+    if src_frames:
+        # the real "did WE overdo it" test: chroma boost vs the ungraded source (5 Dec: new grade 1.15x, old v2 ~1.6x+)
+        sm, sp = _chroma_stats(src_frames); gm, gp = _chroma_stats(frames)
+        rep["chroma_boost_mean"] = round(gm / max(sm, 1e-3), 2); rep["chroma_boost_p95"] = round(gp / max(sp, 1e-3), 2)
+        rep["checks"]["colour boost vs source mean <= %.2fx" % LIM[look][2]] = rep["chroma_boost_mean"] <= LIM[look][2]
+        rep["checks"]["colour boost vs source p95 <= %.2fx" % LIM[look][3]] = rep["chroma_boost_p95"] <= LIM[look][3]
+    else:
+        rep["checks"]["no neon colours (chroma p95 <= %.2f)" % LIM[look][1]] = rep["sat_p95"] <= LIM[look][1]
+    rep["pass"] = all(rep["checks"].values())
+    return rep
+
+
+def video_frames(path, n=12):
+    _, _, dur = probe(path); out = []
+    for t in np.linspace(0.4, max(dur - 0.4, 0.5), n):
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", path, "-frames:v", "1", "-vf",
+                              "scale=216:384", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+        if len(raw) == 216 * 384 * 3: out.append(np.frombuffer(raw, np.uint8).reshape(384, 216, 3))
+    return out
+
+
+def scope_check(path, n=12, verbose=True, look="podcast", src=None):
+    """Scopes of a GRADED clip without overlays (e.g. render2's graded segment). Final reels: use the .grade.json."""
+    rep = check_frames(video_frames(path, n), look, video_frames(src, n) if src else None)
     if verbose:
-        for name, c in checks: print(("PASS " if c else "FAIL ") + name)
-        print("SCOPES", rep); print("GRADE RESULT:", "PASS" if ok else "FAIL")
-    return ok, rep
+        for k, v in rep["checks"].items(): print(("PASS " if v else "FAIL ") + k)
+        print("SCOPES", {k: v for k, v in rep.items() if k != "checks"}); print("GRADE RESULT:", "PASS" if rep["pass"] else "FAIL")
+    return rep["pass"], rep
 
 
 def main():
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
     p1 = sub.add_parser("apply"); p1.add_argument("src"); p1.add_argument("out"); p1.add_argument("--look", default="podcast")
-    p2 = sub.add_parser("check"); p2.add_argument("video")
+    p2 = sub.add_parser("check"); p2.add_argument("video"); p2.add_argument("--look", default="podcast")
     p3 = sub.add_parser("compare"); p3.add_argument("src"); p3.add_argument("out"); p3.add_argument("--look", default="podcast")
     p3.add_argument("--at", default="1,4,8")
     a = ap.parse_args()
     if a.cmd == "check":
-        ok, _ = scope_check(a.video); sys.exit(0 if ok else 1)
+        ok, _ = scope_check(a.video, look=a.look); sys.exit(0 if ok else 1)
     G = Grader(a.src, a.look)
     sw, sh, dur = probe(a.src)
     if a.cmd == "compare":

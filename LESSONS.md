@@ -215,10 +215,15 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
        It REPLACES grade_v2 (rule 16b grade part is dead: 1.65x saturation + warmth + bloom = orange skin, neon, 8 % clip).
     b. render2.py (gaming + v3) pre-grades the segment automatically (`--look game` → "gaming" look); its old eq boosts
        are off when graded.
-    c. GATE: precheck now FAILS a reel if clipped whites ≥ 2 %, crushed blacks ≥ 3 %, saturation mean outside 45-115 or
-       p95 ≥ 215, or skin hue error ≥ 12°. `python3 tools/grade.py check final.mp4` prints the scopes; `grade.py compare
-       src.mp4 out.png` shows before|after. Never "fix" a FAIL by turning grading off - fix the look values.
-    d. Test 5 Dec (Paolo ceilings stills): clipped 9.1 % → 0 %, skin hue error 10.5° → 6.1°, saturation 46 → 77.
+    c. GATE (from 6 Dec): premium.py / render2.py write `<reel>.mp4.grade.json` = scopes of the GRADED FOOTAGE before any
+       text (white captions / accent words must not count). precheck FAILS the reel if: clipped whites ≥ 2 %, crushed
+       blacks ≥ 3 %, skin hue error ≥ 12°, chroma mean too high, or the grade boosted colour vs the ungraded source more
+       than podcast 1.35x mean / 1.25x p95 (gaming 1.60x / 1.30x). Missing report after 6 Dec = FAIL. Keep the json next
+       to the clip. `grade.py compare src.mp4 out.png` = before|after; `grade.py check graded.mp4 --look ... ` = scopes.
+       Never "fix" a FAIL by turning grading off - change the look values.
+    d. Proof 5 Dec, same Paolo frames: NEW grade PASS (clip 0.01 %, colour 1.26x, skin error 6.5°) vs OLD v2 FAIL
+       (clip 24.5 %, colour 1.83x, skin error 20.9°). Gate first measured HSV saturation on the final reel - wrong
+       (dark pixels and white text) - fixed to vectorscope chroma on graded footage vs source.
 
 ## METRICS (Instagram via Metricool, read 2026-12-04 01:20 IST; Content Rewards: 34 submissions, all Pending, 0 approved, 0 rejected)
 CR view counts == Instagram views (re-checked 4 Dec). **Main number = SKIP RATE** (% who swipe away in the first 3 s):

@@ -196,6 +196,7 @@ def main():
         subprocess.run(["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "grade.py"), "apply", seg, gsrc,
                         "--look", "gaming" if a.look == "game" else "podcast"], check=True)
         a.src, a.start, a.end = gsrc, 0.0, dur
+        _, grep_ = _grade.scope_check(gsrc, verbose=False, look="gaming" if a.look == "game" else "podcast", src=seg); json.dump(grep_, open(a.out + ".grade.json", "w"), indent=1)
     tmp = tempfile.mkdtemp(); ass = os.path.join(tmp, "c.ass")
     sfx = build_ass(words, a.top, dur, a.end_text, ass)
     linger = 1.4 if a.end_text else 0.6

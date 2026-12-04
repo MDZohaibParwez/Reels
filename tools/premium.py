@@ -425,7 +425,7 @@ def main():
     # ---- v2 (2026-12-03, owner: "fast karo, movement honi hi chahiye, dekhne wale ka dimag na ruke")
     V2 = S.get("v2", True)
     G = {"sat": 1.65, "warm": 1.7, "lift": 0.10, "gain": 1.18, "bloom": 0.20, "auto": True}; G.update(S.get("grade", {}))
-    GR = None
+    GR = None; gr_samples = []; src_samples = []
     if V2:
         # 2026-12-05: grade_v2 (1.65x saturation + warmth + bloom on everything) made reels look WORSE (orange skin,
         # neon skies, 8 % clipped whites). Now the colourist pipeline from the owner's grading courses: per-shot
@@ -498,7 +498,11 @@ def main():
                 bx, by = track[fi][0], track[fi][1]; ctr = (float(np.clip(bx, W * 0.3, W * 0.7)), float(np.clip(by, H * 0.2, H * 0.6)))
             M = cv2.getRotationMatrix2D(ctr, 0, z); sx, sy = shake(t); M[0, 2] += sx; M[1, 2] += sy
             fr = cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-            base = (GR.apply(fr, fi) if GR is not None else grade_v2(fr, G)) * vign_l
+            gr_out = GR.apply(fr, fi) if GR is not None else grade_v2(fr, G)
+            if GR is not None and card is None and fi % 45 == 15:      # scopes sample: graded footage, no overlays
+                gr_samples.append(cv2.resize(np.clip(gr_out, 0, 255).astype(np.uint8), (216, 384), interpolation=cv2.INTER_AREA))
+                src_samples.append(cv2.resize(fr, (216, 384), interpolation=cv2.INTER_AREA))
+            base = gr_out * vign_l
         else:
             if 0 <= since < 0.22: z *= 1 + 0.07 * (1 - since / 0.22) ** 2
             if z != 1.0:
@@ -660,6 +664,9 @@ def main():
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vid] + inputs + ["-filter_complex", ";".join(fl), "-map", "0:v",
                     "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur}", mixed], check=True)
     subprocess.run(["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "loudfix.py"), mixed, a.out], check=True)
+    if GR is not None and gr_samples:
+        rep = _grade.check_frames(gr_samples, S.get("look", "podcast"), src_samples); json.dump(rep, open(a.out + ".grade.json", "w"), indent=1)
+        print("grade scopes:", "PASS" if rep["pass"] else "FAIL", {k: v for k, v in rep.items() if k != "checks"})
     print("rendered", a.out)
 
 
