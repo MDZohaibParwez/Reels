@@ -14,9 +14,17 @@
   "yt_title": "She flew through the windshield 😭 GTA 6 physics #Shorts",
   "x_text": "She flew straight through the windshield 😭 GTA 6 physics are unreal (via @darealboeshi on Twitch) #GTA6 #GTAVI",
   "score": 73,
-  "approved": false,
-  "posted": false,
-  "submitted": false
+  "approved": true,
+  "posted": true,
+  "submitted": false,
+  "posted_on": [
+   "youtube",
+   "facebook"
+  ],
+  "yt_url": "https://www.youtube.com/shorts/zAyJ8mO5oEc",
+  "fb_post_id": "https://www.facebook.com/2121690348482026",
+  "posted_at": "2026-12-05 00:58 IST",
+  "note": "Instagram skipped: gaming IG not in Zapier yet. Posted manually from chat after Zohaib approved."
  },
  {
   "id": "gta_dog_kill",
@@ -33,8 +41,16 @@
   "yt_title": "Won the shootout... lost to a DOG 😭 GTA 6 #Shorts",
   "x_text": "Won the whole shootout... then a DOG ended him 😭 GTA 6 is brutal (via @darealboeshi on Twitch) #GTA6 #GTAVI",
   "score": 74,
-  "approved": false,
-  "posted": false,
-  "submitted": false
+  "approved": true,
+  "posted": true,
+  "submitted": false,
+  "posted_on": [
+   "youtube",
+   "facebook"
+  ],
+  "yt_url": "https://www.youtube.com/shorts/VvQndf266h8",
+  "fb_post_id": "https://www.facebook.com/1147927561483099",
+  "posted_at": "2026-12-05 00:58 IST",
+  "note": "Instagram skipped: gaming IG not in Zapier yet. Posted manually from chat after Zohaib approved."
  }
 ]
