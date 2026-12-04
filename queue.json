@@ -922,12 +922,15 @@
    "edit": "premium.py",
    "approved": true,
    "posted": true,
-   "submitted": false,
+   "submitted": true,
    "precheck": "PASS 2026-12-03",
    "approved_note": "owner replied 'Approved' (2026-12-03)",
    "post_url": "https://www.instagram.com/reel/Dggu23vPVpf/",
    "posted_at": "2026-12-04T03:25:29Z",
-   "fb_post_url": "https://www.facebook.com/1373322172540123/videos/982798127975356"
+   "fb_post_url": "https://www.facebook.com/1373322172540123/videos/982798127975356",
+   "submitted_platforms": [
+    "instagram"
+   ]
   },
   {
    "id": "2026-12-03_boxabl_nothing_small",
