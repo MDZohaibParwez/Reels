@@ -966,10 +966,12 @@
    "slot": "2026-12-04 18:00 IST",
    "edit": "premium.py",
    "approved": true,
-   "posted": false,
+   "posted": true,
    "submitted": false,
    "precheck": "PASS 2026-12-04",
-   "approved_note": "owner replied '✅' (2026-12-04)"
+   "approved_note": "owner replied '✅' (2026-12-04)",
+   "post_url": "https://www.instagram.com/reel/DghssCQN-EN/",
+   "posted_at": "2026-12-04T12:25:48Z"
   },
   {
    "id": "2026-12-04_boxabl_copycats",
