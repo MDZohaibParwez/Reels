@@ -921,10 +921,12 @@
    "slot": "2026-12-04 09:00 IST",
    "edit": "premium.py",
    "approved": true,
-   "posted": false,
+   "posted": true,
    "submitted": false,
    "precheck": "PASS 2026-12-03",
-   "approved_note": "owner replied 'Approved' (2026-12-03)"
+   "approved_note": "owner replied 'Approved' (2026-12-03)",
+   "post_url": "https://www.instagram.com/reel/Dggu23vPVpf/",
+   "posted_at": "2026-12-04T03:25:29Z"
   },
   {
    "id": "2026-12-03_boxabl_nothing_small",
