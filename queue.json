@@ -1155,11 +1155,16 @@
    "edit": "premium.py",
    "approved": true,
    "posted": true,
-   "submitted": false,
+   "submitted": true,
    "precheck": "PASS 2026-12-04",
    "approved_note": "owner replied '✅' (2026-12-04)",
    "post_url": "https://www.instagram.com/reel/DgkRTI4zWgI/",
-   "posted_at": "2026-12-05T12:24:03Z"
+   "posted_at": "2026-12-05T12:24:03Z",
+   "fb_post_url": "https://www.facebook.com/1373322172540123/videos/1388209199921169",
+   "submitted_platforms": [
+    "instagram"
+   ],
+   "submitted_at": "2026-12-05T12:27:13Z"
   },
   {
    "id": "2026-12-04_speed_discipline_rules",
