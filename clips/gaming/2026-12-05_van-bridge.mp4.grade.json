@@ -1,0 +1,20 @@
+{
+ "frames": 12,
+ "clipped_pct": 0.08,
+ "crushed_pct": 0.2,
+ "sat_mean": 0.064,
+ "sat_p95": 0.16,
+ "look": "gaming",
+ "skin_hue_err_deg": 7.4,
+ "checks": {
+  "highlights not clipped (< 2 % pure white)": true,
+  "blacks not crushed (< 3 % pure black)": true,
+  "not oversaturated (chroma mean <= 0.110)": true,
+  "skin on the skin-tone line (< 12 deg)": true,
+  "colour boost vs source mean <= 1.60x": true,
+  "colour boost vs source p95 <= 1.30x": true
+ },
+ "chroma_boost_mean": 1.36,
+ "chroma_boost_p95": 1.29,
+ "pass": true
+}

@@ -1105,5 +1105,47 @@
 "src": "inside_elon.mp4",
 "s": 473.84,
 "e": 489.4
+},
+{
+"reel": "gta_van_bridge",
+"src": "van.mp4",
+"s": 8.6,
+"e": 10.9
+},
+{
+"reel": "gta_van_bridge",
+"src": "van.mp4",
+"s": 14.0,
+"e": 16.2
+},
+{
+"reel": "gta_van_bridge",
+"src": "van.mp4",
+"s": 16.2,
+"e": 18.4
+},
+{
+"reel": "gta_van_bridge",
+"src": "van.mp4",
+"s": 20.3,
+"e": 22.6
+},
+{
+"reel": "gta_van_bridge",
+"src": "van.mp4",
+"s": 23.0,
+"e": 25.0
+},
+{
+"reel": "gta_van_bridge",
+"src": "van.mp4",
+"s": 25.0,
+"e": 27.3
+},
+{
+"reel": "gta_van_bridge",
+"src": "van.mp4",
+"s": 27.3,
+"e": 29.95
 }
 ]
