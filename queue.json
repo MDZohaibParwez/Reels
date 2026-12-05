@@ -1131,10 +1131,13 @@
    "slot": "2026-12-05 13:00 IST",
    "edit": "premium.py",
    "approved": true,
-   "posted": false,
+   "posted": true,
    "submitted": false,
    "precheck": "PASS 2026-12-04",
-   "approved_note": "owner replied '✅' (2026-12-04)"
+   "approved_note": "owner replied '✅' (2026-12-04)",
+   "post_url": "https://www.instagram.com/reel/DgjvChvBuFJ/",
+   "posted_at": "2026-12-05T07:24:44Z",
+   "fb_post_url": "https://www.facebook.com/1373322172540123/videos/1178100048049464"
   },
   {
    "id": "2026-12-04_speed_barking",
