@@ -71,8 +71,9 @@
   "x_text": "Cop rammed him straight off the bridge into the bay 😭 GTA 6 water physics are insane (via @darealboeshi on Twitch) #GTA6 #GTAVI",
   "score": 72,
   "precheck": "PASS (15.5s, --spectacle)",
-  "approved": false,
+  "approved": true,
   "posted": false,
-  "submitted": false
+  "submitted": false,
+  "approved_by": "CEO (Claude) 2026-12-05 - Zohaib gave CEO approval power"
  }
 ]

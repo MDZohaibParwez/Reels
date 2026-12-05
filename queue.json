@@ -1192,11 +1192,12 @@
    "score": 72,
    "edit": "premium.py",
    "slot": "2026-12-06 09:00 IST",
-   "approved": false,
+   "approved": true,
    "posted": false,
    "submitted": false,
    "precheck": "PASS 2026-12-05",
-   "seated": "walking tracking shot: Paolo + host walk the whole time but the camera walks with them, so frame-diff is 14.4 (< 16)"
+   "seated": "walking tracking shot: Paolo + host walk the whole time but the camera walks with them, so frame-diff is 14.4 (< 16)",
+   "approved_by": "CEO (Claude) 2026-12-05 - Zohaib gave CEO approval power"
   },
   {
    "id": "2026-12-05_boxabl_ceilings_tall",
@@ -1211,7 +1212,8 @@
    "approved": false,
    "posted": false,
    "submitted": false,
-   "precheck": "PASS 2026-12-05"
+   "precheck": "PASS 2026-12-05",
+   "hold_note": "CEO 2026-12-05: held for variety - max 2 reels of one campaign per day; post on a later day between other campaigns"
   },
   {
    "id": "2026-12-05_boxabl_scooter_lego",
@@ -1228,7 +1230,8 @@
    "submitted": false,
    "precheck": "PASS 2026-12-05",
    "spectacle": "scooter ride through the BOXABL factory",
-   "seated": "scooter tracking shot: both ride the whole time but the camera rides with them, so frame-diff stays low (9.3)"
+   "seated": "scooter tracking shot: both ride the whole time but the camera rides with them, so frame-diff stays low (9.3)",
+   "hold_note": "CEO 2026-12-05: held for variety - max 2 reels of one campaign per day; post on a later day between other campaigns"
   },
   {
    "id": "2026-12-05_boxabl_fifteen_min",
@@ -1240,10 +1243,11 @@
    "score": 72,
    "edit": "premium.py",
    "slot": "2026-12-06 21:00 IST",
-   "approved": false,
+   "approved": true,
    "posted": false,
    "submitted": false,
-   "precheck": "PASS 2026-12-05"
+   "precheck": "PASS 2026-12-05",
+   "approved_by": "CEO (Claude) 2026-12-05 - Zohaib gave CEO approval power"
   }
  ],
  "auto_submit": true,
