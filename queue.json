@@ -1177,10 +1177,12 @@
    "slot": "2026-12-05 21:00 IST",
    "edit": "premium.py",
    "approved": true,
-   "posted": false,
+   "posted": true,
    "submitted": false,
    "precheck": "PASS 2026-12-04",
-   "approved_note": "owner replied '✅' (2026-12-04)"
+   "approved_note": "owner replied '✅' (2026-12-04)",
+   "post_url": "https://www.instagram.com/reel/Dgkl89KTYML/",
+   "posted_at": "2026-12-05T15:27:00Z"
   },
   {
    "id": "2026-12-05_boxabl_hinge_move",
