@@ -1178,12 +1178,16 @@
    "edit": "premium.py",
    "approved": true,
    "posted": true,
-   "submitted": false,
+   "submitted": true,
    "precheck": "PASS 2026-12-04",
    "approved_note": "owner replied '✅' (2026-12-04)",
    "post_url": "https://www.instagram.com/reel/Dgkl89KTYML/",
    "posted_at": "2026-12-05T15:27:00Z",
-   "fb_post_url": "https://www.facebook.com/1373322172540123/videos/4654888658163242"
+   "fb_post_url": "https://www.facebook.com/1373322172540123/videos/4654888658163242",
+   "submitted_platforms": [
+    "instagram"
+   ],
+   "submitted_at": "2026-12-05T15:36:00Z"
   },
   {
    "id": "2026-12-05_boxabl_hinge_move",
