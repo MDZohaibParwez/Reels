@@ -1200,11 +1200,13 @@
    "edit": "premium.py",
    "slot": "2026-12-06 09:00 IST",
    "approved": true,
-   "posted": false,
+   "posted": true,
    "submitted": false,
    "precheck": "PASS 2026-12-05",
    "seated": "walking tracking shot: Paolo + host walk the whole time but the camera walks with them, so frame-diff is 14.4 (< 16)",
-   "approved_by": "CEO (Claude) 2026-12-05 - Zohaib gave CEO approval power"
+   "approved_by": "CEO (Claude) 2026-12-05 - Zohaib gave CEO approval power",
+   "post_url": "https://www.instagram.com/reel/DgnNqEIgUmD/",
+   "posted_at": "2026-12-06T15:50:03Z"
   },
   {
    "id": "2026-12-05_boxabl_ceilings_tall",
