@@ -257,6 +257,15 @@ def main():
                                           a.campaign_status):
         check(name, ok, info)
 
+    # Account alarm (2026-12-08, M59): metrics.py sets campaign_status.json "account" when IG stops distributing the
+    # whole page. Not a FAIL (the reel itself is fine) - but say it loudly on every check until the owner clears it.
+    try:
+        acc = json.load(open(a.campaign_status)).get("account", {})
+        if acc.get("status") == "check":
+            print(f"WARN ACCOUNT DISTRIBUTION ALARM since {acc.get('since')}: {acc.get('reason')} - owner must check IG "
+                  "Account status before this reel adds to the pile (LESSONS M59)")
+    except Exception:
+        pass
     print("RESULT:", "PASS" if all(res) else "FAIL")
     sys.exit(0 if all(res) else 1)
 

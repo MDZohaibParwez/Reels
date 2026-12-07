@@ -55,6 +55,54 @@ def auto_pause(low_reach, status_file, now, dry):
     return msgs
 
 
+def account_alarm(rows_by_reel, status_file, now, dry, last=8, low=50, min_age=12, trigger=3):
+    """M59 (2026-12-08): the ACCOUNT stops being distributed, not one campaign. Reach < 50 on 5 of the 7 mature reels
+    posted 4-6 Dec across BOXABL + Aspire (before: every non-Carvana reel 55-131). Per-campaign auto_pause never fires
+    for that (BOXABL 3 low of 33). Rule: >= `trigger` of the last `last` reels that are >= `min_age` h old have reach < `low`
+    -> 'account' block in campaign_status.json (status 'check'); precheck.py prints it on every reel; owner must look at
+    IG app -> Settings -> Account status -> 'What can't be recommended' and each low reel's insights."""
+    try:
+        st = json.load(open(status_file))
+    except Exception:
+        st = {"campaigns": {}}
+    paused = {k for k, c in st.get("campaigns", {}).items() if c.get("status") == "paused"}   # already explained (Carvana)
+    recent = sorted([x[:3] for x in rows_by_reel if x[2] >= min_age and x[3] not in paused], key=lambda x: x[2])[:last]
+    bad = [x for x in recent if x[1] < low]
+    msgs = []
+    if len(bad) >= trigger:
+        st["account"] = {"status": "check", "since": st.get("account", {}).get("since") or now.strftime("%Y-%m-%d"),
+                         "checked": now.strftime("%Y-%m-%dT%H:%MZ"),
+                         "reason": f"{len(bad)} of the last {len(recent)} mature reels have reach < {low}: " +
+                                   ", ".join(f"{i} {r}" for i, r, h in bad)}
+        msgs.append("ACCOUNT DISTRIBUTION ALARM: " + st["account"]["reason"] +
+                    " -> owner checks IG Account status (recommendations) before more reels are posted")
+    elif st.get("account", {}).get("status") == "check":
+        st["account"].update(status="ok", cleared=now.strftime("%Y-%m-%dT%H:%MZ"))
+        msgs.append("account distribution back to normal (alarm cleared)")
+    if msgs and not dry:
+        open(status_file, "w").write(json.dumps(st, indent=2, ensure_ascii=False) + "\n")
+    return msgs
+
+
+def process_misses(q, now):
+    """M60 (2026-12-08): posted-but-not-submitted (Content Rewards only accepts posts < 30 min old -> lost for good)
+    and posts > 2 h after their slot. Printed every daily review so a miss is seen the next day, not weeks later."""
+    out = []
+    for r in q["reels"]:
+        if not r.get("posted") or not r.get("posted_at"):
+            continue
+        pa = datetime.strptime(r["posted_at"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
+        if not r.get("submitted") and (now - pa).total_seconds() > 1800 and (now - pa).days < 10:
+            out.append(f"SUBMIT MISSED: {r['id']} posted {r['posted_at']} - not submitted within 30 min (payout lost)")
+        m = re.match(r"(\d{4}-\d{2}-\d{2}) (\d{2}):(\d{2}) IST", r.get("slot") or "")
+        if m:
+            slot = datetime.strptime(f"{m.group(1)} {m.group(2)}:{m.group(3)}", "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc)
+            late = (pa - slot).total_seconds() / 3600 + 5.5
+            if late > 2 and (now - pa).days < 10:
+                out.append(f"LATE POST: {r['id']} posted {late:.1f} h after its slot {r['slot']}")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("rows"); ap.add_argument("--queue", default="queue.json"); ap.add_argument("--dry", action="store_true")
@@ -65,7 +113,7 @@ def main():
     q = json.load(open(a.queue))
     by = {r.get("post_url", "").rstrip("/"): r for r in q["reels"] if r.get("post_url")}
     now = datetime.now(timezone.utc)
-    out, alerts, low_reach = [], [], {}
+    out, alerts, low_reach, all_rows = [], [], {}, []
     for row in rows:
         d = dict(zip(COLS, row))
         r = by.get(str(d["url"]).rstrip("/"))
@@ -81,6 +129,7 @@ def main():
                           f"(Account Status / not eligible for recommendation / branded content)")
         out.append((r["id"], views, reach, r["skip_rate"], r["avg_watch_s"], round(age), r.get("edit", "")))
         low_reach.setdefault(camp_key(r.get("campaign", "")), []).append((r["id"], reach, round(age)))
+        all_rows.append((r["id"], reach, age, camp_key(r.get("campaign", ""))))
     print(f"{'reel':45} views reach skip%  watch  age_h  edit")
     for o in sorted(out, key=lambda o: (o[3] is None, o[3] or 0)):
         print(f"{o[0]:45} {o[1]:5} {o[2]:5} {o[3] if o[3] is not None else '-':>5} {o[4] or 0:6.1f} {o[5]:5}  {o[6]}")
@@ -89,10 +138,15 @@ def main():
         print(f"\nmature (>=48h) n={len(mature)}: median views {statistics.median(o[1] for o in mature)}, "
               f"median skip {statistics.median(o[3] for o in mature)}%")
     alerts += auto_pause(low_reach, a.campaign_status, now, a.dry)
+    alerts += account_alarm(all_rows, a.campaign_status, now, a.dry)
+    alerts += process_misses(q, now)
     for al in alerts:
         print(al)
     if not a.dry:
-        open(a.queue, "w").write(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
+        # keep the file's current indent (poster writes 2) so the diff is only the changed numbers
+        raw = open(a.queue).read()
+        ind = len(re.match(r'\{\n( *)', raw).group(1)) if re.match(r'\{\n( *)', raw) else 2
+        open(a.queue, "w").write(json.dumps(q, indent=ind, ensure_ascii=False) + "\n")
         print("queue.json updated")
 
 

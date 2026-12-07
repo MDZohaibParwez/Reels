@@ -4,8 +4,19 @@
     "carvana": {
       "status": "paused",
       "since": "2026-12-04",
-      "match": ["@gocarvana", "#carvanapartner", "radiovana", "carvana"],
+      "match": [
+        "@gocarvana",
+        "#carvanapartner",
+        "radiovana",
+        "carvana"
+      ],
       "reason": "IG did not distribute it: carvana_13_years reach 0 @31h, carvana_three_things reach 0 @16h, mazda_serenade reach 33 @40h, while BOXABL/Cal reels posted the same days got 66-117 reach. All 3 carry #paidad @gocarvana #carvanapartner (campaign-required) and are re-cuts of Carvana's own published podcast. Cause unknown (branded-content / unoriginal match / account status) - owner must check the reels in the IG app."
     }
+  },
+  "account": {
+    "status": "check",
+    "since": "2026-12-07",
+    "checked": "2026-12-07T19:52Z",
+    "reason": "5 of the last 8 mature reels have reach < 50: 2026-12-05_boxabl_fifteen_min 20, 2026-12-05_boxabl_hinge_move 17, 2026-12-04_speed_discipline_rules 0, 2026-12-04_speed_six_figures 0, 2026-12-04_boxabl_copycats 22"
   }
 }

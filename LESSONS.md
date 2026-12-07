@@ -240,7 +240,7 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
        (clip 24.5 %, colour 1.83x, skin error 20.9°). Gate first measured HSV saturation on the final reel - wrong
        (dark pixels and white text) - fixed to vectorscope chroma on graded footage vs source.
 
-## METRICS (Instagram via Metricool, read 2026-12-05 01:20 IST; Content Rewards: 38 submissions, all Pending, 0 approved, 0 rejected)
+## METRICS (Instagram via Metricool, read 2026-12-08 01:20 IST; Content Rewards: 44 submissions, all Pending, 0 approved, 0 rejected)
 CR view counts == Instagram views (re-checked 4 Dec). **Main number = SKIP RATE** (% who swipe away in the first 3 s):
 r = -0.84 vs views (Measured, 27 reels). Reach is ~100-130 for almost every reel (IG's first test batch); a high skip
 rate cuts that batch short (< 70 reach), a low one fills it - but nothing has earned a 2nd batch yet (best 203).
@@ -248,7 +248,7 @@ Refresh: Metricool call in `tools/metrics.py` docstring → `python3 tools/metri
 auto-pauses non-distributed campaigns).
 | group | n | median views | median skip |
 |---|---|---|---|
-| all mature (≥ 48h) | 27 | **130** | **40.8%** |
+| all mature (≥ 48h, 8 Dec) | 36 | **129** | **42.6%** |
 | 0-3 s movement ≥ 5 (precheck) | 20 | **138** | **36%** |
 | 0-3 s movement < 5 | 11 | **107** | **55.2%** (n=10) |
 | hook names a celeb who is ON screen (v3+) | 5 | 146 | **30.5%** |
@@ -257,10 +257,11 @@ auto-pauses non-distributed campaigns).
 | Baseline pre-v3 (21-24 Nov) | 13 | 131 | – |
 | v3 / v3+Editer (25 Nov) | 5 | 146 | 30.5% |
 | premium v1 (26 Nov-2 Dec) | 10 | 111.5 | 52% (n=9) → REVERTED |
-| premium v2 (3-4 Dec, all < 48h) | 6 | 124.5 | **48.2%** (33.3 / 37.0 / 43.8 / 52.6 / 54.4 / 59.4) - early, losing |
+| premium v2 (3-5 Dec, mature) | 11 | 126 | **44.5%** (n=9 with skip; 27.4-68.2) → verdict ITERATE (M61) |
 | **premium (v1+v2), 0-3 s motion ≥ 16** (people walk / act) | 4 | 138 | **33.3%** (31.9-37.0) |
 | **premium (v1+v2), 0-3 s motion < 16** (seated / static) | 11 | 117 | **54.4%** (38.5-81.8) |
 | Carvana (2-3 Dec) | 3 | 41 / 0 / 0 | reach 33 / 0 / 0 → PAUSED |
+| **reach by post date (non-Carvana)** | | | 21 Nov-4 Dec 13:00: 30/30 reels reach 55-131 · **4 Dec 21:00-6 Dec: 5/7 reach < 25** (M59) |
 | reel | views | reach | skip % | avg watch s | 0-3s motion |
 |---|---|---|---|---|---|
 | elon_spacex_delivery | 203 | 131 | 30.5 | 12.9 | 5.2 |
@@ -268,8 +269,10 @@ auto-pauses non-distributed campaigns).
 | elon_guesthouse | 160 | 129 | 32.3 | 8.2 | 6.8 |
 | elon_assembly_line | 156 | 130 | 33.8 | 8.6 | 2.2 |
 | postmalone_kitchen | 153 | 130 | 40.8 | 10.1 | 1.9 |
-| wall_kick (v2, 31h) | 155 | 119 | 37.0 | 7.8 | 21.9 |
-| steel_overkill (v2, 16h) | 124 | 102 | 33.3 | 9.7 | 31.9 |
+| speed_pack_of_gum (v2, seated) | 180 | 125 | **27.4** | 12.4 | 9.3 |
+| wall_kick (v2) | 155 | 119 | 37.0 | 7.8 | 21.9 |
+| speed_barking (v2, seated) | 153 | 130 | 44.5 | 7.2 | - |
+| steel_overkill (v2) | 124 | 102 | 33.3 | 9.7 | 31.9 |
 | faze_man_cave | 148 | 119 | 31.9 | 7.7 | 26.5 |
 | airrack_spacious | 146 | 129 | 28.9 | 6.3 | 8.4 |
 | faze_backyard | 145 | 119 | 22.7 | 8.5 | 26.4 |
@@ -280,8 +283,8 @@ auto-pauses non-distributed campaigns).
 | foam_walls | 131 | 112 | 46.4 | 6.9 | 9.8 |
 | airrack_night | 130 | 111 | 33.9 | 10.1 | 8.9 |
 | faze_giveaway_premium | 128 | 113 | 33.3 | 7.6 | 21.9 |
-| cal_claude_codex (v2, 28h) | 128 | 112 | 43.8 | 9.7 | 8.5 |
-| speed_million_week (v2, 7h) | 125 | 106 | 59.4 | 6.4 | 14.9 |
+| cal_claude_codex (v2) | 128 | 112 | 43.8 | 9.7 | 8.5 |
+| speed_million_week (v2) | 126 | 107 | 59.8 | 6.4 | 14.9 |
 | fifty_k_home | 125 | 106 | 51.9 | 6.4 | 9.8 |
 | elon_joke_call | 120 | 109 | 43.5 | 6.8 | 2.5 |
 | hours_not_months | 119 | 109 | 60.0 | 6.8 | 5.5 |
@@ -289,8 +292,8 @@ auto-pauses non-distributed campaigns).
 | car_drop | 118 | 111 | 36.0 | 6.0 | 7.6 |
 | shower_400 | 117 | 104 | 52.0 | 6.4 | 4.7 |
 | unfold_video_luck (60h) | 107 | 101 | 58.4 | 3.5 | 2.8 |
-| elon_waitlist (v2, 36h) | 119 | 102 | 54.4 | 6.6 | 11.5 |
-| nothing_small (v2, 12h) | 71 | 57 | 52.6 | 6.9 | 13.0 |
+| elon_waitlist (v2) | 119 | 102 | 54.4 | 6.6 | 11.5 |
+| nothing_small (v2) | 134 | 109 | 45.0 | 7.4 | 13.0 |
 | factory_disney_ride | 67 | 65 | 81.8 | 2.3 | 1.9 |
 | house_in_a_box | 60 | 55 | 70.9 | 3.8 | 4.8 |
 | phase2_future | 52 | 48 | 70.8 | 4.2 | 6.3 |
@@ -298,7 +301,12 @@ auto-pauses non-distributed campaigns).
 | carvana_mazda_serenade (64h) | 41 | 33 | 63.6 | 19.9 | 4.5 |
 | carvana_13_years (55h) | **0** | **0** | – | – | – |
 | carvana_three_things (40h) | **0** | **0** | – | – | 3.8 |
-| boxabl_copycats (v2, 4h) | **0** | **0** | – | – | 6.5 |
+| boxabl_copycats (v2) | **24** | **22** | 68.2 | 3.2 | 6.5 |
+| boxabl_fifteen_min (grade engine, 28h) | **44** | **20** | 10.3 | 7.6 | 22.5 |
+| boxabl_hinge_move (grade engine, 28h, seated-tracking) | **19** | **17** | 52.9 | 4.7 | 14.4 |
+| speed_six_figures (v2, 60h) | **0** | **0** | – | – | 12.0 |
+| speed_discipline_rules (v2, 52h) | **0** | **0** | – | – | - |
+| boxabl_ceilings_tall (1.5h) | 1 (CR) | – | – | – | - |
 (2 pre-machine reels from 14 Nov also on CR: 115, 124.)
 Topic (Measured, pre-v3): celeb avg 143 (n=7) · product/spectacle avg 127 (n=4) · **business avg 49 (n=2)**.
 **Slot verdict (2026-11-26): 21:00 is NOT the problem — REJECTED.** Keep the 4 slots; avoid business/abstract topics (rule 3).
@@ -669,6 +677,39 @@ profile still caps ~4/15).
 - Process: 3 plan_words runs launched in parallel died silently (7 GB RAM, medium model x4) → run them one after another.
 - **Test this batch:** factory/tour "action" moments, no celebrity, Paolo on screen (hinge_move, ceilings_tall,
   fifteen_min, scooter_lego) vs the seated Speed reels of 5 Dec. Judge median skip at 48 h.
+
+### 2026-12-08 — daily self-review (01:20 IST). First review since 5 Dec (6-7 Dec runs hit the usage limit). Audited best =
+speed_pack_of_gum (180 views, skip 27.4%, best skip of any premium reel), worst = speed_six_figures + speed_discipline_rules
+(0 views / 0 reach @52-60h), hinge_move (19 / reach 17 / 52.9%) and fifteen_min (44 / reach 20, skip 10.3%). No CR rejections
+(44 Pending, 0 approved). Scores (content): pack_of_gum 74, six_figures 70, discipline 66 (3 s frame = half-slid paper card
+over Speed covering his mouth), fifteen_min 64 (frame 1 Paolo half out of the right edge, face 0.16), hinge_move 62 (hook
+text over his mouth/chin at 0-1 s - eye-band gate misses it). Profile still caps ~4/15.
+- **M59 Critical (new) — the ACCOUNT stopped being distributed, not one reel.** Measured (Metricool): 21 Nov - 4 Dec 13:00
+  every non-Carvana reel got reach 55-131 (30/30). From 4 Dec 21:00: copycats 22, pack_of_gum 125, six_figures 0, barking 130,
+  discipline_rules 0, hinge_move 17, fifteen_min 20 → **5 of 7 < 25**, across 2 campaigns, old AND new grade, good AND bad
+  skip (fifteen_min 10.3% skip on 20 reach = the content held people, IG just didn't show it). So the bottleneck is funnel
+  step 1 (impressions), not hook/edit. Hypotheses (can't see IG's reason from here): (a, Medium) unoriginal-content match -
+  every clip is a re-cut of footage hundreds of clippers post (BOXABL 970 clippers, Aspire, Carvana) and IG ranks the
+  first/original upload; (b, Low-Med) account-level recommendation limit after Carvana #paidad posts / 4 posts a day of
+  re-cut content; (c, Low) API-posted reels + same-minute FB cross-post. Per-campaign auto_pause could never catch this
+  (BOXABL 3 low of 33). → **FIX (code):** metrics.py `account_alarm` - >= 3 of the last 8 mature reels (paused campaigns
+  excluded) with reach < 50 → `campaign_status.json` "account": status "check"; precheck.py prints a WARN on every reel
+  until it clears (auto-clears when reach recovers). Fired today. **Owner action:** IG app → Settings → Account status
+  (anything under "What can't be recommended"?) + open six_figures / discipline_rules → "not eligible for recommendation"?
+  How we'll know: alarm clears (< 3 of the last 8 under 50 reach).
+- **M60 High (repeat of M33 "machine stalls" → now code detection) — posted but never submitted, posts late.** fifteen_min
+  posted 6 Dec 21:43 IST, the poster run died after the FB post (usage limit), CR accepts only posts < 30 min old → payout
+  for this reel is lost for good. hinge_move posted 12.3 h after its slot, ceilings_tall 34.8 h late (manual), no batch was
+  made 6-7 Dec, both review runs skipped. Root cause = usage limit; the poster does IG → FB → commit → CR login, so any
+  stop before the last step loses the money. → **FIX (code):** metrics.py `process_misses` prints SUBMIT MISSED / LATE POST
+  every review. **Recommended to owner (his scheduled task, not changed from here):** poster order IG publish → CR submit →
+  then FB + commit.
+- **M61 Experiment verdict — premium v2 = ITERATE.** 11 mature v2 reels: median skip 44.5% (n=9), median views 126 vs target
+  ≤ 35% / > 140 and vs v3 30.5%. Counter-evidence to M52's action gate: seated pack_of_gum skip 27.4% (motion 9.3) beat
+  every walker; barking 44.5%, million_week 59.8% → the gate's split holds on median but the moment/topic (fame trade-off,
+  relatable) mattered more than motion here (Hypothesis, n=1). Action-gate test (rule 19): no judgeable post-gate reel yet
+  (hinge/fifteen have reach < 20 = noise). **Next one-variable test = owner's RULE 18 look** (tight 1.6-2x face tracking,
+  one-word chest captions) vs v2 - but only after M59 is understood: with reach < 25, no edit test can be read.
 
 ## RULE 18 — FACE TRACKING + CAPTION STYLE = OWNER REFERENCE (2026-12-08, owner sent a reference reel)
 Reference frames: refs/facetrack_reference_2026-12-08.jpg (two-person Hindi podcast, 16.6 s, 1080x1920).
