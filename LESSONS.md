@@ -798,3 +798,9 @@ Apply together with RULE 19 (sfx_pack). Reel cheat sheet (Part 13 of the guide):
   `drafts_preapproval.json`). Brand pre-approval is required, and both are seated reels: today's 2 seated slots went to the
   2 Vulcan reels (precheck counts every queued seated reel of the id's day). After the brand approves: add the entry to
   queue.json on a day with a free seated slot and re-run precheck then. Owner/next run: submit both as CR drafts.
+- **Facebook-paying campaigns (full Discover crawl, 133 campaigns, 8 Dec 04:20 IST):** only 9 pay on FB - 6 GTA-music, BKB
+  bare-knuckle KOs (violence, skip), Yomi Denzel (FR, almost full), Mad Honey doc (almost full), John Furrier/theCUBE (FB + IG
+  only $0.25/1K, $1.2K), Jason Wojo (FB $1/1K, joined 25 Nov, drafts need pre-approval, footage via Discord/YouTube) and
+  **Michael Sartain's Clipping Army (IG + FB $2/1K, $6.8K left) - joined 8 Dec but NOT usable: it requires a page dedicated
+  to Michael Sartain only, 10k views in 5 days, Tier-1 audience, YouTube footage.** So RULE 20 "FB first" has no fitting
+  campaign today; re-crawl each run (script idea: visit every /c/campaigns/ link, read the platform list).
