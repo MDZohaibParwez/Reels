@@ -669,3 +669,15 @@ profile still caps ~4/15).
 - Process: 3 plan_words runs launched in parallel died silently (7 GB RAM, medium model x4) → run them one after another.
 - **Test this batch:** factory/tour "action" moments, no celebrity, Paolo on screen (hinge_move, ceilings_tall,
   fifteen_min, scooter_lego) vs the seated Speed reels of 5 Dec. Judge median skip at 48 h.
+
+## RULE 18 — FACE TRACKING + CAPTION STYLE = OWNER REFERENCE (2026-12-08, owner sent a reference reel)
+Reference frames: refs/facetrack_reference_2026-12-08.jpg (two-person Hindi podcast, 16.6 s, 1080x1920).
+a. ONE speaker on screen at a time, TIGHT close-up: head + shoulders fill the frame, face centre at ~30-35% of the height,
+   face width ~45-55% of the frame width (much tighter than our current facetrack default). Use facetrack.py with
+   `--zoom 1.6` to `--zoom 2.0` and `--face-y 0.32`; never show both people in one wide shot.
+b. Follow the SPEAKER: hard cut to the other person exactly when they start talking (use `--follow "<t0>-<t1>:left|right"`
+   per speaker turn from words.json). Reaction cuts (listener laughing) are OK for <1 s.
+c. Captions: ONE word at a time, bold rounded font with a strong glow, placed mid-frame at chest level (~y 45-50% of
+   the height, below the chin, never on the face), colour changes word to word (cyan / red / green / white).
+d. Quick pace: a cut or speaker switch every ~1.5-2.5 s; end on a punchy reaction shot.
+How we'll know: owner says the tracking looks like his reference; skip rate drops vs the last 10 reels.
