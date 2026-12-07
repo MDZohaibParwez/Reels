@@ -762,3 +762,39 @@ Apply together with RULE 19 (sfx_pack). Reel cheat sheet (Part 13 of the guide):
 - Silence is an SFX: drop the bed ~0.5-1 s before a big payoff line.
 - Check on a phone-speaker mix (bass hits must not distort): loudfix.py + look at peaks.
 - Less is more: 3 perfect SFX beat 10 random ones. Timing must be frame-accurate (0.2 s late = fake).
+
+### 2026-12-08 — daily batch run (owner's 8 Dec rules: NO BOXABL, prefer campaigns paying on IG + FB, stronger SFX, face tracking)
+- Campaigns (Discover 02:55 IST): **none of the joinable talk/business campaigns pays on Facebook** (Aspire, Cal.com, Jo Koy,
+  Vulcan Pest, Demond Martin, MilkXP, Social Commerce: TikTok / IG / YouTube only). Joined **Vulcan Pest (Shark Tank)**
+  ($1/1K IG, $1.5K left, Drive footage: Shark Tank segment `1K78UiTD65qBZPVHATTciqPGTnSw_8yH9` (2.5 GB, 627 s, 1080p60),
+  founder podcast `16Fv37z0M1NMcFYACpfhh3B_iIgWyhxc3`; brief Google Doc 1T6hXASSL6MBYgYPIDvZpGSht3hM6nI73XVeCEKLktfA) and
+  **Demond Martin - The Founder Mindset** (Wellwithall, $2/1K, $1K, 4 vertical 55-70 s clips on crusercontent (direct links
+  work), burned captions at the bottom -> facetrack --bottom-cut 0.24; **drafts need brand pre-approval before posting**).
+  Vulcan rules: caption must tag **@vulcan.pest** (IG) + say "Vulcan Pest", 3-5 niche tags, no links; **subtitles plain - no
+  glow/outline/animation** -> scenes `"plain_caps": true` (new); MVR 2,500 views -> owner sends an analytics screen recording;
+  60 % US audience; owner should follow @vulcan.pest from the page. Used: Shark Tank 240.4-251.1 + 255.5-268.55 (sales),
+  509.55-519.9 + 556.6-559 + 565.4-575.3 (deal). Free: demo 96.8-118 (faceless mechanism - spectacle), Kevin royalty offer
+  312-338, Lori/Daymond offers 339-411, Daymond farm story 357-386, "hunter not hunted" exit 590-601, podcast untouched.
+- **M62 High (new, code) — grade gate FAILED on an already-colourful source** (Shark Tank set: chroma mean 0.099 > 0.085 with
+  only a 1.2x boost) and the calibration never converged on a near-black studio source (Demond: boost 1.37x after 8 rounds).
+  → **FIX (code):** grade.py calibration also checks the absolute chroma cap and pulls saturation under it; after 6 rounds
+  it lowers saturation itself; 14 rounds max. Tested: Demond a-roll calib 2.03x → 1.25x (PASS), r2 re-render PASS.
+- **M63 Medium (new) — Aspire/IShowSpeed Frame.io link (f.io/0wk6hURW) is dead ("Share Link Unavailable")** → 0 Speed reels.
+  Owner: ask Clipping Culture for a new footage link. Cal.com + Jo Koy Drive files: "Too many users" again (6th day).
+- **M64 Medium (new) — no SFX-pack code existed** (RULE 19/19b were only text; premium.py still used generated sfx.py sounds).
+  → **FIX (code):** premium.py `pack_events` (default `"sfx": "pack"`): impact (explosions, trimmed 1.15 s) + whoosh on frame
+  0, whoosh 0.1 s BEFORE every cut (scenes `"cuts"`) and card in/out, button pop on special words (>= 1.5 s apart), riser
+  ENDING on the payoff (`suspense_t`) + impact, money ding on numbers (`"dings"`), whoosh + pop on the last frame; >= 0.3 s
+  between SFX, no file twice, 0.04 s fade-in, levels from each file's measured peak = voice peak - 5 (impact) / 8 (whoosh)
+  / 11 (ding/riser) / 13 dB (pop), bed drops 0.8 s before the payoff. RULE 18c also in code: scenes `"one_word": true`
+  (one word at a time, cyan/red/green/white cycle, `"cap_y"` = chest level).
+- **M65 Low (code) — assemble.py black-frame gate fired on every piece of dark-studio footage** (mean ~20 on all frames).
+  → **FIX (code):** black = mean < 25 AND (< 8 or < half of the brightest frame of that first second). Tested: Demond piece
+  passes, a synthetic fade-from-black still FAILS.
+- M66 Low (process) — the TinyFish browser session closed itself ~35 min into the run → re-login needed for any later CR step.
+- **Test this batch:** first non-BOXABL business/Shark Tank reels (Vulcan) with the SFX pack + tight tracking (zoom 1.35) vs
+  last week's BOXABL; Demond = first one-word-caption reels (only after brand pre-approval).
+- **Demond Martin reels = drafts, NOT in queue.json** (clips/2026-12-08_demond_capitalism.mp4 + _burnout.mp4, captions in
+  `drafts_preapproval.json`). Brand pre-approval is required, and both are seated reels: today's 2 seated slots went to the
+  2 Vulcan reels (precheck counts every queued seated reel of the id's day). After the brand approves: add the entry to
+  queue.json on a day with a free seated slot and re-run precheck then. Owner/next run: submit both as CR drafts.

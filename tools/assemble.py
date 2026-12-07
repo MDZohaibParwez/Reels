@@ -41,7 +41,9 @@ for i, f in enumerate(parts):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-t", "1.0", "-vf", "scale=32:18,format=gray", "-f", "rawvideo", "-"],
                          capture_output=True).stdout
     lum = [sum(raw[k:k + 576]) / 576 for k in range(0, len(raw) - 575, 576)]
-    if lum and lum[0] < 25:  # piece OPENS on black (a fade/transition in the source)
+    # 2026-12-08 (M65): dark studio footage (Founder Mindset, black backdrop) has a mean of ~20 on EVERY frame -> false
+    # alarm on all pieces. Black = dark in absolute terms AND much darker than the rest of the piece's first second.
+    if lum and lum[0] < 25 and (lum[0] < 8 or lum[0] < 0.5 * max(lum)):  # piece OPENS on black (a fade/transition)
         p = plan["pieces"][i]; first = next((k for k, v in enumerate(lum) if v >= 25), len(lum)); ok = first / 30
         blk.append(f"piece {i} starts on {first} black frames -> set s (and vs) to {p.get('vs', p['s']) + ok + 0.03:.2f}")
 if blk and os.environ.get("ALLOW_BLACK") != "1":

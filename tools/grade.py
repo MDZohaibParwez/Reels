@@ -111,14 +111,22 @@ class Grader:
             sidx = np.linspace(0, len(sm) - 1, min(24, len(sm))).astype(int)
             src = [cv2.resize(sm[i], (216, 384), interpolation=cv2.INTER_CUBIC) for i in sidx]
             sm_, sp_ = _chroma_stats(src)
-            for _ in range(8):
+            for it in range(14):
                 out = [self.apply(f, int(i)).astype(np.uint8) for f, i in zip(src, sidx)]
                 gm, gp = _chroma_stats(out)
                 bm, bp = gm / max(sm_, 1e-3), gp / max(sp_, 1e-3)
                 self.calibration.append((round(bm, 3), round(bp, 3)))
-                if bm <= 0.96 * lim[2] and bp <= 0.96 * lim[3]: break
+                if bm <= 0.96 * lim[2] and bp <= 0.96 * lim[3] and gm <= 0.90 * lim[0]: break
                 L = self.L
                 L["vib"] *= 0.6; L["split"] *= 0.6; L["sat"] = 1 + (L["sat"] - 1) * 0.5; L["contrast"] *= 0.85
+                # 2026-12-08 (LESSONS M62): an already-saturated source (Shark Tank set, chroma 0.083) failed the ABSOLUTE
+                # chroma cap (0.099 > 0.085) with only a 1.2x boost. Calibrate that too: pull saturation under the cap.
+                # 2026-12-08 (M62): near-black studio sources (chroma ~0.02) kept a 1.37x boost after 8 rounds -> after 6
+                # rounds also pull saturation itself below 1 until the boost fits.
+                if it >= 5 and (bm > 0.96 * lim[2] or bp > 0.96 * lim[3]):
+                    L["sat"] = min(L["sat"], 1.0) * 0.94
+                if gm > 0.90 * lim[0]:
+                    L["sat"] = min(L["sat"], 1.0) * max(0.80, 0.86 * lim[0] / gm)
         if verbose:
             print(f"grade: look={look} shots={len(self.shots)} " + " | ".join(
                 f"[{a}-{b}] p50 {s['p50']:.2f} wb {np.round(p['wb'], 3).tolist()} g {p['gamma']:.2f}"

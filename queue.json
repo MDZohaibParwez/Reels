@@ -1344,6 +1344,48 @@
       "avg_watch_s": 7.631,
       "views_checked_at": "2026-12-07T19:52:59Z",
       "submit_missed": "2026-12-07 self-review: not on Content Rewards; CR only accepts posts < 30 min old, so it can never be submitted (poster run died after the FB post, usage limit). Lost payout."
+    },
+    {
+      "id": "2026-12-08_vulcan_sales",
+      "campaign": "Vulcan Pest Shark Tank (Vulcan Pest, $1/1K TikTok/IG/YT, $1.5K left) - https://contentrewards.com/c/campaigns/63d6a48f-54de-4e75-84f9-eca6ef13023b",
+      "caption": "His rat trap already sold $1.6M\nIan Fleming built Vulcan Pest in his shed, then walked into Shark Tank with the numbers: $89.99 a trap, $15.25 landed cost, $5M projected this year. @vulcan.pest\nWould you pay $90 for this trap?\n#sharktank #entrepreneur #smallbusiness #startup",
+      "hook": "His rat trap already sold [$1.6M]",
+      "score": 72,
+      "slot": "2026-12-08 09:00 IST",
+      "seated": "Shark Tank money reveal: 5 reaction cuts in the first 3 s, number on frame 0 (motion 13.8)",
+      "file": "clips/2026-12-08_vulcan_sales.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-08_vulcan_sales.mp4",
+      "pays_on": [
+        "instagram"
+      ],
+      "edit": "premium.py",
+      "approved": true,
+      "posted": false,
+      "submitted": false,
+      "precheck": "PASS 2026-12-08",
+      "approved_by": "auto-CEO 2026-12-08",
+      "pays_note": "Campaign pays TikTok/IG/YouTube only - Facebook post is unpaid. 60% US audience needed; MVR 2,500 views -> analytics screen recording to CR support."
+    },
+    {
+      "id": "2026-12-08_vulcan_deal",
+      "campaign": "Vulcan Pest Shark Tank (Vulcan Pest, $1/1K TikTok/IG/YT, $1.5K left) - https://contentrewards.com/c/campaigns/63d6a48f-54de-4e75-84f9-eca6ef13023b",
+      "caption": "This founder haggled live on Shark Tank\nIan Fleming asked Daymond John to drop to 7.5%. Daymond said absolutely not. Then came 10%, then 12.5%, and Vulcan Pest got its deal. @vulcan.pest\nWould you give up 12.5% for $100K?\n#sharktank #daymondjohn #entrepreneur #startup",
+      "hook": "This founder [haggled] live on Shark Tank",
+      "score": 72,
+      "slot": "2026-12-08 13:00 IST",
+      "seated": "Shark Tank negotiation: speaker switches every 1-2 s (motion 10.0)",
+      "file": "clips/2026-12-08_vulcan_deal.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-08_vulcan_deal.mp4",
+      "pays_on": [
+        "instagram"
+      ],
+      "edit": "premium.py",
+      "approved": true,
+      "posted": false,
+      "submitted": false,
+      "precheck": "PASS 2026-12-08",
+      "approved_by": "auto-CEO 2026-12-08",
+      "pays_note": "Campaign pays TikTok/IG/YouTube only - Facebook post is unpaid. 60% US audience needed; MVR 2,500 views -> analytics screen recording to CR support."
     }
   ],
   "auto_submit": true,

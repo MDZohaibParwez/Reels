@@ -124,12 +124,12 @@ def draw_tokens(img, placed, ox, oy, visible, shadow=True, ages=None, box=None, 
 
 
 # ---------------------------------------------------------------- captions (A-roll)
-def chunk_words(words):
+def chunk_words(words, maxn=3):
     out, cur = [], []
     for i, w in enumerate(words):
         cur.append(w); nxt = words[i + 1] if i + 1 < len(words) else None
         txt = " ".join(x["w"] for x in cur)
-        if (len(cur) >= 3 or len(txt) >= 15 or re.search(r"[.,!?;:]$", w["w"]) or nxt is None or nxt["s"] - w["e"] > 0.35):
+        if (len(cur) >= maxn or len(txt) >= 15 or re.search(r"[.,!?;:]$", w["w"]) or nxt is None or nxt["s"] - w["e"] > 0.35):
             out.append(cur); cur = []
     for k, c in enumerate(out):
         c_end = out[k + 1][0]["s"] if k + 1 < len(out) else c[-1]["e"] + 0.6
@@ -147,8 +147,16 @@ def pick_special(chunk, forced):
     return max(cands)[1] if cands else None
 
 
-def caption_layout(chunk, sp, accent):
+ONE_WORD_COLS = [(64, 224, 255), (255, 72, 72), (92, 235, 120), (255, 255, 255)]
+
+
+def caption_layout(chunk, sp, accent, one_word=None):
     toks = []
+    if one_word is not None:  # RULE 18c (owner reference 2026-12-08): one bold word at a time, colour changes word to word
+        w = chunk[0]
+        if sp is not None: toks.append((w["w"].strip(",."), font("serif", 150), accent, {}))
+        else: toks.append((w["w"], font("xbold", 118), ONE_WORD_COLS[one_word % len(ONE_WORD_COLS)], {}))
+        return layout_tokens(toks, 980)
     for j, w in enumerate(chunk):
         if j == sp: toks.append((w["w"].strip(",."), font("serif", 128), accent, {"br": j > 0}))
         elif sp is None: toks.append((w["w"], font("xbold", 76), (255, 255, 255), {}))
@@ -291,6 +299,62 @@ def text_over_face(aroll, blocks):
     return out
 
 
+# ---------------------------------------------------------------- SFX from the owner's pack (RULE 19 / 19b, 2026-12-08)
+PACK_ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+def _peak_db(f, t=None):
+    cmd = ["ffmpeg", "-v", "info", "-i", f] + (["-t", str(t)] if t else []) + ["-af", "volumedetect", "-f", "null", "-"]
+    r = subprocess.run(cmd, capture_output=True, text=True).stderr
+    m = re.search(r"max_volume: ([-\d.]+) dB", r); mm = re.search(r"mean_volume: ([-\d.]+) dB", r)
+    return (float(m.group(1)) if m else -3.0), (float(mm.group(1)) if mm else -20.0)
+
+
+def pack_events(aroll, dur, cards, card_exits, spec_times, reveal, S):
+    """RULE 19b cheat sheet: hook = impact + whoosh on frame 0; whoosh starting ~0.1 s BEFORE every cut / card in-out;
+    pop on the exact frame a special word appears (max every 1.5 s); riser ending ON the payoff + one impact; money ding on
+    numbers (scenes "dings"); end = whoosh + pop. Impacts max ~1 per 10 s. >= 0.3 s between SFX. Levels are set from
+    each file's measured peak so every SFX sits under the voice (voice peak - offset). Never the same file twice."""
+    import random
+    idx = json.load(open(os.path.join(PACK_ROOT, "sfx_pack", "index.json")))
+    rnd = random.Random(hash(aroll) & 0xffff); used = set()
+    def pick(cat, maxdur=None):
+        c = [x for x in idx[cat] if x["file"] not in used and (maxdur is None or x["dur"] <= maxdur)] or idx[cat]
+        x = rnd.choice(c[:max(3, len(c) // 2)] if maxdur else c); used.add(x["file"]); return os.path.join(PACK_ROOT, x["file"])
+    vpk, vmean = _peak_db(aroll)
+    cuts = sorted(set([round(c["t0"], 2) for c in cards] + [round(t, 2) for t in card_exits] + [round(t, 2) for t in S.get("cuts", [])]))
+    want = [("explosions", 0.0, 5.0, "impact"), ("whoosh", 0.0, 8.0, "whoosh")]
+    for t in cuts:
+        if 0.4 < t < dur - 0.5: want.append(("whoosh", t - 0.1, 8.0, "whoosh"))
+    if reveal and reveal > 2.0:
+        want.append(("risers", None, 11.0, ("riser", reveal)))
+        want.append(("action_sound", reveal, 7.0, "impact"))
+    for t in S.get("dings", []): want.append(("money" if S.get("ding_cat") != "positive" else "positive", t, 11.0, "ding"))
+    lastpop = -9
+    for t in spec_times:
+        if t - lastpop >= 1.5: want.append(("button", t, 13.0, "pop")); lastpop = t
+    want += [("whoosh", dur - 0.45, 9.0, "whoosh"), ("digital", dur - 0.2, 13.0, "pop")]
+    ev = []; taken = []
+    prio = {"impact": 0, "riser": 0, "whoosh": 1, "ding": 2, "pop": 3}
+    for cat, t, off, kind in sorted(want, key=lambda w: prio[w[3] if isinstance(w[3], str) else "riser"]):
+        if isinstance(kind, tuple):  # riser: ends exactly on the payoff
+            f = pick(cat); d = next(x["dur"] for x in idx[cat] if os.path.join(PACK_ROOT, x["file"]) == f); t = max(kind[1] - d, 0.2)
+            kind = "riser"
+        else:
+            f = pick(cat, 1.2 if cat in ("whoosh", "button", "digital", "money", "positive") else None)
+        if kind in ("pop", "ding", "whoosh") and any(abs(t - x) < 0.3 for x in taken) and not (kind == "whoosh" and t < 0.05):
+            continue
+        pk, _ = _peak_db(f, 1.5)
+        db = (vpk - off) - pk + rnd.uniform(-0.8, 0.8)   # SFX peak = voice peak - off (8-10 dB under for whooshes)
+        ev.append((f, max(t, 0.0), min(db, 18.0))); taken.append(t)
+    ev = [e for e in ev if e[1] < dur - 0.1]
+    mute = ""
+    if reveal and reveal > 2.0:   # silence is an SFX: bed drops ~0.8 s before the payoff
+        mute = f",volume='if(between(t,{reveal - 0.8:.2f},{reveal:.2f}),0.1,1)':eval=frame"
+    print("SFX pack:", ", ".join(f"{os.path.basename(f)[:18]}@{t:.2f}({db:+.0f})" for f, t, db in sorted(ev, key=lambda e: e[1])))
+    return ev, mute
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("aroll"); ap.add_argument("words"); ap.add_argument("scenes"); ap.add_argument("out")
@@ -330,7 +394,7 @@ def main():
                                   "-vf", "format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
             if len(raw) >= 1080 * 1920:
                 g = np.frombuffer(raw[:1080 * 1920], np.uint8).reshape(1920, 1080)
-                lo = int(S.get("cap_low", 1330)); lums.append(g[max(lo - 380, 0):lo, 160:920].mean())
+                lo = int(S.get("cap_y", S.get("cap_low", 1330))); lums.append(g[max(lo - 380, 0):lo, 160:920].mean())
         if lums and float(np.mean(lums)) > 165:
             S["cap_dark_glow"] = True; S.setdefault("cap_stroke", 6)
             print(f"bright caption band (luma {np.mean(lums):.0f}) -> dark glow captions")
@@ -343,11 +407,14 @@ def main():
     # captions: words inside cards are shown by the card, not as captions
     in_card = lambda t: any(c["t0"] - 0.05 <= t < c["t1"] for c in cards)
     cap_words = [w for w in words if not in_card(w["s"])]
-    chunks = chunk_words(cap_words)
+    ONEW = bool(S.get("one_word"))
+    chunks = chunk_words(cap_words, 1 if ONEW else 3)
     caps = []; spec_times = []
-    for c in chunks:
+    for ci, c in enumerate(chunks):
         sp = pick_special(c, forced)
-        placed, hgt = caption_layout(c, sp, acc)
+        if ONEW and sp is not None and clean(c[0]["w"]) not in forced and not re.search(r"\d", c[0]["w"]) and ci % 3:
+            sp = None  # one-word mode: serif accent only on forced/number words + every 3rd long word
+        placed, hgt = caption_layout(c, sp, acc, ci if ONEW else None)
         caps.append((c, placed, hgt))
         if sp is not None: spec_times.append(c[sp]["s"])
 
@@ -571,8 +638,11 @@ def main():
                     vis = {j for j, w in enumerate(c) if w["s"] <= t + 0.04}
                     ages = {j: int((t - w["s"]) * FPS) for j, w in enumerate(c)}
                     # captions drop to the lower band while a low hook / end question uses the middle (scenes "cap_low")
-                    cy0 = S.get("cap_low", 1330) if (t < hook_end + 0.2 or (end_placed and t >= end_t)) else 1330
-                    draw_tokens(img, placed, 60, cy0 - hgt, vis, ages=ages, stroke=S.get("cap_stroke", 4 if V2 else 3), glow=12 if V2 else 0,
+                    CY = S.get("cap_y", 1330)
+                    cy0 = S.get("cap_low", CY) if (t < hook_end + 0.2 or (end_placed and t >= end_t)) else CY
+                    PLAIN = S.get("plain_caps", False)  # campaigns that forbid glow/outline/animated subtitles (Vulcan Pest)
+                    draw_tokens(img, placed, 60, cy0 - hgt, vis, ages=None if PLAIN else ages,
+                                stroke=0 if PLAIN else S.get("cap_stroke", 4 if V2 else 3), glow=0 if PLAIN else (12 if V2 else 0),
                                 dark_glow=S.get("cap_dark_glow", False))
                     break
         # ---- hook (frame 0, fully visible on frame 0)
@@ -642,16 +712,20 @@ def main():
         mute = ""
         if reveal and reveal > 1.6:
             ev.append(("riser.wav", reveal - 1.1, -11)); mute = f",volume='if(between(t,{reveal - 1.1:.2f},{reveal:.2f}),0.07,1)':eval=frame"
-        ev = [(f, max(t0, 0.0), db) for f, t0, db in ev if t0 < dur - 0.1]
+        ev = [(os.path.join(a.assets, f), max(t0, 0.0), db) for f, t0, db in ev if t0 < dur - 0.1]
+        if S.get("sfx", "pack") == "pack":
+            ev, mute = pack_events(a.aroll, dur, cards, card_exits, spec_times, reveal, S)
         inputs = ["-i", a.aroll, "-stream_loop", "-1", "-i", os.path.join(a.assets, S.get("music", "energy.wav"))]
-        for f, _, _ in ev: inputs += ["-i", os.path.join(a.assets, f)]
+        for f, _, _ in ev: inputs += ["-i", f]
         fl = [f"[1:a]aformat=channel_layouts=stereo,aresample=44100,asplit=2[v][vsc]",
               f"[2:a]atrim=0:{dur},aformat=channel_layouts=stereo,aresample=44100,volume={S.get('music_db', -15)}dB{mute},"
               f"afade=t=out:st={max(dur - 1.2, 0)}:d=1.2[m0]",
               "[m0][vsc]sidechaincompress=threshold=0.03:ratio=6:attack=10:release=280[m]"]
         mix = "[v][m]"
         for k, (f, t0, db) in enumerate(ev):
-            ms = int(t0 * 1000); fl.append(f"[{k + 3}:a]aformat=channel_layouts=stereo,aresample=44100,volume={db}dB,adelay={ms}|{ms}[e{k}]")
+            ms = int(t0 * 1000); fl.append(f"[{k + 3}:a]aformat=channel_layouts=stereo,aresample=44100,volume={db:.1f}dB,"
+                                           + ("atrim=0:1.15,afade=t=out:st=0.75:d=0.4," if "explosions" in f else "")
+                                           + f"afade=t=in:d=0.04,adelay={ms}|{ms}[e{k}]")
             mix += f"[e{k}]"
         fl.append(f"{mix}amix=inputs={len(ev) + 2}:normalize=0:duration=first[a]")
         print("sound events:", len(ev), "reveal", reveal)

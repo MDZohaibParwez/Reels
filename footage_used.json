@@ -1147,5 +1147,65 @@
 "src": "van.mp4",
 "s": 27.3,
 "e": 29.95
+},
+{
+"reel": "2026-12-08_vulcan_sales",
+"src": "vulcan_st.mp4",
+"s": 240.4,
+"e": 251.1
+},
+{
+"reel": "2026-12-08_vulcan_sales",
+"src": "vulcan_st.mp4",
+"s": 255.5,
+"e": 268.55
+},
+{
+"reel": "2026-12-08_vulcan_deal",
+"src": "vulcan_st.mp4",
+"s": 509.55,
+"e": 519.9
+},
+{
+"reel": "2026-12-08_vulcan_deal",
+"src": "vulcan_st.mp4",
+"s": 556.6,
+"e": 559.0
+},
+{
+"reel": "2026-12-08_vulcan_deal",
+"src": "vulcan_st.mp4",
+"s": 565.4,
+"e": 575.3
+},
+{
+"reel": "2026-12-08_demond_capitalism",
+"src": "dm_capitalism.mp4",
+"s": 36.55,
+"e": 48.35
+},
+{
+"reel": "2026-12-08_demond_capitalism",
+"src": "dm_capitalism.mp4",
+"s": 53.8,
+"e": 58.2
+},
+{
+"reel": "2026-12-08_demond_capitalism",
+"src": "dm_capitalism.mp4",
+"s": 58.75,
+"e": 71.95
+},
+{
+"reel": "2026-12-08_demond_burnout",
+"src": "dm_friends.mp4",
+"s": 19.75,
+"e": 34.62
+},
+{
+"reel": "2026-12-08_demond_burnout",
+"src": "dm_friends.mp4",
+"s": 43.15,
+"e": 54.85
 }
 ]
