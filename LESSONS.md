@@ -736,3 +736,12 @@ generated sfx.py sounds; never repeat the same file twice in one reel.
 Mix: SFX peak ~8-10 dB under the voice, voice always clear; music bed ducked under voice. Check the render by ear
 via loudness (loudfix.py) and by looking at the waveform around 3-4 SFX hits.
 How we'll know: owner says SFX feel right; skip rate in the first 3 s drops vs last 10 reels.
+
+## RULE 20 — FACEBOOK FIRST (owner, 2026-12-08: "Facebook pe focus karo, wo grow ho raha hai")
+Instagram reach is suppressed since 4 Dec evening (5 of the last 7 reels under 25 reach); the Facebook Page mictalkclips is growing.
+- Campaign choice: campaigns that PAY ON FACEBOOK come first (check the campaign page's platform icons / rates). Among
+  them, prefer ones that also pay on Instagram. Record "pays_on" in queue.json.
+- Every reel goes to the Facebook Page; if the campaign pays on FB, submit the FB post on Content Rewards within 30 min.
+- Facebook audience: slightly longer is OK (20-35 s), clear story with a payoff, big readable captions, the hook as the
+  first line of the description. Keep the owner's face-tracking (RULE 18) and SFX (RULE 19) style.
+- Self-review/metrics: track Facebook views per reel too (Metricool), not only Instagram.
