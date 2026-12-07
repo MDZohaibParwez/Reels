@@ -1224,7 +1224,7 @@
       "slot": "2026-12-06 13:00 IST",
       "approved": true,
       "posted": true,
-      "submitted": false,
+      "submitted": true,
       "precheck": "PASS 2026-12-05",
       "hold_note": null,
       "approved_by": "Zohaib (chat) 2026-12-07",
@@ -1232,7 +1232,10 @@
       "fb_post_url": "https://www.facebook.com/1373322172540123/videos/1473616841642680",
       "posted_at": "2026-12-07T18:15:00Z",
       "posted_by": "Claude chat (machines hit usage limit)",
-      "hold": null
+      "hold": null,
+      "submitted_platforms": [
+        "instagram"
+      ]
     },
     {
       "id": "2026-12-05_boxabl_scooter_lego",
