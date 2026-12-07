@@ -681,3 +681,17 @@ c. Captions: ONE word at a time, bold rounded font with a strong glow, placed mi
    the height, below the chin, never on the face), colour changes word to word (cyan / red / green / white).
 d. Quick pace: a cut or speaker switch every ~1.5-2.5 s; end on a punchy reaction shot.
 How we'll know: owner says the tracking looks like his reference; skip rate drops vs the last 10 reels.
+
+## RULE 19 — OWNER'S SFX PACK = DEFAULT SOUND EFFECTS (2026-12-08)
+Owner gave his own SFX pack (Drive 1nM1uRn_GPnO6rYNLsGnXWC-sXi21bttP, 4,238 files, 236 MB). Curated 205 into
+sfx_pack/<category>/ with sfx_pack/index.json (file + duration). Use these INSTEAD of the
+generated sfx.py sounds; never repeat the same file twice in one reel.
+- frame 0 / hook: one `explosions` or `percussion` hit (bass impact) + `whoosh` as the hook flies in
+- every cut / speaker switch / card in-out: a short `whoosh` (alternate files)
+- special/coloured caption words: soft `button` or `digital` pop (max every ~1.5 s, never on every word)
+- before the payoff line: a `risers` riser ending exactly on the payoff word, then a hit
+- money / numbers on screen: `money` or `positive` ding; funny moment: `crowd_people` laugh or `arcade_noises` (rarely)
+- camera-flash moments: `camera` shutter
+Mix: SFX peak ~8-10 dB under the voice, voice always clear; music bed ducked under voice. Check the render by ear
+via loudness (loudfix.py) and by looking at the waveform around 3-4 SFX hits.
+How we'll know: owner says SFX feel right; skip rate in the first 3 s drops vs last 10 reels.

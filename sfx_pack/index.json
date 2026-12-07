@@ -1,0 +1,846 @@
+{
+ "whoosh": [
+  {
+   "file": "sfx_pack/whoosh/ES_Whip_Whoosh_Swoosh_4_-_SFX_Producer.mp3",
+   "dur": 0.26
+  },
+  {
+   "file": "sfx_pack/whoosh/ES_Whip_Whoosh_22_-_SFX_Producer.mp3",
+   "dur": 0.29
+  },
+  {
+   "file": "sfx_pack/whoosh/ES_Whip_Whoosh_Swoosh_3_-_SFX_Producer.mp3",
+   "dur": 0.31
+  },
+  {
+   "file": "sfx_pack/whoosh/fast_woosh_2.mp3",
+   "dur": 0.29
+  },
+  {
+   "file": "sfx_pack/whoosh/ES_Whip_Whoosh_1_-_SFX_Producer.mp3",
+   "dur": 0.37
+  },
+  {
+   "file": "sfx_pack/whoosh/CableWhipWhoosh_S08FO.306.mp3",
+   "dur": 0.52
+  },
+  {
+   "file": "sfx_pack/whoosh/ES_Whip_Whoosh_Swoosh_2_-_SFX_Producer.mp3",
+   "dur": 0.21
+  },
+  {
+   "file": "sfx_pack/whoosh/fast_woosh_1.mp3",
+   "dur": 0.31
+  },
+  {
+   "file": "sfx_pack/whoosh/ES_Whip_Whoosh_5_-_SFX_Producer.mp3",
+   "dur": 0.42
+  },
+  {
+   "file": "sfx_pack/whoosh/clean-fast-swooshaiff-14784.mp3",
+   "dur": 1.02
+  },
+  {
+   "file": "sfx_pack/whoosh/ES_Whip_Whoosh_Swoosh_5_-_SFX_Producer.mp3",
+   "dur": 0.5
+  },
+  {
+   "file": "sfx_pack/whoosh/Camera_Whoosh_01.mp3",
+   "dur": 1.15
+  },
+  {
+   "file": "sfx_pack/whoosh/CableWhipWhoosh_S08FO.305.mp3",
+   "dur": 0.76
+  },
+  {
+   "file": "sfx_pack/whoosh/ES_Whip_Whoosh_Cord_2_-_SFX_Producer.mp3",
+   "dur": 0.44
+  },
+  {
+   "file": "sfx_pack/whoosh/CableSwooshWire_S011FO.105.mp3",
+   "dur": 0.84
+  },
+  {
+   "file": "sfx_pack/whoosh/Camera_Whoosh_02.mp3",
+   "dur": 1.38
+  },
+  {
+   "file": "sfx_pack/whoosh/ES_Whip_Whoosh_Swoosh_1_-_SFX_Producer.mp3",
+   "dur": 0.68
+  },
+  {
+   "file": "sfx_pack/whoosh/Buildup_Swoosh.mp3",
+   "dur": 2.48
+  },
+  {
+   "file": "sfx_pack/whoosh/ES_Whoosh_Transition_1_-_SFX_Producer.mp3",
+   "dur": 1.46
+  },
+  {
+   "file": "sfx_pack/whoosh/Cinematic_Whoosh.mp3",
+   "dur": 2.85
+  },
+  {
+   "file": "sfx_pack/whoosh/ES_Torch_Swoosh_1_-_SFX_Producer.mp3",
+   "dur": 1.67
+  },
+  {
+   "file": "sfx_pack/whoosh/ES_Whoosh_Reverse_3_-_SFX_Producer.mp3",
+   "dur": 2.19
+  },
+  {
+   "file": "sfx_pack/whoosh/Drum_Woosh.mp3",
+   "dur": 3.45
+  },
+  {
+   "file": "sfx_pack/whoosh/27_whoosh_sfx.mp3",
+   "dur": 4.05
+  },
+  {
+   "file": "sfx_pack/whoosh/Deep_-_Whoosh_-_Nikko_Hunts_S.D.Essentials.mp3",
+   "dur": 4.05
+  },
+  {
+   "file": "sfx_pack/whoosh/Deep_Woosh.mp3",
+   "dur": 4.05
+  },
+  {
+   "file": "sfx_pack/whoosh/Aggresive_Woosh.mp3",
+   "dur": 4.05
+  }
+ ],
+ "risers": [
+  {
+   "file": "sfx_pack/risers/Buildup_Sound_Effect_By_Techno_Mania.mp3",
+   "dur": 2.69
+  },
+  {
+   "file": "sfx_pack/risers/Sharp_Riser.mp3",
+   "dur": 2.35
+  },
+  {
+   "file": "sfx_pack/risers/Riser_4.mp3",
+   "dur": 3.58
+  },
+  {
+   "file": "sfx_pack/risers/Riser_3.mp3",
+   "dur": 3.71
+  },
+  {
+   "file": "sfx_pack/risers/Riser_1.mp3",
+   "dur": 4.05
+  },
+  {
+   "file": "sfx_pack/risers/Riser_2.mp3",
+   "dur": 4.05
+  }
+ ],
+ "camera": [
+  {
+   "file": "sfx_pack/camera/DigitalCamera_S08TE.579.mp3",
+   "dur": 0.18
+  },
+  {
+   "file": "sfx_pack/camera/FilmSlateClick_S08FO.963.mp3",
+   "dur": 0.21
+  },
+  {
+   "file": "sfx_pack/camera/DigitalCamera_S011TE.126.mp3",
+   "dur": 0.24
+  },
+  {
+   "file": "sfx_pack/camera/CameraShutter_S011TE.75.mp3",
+   "dur": 0.26
+  },
+  {
+   "file": "sfx_pack/camera/DigitalCamera_S011TE.125.mp3",
+   "dur": 0.26
+  },
+  {
+   "file": "sfx_pack/camera/CameraShutter_S08TE.378.mp3",
+   "dur": 0.37
+  },
+  {
+   "file": "sfx_pack/camera/CameraShutter_BWU.454.mp3",
+   "dur": 0.47
+  },
+  {
+   "file": "sfx_pack/camera/CameraFlash_AP1.1315.mp3",
+   "dur": 0.55
+  },
+  {
+   "file": "sfx_pack/camera/CameraWind_BWU.456.mp3",
+   "dur": 1.23
+  },
+  {
+   "file": "sfx_pack/camera/FilmProjector_S08TE.641.mp3",
+   "dur": 4.05
+  }
+ ],
+ "money": [
+  {
+   "file": "sfx_pack/money/ChangeTinShake_AP1.1075.mp3",
+   "dur": 0.5
+  },
+  {
+   "file": "sfx_pack/money/CoinCupInsert_S011FO.169.mp3",
+   "dur": 0.55
+  },
+  {
+   "file": "sfx_pack/money/ChangeTinMove_AP1.1074.mp3",
+   "dur": 0.81
+  }
+ ],
+ "action_sound": [
+  {
+   "file": "sfx_pack/action_sound/BowThwapCompound_S011WA.6.mp3",
+   "dur": 0.21
+  },
+  {
+   "file": "sfx_pack/action_sound/FleshHitPunch_AP1.1197.mp3",
+   "dur": 0.24
+  },
+  {
+   "file": "sfx_pack/action_sound/ImpactPickaxe_S08IM.242.mp3",
+   "dur": 0.26
+  },
+  {
+   "file": "sfx_pack/action_sound/BrickHit_AP1.1194.mp3",
+   "dur": 0.26
+  },
+  {
+   "file": "sfx_pack/action_sound/ImpactHumanSmack_S08IM.335.mp3",
+   "dur": 0.29
+  },
+  {
+   "file": "sfx_pack/action_sound/ImpactRock_S08IM.472.mp3",
+   "dur": 0.31
+  },
+  {
+   "file": "sfx_pack/action_sound/HighHeels_S08FS.251.mp3",
+   "dur": 0.31
+  },
+  {
+   "file": "sfx_pack/action_sound/HighHeels_S08FS.252.mp3",
+   "dur": 0.31
+  },
+  {
+   "file": "sfx_pack/action_sound/HelmetVisor_S08SP.355.mp3",
+   "dur": 0.34
+  },
+  {
+   "file": "sfx_pack/action_sound/DartHardHitBoard_S08SP.233.mp3",
+   "dur": 0.37
+  },
+  {
+   "file": "sfx_pack/action_sound/HelmetVisor_S08SP.356.mp3",
+   "dur": 0.39
+  },
+  {
+   "file": "sfx_pack/action_sound/DartHardHitBoard_S08SP.228.mp3",
+   "dur": 0.42
+  },
+  {
+   "file": "sfx_pack/action_sound/ImpactMetal_S08IM.403.mp3",
+   "dur": 0.5
+  },
+  {
+   "file": "sfx_pack/action_sound/ImpactMetal_S08IM.404.mp3",
+   "dur": 0.5
+  },
+  {
+   "file": "sfx_pack/action_sound/KnifeScrape_BWU11.290.mp3",
+   "dur": 0.5
+  },
+  {
+   "file": "sfx_pack/action_sound/NeckBreak_S08WA.188.mp3",
+   "dur": 0.5
+  },
+  {
+   "file": "sfx_pack/action_sound/ImpactAxeChop_S08IM.232.mp3",
+   "dur": 0.52
+  },
+  {
+   "file": "sfx_pack/action_sound/ImpactGlassBottle_S08IM.299.mp3",
+   "dur": 0.52
+  },
+  {
+   "file": "sfx_pack/action_sound/BodyFall_SEU04.20.mp3",
+   "dur": 0.55
+  },
+  {
+   "file": "sfx_pack/action_sound/ImpactGlassBottle_S011IM.187.mp3",
+   "dur": 0.55
+  },
+  {
+   "file": "sfx_pack/action_sound/ImpactPunchFace_S011IM.289.mp3",
+   "dur": 0.55
+  },
+  {
+   "file": "sfx_pack/action_sound/FleshChop_S08HO.97.mp3",
+   "dur": 0.55
+  },
+  {
+   "file": "sfx_pack/action_sound/ImpactHitJuicy_S08IM.315.mp3",
+   "dur": 0.57
+  },
+  {
+   "file": "sfx_pack/action_sound/ImpactPunchBody_S011IM.284.mp3",
+   "dur": 0.6
+  },
+  {
+   "file": "sfx_pack/action_sound/ImpactSplatWet_S08IM.491_(1).mp3",
+   "dur": 0.6
+  },
+  {
+   "file": "sfx_pack/action_sound/ImpactSplatWet_S08IM.491(1).mp3",
+   "dur": 0.6
+  },
+  {
+   "file": "sfx_pack/action_sound/ImpactSplatWet_S08IM.491.mp3",
+   "dur": 0.6
+  },
+  {
+   "file": "sfx_pack/action_sound/ImpactPunchFace_S011IM.290.mp3",
+   "dur": 0.63
+  },
+  {
+   "file": "sfx_pack/action_sound/ImpactBrick_S08IM.245.mp3",
+   "dur": 0.63
+  },
+  {
+   "file": "sfx_pack/action_sound/ImpactMetal_S08IM.388.mp3",
+   "dur": 0.63
+  }
+ ],
+ "percussion": [
+  {
+   "file": "sfx_pack/percussion/PercussionSingle_AP1.893.mp3",
+   "dur": 0.08
+  },
+  {
+   "file": "sfx_pack/percussion/MultimediaPercussive_S011TE.678.mp3",
+   "dur": 0.1
+  },
+  {
+   "file": "sfx_pack/percussion/PercussionSingle_AP1.891.mp3",
+   "dur": 0.13
+  },
+  {
+   "file": "sfx_pack/percussion/PercussionSingle_AP1.896.mp3",
+   "dur": 0.13
+  },
+  {
+   "file": "sfx_pack/percussion/MultimediaPercussive_S011TE.669.mp3",
+   "dur": 0.13
+  },
+  {
+   "file": "sfx_pack/percussion/PercussionSingle_AP1.895.mp3",
+   "dur": 0.13
+  },
+  {
+   "file": "sfx_pack/percussion/MMFX_CLICK_HIT_LOW_SB01.316.mp3",
+   "dur": 0.16
+  },
+  {
+   "file": "sfx_pack/percussion/MultimediaPercussive_S011TE.670.mp3",
+   "dur": 0.16
+  },
+  {
+   "file": "sfx_pack/percussion/PercussionSingle_AP1.900.mp3",
+   "dur": 0.16
+  },
+  {
+   "file": "sfx_pack/percussion/MMFX_CLICK_METALLIC_SB01.320.mp3",
+   "dur": 0.18
+  },
+  {
+   "file": "sfx_pack/percussion/MultimediaPercussive_S011TE.671.mp3",
+   "dur": 0.18
+  },
+  {
+   "file": "sfx_pack/percussion/MMFX_CLICKS_MECHANI_WT01.189.mp3",
+   "dur": 0.18
+  },
+  {
+   "file": "sfx_pack/percussion/PercussionSingle_AP1.887.mp3",
+   "dur": 0.21
+  },
+  {
+   "file": "sfx_pack/percussion/PercussionSingle_AP1.890.mp3",
+   "dur": 0.21
+  },
+  {
+   "file": "sfx_pack/percussion/PercussionSingle_AP1.914.mp3",
+   "dur": 0.21
+  },
+  {
+   "file": "sfx_pack/percussion/MultimediaPercussive_S011TE.672.mp3",
+   "dur": 0.24
+  },
+  {
+   "file": "sfx_pack/percussion/PercussionSingle_AP1.905.mp3",
+   "dur": 0.24
+  },
+  {
+   "file": "sfx_pack/percussion/PercussionSingle_AP1.892.mp3",
+   "dur": 0.24
+  },
+  {
+   "file": "sfx_pack/percussion/PREL_MUSICAL_ELEMEN_RM02.155.mp3",
+   "dur": 0.24
+  },
+  {
+   "file": "sfx_pack/percussion/MMFX_BUTTON_HIGH_TECH_SB01.99.mp3",
+   "dur": 0.26
+  },
+  {
+   "file": "sfx_pack/percussion/PercussionMulti_AP1.870.mp3",
+   "dur": 0.26
+  },
+  {
+   "file": "sfx_pack/percussion/PercussionMulti_AP1.867.mp3",
+   "dur": 0.29
+  },
+  {
+   "file": "sfx_pack/percussion/MultimediaPercussive_S011TE.676.mp3",
+   "dur": 0.29
+  },
+  {
+   "file": "sfx_pack/percussion/PercussionSingle_AP1.897.mp3",
+   "dur": 0.29
+  },
+  {
+   "file": "sfx_pack/percussion/MMFX_CLICK_HOLLOW_SB01.317.mp3",
+   "dur": 0.31
+  },
+  {
+   "file": "sfx_pack/percussion/MMFX_BUTTON_HIGH_TECH_SB01.93.mp3",
+   "dur": 0.31
+  },
+  {
+   "file": "sfx_pack/percussion/PercussionSingle_AP1.879.mp3",
+   "dur": 0.31
+  },
+  {
+   "file": "sfx_pack/percussion/MMFX_CLICKS_MECHANI_WT01.162.mp3",
+   "dur": 0.31
+  },
+  {
+   "file": "sfx_pack/percussion/MMFX_CLICKS_MECHANI_WT01.172.mp3",
+   "dur": 0.31
+  }
+ ],
+ "button": [
+  {
+   "file": "sfx_pack/button/ButtonMechanical_AP1.230.mp3",
+   "dur": 0.08
+  },
+  {
+   "file": "sfx_pack/button/ButtonDigital_AP1.194.mp3",
+   "dur": 0.1
+  },
+  {
+   "file": "sfx_pack/button/ButtonMechanical_AP1.207.mp3",
+   "dur": 0.13
+  },
+  {
+   "file": "sfx_pack/button/ButtonMechanical_AP1.219.mp3",
+   "dur": 0.13
+  },
+  {
+   "file": "sfx_pack/button/MMFX_BUTTON_MECHANI_WT01.54.mp3",
+   "dur": 0.13
+  },
+  {
+   "file": "sfx_pack/button/MMFX_BUTTON_MECHANI_WT01.55.mp3",
+   "dur": 0.13
+  },
+  {
+   "file": "sfx_pack/button/MMFX_BUTTON_MECHANI_WT01.53.mp3",
+   "dur": 0.13
+  },
+  {
+   "file": "sfx_pack/button/MMFX_BUTTON_MECHANI_WT01.73.mp3",
+   "dur": 0.13
+  },
+  {
+   "file": "sfx_pack/button/MMFX_BUTTON_MECHANI_WT01.91.mp3",
+   "dur": 0.13
+  },
+  {
+   "file": "sfx_pack/button/ButtonMechanical_AP1.216.mp3",
+   "dur": 0.16
+  },
+  {
+   "file": "sfx_pack/button/MMFX_BUTTON_MECHANI_WT01.51.mp3",
+   "dur": 0.16
+  },
+  {
+   "file": "sfx_pack/button/MMFX_BUTTON_MECHANI_WT01.79.mp3",
+   "dur": 0.16
+  },
+  {
+   "file": "sfx_pack/button/MMFX_BUTTON_MECHANI_WT01.92.mp3",
+   "dur": 0.16
+  },
+  {
+   "file": "sfx_pack/button/ButtonSwitch_S08TE.233.mp3",
+   "dur": 0.18
+  },
+  {
+   "file": "sfx_pack/button/ButtonSwitchClick_S08TE.199.mp3",
+   "dur": 0.18
+  },
+  {
+   "file": "sfx_pack/button/ButtonSwitchClick_S08TE.200.mp3",
+   "dur": 0.18
+  },
+  {
+   "file": "sfx_pack/button/ButtonSwitchClick_S08TE.203.mp3",
+   "dur": 0.18
+  },
+  {
+   "file": "sfx_pack/button/MMFX_BUTTON_MECHANI_WT01.86.mp3",
+   "dur": 0.18
+  },
+  {
+   "file": "sfx_pack/button/ButtonMechanical_AP1.217.mp3",
+   "dur": 0.18
+  },
+  {
+   "file": "sfx_pack/button/MMFX_BUTTON_MECHANI_WT01.75.mp3",
+   "dur": 0.18
+  }
+ ],
+ "positive": [
+  {
+   "file": "sfx_pack/positive/MultimediaPositive_S011TE.711.mp3",
+   "dur": 0.31
+  },
+  {
+   "file": "sfx_pack/positive/PositiveMulti_AP1.942.mp3",
+   "dur": 0.34
+  },
+  {
+   "file": "sfx_pack/positive/PositiveMulti_AP1.955.mp3",
+   "dur": 0.34
+  },
+  {
+   "file": "sfx_pack/positive/PositiveMulti_AP1.948.mp3",
+   "dur": 0.34
+  },
+  {
+   "file": "sfx_pack/positive/PositiveMulti_AP1.954.mp3",
+   "dur": 0.42
+  },
+  {
+   "file": "sfx_pack/positive/PositiveMulti_AP1.953.mp3",
+   "dur": 0.42
+  },
+  {
+   "file": "sfx_pack/positive/PositiveMulti_AP1.935.mp3",
+   "dur": 0.5
+  },
+  {
+   "file": "sfx_pack/positive/PositiveMulti_AP1.922.mp3",
+   "dur": 0.52
+  },
+  {
+   "file": "sfx_pack/positive/PositiveSingle_AP1.959.mp3",
+   "dur": 0.63
+  },
+  {
+   "file": "sfx_pack/positive/MultimediaPositive_S011TE.686.mp3",
+   "dur": 0.63
+  },
+  {
+   "file": "sfx_pack/positive/MultimediaPositive_S011TE.695.mp3",
+   "dur": 0.63
+  },
+  {
+   "file": "sfx_pack/positive/PositiveSingle_AP1.962.mp3",
+   "dur": 0.63
+  },
+  {
+   "file": "sfx_pack/positive/MultimediaPositive_S011TE.687.mp3",
+   "dur": 0.68
+  },
+  {
+   "file": "sfx_pack/positive/PositiveMulti_AP1.929.mp3",
+   "dur": 0.71
+  },
+  {
+   "file": "sfx_pack/positive/PositiveMulti_AP1.938.mp3",
+   "dur": 0.73
+  }
+ ],
+ "notifications": [
+  {
+   "file": "sfx_pack/notifications/MMFX_CHIME_BRIGHT_SHORT_SB01.176.mp3",
+   "dur": 0.21
+  },
+  {
+   "file": "sfx_pack/notifications/MultimediaChime_S011TE.383.mp3",
+   "dur": 0.24
+  },
+  {
+   "file": "sfx_pack/notifications/NotificationSingle_AP1.803.mp3",
+   "dur": 0.24
+  },
+  {
+   "file": "sfx_pack/notifications/NotificationMulti_AP1.753.mp3",
+   "dur": 0.24
+  },
+  {
+   "file": "sfx_pack/notifications/MultimediaNotify_S011TE.631.mp3",
+   "dur": 0.26
+  },
+  {
+   "file": "sfx_pack/notifications/NotificationSingle_AP1.774.mp3",
+   "dur": 0.31
+  },
+  {
+   "file": "sfx_pack/notifications/MultimediaInquiry_S011TE.487.mp3",
+   "dur": 0.31
+  },
+  {
+   "file": "sfx_pack/notifications/NotificationMulti_AP1.674.mp3",
+   "dur": 0.31
+  },
+  {
+   "file": "sfx_pack/notifications/NotificationMulti_AP1.714.mp3",
+   "dur": 0.31
+  },
+  {
+   "file": "sfx_pack/notifications/MultimediaChime_S011TE.385.mp3",
+   "dur": 0.34
+  },
+  {
+   "file": "sfx_pack/notifications/MultimediaChime_S011TE.388.mp3",
+   "dur": 0.34
+  },
+  {
+   "file": "sfx_pack/notifications/NotificationMulti_AP1.759.mp3",
+   "dur": 0.34
+  }
+ ],
+ "explosions": [
+  {
+   "file": "sfx_pack/explosions/ExplosionBlast_SEU04.49.mp3",
+   "dur": 2.56
+  },
+  {
+   "file": "sfx_pack/explosions/ExplosionBlackPowder_S011WA.21.mp3",
+   "dur": 2.66
+  },
+  {
+   "file": "sfx_pack/explosions/ExplosionBlastCrunchy_S011WA.30.mp3",
+   "dur": 2.72
+  },
+  {
+   "file": "sfx_pack/explosions/ExplosionBlast_S08WA.107.mp3",
+   "dur": 2.72
+  },
+  {
+   "file": "sfx_pack/explosions/CannonFire_S08WA.101.mp3",
+   "dur": 2.82
+  },
+  {
+   "file": "sfx_pack/explosions/ExplosionConcussion_S011WA.37.mp3",
+   "dur": 3.34
+  },
+  {
+   "file": "sfx_pack/explosions/ExplosionMortar_S011WA.53.mp3",
+   "dur": 4.02
+  },
+  {
+   "file": "sfx_pack/explosions/ExplosionHeavy_SEU04.50.mp3",
+   "dur": 4.05
+  },
+  {
+   "file": "sfx_pack/explosions/ExplosionAuto_S08WA.129.mp3",
+   "dur": 4.05
+  },
+  {
+   "file": "sfx_pack/explosions/BlastShockwave_BWU.442.mp3",
+   "dur": 4.05
+  }
+ ],
+ "digital": [
+  {
+   "file": "sfx_pack/digital/CommunicationGlitch_S011SF.179.mp3",
+   "dur": 0.34
+  },
+  {
+   "file": "sfx_pack/digital/CommunicationGlitch_S011SF.180.mp3",
+   "dur": 0.34
+  },
+  {
+   "file": "sfx_pack/digital/CommunicationPing_S011SF.187.mp3",
+   "dur": 0.52
+  },
+  {
+   "file": "sfx_pack/digital/CommunicationGlitch_S011SF.178.mp3",
+   "dur": 0.52
+  },
+  {
+   "file": "sfx_pack/digital/CommunicationPing_S011SF.186.mp3",
+   "dur": 0.6
+  },
+  {
+   "file": "sfx_pack/digital/CommunicationGlitch_S011SF.182.mp3",
+   "dur": 0.6
+  },
+  {
+   "file": "sfx_pack/digital/CommunicatorBeep_S011SF.192.mp3",
+   "dur": 0.84
+  },
+  {
+   "file": "sfx_pack/digital/CommunicationGlitch_S011SF.183.mp3",
+   "dur": 1.04
+  },
+  {
+   "file": "sfx_pack/digital/CommunicationGlitch_S011SF.181.mp3",
+   "dur": 1.33
+  },
+  {
+   "file": "sfx_pack/digital/CommunicationPing_SEU01.14.mp3",
+   "dur": 1.36
+  }
+ ],
+ "arcade_noises": [
+  {
+   "file": "sfx_pack/arcade_noises/ArcadeGameCoin_S08TE.28.mp3",
+   "dur": 0.34
+  },
+  {
+   "file": "sfx_pack/arcade_noises/ArcadeGameRace_S08TE.41.mp3",
+   "dur": 0.55
+  },
+  {
+   "file": "sfx_pack/arcade_noises/ArcadeGameLever_S011TE.52.mp3",
+   "dur": 0.6
+  },
+  {
+   "file": "sfx_pack/arcade_noises/ArcadeGameGun_S08TE.44.mp3",
+   "dur": 0.63
+  },
+  {
+   "file": "sfx_pack/arcade_noises/ArcadeGameCoin_S011TE.31.mp3",
+   "dur": 0.68
+  },
+  {
+   "file": "sfx_pack/arcade_noises/ArcadeGameRace_S08TE.42.mp3",
+   "dur": 0.71
+  },
+  {
+   "file": "sfx_pack/arcade_noises/ArcadeGameGun_S08TE.43.mp3",
+   "dur": 0.81
+  },
+  {
+   "file": "sfx_pack/arcade_noises/ArcadeGameLever_S011TE.51.mp3",
+   "dur": 0.91
+  },
+  {
+   "file": "sfx_pack/arcade_noises/ArcadeGameCoin_S08TE.27.mp3",
+   "dur": 1.12
+  },
+  {
+   "file": "sfx_pack/arcade_noises/ArcadeGame_AP1.1314.mp3",
+   "dur": 1.44
+  }
+ ],
+ "crowd_people": [
+  {
+   "file": "sfx_pack/crowd_people/EvilLaugh_SEU01.22.mp3",
+   "dur": 1.52
+  },
+  {
+   "file": "sfx_pack/crowd_people/CrowdOh_AP1.1181.mp3",
+   "dur": 1.96
+  },
+  {
+   "file": "sfx_pack/crowd_people/EvilClownLaugh_S011HO.66.mp3",
+   "dur": 3.11
+  },
+  {
+   "file": "sfx_pack/crowd_people/EvilClown_SEU04.14.mp3",
+   "dur": 3.42
+  },
+  {
+   "file": "sfx_pack/crowd_people/CrowdArenaCheer_S08SP.217.mp3",
+   "dur": 4.05
+  },
+  {
+   "file": "sfx_pack/crowd_people/CrowdCheerBaseball_SEU02.15.mp3",
+   "dur": 4.05
+  },
+  {
+   "file": "sfx_pack/crowd_people/HumanCrowdStudio_S08HU.147.mp3",
+   "dur": 4.05
+  }
+ ],
+ "sci-fi": [
+  {
+   "file": "sfx_pack/sci-fi/Beep_Sci-Fi_(1).mp3",
+   "dur": 0.18
+  },
+  {
+   "file": "sfx_pack/sci-fi/LaserGunFire_S011SF.469.mp3",
+   "dur": 0.18
+  },
+  {
+   "file": "sfx_pack/sci-fi/Beep_Sci-Fi_(8).mp3",
+   "dur": 0.18
+  },
+  {
+   "file": "sfx_pack/sci-fi/Beep_Sci-Fi_(2).mp3",
+   "dur": 0.21
+  },
+  {
+   "file": "sfx_pack/sci-fi/LaserGunShot_BWU11.255.mp3",
+   "dur": 0.24
+  },
+  {
+   "file": "sfx_pack/sci-fi/Beep_Sci-Fi_(3).mp3",
+   "dur": 0.24
+  },
+  {
+   "file": "sfx_pack/sci-fi/Musical_Sci-Fi_(2).mp3",
+   "dur": 0.24
+  },
+  {
+   "file": "sfx_pack/sci-fi/Beep_Sci-Fi_(4).mp3",
+   "dur": 0.26
+  },
+  {
+   "file": "sfx_pack/sci-fi/Beep_Sci-Fi_(5).mp3",
+   "dur": 0.26
+  },
+  {
+   "file": "sfx_pack/sci-fi/Chime_Sci-Fi_14.mp3",
+   "dur": 0.29
+  },
+  {
+   "file": "sfx_pack/sci-fi/Action_Sound_Sci-Fi_(9).mp3",
+   "dur": 0.29
+  },
+  {
+   "file": "sfx_pack/sci-fi/BaseballGlove_AP1.1289.mp3",
+   "dur": 0.34
+  },
+  {
+   "file": "sfx_pack/sci-fi/Movement_Sci-Fi_(1).mp3",
+   "dur": 0.34
+  },
+  {
+   "file": "sfx_pack/sci-fi/AlienInsectVocal_S011SF.40.mp3",
+   "dur": 0.34
+  },
+  {
+   "file": "sfx_pack/sci-fi/Action_Sound_Sci-Fi_(3).mp3",
+   "dur": 0.34
+  }
+ ]
+}
