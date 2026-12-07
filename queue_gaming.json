@@ -72,8 +72,16 @@
   "score": 72,
   "precheck": "PASS (15.5s, --spectacle)",
   "approved": true,
-  "posted": false,
+  "posted": true,
   "submitted": false,
-  "approved_by": "CEO (Claude) 2026-12-05 - Zohaib gave CEO approval power"
+  "approved_by": "CEO (Claude) 2026-12-05 - Zohaib gave CEO approval power",
+  "posted_on": [
+   "youtube",
+   "facebook"
+  ],
+  "yt_url": "https://www.youtube.com/shorts/zw2GEaHYSC0",
+  "fb_post_id": "https://www.facebook.com/1029424186881217",
+  "posted_at": "2026-12-07 17:42 IST",
+  "note": "Instagram skipped: no gaming IG account in Zapier (only Mic Talk Clips + one unnamed id)."
  }
 ]
