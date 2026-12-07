@@ -1222,11 +1222,17 @@
       "score": 70,
       "edit": "premium.py",
       "slot": "2026-12-06 13:00 IST",
-      "approved": false,
-      "posted": false,
+      "approved": true,
+      "posted": true,
       "submitted": false,
       "precheck": "PASS 2026-12-05",
-      "hold_note": "CEO 2026-12-05: held for variety - max 2 reels of one campaign per day; post on a later day between other campaigns"
+      "hold_note": null,
+      "approved_by": "Zohaib (chat) 2026-12-07",
+      "post_url": "https://www.instagram.com/reel/DgqCcJrySaX/",
+      "fb_post_url": "https://www.facebook.com/1373322172540123/videos/1473616841642680",
+      "posted_at": "2026-12-07T18:15:00Z",
+      "posted_by": "Claude chat (machines hit usage limit)",
+      "hold": null
     },
     {
       "id": "2026-12-05_boxabl_scooter_lego",
