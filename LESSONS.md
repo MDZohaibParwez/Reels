@@ -745,3 +745,20 @@ Instagram reach is suppressed since 4 Dec evening (5 of the last 7 reels under 2
 - Facebook audience: slightly longer is OK (20-35 s), clear story with a payoff, big readable captions, the hook as the
   first line of the description. Keep the owner's face-tracking (RULE 18) and SFX (RULE 19) style.
 - Self-review/metrics: track Facebook views per reel too (Metricool), not only Instagram.
+
+## RULE 19b — SFX MASTER GUIDE (owner, 2026-12-08) — full text: skills/sfx-guide/SFX_0_to_Hero_Master_Guide.txt
+Apply together with RULE 19 (sfx_pack). Reel cheat sheet (Part 13 of the guide):
+- Hook (first 3 s): ONE strong combo = boom/impact + whoosh, exactly on frame 0 (~75%).
+- Cut / speaker switch: whoosh that STARTS ~0.1 s BEFORE the cut (~60%). NOT a boom on every cut - impacts only on hook,
+  payoff/punchline and the end (max ~1 per 10 s) or they lose power.
+- Text pop: pop/click on the EXACT frame the word appears (~50%), not earlier.
+- Payoff: riser 2-3 s before → impact on the payoff word (+ optional shimmer/chime for a reveal).
+- Funny moment: record scratch / laugh ~0.1 s after the beat. End: whoosh + pop on the last frame.
+- Max 3 layered SFX on one moment; keep >= 0.3 s between two SFX (else the 2nd at -6 dB).
+- Every SFX: 0.05 s fade-in, 0.1 s fade-out; never cut abruptly.
+- Volume hierarchy: voice 100% > SFX 60-80% > music 20-35% (15% if it fights the voice) > ambience 10-20%; duck music + SFX
+  under the voice. Cut the SFX mids if they clash with the voice (EQ dip ~1-3 kHz).
+- Freshness: never the same file twice in a row; vary each SFX volume by 5-10% and speed/pitch by ~2%.
+- Silence is an SFX: drop the bed ~0.5-1 s before a big payoff line.
+- Check on a phone-speaker mix (bass hits must not distort): loudfix.py + look at peaks.
+- Less is more: 3 perfect SFX beat 10 random ones. Timing must be frame-accurate (0.2 s late = fake).
