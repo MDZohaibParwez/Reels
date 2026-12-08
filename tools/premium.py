@@ -299,6 +299,52 @@ def text_over_face(aroll, blocks):
     return out
 
 
+def shot_cuts(aroll, t0, t1, thr=28.0, fps=30):
+    """Hard cuts in [t0, t1]: mean abs grey difference between consecutive frames > thr (same test as facetrack.py)."""
+    import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from precheck import _frames
+    g = _frames(aroll, t0, t1, fps, 108, 192, "gray")[..., 0].astype(np.int16)
+    return [round(t0 + i / fps, 2) for i in range(1, len(g)) if np.abs(g[i] - g[i - 1]).mean() > thr]
+
+
+def name_window(aroll, S, hook_end):
+    """2026-12-09 (LESSONS M68): the lower-third was drawn from 0.3 s to the end of the hook over WHATEVER shot was on
+    screen - vulcan_deal showed 'Ian Fleming, Founder' over Daymond John's face at 1 s (cut Ian -> Daymond at 0.6 s).
+    A name tag must stay inside ONE shot where a face is on screen. Default window 0.3 s .. hook_end, clipped at the
+    first hard cut (if >= 0.8 s remain); scenes.json "name_t": [t0, t1] sets it explicitly (must contain no cut).
+    Returns (t0, t1) or None; exits 'NAME TAG FAIL before render' otherwise."""
+    name = S.get("name")
+    if not name: return None
+    explicit = "name_t" in S
+    t0, t1 = [float(x) for x in S.get("name_t", [0.3, hook_end])]
+    cuts = sorted([c for c in shot_cuts(aroll, max(0.0, t0 - 0.04), t1) if t0 + 0.04 < c < t1 - 0.04] +
+                  [float(c) for c in S.get("cuts", []) if t0 < float(c) < t1])
+    if cuts:
+        if not explicit and cuts[0] - 0.05 - t0 >= 0.8:
+            print(f"name tag clipped to {t0:.2f}-{cuts[0] - 0.05:.2f} s (shot cut at {cuts[0]:.2f} s)")
+            t1 = cuts[0] - 0.05
+        else:
+            raise SystemExit(f"NAME TAG FAIL before render: the shot changes at {cuts[0]:.2f} s while '{name[0]}' is on "
+                             f"screen ({t0:.2f}-{t1:.2f} s) - the tag would label the wrong person. Set scenes.json "
+                             f"\"name_t\": [start, end] inside one shot where {name[0]} is on screen (>= 0.8 s, no cut).")
+    if t1 - t0 < 0.8:
+        raise SystemExit(f"NAME TAG FAIL before render: name window {t0:.2f}-{t1:.2f} s is shorter than 0.8 s")
+    try:
+        import cv2
+        from precheck import _frames, FACE_MODEL
+        det = cv2.FaceDetectorYN.create(FACE_MODEL, "", (540, 960), 0.6)
+        for t in (t0 + 0.1, (t0 + t1) / 2, t1 - 0.1):
+            fr = _frames(aroll, t, t + 0.05, 20, 540, 960, "bgr24")
+            if not len(fr): continue
+            _, fs = det.detect(fr[0])
+            if fs is None or max(float(f[2]) for f in fs) < 540 * 0.10:
+                raise SystemExit(f"NAME TAG FAIL before render: no face on screen at {t:.2f} s while the tag "
+                                 f"'{name[0]}' shows - set \"name_t\" to the shot where {name[0]} is on screen")
+    except ImportError:
+        pass
+    return (t0, t1)
+
+
 # ---------------------------------------------------------------- SFX from the owner's pack (RULE 19 / 19b, 2026-12-08)
 PACK_ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -432,6 +478,7 @@ def main():
                                     ("end_text", end_t, dur - 0.1, S.get("end_y", 360), end_h + 110)] if end_text else
                                    [("hook", 0.0, hook_end, S.get("hook_y", 300), hook_h)])
     if over: raise SystemExit("TEXT OVER FACE before render: " + "; ".join(over))
+    name_win = name_window(a.aroll, S, hook_end)   # M68: lower-third only inside one shot with a face
 
     # cards
     bgs = {"paper": paper_bg(acc), "ink": ink_bg(acc), "pip": paper_bg(acc)}
@@ -655,12 +702,17 @@ def main():
                 sc = 1.12 - 0.12 * ease_out(t / 0.27); cyh = S.get("hook_y", 300) + hook_h / 2
                 big = ov.resize((int(W * sc), int(H * sc)))
                 ov = big.crop((int((W * sc - W) / 2), int(cyh * sc - cyh), int((W * sc - W) / 2) + W, int(cyh * sc - cyh) + H))
-            if name and 0.3 < t:
-                d = ImageDraw.Draw(ov); y0 = S.get("name_y", 1500)
-                d.rectangle((70, y0, 77, y0 + 74), fill=acc + (255,))
-                d.text((96, y0 + 34), name[0], font=font("bold", 46), fill=(255, 255, 255, 255), anchor="ls", stroke_width=2, stroke_fill=(0, 0, 0))
-                if len(name) > 1: d.text((96, y0 + 74), name[1], font=font("med", 34), fill=(225, 225, 225, 255), anchor="ls", stroke_width=2, stroke_fill=(0, 0, 0))
             if al < 1: ov.putalpha(ov.getchannel("A").point(lambda v: int(v * al)))
+            img.alpha_composite(ov)
+        # ---- name lower-third: only inside its own shot (M68, name_window)
+        if name_win and name_win[0] <= t < name_win[1] and not card:
+            ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            d = ImageDraw.Draw(ov); y0 = S.get("name_y", 1500)
+            d.rectangle((70, y0, 77, y0 + 74), fill=acc + (255,))
+            d.text((96, y0 + 34), name[0], font=font("bold", 46), fill=(255, 255, 255, 255), anchor="ls", stroke_width=2, stroke_fill=(0, 0, 0))
+            if len(name) > 1: d.text((96, y0 + 74), name[1], font=font("med", 34), fill=(225, 225, 225, 255), anchor="ls", stroke_width=2, stroke_fill=(0, 0, 0))
+            na = min(1.0, (t - name_win[0]) / 0.12, (name_win[1] - t) / 0.12)
+            if na < 1: ov.putalpha(ov.getchannel("A").point(lambda v: int(v * na)))
             img.alpha_composite(ov)
         # ---- end question
         if end_placed and t >= end_t and not card:

@@ -240,7 +240,7 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
        (clip 24.5 %, colour 1.83x, skin error 20.9°). Gate first measured HSV saturation on the final reel - wrong
        (dark pixels and white text) - fixed to vectorscope chroma on graded footage vs source.
 
-## METRICS (Instagram via Metricool, read 2026-12-08 01:20 IST; Content Rewards: 44 submissions, all Pending, 0 approved, 0 rejected)
+## METRICS (Instagram via Metricool, read 2026-12-09 01:20 IST; Content Rewards: 46 submissions, all Pending, 0 approved, 0 rejected)
 CR view counts == Instagram views (re-checked 4 Dec). **Main number = SKIP RATE** (% who swipe away in the first 3 s):
 r = -0.84 vs views (Measured, 27 reels). Reach is ~100-130 for almost every reel (IG's first test batch); a high skip
 rate cuts that batch short (< 70 reach), a low one fills it - but nothing has earned a 2nd batch yet (best 203).
@@ -248,7 +248,8 @@ Refresh: Metricool call in `tools/metrics.py` docstring → `python3 tools/metri
 auto-pauses non-distributed campaigns).
 | group | n | median views | median skip |
 |---|---|---|---|
-| all mature (≥ 48h, 8 Dec) | 36 | **129** | **42.6%** |
+| all mature (≥ 48h, 9 Dec) | 38 | **128** | **42.6%** |
+| current rules (grade engine + SFX pack, posted 6-8 Dec) | 5 | 122 | 42.5% (2 of 5 mature) |
 | 0-3 s movement ≥ 5 (precheck) | 20 | **138** | **36%** |
 | 0-3 s movement < 5 | 11 | **107** | **55.2%** (n=10) |
 | hook names a celeb who is ON screen (v3+) | 5 | 146 | **30.5%** |
@@ -261,7 +262,7 @@ auto-pauses non-distributed campaigns).
 | **premium (v1+v2), 0-3 s motion ≥ 16** (people walk / act) | 4 | 138 | **33.3%** (31.9-37.0) |
 | **premium (v1+v2), 0-3 s motion < 16** (seated / static) | 11 | 117 | **54.4%** (38.5-81.8) |
 | Carvana (2-3 Dec) | 3 | 41 / 0 / 0 | reach 33 / 0 / 0 → PAUSED |
-| **reach by post date (non-Carvana)** | | | 21 Nov-4 Dec 13:00: 30/30 reels reach 55-131 · **4 Dec 21:00-6 Dec: 5/7 reach < 25** (M59) |
+| **reach by post date (non-Carvana)** | | | 21 Nov-4 Dec 13:00: 30/30 reach 55-131 · 4 Dec 21:00-6 Dec at ≥ 48 h: 3/7 < 50 (copycats 22, six_figures 0, discipline 0) - the other two "lows" of M59 were LATE (M67) · 8 Dec Vulcan 105-110 in 12-16 h |
 | reel | views | reach | skip % | avg watch s | 0-3s motion |
 |---|---|---|---|---|---|
 | elon_spacex_delivery | 203 | 131 | 30.5 | 12.9 | 5.2 |
@@ -269,7 +270,7 @@ auto-pauses non-distributed campaigns).
 | elon_guesthouse | 160 | 129 | 32.3 | 8.2 | 6.8 |
 | elon_assembly_line | 156 | 130 | 33.8 | 8.6 | 2.2 |
 | postmalone_kitchen | 153 | 130 | 40.8 | 10.1 | 1.9 |
-| speed_pack_of_gum (v2, seated) | 180 | 125 | **27.4** | 12.4 | 9.3 |
+| speed_pack_of_gum (v2, seated) | 181 | 126 | **28.0** | 12.2 | 9.3 |
 | wall_kick (v2) | 155 | 119 | 37.0 | 7.8 | 21.9 |
 | speed_barking (v2, seated) | 153 | 130 | 44.5 | 7.2 | - |
 | steel_overkill (v2) | 124 | 102 | 33.3 | 9.7 | 31.9 |
@@ -302,11 +303,13 @@ auto-pauses non-distributed campaigns).
 | carvana_13_years (55h) | **0** | **0** | – | – | – |
 | carvana_three_things (40h) | **0** | **0** | – | – | 3.8 |
 | boxabl_copycats (v2) | **24** | **22** | 68.2 | 3.2 | 6.5 |
-| boxabl_fifteen_min (grade engine, 28h) | **44** | **20** | 10.3 | 7.6 | 22.5 |
-| boxabl_hinge_move (grade engine, 28h, seated-tracking) | **19** | **17** | 52.9 | 4.7 | 14.4 |
+| boxabl_fifteen_min (grade engine, 51h; was reach 20 @28h) | 122 | 107 | 38.7 | 6.4 | 22.5 |
+| boxabl_hinge_move (grade engine, 52h, seated-tracking; was 17 @28h) | 57 | 51 | 56.0 | 4.4 | 14.4 |
 | speed_six_figures (v2, 60h) | **0** | **0** | – | – | 12.0 |
 | speed_discipline_rules (v2, 52h) | **0** | **0** | – | – | - |
-| boxabl_ceilings_tall (1.5h) | 1 (CR) | – | – | – | - |
+| boxabl_ceilings_tall (26h, young) | 29 | 23 | 56.5 | 7.5 | 18.1 |
+| vulcan_deal (SFX pack, seated, 12h) | 138 | 110 | 41.7 | 9.5 | 10.0 |
+| vulcan_sales (SFX pack, seated, 16h) | 130 | 105 | 42.5 | 8.8 | 13.8 |
 (2 pre-machine reels from 14 Nov also on CR: 115, 124.)
 Topic (Measured, pre-v3): celeb avg 143 (n=7) · product/spectacle avg 127 (n=4) · **business avg 49 (n=2)**.
 **Slot verdict (2026-11-26): 21:00 is NOT the problem — REJECTED.** Keep the 4 slots; avoid business/abstract topics (rule 3).
@@ -739,6 +742,8 @@ How we'll know: owner says SFX feel right; skip rate in the first 3 s drops vs l
 
 ## RULE 20 — FACEBOOK FIRST (owner, 2026-12-08: "Facebook pe focus karo, wo grow ho raha hai")
 Instagram reach is suppressed since 4 Dec evening (5 of the last 7 reels under 25 reach); the Facebook Page mictalkclips is growing.
+(2026-12-09 correction, M67: IG was NOT suppressed account-wide - 2 of those 5 got their reach late (fifteen_min 107, hinge_move 51
+at 51 h) and the 8 Dec Vulcan reels got 105-110 reach in 12-16 h. FB-first still stands as the owner's choice; IG works too.)
 - Campaign choice: campaigns that PAY ON FACEBOOK come first (check the campaign page's platform icons / rates). Among
   them, prefer ones that also pay on Instagram. Record "pays_on" in queue.json.
 - Every reel goes to the Facebook Page; if the campaign pays on FB, submit the FB post on Content Rewards within 30 min.
@@ -806,3 +811,45 @@ Apply together with RULE 19 (sfx_pack). Reel cheat sheet (Part 13 of the guide):
   campaign today; re-crawl each run (script idea: visit every /c/campaigns/ link, read the platform list).
 
 RULE 21 (storage, 2026-12-08): final export bitrate capped at 5 Mbps (was ~9-10). Reel ~25 MB -> ~13-15 MB, no visible loss after IG/FB re-encode. Repo is GitHub (soft limit ~5 GB, now 2.5 GB incl. history). Don't raise the cap.
+
+### 2026-12-09 — daily self-review (01:20 IST). Audited best 48h = vulcan_deal (138 views @12h, skip 41.7%), vulcan_sales
+(130 @16h, 42.5%), worst = boxabl_ceilings_tall (29 / reach 23 @26h, skip 56.5%, posted 34.8 h late at 23:45 IST). No CR
+rejections (46 submissions, all Pending, 0 approved). All 3 PASS precheck. Scores (content; profile still caps ~4/15):
+vulcan_sales 65, vulcan_deal 64, ceilings_tall 59.
+- Observed (frames 0/1/3/mid/last): Vulcan reels = a recognisable shark's face or the founder on frame 0, money number
+  in the hook, reaction cut every 1-2 s. ceilings_tall = Paolo side-on in sunglasses + a 2nd man behind, mid-reel a
+  faceless washer + host profile, last second faceless TV; 3 s frame "BOXABL Casita So" (serif brand word runs into the
+  caption). Hypothesis (Low, n=2 vs 1): Shark Tank sharks work like celebrity faces (rule 3) + money/conflict topic beat a
+  product-detail topic (ceiling height); confounded with the late, off-slot post.
+- **M67 High (repeat of "judge at 48 h", data note 2 Dec → now CODE) — M59's "account not distributed" alarm was built on
+  immature data.** Measured: fifteen_min reach 20 @28h → 107 @51h; hinge_move 17 → 51. Judged at ≥ 48 h only 3 of the 7
+  reels of 4-6 Dec are < 50 (copycats 22, speed_six_figures 0, speed_discipline_rules 0); Vulcan got 105-110 in 12-16 h.
+  So IG distributes the account; the 2 Speed reels with 0 reach (not even follower views) are a per-reel problem. The
+  data note "judge at 48h" was only text and metrics.py used 12 h → **FIX (code):** metrics.py `LOW_AGE = 48`: a reel
+  counts as low-reach only at ≥ 48 h (account alarm AND campaign auto-pause); a reel with reach ≥ 50 counts as OK at any
+  age; young low reels print "young: … not judged until 48 h". Re-run: alarm cleared (campaign_status.json "account" ok),
+  Carvana stays paused (0/0/33 at 136-160 h). How we'll know: no alarm/pause fires on a reel that later reaches ≥ 50.
+  **Owner action (smaller now):** only open speed_six_figures + speed_discipline_rules in the IG app (0 reach @77-85 h).
+- **M68 High (new, CODE) — name lower-third labelled the WRONG person.** vulcan_deal at 1.0 s: "Ian Fleming, Founder,
+  Vulcan Pest" over Daymond John's face (shot cut Ian → Daymond at 0.83 s; the tag ran 0.3 s → hook_end on any shot). Wrong
+  identity on screen = misinformation and looks amateur; with RULE 18 speaker switches every 1.5-2.5 s it would repeat on
+  most reels. → **FIX (code):** premium.py `name_window` - before render, detects hard cuts in the tag window (same frame-
+  diff test as facetrack.py) and needs a face (YuNet ≥ 10 % width): default window is clipped at the first cut (if ≥ 0.8 s
+  remain), else exits "NAME TAG FAIL before render" → set scenes.json `"name_t": [t0, t1]` inside the named person's shot.
+  The tag is now its own layer (fades 0.12 s), hidden on cards. Tested: vulcan_deal FAIL (cut 0.83 s), vulcan_sales clipped
+  to 0.30-1.74 s (Ian only), ceilings_tall no cut, a faceless clip FAIL; 9 s test render from the vulcan_sales footage:
+  frames 0 s (Kevin) no tag, 0.5 / 1.2 s (Ian) tag, 1.9 s (Daymond) no tag, exit 0. How we'll know: no audit frame shows
+  a name tag over someone else.
+- **M69 Medium (process, CODE detection) — 2 finished Demond Martin reels never sent for brand pre-approval.** Made 8 Dec,
+  CR Drafts page shows only the old Timothy White draft; the hold note said "owner/next run" = nobody. Demond budget is
+  $1K, so waiting can lose the campaign. → **FIX (code):** metrics.py `process_misses` prints "DRAFT NOT SUBMITTED" for any
+  drafts_preapproval.json entry > 12 h old without `"draft_submitted"`. **Rule:** the batch run that makes a draft
+  submits it on CR > Drafts in the same run and writes `draft_submitted` (UTC).
+- Watch (not fixed): vulcan_deal mid-card "Ian?" (one name + "?" on a paper card = no meaning out of context; card text
+  must be a value line). 9 s test render from an already-graded reel FAILED the chroma cap (0.089 > 0.085) even at 0.78x
+  boost - test-source artefact (crop = orange set), real footage passed; precheck would block such a reel anyway.
+- Process: 8 Dec both Vulcan slots posted on time (08:56 / 12:56 IST) and submitted within 2 min; 18:00 + 21:00 empty
+  (only 2 postable reels made). Old misses unchanged (fifteen_min submit lost, ceilings_tall late) - no new ones.
+- Experiments: **Vulcan / Shark Tank + SFX pack vs last week's BOXABL**: early 41.7 / 42.5 % skip vs BOXABL grade-engine
+  reels 38.7 / 56.0 / 56.5 → trending better, n=2 young → verdict 10 Dec. **Next one-variable test unchanged (M61):**
+  RULE 18 tight tracking + one-word captions (Demond drafts, after brand approval) vs v2 captions, judged on skip at 48 h.

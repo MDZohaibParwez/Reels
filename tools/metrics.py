@@ -17,6 +17,7 @@ import argparse, json, os, re, statistics, sys
 from datetime import datetime, timezone
 
 COLS = ["ts", "url", "views", "reach", "avg_watch_s", "skip_rate"]
+LOW_AGE = 48   # h: M67 (2026-12-09) - IG's first batch can arrive 1-2 days late; never call a reel "not distributed" before 48 h
 
 
 def num(x):
@@ -34,14 +35,15 @@ def camp_key(campaign):
 
 def auto_pause(low_reach, status_file, now, dry):
     """M44 (2026-12-04): a campaign whose reels IG does not distribute (>= 2 reels AND >= half of its reels with reach < 50 after >= 12 h)
-    is paused in campaign_status.json, so precheck.py blocks new reels for it. Owner must find the cause first."""
+    is paused in campaign_status.json, so precheck.py blocks new reels for it. Owner must find the cause first.
+    (M67, 2026-12-09: "after 12 h" -> after LOW_AGE = 48 h; reach often arrives 1-2 days late.)"""
     try:
         st = json.load(open(status_file))
     except Exception:
         st = {"campaigns": {}}
     msgs = []
     for key, reels in low_reach.items():
-        old = [x for x in reels if x[2] >= 12]
+        old = [x for x in reels if x[2] >= LOW_AGE]   # M67: low reach is only final after 48 h
         bad = [x for x in old if x[1] < 50]
         c = st["campaigns"].get(key, {})
         # share test: BOXABL has 2 low-reach reels out of 29 (high skip, normal) - that is not a distribution block
@@ -66,7 +68,11 @@ def account_alarm(rows_by_reel, status_file, now, dry, last=8, low=50, min_age=1
     except Exception:
         st = {"campaigns": {}}
     paused = {k for k, c in st.get("campaigns", {}).items() if c.get("status") == "paused"}   # already explained (Carvana)
-    recent = sorted([x[:3] for x in rows_by_reel if x[2] >= min_age and x[3] not in paused], key=lambda x: x[2])[:last]
+    # M67 (2026-12-09): reach only grows, and IG often sends the first test batch 1-2 days late (fifteen_min reach 20 @28h
+    # -> 107 @51h, hinge_move 17 -> 51). So a reel counts as LOW only once it is >= LOW_AGE h old; a reel with reach
+    # >= low counts as OK at any age >= 3 h; young low-reach reels are UNKNOWN and skipped (they fired a false alarm).
+    known = [x for x in rows_by_reel if x[3] not in paused and ((x[1] >= low and x[2] >= 3) or x[2] >= max(min_age, LOW_AGE))]
+    recent = sorted([x[:3] for x in known], key=lambda x: x[2])[:last]
     bad = [x for x in recent if x[1] < low]
     msgs = []
     if len(bad) >= trigger:
@@ -100,6 +106,21 @@ def process_misses(q, now):
             late = (pa - slot).total_seconds() / 3600 + 5.5
             if late > 2 and (now - pa).days < 10:
                 out.append(f"LATE POST: {r['id']} posted {late:.1f} h after its slot {r['slot']}")
+    # M69 (2026-12-09): 2 finished Demond Martin reels sat in drafts_preapproval.json for a day and were never sent to the
+    # brand (CR Drafts page: only the old Timothy White draft). Nobody owned the step. Flag every draft not yet submitted.
+    dp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "drafts_preapproval.json")
+    try:
+        drafts = json.load(open(dp))
+    except Exception:
+        drafts = []
+    for d in drafts:
+        if d.get("draft_submitted") or d.get("posted") or d.get("dropped"):
+            continue
+        m = re.match(r"(\d{4}-\d{2}-\d{2})", d.get("id", ""))
+        made = datetime.strptime(m.group(1), "%Y-%m-%d").replace(tzinfo=timezone.utc) if m else now
+        if (now - made).total_seconds() > 12 * 3600:
+            out.append(f"DRAFT NOT SUBMITTED: {d['id']} - submit {d.get('file')} as a Content Rewards draft for brand "
+                       f"pre-approval (CR > Drafts), then set \"draft_submitted\": <UTC time> in drafts_preapproval.json")
     return out
 
 
@@ -124,7 +145,9 @@ def main():
         views, reach = int(num(d["views"]) or 0), int(num(d["reach"]) or 0)
         r.update(views=views, reach=reach, skip_rate=num(d["skip_rate"]), avg_watch_s=num(d["avg_watch_s"]),
                  views_checked_at=now.strftime("%Y-%m-%dT%H:%M:%SZ"))
-        if reach == 0 and age >= 3:
+        if reach < 50 and age < LOW_AGE:
+            alerts.append(f"young: {r['id']} reach {reach} @{age:.0f}h - not judged until {LOW_AGE} h (M67: late first batch is normal)")
+        elif reach == 0:
             alerts.append(f"ZERO REACH after {age:.0f}h: {r['id']} {d['url']} -> check the reel in the IG app "
                           f"(Account Status / not eligible for recommendation / branded content)")
         out.append((r["id"], views, reach, r["skip_rate"], r["avg_watch_s"], round(age), r.get("edit", "")))
