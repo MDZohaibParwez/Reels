@@ -1447,6 +1447,66 @@
       "cr_status": "Pending",
       "cr_checked_at": "2026-12-08T19:52:00Z",
       "cr_views": 138
+    },
+    {
+      "id": "2026-12-09_opinion_stowed_away",
+      "file": "clips/2026-12-09_opinion_stowed_away.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-09_opinion_stowed_away.mp4",
+      "edit": "premium.py",
+      "approved": false,
+      "posted": false,
+      "submitted": false,
+      "campaign": "2nd Opinion Podcast Clips (The 2nd Opinion, $1/1K on IG + FB + TikTok + YT, $1K budget, joined 9 Dec) - https://contentrewards.com/c/campaigns/ea6d8f69-5311-4548-8597-5f067f8308a6",
+      "pays_on": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "At 8, he stowed away on a plane\nThe Twin Doctors on 2nd Opinion: their dad was 8 when he stowed away on a flight to Los Angeles to get away from his abusive father. He only got caught because he got sick on the plane.\nWhat would you have done as that flight attendant?\nFull episode at the2ndopinion.tv\n@thetwindoctors_ #ad #2ndOpinionPodcast #TheTwinDoctors #GenerationalTrauma #MentalHealth",
+      "caption_fb": "At 8, he stowed away on a plane\nThe Twin Doctors on 2nd Opinion: their dad was 8 when he stowed away on a flight to Los Angeles to get away from his abusive father. He only got caught because he got sick on the plane.\nWhat would you have done as that flight attendant?\nFull episode at the2ndopinion.tv\n@TheTwinDoctors.Official #ad #2ndOpinionPodcast #TheTwinDoctors #GenerationalTrauma #MentalHealth",
+      "fb_note": "Facebook post must tag @TheTwinDoctors.Official instead of @thetwindoctors_ -> use caption_fb on Facebook (campaign rule: tag the handle of the platform you post on). Campaign also needs #ad (in caption) or the paid-partnership label.",
+      "hook": "At 8, he [stowed] away on a plane",
+      "score": 72,
+      "slot": "2026-12-09 09:00 IST",
+      "precheck": "PASS 2026-12-09 (motion 19.9, not seated)"
+    },
+    {
+      "id": "2026-12-09_vulcan_trap_resets",
+      "file": "clips/2026-12-09_vulcan_trap_resets.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-09_vulcan_trap_resets.mp4",
+      "edit": "premium.py",
+      "approved": false,
+      "posted": false,
+      "submitted": false,
+      "campaign": "Vulcan Pest Shark Tank (Vulcan Pest, $1/1K TikTok/IG/YT, $1.5K left) - https://contentrewards.com/c/campaigns/63d6a48f-54de-4e75-84f9-eca6ef13023b",
+      "pays_on": [
+        "instagram"
+      ],
+      "caption": "This rat trap resets itself\nOn Shark Tank, Ian Fleming showed how Vulcan Pest works: the rat walks up the ramp, a magnet holds the plank, then lets go, the rat drops into the bucket and the plank resets for the next one. @vulcan.pest\nWould you put this in your garage?\n#sharktank #pestcontrol #smallbusiness #invention",
+      "hook": "This rat trap [resets] itself",
+      "score": 70,
+      "slot": "2026-12-09 13:00 IST",
+      "precheck": "PASS 2026-12-09 (motion 19.9, not seated)"
+    },
+    {
+      "id": "2026-12-09_opinion_father_absence",
+      "file": "clips/2026-12-09_opinion_father_absence.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-09_opinion_father_absence.mp4",
+      "edit": "premium.py",
+      "approved": false,
+      "posted": false,
+      "submitted": false,
+      "campaign": "2nd Opinion Podcast Clips (The 2nd Opinion, $1/1K on IG + FB + TikTok + YT, $1K budget, joined 9 Dec) - https://contentrewards.com/c/campaigns/ea6d8f69-5311-4548-8597-5f067f8308a6",
+      "pays_on": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "His kids made him feel his dad's absence\nOne of The Twin Doctors on 2nd Opinion: it wasn't until he became a parent himself that he started to feel the hurt of their father's absence. \"I love these kids more than I love myself.\"\nDid having kids change how you see your own parents?\nFull episode at the2ndopinion.tv\n@thetwindoctors_ #ad #2ndOpinionPodcast #TheTwinDoctors #fatherhood #GenerationalTrauma",
+      "caption_fb": "His kids made him feel his dad's absence\nOne of The Twin Doctors on 2nd Opinion: it wasn't until he became a parent himself that he started to feel the hurt of their father's absence. \"I love these kids more than I love myself.\"\nDid having kids change how you see your own parents?\nFull episode at the2ndopinion.tv\n@TheTwinDoctors.Official #ad #2ndOpinionPodcast #TheTwinDoctors #fatherhood #GenerationalTrauma",
+      "fb_note": "Facebook post must tag @TheTwinDoctors.Official instead of @thetwindoctors_ -> use caption_fb on Facebook (campaign rule: tag the handle of the platform you post on). Campaign also needs #ad (in caption) or the paid-partnership label.",
+      "hook": "His kids made him feel his dad's [absence]",
+      "score": 70,
+      "seated": "emotional 2nd Opinion story, one-word colour captions + tight tracking (motion 15.6)",
+      "slot": "2026-12-09 18:00 IST"
     }
   ],
   "auto_submit": true,

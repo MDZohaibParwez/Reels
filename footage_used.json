@@ -1207,5 +1207,41 @@
 "src": "dm_friends.mp4",
 "s": 43.15,
 "e": 54.85
+},
+{
+"reel": "2026-12-09_opinion_stowed_away",
+"src": "stowed.mp4",
+"s": 7.15,
+"e": 35.05
+},
+{
+"reel": "2026-12-09_opinion_father_absence",
+"src": "dad.mp4",
+"s": 3.5,
+"e": 19.45
+},
+{
+"reel": "2026-12-09_vulcan_trap_resets",
+"src": "sharktank.mp4",
+"s": 99.8,
+"e": 126.75
+},
+{
+"reel": "2026-12-09_vulcan_royalty_offer",
+"src": "sharktank.mp4",
+"s": 311.9,
+"e": 314.2
+},
+{
+"reel": "2026-12-09_vulcan_royalty_offer",
+"src": "sharktank.mp4",
+"s": 318.6,
+"e": 336.1
+},
+{
+"reel": "2026-12-09_vulcan_royalty_offer",
+"src": "sharktank.mp4",
+"s": 343.25,
+"e": 351.2
 }
 ]
