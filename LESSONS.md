@@ -853,3 +853,36 @@ vulcan_sales 65, vulcan_deal 64, ceilings_tall 59.
 - Experiments: **Vulcan / Shark Tank + SFX pack vs last week's BOXABL**: early 41.7 / 42.5 % skip vs BOXABL grade-engine
   reels 38.7 / 56.0 / 56.5 → trending better, n=2 young → verdict 10 Dec. **Next one-variable test unchanged (M61):**
   RULE 18 tight tracking + one-word captions (Demond drafts, after brand approval) vs v2 captions, judged on skip at 48 h.
+
+### 2026-12-09 — daily batch run (4 premium reels: 2x 2nd Opinion, 2x Vulcan; no BOXABL per owner 8 Dec)
+- Campaigns (Discover 02:50 IST, 131 cards): joined **2nd Opinion Podcast Clips** (The Twin Doctors, $1/1K on IG + **FB** +
+  TikTok + YT, $1K, new today) = the first talk campaign that pays on Facebook (RULE 20). Rules: ONLY their Dropbox clips
+  (`https://www.dropbox.com/scl/fo/xreq7jf10woytn8puivin/AASnusJvzjzU-oMBN2ohjtw?rlkey=l3qhlb45qg8mn0b5c8uf5uin6&dl=1` -
+  curl works, 1.2 GB zip, 24 clips 1920x1080 60fps); on-screen "The Twin Doctors, Dr. J and Dr. I | 2nd Opinion" in the first
+  seconds (= our name lower-third); caption tags the PLATFORM's handle (IG @thetwindoctors_, FB @TheTwinDoctors.Official ->
+  queue `caption_fb`), "Full episode at the2ndopinion.tv", #ad; no medical claims, respectful (no mocking SFX - we use
+  `"music": "pad.wav"`); 3 filenames say "She" but the person is a man. Used: stowed 7.15-35.05, dad 3.5-19.45.
+  Also joined **The Laboratory with Plaz** (Benzino episode, IG $1/1K, $1.5K) but made nothing: the episode is full of slurs
+  / profanity / beef talk and requires a 40 %+ Tier-1 audience - skip unless the owner wants it. Episode Drive
+  `1N-1P5_jMLPNT_DiYyEVlTQrULNbWck_j`; tiny.en scan in /home/claude/work (not kept). Canva AI 2.1 ($14.5K) / LTK ($10.5K)
+  = product clips, IG/TT/YT only.
+- Vulcan used: 99.8-126.75 (demo + "catch the whole market"), 311.9-314.2 + 318.6-336.1 + 343.25-351.2 (Kevin royalty vs
+  Barbara straight 10%). Still free: Daymond farm story 357-386, patents 387-393, Lori/Daymond offers 393-411, exit 590-601.
+- **M70 Medium (new, CODE) — whisper scan of a full 85-min episode was OOM-killed** (5.5 GB RSS as one array). → **FIX
+  (code):** `tools/scan_long.py` (10-min chunks, < 1 GB, partial output usable). Use it for every long source.
+- **M71 Medium (new) — 2nd Opinion clips are already edited:** burned title card in the first ~4.5 s (top-left), burned
+  captions at 72-80 % height, a 2nd Opinion end card in the last ~1 s. Our 9:16 crop showed half the title behind the hook.
+  Fix used: `facetrack.py --bottom-cut 0.27 --zoom 1.5 --face-y 0.5` (window ends above their captions), start pieces
+  >= 4.5 s in, or (dad clip) a feathered blur of the top 720 px for the first 1.25 s; end pieces before the end card
+  (check luma jump). Rule for this campaign: start every piece after the title card is gone.
+- **M72 Low — zoom 1.6-1.8 on broadcast close-ups (Shark Tank) = only eyes and beard.** RULE 18 zoom 1.6-2.0 is for wide
+  podcast shots; TV footage that already cuts to close-ups needs `--zoom 1.25`.
+- **M73 High (blocked, owner action) — Demond Martin drafts still not sent** (M69): this run's CR draft upload ("Submit
+  clip" -> account -> file -> caption -> "Submit draft for review") was refused by the session's permission check, so it
+  cannot be automated from here right now. Owner must submit clips/2026-12-08_demond_capitalism.mp4 + _burnout.mp4
+  as drafts himself (captions in drafts_preapproval.json), or allow it.
+- **Watch:** one-word colour captions (RULE 18c, `"one_word": true`) on a SEATED wide podcast measured 0-3 s motion 19.9
+  (stowed_away) vs 15.6 on the same layout (father_absence) - the gate counts caption/zoom change, not only people moving.
+  Compare their skip rates at 48 h before trusting the gate on one_word reels.
+- **Test this batch:** first Facebook-paying campaign (2nd Opinion, emotional family stories, one-word captions, pad bed)
+  vs Vulcan Shark Tank (plain captions). Judge skip + FB views at 48 h.
