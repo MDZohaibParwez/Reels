@@ -9,4 +9,4 @@ ffmpeg -v error -y -i $E -t $C -c:v libx264 -preset veryfast -crf 18 -r 30 -pix_
 python3 /home/claude/reels/tools/loudfix.py $D/_a.mp4 $D/_a2.mp4 >/dev/null
 ffmpeg -v error -y -ss $TS -i $T -c:v libx264 -preset veryfast -crf 18 -r 30 -pix_fmt yuv420p -c:a aac -ar 44100 -ac 2 -b:a 192k $D/_b.mp4
 printf "file '%s'\nfile '%s'\n" $D/_a2.mp4 $D/_b.mp4 > $D/_l.txt
-ffmpeg -v error -y -f concat -safe 0 -i $D/_l.txt -c:v libx264 -preset veryfast -crf 20 -maxrate 9000k -bufsize 18000k -c:a aac -b:a 192k -movflags +faststart $O
+ffmpeg -v error -y -f concat -safe 0 -i $D/_l.txt -c:v libx264 -preset veryfast -crf 20 -maxrate 5000k -bufsize 10000k -c:a aac -b:a 192k -movflags +faststart $O

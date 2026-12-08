@@ -539,7 +539,7 @@ def main():
 
     tmp = tempfile.mkdtemp(); vid = os.path.join(tmp, "v.mp4")
     total = dur
-    vkbps = max(3000, min(10000, int(27 * 8000 / total) - 250))
+    vkbps = max(3000, min(5000, int(27 * 8000 / total) - 250))  # 5 Mbps cap: IG/FB re-encode lower anyway, halves storage
     times = [float(x) for x in a.preview.split(",")] if a.preview else None
     dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", a.aroll, "-vf", f"fps={FPS},scale={W}:{H}", "-f", "rawvideo",
                             "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)

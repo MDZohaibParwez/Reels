@@ -804,3 +804,5 @@ Apply together with RULE 19 (sfx_pack). Reel cheat sheet (Part 13 of the guide):
   **Michael Sartain's Clipping Army (IG + FB $2/1K, $6.8K left) - joined 8 Dec but NOT usable: it requires a page dedicated
   to Michael Sartain only, 10k views in 5 days, Tier-1 audience, YouTube footage.** So RULE 20 "FB first" has no fitting
   campaign today; re-crawl each run (script idea: visit every /c/campaigns/ link, read the platform list).
+
+RULE 21 (storage, 2026-12-08): final export bitrate capped at 5 Mbps (was ~9-10). Reel ~25 MB -> ~13-15 MB, no visible loss after IG/FB re-encode. Repo is GitHub (soft limit ~5 GB, now 2.5 GB incl. history). Don't raise the cap.
