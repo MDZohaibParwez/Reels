@@ -1360,11 +1360,13 @@
       ],
       "edit": "premium.py",
       "approved": true,
-      "posted": false,
+      "posted": true,
       "submitted": false,
       "precheck": "PASS 2026-12-08",
       "approved_by": "auto-CEO 2026-12-08",
-      "pays_note": "Campaign pays TikTok/IG/YouTube only - Facebook post is unpaid. 60% US audience needed; MVR 2,500 views -> analytics screen recording to CR support."
+      "pays_note": "Campaign pays TikTok/IG/YouTube only - Facebook post is unpaid. 60% US audience needed; MVR 2,500 views -> analytics screen recording to CR support.",
+      "post_url": "https://www.instagram.com/reel/DgrCHqFvaSC/",
+      "posted_at": "2026-12-08T03:26:55Z"
     },
     {
       "id": "2026-12-08_vulcan_deal",
