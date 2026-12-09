@@ -1455,7 +1455,7 @@
       "edit": "premium.py",
       "approved": true,
       "posted": true,
-      "submitted": false,
+      "submitted": true,
       "campaign": "2nd Opinion Podcast Clips (The 2nd Opinion, $1/1K on IG + FB + TikTok + YT, $1K budget, joined 9 Dec) - https://contentrewards.com/c/campaigns/ea6d8f69-5311-4548-8597-5f067f8308a6",
       "pays_on": [
         "instagram",
@@ -1470,7 +1470,11 @@
       "precheck": "PASS 2026-12-09",
       "approved_by": "auto-CEO 2026-12-09",
       "post_url": "https://www.instagram.com/reel/Dgtm_EVCEt6/",
-      "posted_at": "2026-12-09T03:27:22Z"
+      "posted_at": "2026-12-09T03:27:22Z",
+      "submitted_platforms": [
+        "instagram"
+      ],
+      "submitted_at": "2026-12-09T03:28:28Z"
     },
     {
       "id": "2026-12-09_vulcan_trap_resets",
