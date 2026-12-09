@@ -1688,12 +1688,14 @@
       "file": "clips/2026-12-11_gurudev_proud_failure.mp4",
       "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-11_gurudev_proud_failure.mp4",
       "edit": "premium.py",
-      "approved": true,
+      "approved": false,
       "posted": false,
       "submitted": false,
       "score": 72,
       "precheck": "PASS 2026-12-10",
-      "approved_by": "auto-CEO 2026-12-10"
+      "approved_by": null,
+      "hold_note": "auto-CEO 2026-12-10: passes all approval rules (precheck PASS, score 72) but HELD so it does not post on 10 Dec: 10 Dec already has 2 seated reels (gurudev_pinch_salt, vulcan_daymond_zoo) and the poster takes the oldest approved reel regardless of 'slot'. Approve from 11 Dec 00:00 IST (slot 11 Dec 09:00).",
+      "approve_from": "2026-12-11 00:00 IST"
     },
     {
       "id": "2026-12-10_vulcan_daymond_zoo",

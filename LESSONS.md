@@ -967,8 +967,10 @@ Scores (content; profile still caps ~4/15): royalty_offer 64, father_absence 60.
   .gitignore now ignores root-level `/*.mp4 /*.mov /*.zip /*.txt`; rule: always give downloads an absolute path under
   /home/claude/work.
 - Watch: the 2-seated-per-day gate + only podcast/TV campaigns available = max 3 postable reels on 10 Dec (Barbara passed
-  the action gate at 17.3 thanks to Shark Tank cuts). The 4th (Gurudev failure) is dated 11 Dec (slot 11 Dec 09:00); 10 Dec
-  21:00 stays empty. Gurudev's brief forbids fast cuts, so its reels will always be seated.
+  the action gate at 17.3 thanks to Shark Tank cuts). The 4th (Gurudev failure) is dated 11 Dec and kept approved=false with
+  `approve_from` 11 Dec 00:00 IST: the poster posts the OLDEST approved reel and ignores "slot", so an approved 11-Dec reel would
+  go out at 10 Dec 21:00 as a 3rd seated reel. Next CEO/batch run on 11 Dec approves it. Gurudev's brief forbids fast cuts, so
+  its reels will always be seated.
 - **Test this batch (unchanged one variable, M76 plan): hook names the on-screen shark** (Barbara, Daymond) vs the 4 earlier
   "This founder / This offer" Vulcan hooks (median skip 43.1 %). Success = median skip <= 38 % at 48 h. Plus first Gurudev
   reels (calm spiritual podcast, new audience) - judge skip + views at 48 h.
