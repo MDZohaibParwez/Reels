@@ -1472,10 +1472,12 @@
       "post_url": "https://www.instagram.com/reel/Dgtm_EVCEt6/",
       "posted_at": "2026-12-09T03:27:22Z",
       "submitted_platforms": [
-        "instagram"
+        "instagram",
+        "facebook"
       ],
       "submitted_at": "2026-12-09T03:28:28Z",
-      "fb_post_url": "https://www.facebook.com/1373322172540123/videos/1135478149368835"
+      "fb_post_url": "https://www.facebook.com/1373322172540123/videos/1135478149368835",
+      "fb_submitted_at": "2026-12-09T03:32:30Z"
     },
     {
       "id": "2026-12-09_vulcan_trap_resets",
