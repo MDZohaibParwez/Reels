@@ -1485,7 +1485,7 @@
       "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-09_vulcan_trap_resets.mp4",
       "edit": "premium.py",
       "approved": true,
-      "posted": false,
+      "posted": true,
       "submitted": false,
       "campaign": "Vulcan Pest Shark Tank (Vulcan Pest, $1/1K TikTok/IG/YT, $1.5K left) - https://contentrewards.com/c/campaigns/63d6a48f-54de-4e75-84f9-eca6ef13023b",
       "pays_on": [
@@ -1496,7 +1496,9 @@
       "score": 70,
       "slot": "2026-12-09 13:00 IST",
       "precheck": "PASS 2026-12-09",
-      "approved_by": "auto-CEO 2026-12-09"
+      "approved_by": "auto-CEO 2026-12-09",
+      "post_url": "https://www.instagram.com/reel/DguCOEApSYZ/",
+      "posted_at": "2026-12-09T07:25:28Z"
     },
     {
       "id": "2026-12-09_opinion_father_absence",
