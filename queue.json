@@ -1579,7 +1579,7 @@
       "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-09_vulcan_royalty_offer.mp4",
       "edit": "premium.py",
       "approved": true,
-      "posted": false,
+      "posted": true,
       "submitted": false,
       "campaign": "Vulcan Pest Shark Tank (Vulcan Pest, $1/1K TikTok/IG/YT, $1.5K left) - https://contentrewards.com/c/campaigns/63d6a48f-54de-4e75-84f9-eca6ef13023b",
       "pays_on": [
@@ -1591,7 +1591,9 @@
       "seated": "Shark Tank negotiation: Kevin on frame 0, speaker/reaction cut every 1-3 s (motion 15.6)",
       "slot": "2026-12-09 21:00 IST",
       "approved_by": "auto-CEO 2026-12-09",
-      "precheck": "PASS 2026-12-09"
+      "precheck": "PASS 2026-12-09",
+      "post_url": "https://www.instagram.com/reel/Dgu5MpNlwlH/",
+      "posted_at": "2026-12-09T15:25:11Z"
     }
   ],
   "auto_submit": true,
