@@ -345,6 +345,44 @@ def name_window(aroll, S, hook_end):
     return (t0, t1)
 
 
+def name_vs_text(aroll, S, name_win, caps, hook_end, hook_h):
+    """2026-12-10 (LESSONS M74, repeat of M36 'name tag collided with the lowered captions' - M36 fix was only a manual
+    name_y option): both 2nd Opinion reels drew the lower-third (name_y 1500) INTO the one-word caption band
+    (father_absence 1.5 s: 'until' over '2nd Opinion'). Gate before render: the name box must keep >= 16 px from every
+    caption block and the hook block shown during its window. On a collision it moves the tag just above the caption
+    band (or below the hook), checks the new place is not over the speaker's eyes, and else exits NAME TAG FAIL.
+    Returns the name_y to draw at."""
+    if not name_win: return S.get("name_y", 1500)
+    t0, t1 = name_win; NH = 92; GAP = 16                      # tag = bar 74 px + 2nd line descenders
+    CY = S.get("cap_y", 1330)
+    blocks = []
+    for c, placed, hgt in caps:
+        s, e = c[0]["s"], c[-1].get("_end", c[-1]["e"])
+        if e <= t0 or s >= t1: continue
+        cy0 = S.get("cap_low", CY) if s < hook_end + 0.2 else CY
+        blocks.append((cy0 - hgt, cy0))
+    if t0 < hook_end + 0.2:
+        hy = S.get("hook_y", 300); blocks.append((hy, hy + hook_h))
+    hit = lambda y: [b for b in blocks if y - GAP < b[1] and y + NH + GAP > b[0]]
+    y = S.get("name_y", 1500)
+    if not hit(y): return y
+    cap_tops = [b[0] for b in blocks if b[0] > 700]
+    hook_b = [b[1] for b in blocks if b[0] < 700]
+    tries = ([min(cap_tops) - NH - GAP - 4] if cap_tops else []) + \
+            ([max(hook_b) + GAP + 4] if hook_b else []) + [max(b[1] for b in blocks) + GAP + 4]
+    why = []
+    for ny in tries:
+        ny = int(ny)
+        if not 160 <= ny <= 1640 - NH: why.append(f"{ny}: off the safe zone"); continue
+        if hit(ny): why.append(f"{ny}: still overlaps text"); continue
+        if text_over_face(aroll, [("name_tag", t0, t1, ny, NH)]): why.append(f"{ny}: over the speaker's eyes"); continue
+        print(f"name tag moved {y} -> {ny} (it collided with the caption/hook band {hit(y)[0]})")
+        return ny
+    raise SystemExit(f"NAME TAG FAIL before render: the lower-third at name_y {y} overlaps the caption/hook text "
+                     f"{sorted(set(hit(y)))} during {t0:.2f}-{t1:.2f} s and no free spot was found ({'; '.join(why)}) - set scenes.json \"name_y\" "
+                     f"(and/or \"cap_y\") so they keep >= {GAP} px apart.")
+
+
 # ---------------------------------------------------------------- SFX from the owner's pack (RULE 19 / 19b, 2026-12-08)
 PACK_ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -479,6 +517,7 @@ def main():
                                    [("hook", 0.0, hook_end, S.get("hook_y", 300), hook_h)])
     if over: raise SystemExit("TEXT OVER FACE before render: " + "; ".join(over))
     name_win = name_window(a.aroll, S, hook_end)   # M68: lower-third only inside one shot with a face
+    name_y = name_vs_text(a.aroll, S, name_win, caps, hook_end, hook_h)   # M74: never on top of captions / hook
 
     # cards
     bgs = {"paper": paper_bg(acc), "ink": ink_bg(acc), "pip": paper_bg(acc)}
@@ -707,7 +746,7 @@ def main():
         # ---- name lower-third: only inside its own shot (M68, name_window)
         if name_win and name_win[0] <= t < name_win[1] and not card:
             ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            d = ImageDraw.Draw(ov); y0 = S.get("name_y", 1500)
+            d = ImageDraw.Draw(ov); y0 = name_y
             d.rectangle((70, y0, 77, y0 + 74), fill=acc + (255,))
             d.text((96, y0 + 34), name[0], font=font("bold", 46), fill=(255, 255, 255, 255), anchor="ls", stroke_width=2, stroke_fill=(0, 0, 0))
             if len(name) > 1: d.text((96, y0 + 74), name[1], font=font("med", 34), fill=(225, 225, 225, 255), anchor="ls", stroke_width=2, stroke_fill=(0, 0, 0))

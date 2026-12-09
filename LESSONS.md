@@ -240,7 +240,7 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
        (clip 24.5 %, colour 1.83x, skin error 20.9°). Gate first measured HSV saturation on the final reel - wrong
        (dark pixels and white text) - fixed to vectorscope chroma on graded footage vs source.
 
-## METRICS (Instagram via Metricool, read 2026-12-09 01:20 IST; Content Rewards: 46 submissions, all Pending, 0 approved, 0 rejected)
+## METRICS (Instagram via Metricool, read 2026-12-10 01:20 IST; Content Rewards: 50 submissions, all Pending, 0 approved, 0 rejected)
 CR view counts == Instagram views (re-checked 4 Dec). **Main number = SKIP RATE** (% who swipe away in the first 3 s):
 r = -0.84 vs views (Measured, 27 reels). Reach is ~100-130 for almost every reel (IG's first test batch); a high skip
 rate cuts that batch short (< 70 reach), a low one fills it - but nothing has earned a 2nd batch yet (best 203).
@@ -248,8 +248,10 @@ Refresh: Metricool call in `tools/metrics.py` docstring → `python3 tools/metri
 auto-pauses non-distributed campaigns).
 | group | n | median views | median skip |
 |---|---|---|---|
-| all mature (≥ 48h, 9 Dec) | 38 | **128** | **42.6%** |
-| current rules (grade engine + SFX pack, posted 6-8 Dec) | 5 | 122 | 42.5% (2 of 5 mature) |
+| all mature (≥ 48h, 10 Dec) | 39 | **128** | **43.5%** |
+| current rules (grade engine + SFX pack, posted 6-9 Dec) | 9 | 122 | 43.1% (n=8; 3 of 9 mature) |
+| Vulcan Shark Tank + SFX pack (8-9 Dec) | 4 | 134 | 43.1% (41.7-44.7) |
+| 2nd Opinion (9 Dec, one-word caps) | 2 | 118 / 0 | 42.2% (n=1); FB 282 (CR) |
 | 0-3 s movement ≥ 5 (precheck) | 20 | **138** | **36%** |
 | 0-3 s movement < 5 | 11 | **107** | **55.2%** (n=10) |
 | hook names a celeb who is ON screen (v3+) | 5 | 146 | **30.5%** |
@@ -308,8 +310,12 @@ auto-pauses non-distributed campaigns).
 | speed_six_figures (v2, 60h) | **0** | **0** | – | – | 12.0 |
 | speed_discipline_rules (v2, 52h) | **0** | **0** | – | – | - |
 | boxabl_ceilings_tall (26h, young) | 29 | 23 | 56.5 | 7.5 | 18.1 |
-| vulcan_deal (SFX pack, seated, 12h) | 138 | 110 | 41.7 | 9.5 | 10.0 |
-| vulcan_sales (SFX pack, seated, 16h) | 130 | 105 | 42.5 | 8.8 | 13.8 |
+| vulcan_deal (SFX pack, seated, 36h) | 138 | 110 | 41.7 | 9.5 | 10.0 |
+| vulcan_sales (SFX pack, seated, 40h) | 130 | 105 | 42.5 | 8.8 | 13.8 |
+| vulcan_royalty_offer (4h) | 152 | 118 | 43.6 | 10.9 | 15.6 |
+| vulcan_trap_resets (12h, NOT submitted - M60 repeat) | 127 | 113 | 44.7 | 6.8 | - |
+| opinion_stowed_away (16h; FB 282) | 118 | 109 | 42.2 | 5.4 | 19.9 |
+| opinion_father_absence (7h; FB not submitted) | **0** | **0** | – | – | 15.6 |
 (2 pre-machine reels from 14 Nov also on CR: 115, 124.)
 Topic (Measured, pre-v3): celeb avg 143 (n=7) · product/spectacle avg 127 (n=4) · **business avg 49 (n=2)**.
 **Slot verdict (2026-11-26): 21:00 is NOT the problem — REJECTED.** Keep the 4 slots; avoid business/abstract topics (rule 3).
@@ -894,3 +900,41 @@ RULE 22 (reach reels style, Zohaib 9 Dec 2026): ref = YouTube Short yQQzy3B6sbQ 
 - Captions: ONE short line of Hinglish (Roman), small, white, lower-middle; no big word-pop.
 - B-roll photo/clip inserts when the talk names a thing (product, money, place).
 Used for 2-3 daily reach-only reels (Raj Shamani motivation clips; Zohaib says Raj allows clipping) on mictalkclips. Never change his voice or face with AI (Delhi HC order).
+
+### 2026-12-10 — daily self-review (01:20 IST). Audited best 48h = vulcan_royalty_offer (152 views @4h, skip 43.6%), worst =
+opinion_father_absence (0 views / 0 reach @7h). No CR rejections (50 submissions, all Pending, 0 approved). Both PASS precheck.
+Scores (content; profile still caps ~4/15): royalty_offer 64, father_absence 60.
+- Observed (frames 0/1/3/mid/last): royalty_offer = Kevin's face + "$10" hook on frame 0, but 1 s = back of Daymond's head
+  (source cutaway, no face) and 3 s = Daymond looking down while Kevin talks (rule 19 "speaker on screen 0-3 s" - broadcast
+  cutaways, not our tracking). father_absence = big face + hook on frame 0; 1-3 s the name lower-third and the one-word caption
+  are DRAWN ON TOP OF EACH OTHER ("until" / "became" over "2nd Opinion"); mid paper card "the hurt" (weak value line, same Watch
+  as "Ian?" on 9 Dec); last word "myself" red serif on the dark mic = hard to read.
+- Measured: the 5 reels of 8-9 Dec with reach all sit at skip 41.7-44.7 % and views 118-152 - no spread, so nothing in the edit
+  separates best from worst; the gap is distribution (0 reach), not hook/edit. Facebook: CR shows stowed_away FB 282 views vs
+  118 on IG (FB views of trap_resets 221 on 9 Dec). Metricool has no Facebook reels data (FBRE* rows empty) -> FB views come
+  only from CR / the page's reels tab.
+- **M74 Medium (repeat of M36 "name tag collided with the lowered captions" - M36 fix was only a manual name_y option →
+  now CODE).** Both 2nd Opinion reels: name_y 1500 vs one-word captions at cap_y ~1650 (block 1499-1650). → **FIX (code):**
+  premium.py `name_vs_text` - before render, the lower-third box must keep >= 16 px from every caption block and the hook
+  shown in its window; on a collision it moves the tag above the caption band, else under the hook, else below the captions
+  (each spot checked against the speaker's eyes with text_over_face), and exits "NAME TAG FAIL before render" if none fits.
+  Tested: 6 s render from father_absence footage with the same layout → "name tag moved 1500 -> 701" (under the hook, off
+  the face), frames 0.6 / 1.5 / 2.4 s clean, grade PASS, exit 0. How we'll know: no audit frame shows the tag touching a caption.
+- **M75 High (repeat of M60 "posted but never submitted" → payout lost again).** vulcan_trap_resets posted 9 Dec 07:25 UTC, CR
+  submit refused by the poster session's permission check; CR takes posts < 30 min old → lost. Also father_absence FB link
+  never validated on CR (stowed_away FB went through 4 h earlier, so FB IS linked - Hypothesis: FB video not processed yet when
+  pasted; retry after 5 min next time). M60 detection works (SUBMIT MISSED printed) but cannot get the money back. Stronger
+  fix needs the poster task (owner's scheduled task, not changed from here): **owner: allow the Content Rewards submit step
+  for the poster, or submit within 30 min when it pings.** Demond drafts (M69/M73) still not submitted - owner action.
+- **M76 Watch (5th zero-reach reel) — father_absence 0 views / 0 reach @7h** while the 3 other reels of 9 Dec had 109-118 by
+  4-16 h. Same technical file as the others (h264 High 1080x1920 30 fps, aac 44.1 k, 5.4 Mbps - checked vs all 0-reach and
+  normal reels: no difference). Zero-reach reels so far: carvana_13_years, carvana_three_things, speed_six_figures,
+  speed_discipline_rules, (father_absence, young). Not a caption pattern (six_figures and pack_of_gum captions are near
+  identical). Only the IG app shows why → owner: open these reels in the IG app (Account Status / "not eligible for
+  recommendation" / music or branded-content notice). Judge father_absence at 48 h (M67).
+- **Experiment verdict — Vulcan / Shark Tank + SFX pack vs last week's BOXABL: KEEP (not a win).** 4 reels: median skip 43.1 %
+  (41.7-44.7), views 134 vs BOXABL grade-engine reels 56.0 % / 57 views and the account median 43.5 % / 128. Reach is normal
+  again (105-118), skip = account median, still far from v3's 30.5 %. 2nd Opinion one-word captions (stowed 42.2 %) = same as
+  Vulcan plain captions (n=1, no verdict).
+- **Next one-variable test (rule 1, M45): name the on-screen shark in the hook** ("Kevin O'Leary wanted a [$10] cut") on the
+  next 2 Vulcan reels vs the 4 "This founder / This offer" hooks (43.1 %). Success = median skip <= 38 % at 48 h.
