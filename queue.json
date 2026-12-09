@@ -1646,9 +1646,12 @@
       "file": "clips/2026-12-10_vulcan_barbara_rats.mp4",
       "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-10_vulcan_barbara_rats.mp4",
       "edit": "premium.py",
-      "approved": false,
+      "approved": true,
       "posted": false,
-      "submitted": false
+      "submitted": false,
+      "score": 72,
+      "precheck": "PASS 2026-12-10",
+      "approved_by": "auto-CEO 2026-12-10"
     },
     {
       "id": "2026-12-10_gurudev_pinch_salt",
@@ -1664,9 +1667,12 @@
       "file": "clips/2026-12-10_gurudev_pinch_salt.mp4",
       "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-10_gurudev_pinch_salt.mp4",
       "edit": "premium.py",
-      "approved": false,
+      "approved": true,
       "posted": false,
-      "submitted": false
+      "submitted": false,
+      "score": 71,
+      "precheck": "PASS 2026-12-10",
+      "approved_by": "auto-CEO 2026-12-10"
     },
     {
       "id": "2026-12-11_gurudev_proud_failure",
@@ -1682,9 +1688,33 @@
       "file": "clips/2026-12-11_gurudev_proud_failure.mp4",
       "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-11_gurudev_proud_failure.mp4",
       "edit": "premium.py",
-      "approved": false,
+      "approved": true,
       "posted": false,
-      "submitted": false
+      "submitted": false,
+      "score": 72,
+      "precheck": "PASS 2026-12-10",
+      "approved_by": "auto-CEO 2026-12-10"
+    },
+    {
+      "id": "2026-12-10_vulcan_daymond_zoo",
+      "campaign": "Vulcan Pest Shark Tank (Vulcan Pest, $1.50/1K IG, TikTok/IG/YT, $1.48K left) - https://contentrewards.com/c/campaigns/63d6a48f-54de-4e75-84f9-eca6ef13023b",
+      "pays_on": [
+        "instagram"
+      ],
+      "pays_note": "Campaign pays TikTok/IG/YouTube only - Facebook post is unpaid. 60% US audience needed; MVR 2,500 views -> analytics screen recording to CR support.",
+      "hook": "Daymond John's rat [snake] ate his eggs",
+      "slot": "2026-12-10 18:00 IST",
+      "seated": "Shark Tank farm story: Daymond on frame 0, reaction cuts every 1-3 s (motion 15.7)",
+      "caption": "Daymond John's rat snake ate his eggs\nOn Shark Tank, Daymond told Vulcan Pest founder Ian Fleming about his farm: guinea hens for ticks, then rats, then a rat snake that ate the eggs. Then he walked through feral cats and birds of prey. It's a zoo. @vulcan.pest\nSnake, cats, or a Vulcan trap?\n#sharktank #daymondjohn #farmlife #ratproblem",
+      "file": "clips/2026-12-10_vulcan_daymond_zoo.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-10_vulcan_daymond_zoo.mp4",
+      "edit": "premium.py",
+      "approved": true,
+      "posted": false,
+      "submitted": false,
+      "score": 70,
+      "precheck": "PASS 2026-12-10",
+      "approved_by": "auto-CEO 2026-12-10"
     }
   ],
   "auto_submit": true,

@@ -1268,34 +1268,6 @@
 "fp": "2504237650"
 },
 {
-"reel": "2026-12-10_vulcan_daymond_zoo",
-"src": "vulcan_st.mp4",
-"s": 361.0,
-"e": 374.15,
-"fp": "2504237650"
-},
-{
-"reel": "2026-12-10_vulcan_daymond_zoo",
-"src": "vulcan_st.mp4",
-"s": 601.8,
-"e": 605.5,
-"fp": "2504237650"
-},
-{
-"reel": "2026-12-10_vulcan_daymond_zoo",
-"src": "vulcan_st.mp4",
-"s": 608.6,
-"e": 617.95,
-"fp": "2504237650"
-},
-{
-"reel": "2026-12-10_vulcan_daymond_zoo",
-"src": "vulcan_st.mp4",
-"s": 623.7,
-"e": 624.3,
-"fp": "2504237650"
-},
-{
 "reel": "2026-12-11_gurudev_proud_failure",
 "src": "gurudev_finding_mastery.mp4",
 "s": 511.3,
@@ -1315,5 +1287,40 @@
 "s": 1155.0,
 "e": 1159.7,
 "fp": "313316588"
+},
+{
+"reel": "2026-12-10_vulcan_daymond_zoo",
+"src": "vulcan_st.mp4",
+"fp": "2504237650",
+"s": 361.08,
+"e": 362.45
+},
+{
+"reel": "2026-12-10_vulcan_daymond_zoo",
+"src": "vulcan_st.mp4",
+"fp": "2504237650",
+"s": 364.25,
+"e": 374.3
+},
+{
+"reel": "2026-12-10_vulcan_daymond_zoo",
+"src": "vulcan_st.mp4",
+"fp": "2504237650",
+"s": 601.8,
+"e": 605.5
+},
+{
+"reel": "2026-12-10_vulcan_daymond_zoo",
+"src": "vulcan_st.mp4",
+"fp": "2504237650",
+"s": 608.6,
+"e": 617.95
+},
+{
+"reel": "2026-12-10_vulcan_daymond_zoo",
+"src": "vulcan_st.mp4",
+"fp": "2504237650",
+"s": 623.7,
+"e": 624.3
 }
 ]
