@@ -873,7 +873,9 @@
       "cr_status_checked_at": "2026-12-03T19:55:00Z",
       "cr_status": "Pending",
       "cr_checked_at": "2026-12-08T19:52:00Z",
-      "cr_views": 119
+      "cr_views": 119,
+      "fb_views": 270,
+      "fb_views_checked_at": "2026-12-09T11:05:48.785181Z"
     },
     {
       "id": "2026-12-02_carvana_three_things",
@@ -906,7 +908,9 @@
       "cr_status_checked_at": "2026-12-03T19:55:00Z",
       "cr_status": "Pending",
       "cr_checked_at": "2026-12-08T19:52:00Z",
-      "cr_views": 0
+      "cr_views": 0,
+      "fb_views": 299,
+      "fb_views_checked_at": "2026-12-09T11:05:48.785181Z"
     },
     {
       "id": "2026-12-03_boxabl_elon_waitlist",
@@ -939,7 +943,9 @@
       "cr_status_checked_at": "2026-12-03T19:55:00Z",
       "cr_status": "Pending",
       "cr_checked_at": "2026-12-08T19:52:00Z",
-      "cr_views": 119
+      "cr_views": 119,
+      "fb_views": 5800,
+      "fb_views_checked_at": "2026-12-09T11:05:48.785181Z"
     },
     {
       "id": "2026-12-03_boxabl_wall_kick",
@@ -972,7 +978,9 @@
       "cr_status_checked_at": "2026-12-03T19:55:00Z",
       "cr_status": "Pending",
       "cr_checked_at": "2026-12-08T19:52:00Z",
-      "cr_views": 155
+      "cr_views": 155,
+      "fb_views": 243,
+      "fb_views_checked_at": "2026-12-09T11:05:48.785181Z"
     },
     {
       "id": "2026-12-03_cal_claude_codex",
@@ -1004,7 +1012,9 @@
       "cr_status_checked_at": "2026-12-03T19:55:00Z",
       "cr_status": "Pending",
       "cr_checked_at": "2026-12-08T19:52:00Z",
-      "cr_views": 128
+      "cr_views": 128,
+      "fb_views": 233,
+      "fb_views_checked_at": "2026-12-09T11:05:48.785181Z"
     },
     {
       "id": "2026-12-03_boxabl_steel_overkill",
@@ -1035,7 +1045,9 @@
       "status": "Pending",
       "cr_status": "Pending",
       "cr_checked_at": "2026-12-08T19:52:00Z",
-      "cr_views": 124
+      "cr_views": 124,
+      "fb_views": 5900,
+      "fb_views_checked_at": "2026-12-09T11:05:48.785181Z"
     },
     {
       "id": "2026-12-03_boxabl_nothing_small",
@@ -1067,7 +1079,9 @@
       "status": "Pending",
       "cr_status": "Pending",
       "cr_checked_at": "2026-12-08T19:52:00Z",
-      "cr_views": 134
+      "cr_views": 134,
+      "fb_views": 1100,
+      "fb_views_checked_at": "2026-12-09T11:05:48.785181Z"
     },
     {
       "id": "2026-12-04_speed_million_week",
@@ -1099,7 +1113,9 @@
       "status": "Pending",
       "cr_status": "Pending",
       "cr_checked_at": "2026-12-08T19:52:00Z",
-      "cr_views": 126
+      "cr_views": 126,
+      "fb_views": 251,
+      "fb_views_checked_at": "2026-12-09T11:05:48.785181Z"
     },
     {
       "id": "2026-12-04_boxabl_copycats",
@@ -1131,7 +1147,9 @@
       "status": "Pending",
       "cr_status": "Pending",
       "cr_checked_at": "2026-12-08T19:52:00Z",
-      "cr_views": 24
+      "cr_views": 24,
+      "fb_views": 272,
+      "fb_views_checked_at": "2026-12-09T11:05:48.785181Z"
     },
     {
       "id": "2026-12-04_speed_pack_of_gum",
@@ -1163,7 +1181,9 @@
       "status": "Pending",
       "cr_status": "Pending",
       "cr_checked_at": "2026-12-08T19:52:00Z",
-      "cr_views": 181
+      "cr_views": 181,
+      "fb_views": 10000,
+      "fb_views_checked_at": "2026-12-09T11:05:48.785181Z"
     },
     {
       "id": "2026-12-04_speed_six_figures",
@@ -1195,7 +1215,9 @@
       "status": "Pending",
       "cr_status": "Pending",
       "cr_checked_at": "2026-12-08T19:52:00Z",
-      "cr_views": 0
+      "cr_views": 0,
+      "fb_views": 8900,
+      "fb_views_checked_at": "2026-12-09T11:05:48.785181Z"
     },
     {
       "id": "2026-12-04_speed_barking",
@@ -1227,7 +1249,9 @@
       "status": "Pending",
       "cr_status": "Pending",
       "cr_checked_at": "2026-12-08T19:52:00Z",
-      "cr_views": 153
+      "cr_views": 153,
+      "fb_views": 9800,
+      "fb_views_checked_at": "2026-12-09T11:05:48.785181Z"
     },
     {
       "id": "2026-12-04_speed_discipline_rules",
@@ -1259,7 +1283,9 @@
       "status": "Pending",
       "cr_status": "Pending",
       "cr_checked_at": "2026-12-08T19:52:00Z",
-      "cr_views": 0
+      "cr_views": 0,
+      "fb_views": 22000,
+      "fb_views_checked_at": "2026-12-09T11:05:48.785181Z"
     },
     {
       "id": "2026-12-05_boxabl_hinge_move",
@@ -1291,7 +1317,9 @@
       "status": "Pending",
       "cr_status": "Pending",
       "cr_checked_at": "2026-12-08T19:52:00Z",
-      "cr_views": 57
+      "cr_views": 57,
+      "fb_views": 306,
+      "fb_views_checked_at": "2026-12-09T11:05:48.785181Z"
     },
     {
       "id": "2026-12-05_boxabl_ceilings_tall",
@@ -1325,7 +1353,9 @@
       "views_checked_at": "2026-12-08T19:55:42Z",
       "reach": 23,
       "skip_rate": 56.5,
-      "avg_watch_s": 7.482
+      "avg_watch_s": 7.482,
+      "fb_views": 379,
+      "fb_views_checked_at": "2026-12-09T11:05:48.785181Z"
     },
     {
       "id": "2026-12-05_boxabl_scooter_lego",
@@ -1372,7 +1402,9 @@
       "status": "Pending",
       "cr_status": "Pending",
       "cr_checked_at": "2026-12-08T19:52:00Z",
-      "cr_views": 122
+      "cr_views": 122,
+      "fb_views": 332,
+      "fb_views_checked_at": "2026-12-09T11:05:48.785181Z"
     },
     {
       "id": "2026-12-08_vulcan_sales",
@@ -1409,7 +1441,9 @@
       "status": "Pending",
       "cr_status": "Pending",
       "cr_checked_at": "2026-12-08T19:52:00Z",
-      "cr_views": 130
+      "cr_views": 130,
+      "fb_views": 24,
+      "fb_views_checked_at": "2026-12-09T11:05:48.785181Z"
     },
     {
       "id": "2026-12-08_vulcan_deal",
@@ -1446,7 +1480,9 @@
       "status": "Pending",
       "cr_status": "Pending",
       "cr_checked_at": "2026-12-08T19:52:00Z",
-      "cr_views": 138
+      "cr_views": 138,
+      "fb_views": 14,
+      "fb_views_checked_at": "2026-12-09T11:05:48.785181Z"
     },
     {
       "id": "2026-12-09_opinion_stowed_away",
@@ -1477,7 +1513,9 @@
       ],
       "submitted_at": "2026-12-09T03:28:28Z",
       "fb_post_url": "https://www.facebook.com/1373322172540123/videos/1135478149368835",
-      "fb_submitted_at": "2026-12-09T03:32:30Z"
+      "fb_submitted_at": "2026-12-09T03:32:30Z",
+      "fb_views": 277,
+      "fb_views_checked_at": "2026-12-09T11:05:48.785181Z"
     },
     {
       "id": "2026-12-09_vulcan_trap_resets",
@@ -1500,7 +1538,9 @@
       "post_url": "https://www.instagram.com/reel/DguCOEApSYZ/",
       "posted_at": "2026-12-09T07:25:28Z",
       "fb_post_url": "https://www.facebook.com/1373322172540123/videos/1896032488310754",
-      "submit_blocked_note": "2026-12-09: CR submit denied by auto-mode classifier; owner told to submit manually (IG permalink in post_url)."
+      "submit_blocked_note": "2026-12-09: CR submit denied by auto-mode classifier; owner told to submit manually (IG permalink in post_url).",
+      "fb_views": 221,
+      "fb_views_checked_at": "2026-12-09T11:05:48.785181Z"
     },
     {
       "id": "2026-12-09_opinion_father_absence",
