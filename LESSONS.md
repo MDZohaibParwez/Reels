@@ -886,3 +886,11 @@ vulcan_sales 65, vulcan_deal 64, ceilings_tall 59.
   Compare their skip rates at 48 h before trusting the gate on one_word reels.
 - **Test this batch:** first Facebook-paying campaign (2nd Opinion, emotional family stories, one-word captions, pad bed)
   vs Vulcan Shark Tank (plain captions). Judge skip + FB views at 48 h.
+
+RULE 22 (reach reels style, Zohaib 9 Dec 2026): ref = YouTube Short yQQzy3B6sbQ ("One Product from China, Rs25 Lakhs a Month!", Rise With Rahul). Look:
+- Top title, 2 lines, bold: line 1 white, line 2 yellow (e.g. "China's Single / Product Strategy"). Black band behind it.
+- Speaker frame in the middle; blurred + darkened copy of the same video fills the rest of 9:16.
+- Two-speaker moments: stack host on top, guest below (split screen).
+- Captions: ONE short line of Hinglish (Roman), small, white, lower-middle; no big word-pop.
+- B-roll photo/clip inserts when the talk names a thing (product, money, place).
+Used for 2-3 daily reach-only reels (Raj Shamani motivation clips; Zohaib says Raj allows clipping) on mictalkclips. Never change his voice or face with AI (Delhi HC order).
