@@ -1,2 +1,8 @@
 tools/assets/
 __pycache__/
+
+# 2026-12-10 (M78): never let episode downloads land in the repo root
+/*.mp4
+/*.mov
+/*.zip
+/*.txt

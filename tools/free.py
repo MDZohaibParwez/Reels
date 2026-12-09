@@ -4,8 +4,10 @@ python3 tools/free.py elonvisit.mp4 [start end]  -> used ranges (+ reel), and wh
 Source names in footage_used.json are basenames of the local files (elonvisit.mp4 = FaZe Rug full tour, touring_elon.mp4 =
 Paolo Tiramani interview, inside_elon.mp4 = Enes Yilmazer factory tour, casita.mp4 = Elon Casita delivery b-roll)."""
 import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from footage_id import same, canon
 LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "footage_used.json")
-src = os.path.basename(sys.argv[1]); used = sorted((u["s"], u["e"], u["reel"]) for u in json.load(open(LOG)) if u["src"] == src)
+src = os.path.basename(sys.argv[1]); used = sorted((u["s"], u["e"], u["reel"]) for u in json.load(open(LOG)) if same(u, sys.argv[1]))
 for s, e, r in used: print(f"{s:8.1f}-{e:8.1f}  {r}")
 if not used: print(f"{src}: nothing used yet")
 if len(sys.argv) >= 4:

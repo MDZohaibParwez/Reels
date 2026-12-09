@@ -1152,31 +1152,36 @@
 "reel": "2026-12-08_vulcan_sales",
 "src": "vulcan_st.mp4",
 "s": 240.4,
-"e": 251.1
+"e": 251.1,
+"fp": "2504237650"
 },
 {
 "reel": "2026-12-08_vulcan_sales",
 "src": "vulcan_st.mp4",
 "s": 255.5,
-"e": 268.55
+"e": 268.55,
+"fp": "2504237650"
 },
 {
 "reel": "2026-12-08_vulcan_deal",
 "src": "vulcan_st.mp4",
 "s": 509.55,
-"e": 519.9
+"e": 519.9,
+"fp": "2504237650"
 },
 {
 "reel": "2026-12-08_vulcan_deal",
 "src": "vulcan_st.mp4",
 "s": 556.6,
-"e": 559.0
+"e": 559.0,
+"fp": "2504237650"
 },
 {
 "reel": "2026-12-08_vulcan_deal",
 "src": "vulcan_st.mp4",
 "s": 565.4,
-"e": 575.3
+"e": 575.3,
+"fp": "2504237650"
 },
 {
 "reel": "2026-12-08_demond_capitalism",
@@ -1222,26 +1227,93 @@
 },
 {
 "reel": "2026-12-09_vulcan_trap_resets",
-"src": "sharktank.mp4",
+"src": "vulcan_st.mp4",
 "s": 99.8,
-"e": 126.75
+"e": 126.75,
+"fp": "2504237650"
 },
 {
 "reel": "2026-12-09_vulcan_royalty_offer",
-"src": "sharktank.mp4",
+"src": "vulcan_st.mp4",
 "s": 311.9,
-"e": 314.2
+"e": 314.2,
+"fp": "2504237650"
 },
 {
 "reel": "2026-12-09_vulcan_royalty_offer",
-"src": "sharktank.mp4",
+"src": "vulcan_st.mp4",
 "s": 318.6,
-"e": 336.1
+"e": 336.1,
+"fp": "2504237650"
 },
 {
 "reel": "2026-12-09_vulcan_royalty_offer",
-"src": "sharktank.mp4",
+"src": "vulcan_st.mp4",
 "s": 343.25,
-"e": 351.2
+"e": 351.2,
+"fp": "2504237650"
+},
+{
+"reel": "2026-12-10_vulcan_barbara_rats",
+"src": "vulcan_st.mp4",
+"s": 189.1,
+"e": 190.3,
+"fp": "2504237650"
+},
+{
+"reel": "2026-12-10_vulcan_barbara_rats",
+"src": "vulcan_st.mp4",
+"s": 194.25,
+"e": 214.85,
+"fp": "2504237650"
+},
+{
+"reel": "2026-12-10_vulcan_daymond_zoo",
+"src": "vulcan_st.mp4",
+"s": 361.0,
+"e": 374.15,
+"fp": "2504237650"
+},
+{
+"reel": "2026-12-10_vulcan_daymond_zoo",
+"src": "vulcan_st.mp4",
+"s": 601.8,
+"e": 605.5,
+"fp": "2504237650"
+},
+{
+"reel": "2026-12-10_vulcan_daymond_zoo",
+"src": "vulcan_st.mp4",
+"s": 608.6,
+"e": 617.95,
+"fp": "2504237650"
+},
+{
+"reel": "2026-12-10_vulcan_daymond_zoo",
+"src": "vulcan_st.mp4",
+"s": 623.7,
+"e": 624.3,
+"fp": "2504237650"
+},
+{
+"reel": "2026-12-11_gurudev_proud_failure",
+"src": "gurudev_finding_mastery.mp4",
+"s": 511.3,
+"e": 535.1,
+"fp": "313316588"
+},
+{
+"reel": "2026-12-10_gurudev_pinch_salt",
+"src": "gurudev_finding_mastery.mp4",
+"s": 1139.55,
+"e": 1153.5,
+"fp": "313316588"
+},
+{
+"reel": "2026-12-10_gurudev_pinch_salt",
+"src": "gurudev_finding_mastery.mp4",
+"s": 1155.0,
+"e": 1159.7,
+"fp": "313316588"
 }
 ]

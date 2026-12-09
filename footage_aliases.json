@@ -1,0 +1,8 @@
+{
+ "_note": "local file names that are the SAME source (LESSONS M77). key = other name, value = canonical name used in footage_used.json",
+ "sharktank.mp4": "vulcan_st.mp4",
+ "shark.mp4": "vulcan_st.mp4",
+ "g1.mp4": "gurudev_mayim_bialik.mp4",
+ "g2.mp4": "gurudev_dave_asprey.mp4",
+ "g3.mp4": "gurudev_finding_mastery.mp4"
+}

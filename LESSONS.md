@@ -938,3 +938,37 @@ Scores (content; profile still caps ~4/15): royalty_offer 64, father_absence 60.
   Vulcan plain captions (n=1, no verdict).
 - **Next one-variable test (rule 1, M45): name the on-screen shark in the hook** ("Kevin O'Leary wanted a [$10] cut") on the
   next 2 Vulcan reels vs the 4 "This founder / This offer" hooks (43.1 %). Success = median skip <= 38 % at 48 h.
+
+### 2026-12-10 — daily batch run (4 premium reels: 2x Vulcan Shark Tank, 2x Gurudev; no BOXABL per owner 8 Dec)
+- Campaigns (Discover 03:00 IST, 103 cards): joined **Gurudev Podcast Clipping** (Clip Farm, new today, IG/YT/X $1.25/1K, IG
+  budget $3.2K; NO Facebook). Brief: Google Doc 1WPCdPZrWpFZnH6qLTIvf8e58va5yDl3qLfaztFlYgpo (export?format=txt works with curl).
+  Footage = 3 Dropbox mp4s (curl `...&dl=1` works): g1 Mayim Bialik (#mayimbialik), g2 Dave Asprey #1020 (#daveasprey),
+  g3 Finding Mastery / Michael Gervais (#michaelgervais) - canonical names in footage_aliases.json. Rules: ONLY these 3
+  episodes, Gurudev on screen >= 50 %, one idea, clean start/end, calm (no hype edits / fast cuts / meme sounds -> scenes
+  `"music": "pad.wav", "music_db": -22, "alt_zoom": 1.04`), caption must say Gurudev / Sri Sri + tag @gurudev + all 4 tags
+  `#artofliving #Gurudev #SriSri #<host>`, no health/cure claims, no ad reads, 40 %+ US/UK/CA/AU, likes visible, keep 30 days;
+  brief also says submit the link on Whop/Discord + demographics at min payout (owner). Used (g3): 511.3-535.1 failure,
+  1139.55-1159.7 stress = pinch of salt. Free ideas: g3 499-511 "claiming success limits you"; g1 1800-1843 "intuition is a shy
+  guy", 1232-1250 mental hygiene, 1288+ sky breath. Close-up framing: `facetrack --zoom 1.0 --face-y 0.24`, hook_y/end_y 930.
+  Vulcan: IG rate now $1.50/1K, $1,477 left. Used: 189.1-190.3 + 194.25-214.85 (Barbara rats), 361-374.15 + 601.8-605.5 +
+  608.6-617.95 + 623.7-624.3 (Daymond farm/zoo). Still free: pitch 7-99 (Ian's crocodile-hunter dad), 127-187 (neophobia demo
+  talk), 269-311 ($880K this year, big box), 387-509 (offers + Lori/Robert out), 520-556.
+  Not usable today: **2nd Opinion - the Dropbox "Clipping Kit" folder is EMPTY now** (zip = 118 bytes, page says "This folder is
+  empty"); only their clips are allowed -> 0 reels (owner: ask the brand / Discord). Aspire paused (out of budget), Jo Koy $0
+  left. New FB-paying cards: CoinPoker (gambling, skip), BKB (violence, skip), IRL Dating Show (CLIP IT UP, FB+IG $1/1K, $2.8K,
+  new - entertainment, not joined), Mad Honey ($3K left, documentary). Cal.com Drive works again ($10.3K left) but the clip
+  checked (Vibecoding, 4K) has an f-bomb mid-sentence + business topic -> skipped.
+- **M77 Medium (new, CODE) — one source logged under 2 names** (vulcan_st.mp4 on 8 Dec, sharktank.mp4 on 9 Dec; today's
+  download was shark.mp4) -> free.py said "nothing used yet" for a half-used source. → **FIX (code):** tools/footage_id.py +
+  footage_aliases.json: assemble.py/free.py match a source by canonical name OR file size ("fp", now logged with every
+  piece); old rows back-filled. Tested: a symlink with a new name -> OVERLAP found.
+- **M78 Medium (new, CODE) — 1.2 GB of episode downloads landed in the repo root** (backgrounded `curl -o g2.mp4` lines ran
+  after the shell cwd reset to /home/claude/reels) and were one `git add -A` away from being committed. → **FIX (code):**
+  .gitignore now ignores root-level `/*.mp4 /*.mov /*.zip /*.txt`; rule: always give downloads an absolute path under
+  /home/claude/work.
+- Watch: the 2-seated-per-day gate + only podcast/TV campaigns available = max 3 postable reels on 10 Dec (Barbara passed
+  the action gate at 17.3 thanks to Shark Tank cuts). The 4th (Gurudev failure) is dated 11 Dec (slot 11 Dec 09:00); 10 Dec
+  21:00 stays empty. Gurudev's brief forbids fast cuts, so its reels will always be seated.
+- **Test this batch (unchanged one variable, M76 plan): hook names the on-screen shark** (Barbara, Daymond) vs the 4 earlier
+  "This founder / This offer" Vulcan hooks (median skip 43.1 %). Success = median skip <= 38 % at 48 h. Plus first Gurudev
+  reels (calm spiritual podcast, new audience) - judge skip + views at 48 h.

@@ -1632,6 +1632,59 @@
       "cr_status": "Pending",
       "cr_checked_at": "2026-12-09T19:51:03Z",
       "cr_views": 150
+    },
+    {
+      "id": "2026-12-10_vulcan_barbara_rats",
+      "campaign": "Vulcan Pest Shark Tank (Vulcan Pest, $1.50/1K IG, TikTok/IG/YT, $1.48K left) - https://contentrewards.com/c/campaigns/63d6a48f-54de-4e75-84f9-eca6ef13023b",
+      "pays_on": [
+        "instagram"
+      ],
+      "pays_note": "Campaign pays TikTok/IG/YouTube only - Facebook post is unpaid. 60% US audience needed; MVR 2,500 views -> analytics screen recording to CR support.",
+      "hook": "Barbara Corcoran grew up with [hundreds] of rats",
+      "slot": "2026-12-10 09:00 IST",
+      "caption": "Barbara Corcoran grew up with hundreds of rats\nOn Shark Tank, Barbara told Vulcan Pest founder Ian Fleming she grew up with hundreds of rats in her house. Then came the real question: what do you do with a bucket full of live rats? @vulcan.pest\nCatch and release, or terminate?\n#sharktank #barbaracorcoran #ratproblem #entrepreneur",
+      "file": "clips/2026-12-10_vulcan_barbara_rats.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-10_vulcan_barbara_rats.mp4",
+      "edit": "premium.py",
+      "approved": false,
+      "posted": false,
+      "submitted": false
+    },
+    {
+      "id": "2026-12-10_gurudev_pinch_salt",
+      "campaign": "Gurudev Podcast Clipping (Clip Farm, $1.25/1K IG, IG/YT/X only, $3.2K IG budget, joined 10 Dec) - https://contentrewards.com/c/campaigns/cfdca3fe-26df-4679-bae7-7ed4542a2703",
+      "pays_on": [
+        "instagram"
+      ],
+      "pays_note": "Campaign pays IG/YouTube/X only - Facebook post is unpaid. 40%+ views must be US/UK/CA/AU; brief says submit the post link on Whop/Discord too + demographics once it hits min payout; keep 30 days, likes visible.",
+      "hook": "Gurudev says stress is like [salt]",
+      "slot": "2026-12-10 13:00 IST",
+      "seated": "podcast sit-down (Gurudev brief bans fast cuts / hype edits); one continuous close-up, zoom snaps + 2 paper cards",
+      "caption": "Gurudev says stress is like salt\nGurudev Sri Sri Ravi Shankar on Finding Mastery with Dr. Michael Gervais: a pinch of stress is fine, like salt in food. Today we have taken in too much, and we don't know how to get rid of it. @gurudev\nIs your stress a pinch, or the whole plate?\n#artofliving #Gurudev #SriSri #michaelgervais",
+      "file": "clips/2026-12-10_gurudev_pinch_salt.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-10_gurudev_pinch_salt.mp4",
+      "edit": "premium.py",
+      "approved": false,
+      "posted": false,
+      "submitted": false
+    },
+    {
+      "id": "2026-12-11_gurudev_proud_failure",
+      "campaign": "Gurudev Podcast Clipping (Clip Farm, $1.25/1K IG, IG/YT/X only, $3.2K IG budget, joined 10 Dec) - https://contentrewards.com/c/campaigns/cfdca3fe-26df-4679-bae7-7ed4542a2703",
+      "pays_on": [
+        "instagram"
+      ],
+      "pays_note": "Campaign pays IG/YouTube/X only - Facebook post is unpaid. 40%+ views must be US/UK/CA/AU; brief says submit the post link on Whop/Discord too + demographics once it hits min payout; keep 30 days, likes visible.",
+      "hook": "Gurudev: be [proud] of every failure",
+      "slot": "2026-12-11 09:00 IST",
+      "seated": "podcast sit-down (Gurudev brief bans fast cuts / hype edits); made 10 Dec, dated 11 Dec because 10 Dec already has 2 seated reels",
+      "caption": "Gurudev: be proud of every failure\nGurudev Sri Sri Ravi Shankar on Finding Mastery with Dr. Michael Gervais: if you were sincere, gave it your all and still failed, you stretched your limit. Be proud of that. @gurudev\nWhich failure are you secretly proud of?\n#artofliving #Gurudev #SriSri #michaelgervais",
+      "file": "clips/2026-12-11_gurudev_proud_failure.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-11_gurudev_proud_failure.mp4",
+      "edit": "premium.py",
+      "approved": false,
+      "posted": false,
+      "submitted": false
     }
   ],
   "auto_submit": true,
