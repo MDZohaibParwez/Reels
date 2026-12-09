@@ -1498,7 +1498,9 @@
       "precheck": "PASS 2026-12-09",
       "approved_by": "auto-CEO 2026-12-09",
       "post_url": "https://www.instagram.com/reel/DguCOEApSYZ/",
-      "posted_at": "2026-12-09T07:25:28Z"
+      "posted_at": "2026-12-09T07:25:28Z",
+      "fb_post_url": "https://www.facebook.com/1373322172540123/videos/1896032488310754",
+      "submit_blocked_note": "2026-12-09: CR submit denied by auto-mode classifier; owner told to submit manually (IG permalink in post_url)."
     },
     {
       "id": "2026-12-09_opinion_father_absence",
