@@ -1454,7 +1454,7 @@
       "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-09_opinion_stowed_away.mp4",
       "edit": "premium.py",
       "approved": true,
-      "posted": false,
+      "posted": true,
       "submitted": false,
       "campaign": "2nd Opinion Podcast Clips (The 2nd Opinion, $1/1K on IG + FB + TikTok + YT, $1K budget, joined 9 Dec) - https://contentrewards.com/c/campaigns/ea6d8f69-5311-4548-8597-5f067f8308a6",
       "pays_on": [
@@ -1468,7 +1468,9 @@
       "score": 72,
       "slot": "2026-12-09 09:00 IST",
       "precheck": "PASS 2026-12-09",
-      "approved_by": "auto-CEO 2026-12-09"
+      "approved_by": "auto-CEO 2026-12-09",
+      "post_url": "https://www.instagram.com/reel/Dgtm_EVCEt6/",
+      "posted_at": "2026-12-09T03:27:22Z"
     },
     {
       "id": "2026-12-09_vulcan_trap_resets",
