@@ -691,13 +691,14 @@ def main():
                 cv.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(18)))
                 cv.paste(src, (90, 820), mask_pip)
             g = [x for x in card["_groups"] if x[0][0]["s"] - 0.04 <= t] or card["_groups"][:1]
-            ch, placed, hgt, box = g[-1]
-            if st == "pip" and card.get("src"): oy = 900 - hgt - 30
-            elif st == "pip": oy = 520 - hgt / 2
-            else: oy = 900 - hgt / 2
-            vis = {j for j, w in enumerate(ch) if w["s"] <= t + 0.04}
-            ages = {j: int((t - w["s"]) * FPS) for j, w in enumerate(ch)}
-            draw_tokens(cv, placed, 100, oy, vis, shadow=st == "ink", ages=ages, box=box)
+            if g:   # 2026-12-11 (M84): a pip card over a pause has no words -> IndexError crashed the render; show video only
+                ch, placed, hgt, box = g[-1]
+                if st == "pip" and card.get("src"): oy = 900 - hgt - 30
+                elif st == "pip": oy = 520 - hgt / 2
+                else: oy = 900 - hgt / 2
+                vis = {j for j, w in enumerate(ch) if w["s"] <= t + 0.04}
+                ages = {j: int((t - w["s"]) * FPS) for j, w in enumerate(ch)}
+                draw_tokens(cv, placed, 100, oy, vis, shadow=st == "ink", ages=ages, box=box)
             if V2 and t - card["t0"] < 0.23:
                 e = ease_out((t - card["t0"]) / 0.23); mb = int(70 * (1 - e))
                 prevc = card["_prev"].get("_img") if card["_prev"] is not None else None

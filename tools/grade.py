@@ -33,6 +33,9 @@ LOOKS = {
     "podcast": dict(contrast=0.16, vib=0.20, sat=1.03, split=0.020, hal=0.05, wb=0.75, mid=0.44, sharp=0.25),
     "gaming":  dict(contrast=0.22, vib=0.24, sat=1.05, split=0.028, hal=0.04, wb=0.45, mid=0.45, sharp=0.35),
     "natural": dict(contrast=0.08, vib=0.10, sat=1.00, split=0.0, hal=0.0, wb=0.75, mid=0.45, sharp=0.15),
+    # 2026-12-11 (M82): warm/coloured stage light on deep skin (WellWithAll NAACP panel) - the SOURCE already sits ~14 deg off
+    # the skin line and the default 0.45 pull left it at 15-17 deg (gate FAIL). Same as natural + a stronger skin-line pull.
+    "stage": dict(contrast=0.08, vib=0.10, sat=1.00, split=0.0, hal=0.0, wb=0.75, mid=0.45, sharp=0.15, skin_pull=1.0),
 }
 # skin-tone line: mean Cb/Cr hue angle of light / medium / deep skin references
 _SK = np.array([[224, 172, 140], [198, 134, 100], [141, 85, 60], [95, 60, 45]], np.float32) / 255
@@ -174,7 +177,7 @@ class Grader:
         gain = gain * (1 - m) + np.minimum(gain, 1.02) * m                              # skin: no extra saturation
         ang = np.arctan2(cr, cb)
         d = (SKIN_ANGLE - ang + np.pi) % (2 * np.pi) - np.pi
-        ang = ang + 0.45 * m * np.clip(d, -0.35, 0.35)                                 # pull skin onto the skin line
+        ang = ang + L.get("skin_pull", 0.45) * m * np.clip(d, -0.35, 0.35)                               # pull skin onto the skin line
         r = chroma * gain
         r = np.where(r > 0.30, 0.30 + 0.08 * (1 - np.exp(-(r - 0.30) / 0.08)), r)       # chroma roll-off: no neon
         cb, cr = r * np.cos(ang), r * np.sin(ang)
@@ -196,7 +199,7 @@ class Grader:
 
 
 # (chroma mean max, chroma p95 max without source, boost-vs-source mean max, boost p95 max)
-LIM = {"podcast": (0.085, 0.33, 1.35, 1.25), "natural": (0.075, 0.30, 1.20, 1.15), "gaming": (0.11, 0.36, 1.60, 1.30)}
+LIM = {"podcast": (0.085, 0.33, 1.35, 1.25), "natural": (0.075, 0.30, 1.20, 1.15), "stage": (0.075, 0.30, 1.20, 1.15), "gaming": (0.11, 0.36, 1.60, 1.30)}
 
 
 def _chroma_stats(fs):

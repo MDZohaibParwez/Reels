@@ -1809,6 +1809,53 @@
       "precheck": "PASS 2026-12-11",
       "approved_by": "auto-CEO 2026-12-11",
       "seated": "Shark Tank pitch: Ian on frame 0, shark reaction cut at 1.4 s, stage wide with family photo at 2.3 s (motion 13.4)"
+    },
+    {
+      "id": "2026-12-11_demond_full_fulfilled",
+      "campaign": "Demond Martin - NAACP Panel (Wellwithall, $2/1K IG + FB + TikTok + YT, $1K budget, joined 11 Dec) - https://contentrewards.com/c/campaigns/ba10c29f-4eb7-4e1c-946f-ad87decedcb4",
+      "pays_on": [
+        "instagram",
+        "facebook"
+      ],
+      "pays_note": "Pays Instagram AND Facebook ($2/1K each) -> submit both posts on CR within 30 min. Brief also says: submit the public post link on Whop; 20-90 s; tag @demondtmartin or @wellwithall; no unverified health claims.",
+      "hook": "You can feel [lonely] in a full room",
+      "slot": "2026-12-11 21:00 IST",
+      "caption": "You can feel lonely in a full room\nTherapist Keir Gaines on the WellWithAll NAACP panel: a crowd of friends leaves you full, a few deep friendships leave you fulfilled. Breadsticks vs. the whole meal. @demondtmartin @wellwithall\nWho's the one friend you can be real with?\n#mentalhealth #friendship #loneliness #mensmentalhealth",
+      "caption_fb": "You can feel lonely in a full room\nTherapist Keir Gaines on the WellWithAll NAACP panel: a crowd of friends leaves you full, a few deep friendships leave you fulfilled. Breadsticks vs. the whole meal. @demondtmartin @wellwithall\nWho's the one friend you can be real with?\n#mentalhealth #friendship #loneliness #mensmentalhealth",
+      "file": "clips/2026-12-11_demond_full_fulfilled.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-11_demond_full_fulfilled.mp4",
+      "edit": "premium.py",
+      "approved": true,
+      "posted": false,
+      "submitted": false,
+      "score": 71,
+      "precheck": "PASS 2026-12-11",
+      "approved_by": "auto-CEO 2026-12-11"
+    },
+    {
+      "id": "2026-12-12_demond_kids_mask",
+      "campaign": "Demond Martin - NAACP Panel (Wellwithall, $2/1K IG + FB + TikTok + YT, $1K budget, joined 11 Dec) - https://contentrewards.com/c/campaigns/ba10c29f-4eb7-4e1c-946f-ad87decedcb4",
+      "pays_on": [
+        "instagram",
+        "facebook"
+      ],
+      "pays_note": "Pays Instagram AND Facebook ($2/1K each) -> submit both posts on CR within 30 min. Brief also says: submit the public post link on Whop; 20-90 s; tag @demondtmartin or @wellwithall; no unverified health claims.",
+      "hook": "He fakes being [impressed] by his kids",
+      "slot": "2026-12-12 09:00 IST",
+      "caption": "He fakes being impressed by his kids\nTherapist Keir Gaines on the WellWithAll NAACP panel: when his kids say \"Daddy, look!\", he puts on a mask so they know what they do matters. We all do a version of that, until we forget how to take it off. @demondtmartin @wellwithall\nWhat do you fake being impressed by?\n#mentalhealth #parenting #mensmentalhealth #vulnerability",
+      "caption_fb": "He fakes being impressed by his kids\nTherapist Keir Gaines on the WellWithAll NAACP panel: when his kids say \"Daddy, look!\", he puts on a mask so they know what they do matters. We all do a version of that, until we forget how to take it off. @demondtmartin @wellwithall\nWhat do you fake being impressed by?\n#mentalhealth #parenting #mensmentalhealth #vulnerability",
+      "file": "clips/2026-12-12_demond_kids_mask.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-12_demond_kids_mask.mp4",
+      "edit": "premium.py",
+      "approved": false,
+      "posted": false,
+      "submitted": false,
+      "score": 70,
+      "precheck": "PASS 2026-12-11",
+      "approved_by": null,
+      "seated": "panel sit-down: therapist Keir Gaines on frame 0 talking + gesturing, one continuous medium shot (motion 11.0)",
+      "approve_from": "2026-12-12 00:00 IST",
+      "hold_note": "auto-CEO 2026-12-11: passes all approval rules (precheck PASS, score 70) but HELD so it does not post on 11 Dec (the poster posts the oldest approved reel; 11 Dec already has 4). The 12 Dec batch run must approve it (approved=true) for the 12 Dec 09:00 slot."
     }
   ],
   "auto_submit": true,

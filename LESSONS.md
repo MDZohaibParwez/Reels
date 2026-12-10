@@ -1028,3 +1028,39 @@ pinch_salt 55.
 - Experiment (rule 1, named on-screen shark in hook): barbara 36.4 % (best skip since speed_pack_of_gum) vs zoo 0 reach -
   n=1 judgeable, young → verdict at 48 h (13 Dec). Gurudev first reel 56.5 % → judge with proud_failure at 48 h; if both
   ≥ 50 %, stop Gurudev (its brief forbids the cuts that lower skip).
+
+### 2026-12-11 — daily batch run (4 premium reels: 2x Vulcan Shark Tank, 2x Demond Martin NAACP panel; + released gurudev_proud_failure)
+- Campaigns (Discover 02:50 IST, 103 cards, platform list read on every blank card): joined **Demond Martin - NAACP Panel**
+  (Wellwithall, new today, **IG + FB $2/1K**, $1K, 20-90 s, accurate subtitles, tag @demondtmartin or @wellwithall, no
+  unverified health claims, submit on Whop too; NO pre-approval this time) and **Samham x ClipFarm** (Nike HQ vlog, IG $1.75/1K,
+  $8K, tag @samham + #samham, 40% Tier-1, approved footage only; brief Google Doc 1nTvEkEj9O7WaPQdbjk74dQrPdUDDvjMWmJrZI_TEHWg).
+  Skipped: Tom Segura (TikTok/YT only), Jay Shetty (application + fan-page only), new "2nd Opinion with Dr J and Dr I" (CFROI,
+  IG $2/1K - our 2nd_opinion gate is paused; joinable later once its full-episode source is checked, RULE 23).
+  Demond NAACP footage: full panel Drive `1nrSPnw2XfksEJ07SIPyh31JB10z-vd0i` (50 min, 1080p; their "Already Cut Clips"
+  folder 1xmsmt_5x8DflB_qY1QirXxF5pVNJw0lp = finished edits -> NOT used, RULE 23). 0-500 s = split-screen layout (graphic +
+  tiny wide stage) = unusable; from ~500 s full-frame medium shots with a burned @DemondtMartin watermark mid-chest.
+  Used: 904.2-943.1 (Keir Gaines full vs fulfilled), 1418.85-1440.8 (kids' drawings / masks). Free ideas: 345-415 circle
+  shrinks after 40, 425-492 diversify friendships like a portfolio (split layout until 481!), 959-1129 "I'm good" + practise
+  vulnerability, 1263-1410 Keir: millions DM a stranger / therapist with depression, 1461-1517 Demond family story, 1519+ silence.
+  Vulcan used: 28.9-40.55 + 45.7-55.6 + 58.95-70.4 (crocodile-hunter dad pitch), 153.45-168.1 + 172-182.45 (neophobia /
+  feeding-station demo). Still free: 269-311 ($880K, big box, social media), 387-474 (offers, Robert + Lori out), 520-556.
+- **M82 High (new, CODE) — grade gate FAILED on deep skin under warm stage light** (Demond: skin hue error 16.8 deg podcast,
+  15.4 natural; the UNGRADED source already measured 14.4, and the 0.45 skin-line pull could not bring it under 12). Measured
+  on the same frames: skin_pull 0.8 -> 10.8, 1.0 -> 7.7 (boost 1.02x). → **FIX (code):** grade.py looks take a `skin_pull`
+  value; new look `"stage"` = natural + skin_pull 1.0 (scenes `"look": "stage"` for stage/event footage with coloured light).
+- **M83 Medium (repeat of Cal/Jo Koy "Too many users", 3rd campaign) — Samham: all 9 Drive files quota-blocked all run**
+  (full vlog 1Xsn63JDfaBdg7eQ7u3H3pu6NrGICav-v + 8 raw C73xx files in 3 folders) → 0 Samham reels, the only ACTION footage of
+  the day. Launch-day traffic; retry next run first thing. Owner option: "Add shortcut / Make a copy" to his own Drive and
+  share the copy (copy has its own quota).
+- **M84 Low (new, CODE) — premium.py crashed (IndexError) when a pip card sat over a pause with no words.** → **FIX (code):**
+  the card draws video only when it has no words. Tested: same scenes, preview frame inside the pause renders.
+- **M85 Medium (new) — burned brand watermark (@DemondtMartin) mid-chest collided with hook + captions** at zoom 1.3 (cut-off
+  "ondtMartin" behind the hook). Fix used: facetrack `--zoom 1.0 --face-y 0.26` (watermark whole, at y ~960) and hook_y 1170 /
+  end_y 1090 / cap_y 1560 below it. Watch: if another source has a burned watermark, add a watermark band to the
+  text_over_face gate (code) instead of fixing by eye.
+- **M86 Low (process, CODE) — I wrote queue.json with indent 1 (LESSONS 5 Dec note) while the file is indent 2 → 3,500-line
+  diff in one commit** (re-formatted back in the next commit). → **FIX (code):** `tools/queue_io.py` load()/save() keeps the
+  file's current indent; use it in every writer.
+- Watch: Demond reels measure 0-3 s motion 17.9 (a gesturing speaker + v2 zoom snaps) - no --seated needed.
+- **Test this batch:** first IG + FB paying talk campaign with a non-celebrity therapist (Demond / Keir Gaines, relatable
+  friendship topic, stage look) vs Vulcan Shark Tank (median skip 43 %). Judge skip + FB views at 48 h.
