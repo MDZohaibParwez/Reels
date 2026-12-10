@@ -1768,6 +1768,47 @@
       "status": "Pending",
       "cr_status": "Pending",
       "cr_checked_at": "2026-12-10T19:53:55Z"
+    },
+    {
+      "id": "2026-12-11_vulcan_rat_training",
+      "campaign": "Vulcan Pest Shark Tank (Vulcan Pest, $1.50/1K IG, TikTok/IG/YT, ~$1.48K left) - https://contentrewards.com/c/campaigns/63d6a48f-54de-4e75-84f9-eca6ef13023b",
+      "pays_on": [
+        "instagram"
+      ],
+      "pays_note": "Campaign pays TikTok/IG/YouTube only - Facebook post is unpaid. 60% US audience needed; MVR 2,500 views -> analytics screen recording to CR support.",
+      "hook": "He trains rats to [trust] his trap",
+      "slot": "2026-12-11 13:00 IST",
+      "caption": "He trains rats to trust his trap\nOn Shark Tank, Vulcan Pest founder Ian Fleming showed the pin that turns his trap off: rats are wary of anything new, so you bait it and let them go in and out like a feeding station. Then one day you pull the pin. @vulcan.pest\nWould rats fall for the feeding station?\n#sharktank #vulcanpest #pestcontrol #smallbusiness",
+      "file": "clips/2026-12-11_vulcan_rat_training.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-11_vulcan_rat_training.mp4",
+      "edit": "premium.py",
+      "approved": true,
+      "posted": false,
+      "submitted": false,
+      "score": 71,
+      "precheck": "PASS 2026-12-11",
+      "approved_by": "auto-CEO 2026-12-11"
+    },
+    {
+      "id": "2026-12-11_vulcan_crocodile_dad",
+      "campaign": "Vulcan Pest Shark Tank (Vulcan Pest, $1.50/1K IG, TikTok/IG/YT, ~$1.48K left) - https://contentrewards.com/c/campaigns/63d6a48f-54de-4e75-84f9-eca6ef13023b",
+      "pays_on": [
+        "instagram"
+      ],
+      "pays_note": "Campaign pays TikTok/IG/YouTube only - Facebook post is unpaid. 60% US audience needed; MVR 2,500 views -> analytics screen recording to CR support.",
+      "hook": "His dad was a [crocodile] hunter",
+      "slot": "2026-12-11 18:00 IST",
+      "caption": "His dad was a crocodile hunter\nOn Shark Tank, Vulcan Pest founder Ian Fleming said he grew up in the African bush with his father, a former crocodile hunter. In the U.S. his problem was rats: one pair can turn into 2,000 rats in a year. @vulcan.pest\nWould you hire the crocodile hunter's son?\n#sharktank #vulcanpest #ratproblem #entrepreneur",
+      "file": "clips/2026-12-11_vulcan_crocodile_dad.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-11_vulcan_crocodile_dad.mp4",
+      "edit": "premium.py",
+      "approved": true,
+      "posted": false,
+      "submitted": false,
+      "score": 71,
+      "precheck": "PASS 2026-12-11",
+      "approved_by": "auto-CEO 2026-12-11",
+      "seated": "Shark Tank pitch: Ian on frame 0, shark reaction cut at 1.4 s, stage wide with family photo at 2.3 s (motion 13.4)"
     }
   ],
   "auto_submit": true,
