@@ -13,6 +13,10 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
    reel.** Measured on v3+ skip rate: celeb named + on screen = median 30.5% (n=5, 22.7-33.3); celeb named but absent /
    gone after 2.5 s = 43.5% (elon_joke_call, Elon never shown) and 52.2% (elon_waitlist, Elon 0-2.5 s then the host);
    no celeb named = 47.9% (n=10). Elon only in a teaser shot → name the person who IS talking, or a concrete action.
+   **(2026-12-11, M80, Measured) What matters is the first 3 s, not the share of the reel:** the frame-0 person's
+   on-screen share over the WHOLE reel (YuNet + SFace) did not lower skip - share ≥ 0.5 median 43.5% (n=13) vs < 0.5 37.0%
+   (n=9; elon_spacex_delivery 0.07 share = 30.5%). So: named person on frame 0 and talking through 0-3 s (rule 19); after
+   that, cut to whoever tells the story best. Eyes open on frame 0 (Watch: zoo + salt open on closed eyes).
 2. **Frame 0 = a FACE talking (celebrity/host, face ≥ 10% of frame width in the first second)** — Measured 2026-12-02 on
    all 24 reels: face-first reels 117-203 views (15/15, median 140); faceless openings median 118 and ALL 4 reels under
    70 views (static doors, building, exterior). **Code-enforced:** precheck.py + premium.py (before render) FAIL a
@@ -240,7 +244,7 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
        (clip 24.5 %, colour 1.83x, skin error 20.9°). Gate first measured HSV saturation on the final reel - wrong
        (dark pixels and white text) - fixed to vectorscope chroma on graded footage vs source.
 
-## METRICS (Instagram via Metricool, read 2026-12-10 01:20 IST; Content Rewards: 50 submissions, all Pending, 0 approved, 0 rejected)
+## METRICS (Instagram via Metricool + Content Rewards, read 2026-12-11 01:30 IST; CR: 53 submissions - 50 Pending, 0 approved, **3 REJECTED** (all 2nd Opinion, M79))
 CR view counts == Instagram views (re-checked 4 Dec). **Main number = SKIP RATE** (% who swipe away in the first 3 s):
 r = -0.84 vs views (Measured, 27 reels). Reach is ~100-130 for almost every reel (IG's first test batch); a high skip
 rate cuts that batch short (< 70 reach), a low one fills it - but nothing has earned a 2nd batch yet (best 203).
@@ -248,8 +252,10 @@ Refresh: Metricool call in `tools/metrics.py` docstring → `python3 tools/metri
 auto-pauses non-distributed campaigns).
 | group | n | median views | median skip |
 |---|---|---|---|
-| all mature (≥ 48h, 10 Dec) | 39 | **128** | **43.5%** |
-| current rules (grade engine + SFX pack, posted 6-9 Dec) | 9 | 122 | 43.1% (n=8; 3 of 9 mature) |
+| all mature (≥ 48h, 11 Dec) | 45 | **126** | **42.5%** |
+| current rules (grade engine + SFX pack, posted 6-10 Dec) | 12 | 124.5 | 43.1% (n=10; 5 of 12 mature) |
+| hook names the on-screen shark (Vulcan, 10 Dec, experiment) | 2 | 142 / 0 | 36.4% (n=1, 17h); zoo 0 reach @8h |
+| Gurudev (calm, seated, brief bans cuts) | 1 | 128 | 56.5% (13h) |
 | Vulcan Shark Tank + SFX pack (8-9 Dec) | 4 | 134 | 43.1% (41.7-44.7) |
 | 2nd Opinion (9 Dec, one-word caps) | 2 | 118 / 0 | 42.2% (n=1); FB 282 (CR) |
 | 0-3 s movement ≥ 5 (precheck) | 20 | **138** | **36%** |
@@ -312,10 +318,13 @@ auto-pauses non-distributed campaigns).
 | boxabl_ceilings_tall (26h, young) | 29 | 23 | 56.5 | 7.5 | 18.1 |
 | vulcan_deal (SFX pack, seated, 36h) | 138 | 110 | 41.7 | 9.5 | 10.0 |
 | vulcan_sales (SFX pack, seated, 40h) | 130 | 105 | 42.5 | 8.8 | 13.8 |
-| vulcan_royalty_offer (4h) | 152 | 118 | 43.6 | 10.9 | 15.6 |
-| vulcan_trap_resets (12h, NOT submitted - M60 repeat) | 127 | 113 | 44.7 | 6.8 | - |
-| opinion_stowed_away (16h; FB 282) | 118 | 109 | 42.2 | 5.4 | 19.9 |
-| opinion_father_absence (7h; FB not submitted) | **0** | **0** | – | – | 15.6 |
+| vulcan_royalty_offer (29h) | 152 | 118 | 43.6 | 10.9 | 15.6 |
+| vulcan_barbara_rats (17h, named shark in hook) | 142 | 121 | **36.4** | 7.4 | 17.3 |
+| gurudev_pinch_salt (13h, seated, calm) | 128 | 101 | 56.5 | 5.8 | 13.1 |
+| vulcan_daymond_zoo (8h, named shark in hook) | **0** | **0** | – | – | 15.7 |
+| vulcan_trap_resets (37h, NOT submitted - M60 repeat) | 127 | 113 | 44.7 | 6.8 | - |
+| opinion_stowed_away (41h; FB 287) **CR REJECTED IG+FB** | 118 | 109 | 42.2 | 5.4 | 19.9 |
+| opinion_father_absence (32h; FB not submitted) **CR REJECTED** | **0** | **0** | – | – | 15.6 |
 (2 pre-machine reels from 14 Nov also on CR: 115, 124.)
 Topic (Measured, pre-v3): celeb avg 143 (n=7) · product/spectacle avg 127 (n=4) · **business avg 49 (n=2)**.
 **Slot verdict (2026-11-26): 21:00 is NOT the problem — REJECTED.** Keep the 4 slots; avoid business/abstract topics (rule 3).
@@ -901,6 +910,13 @@ RULE 22 (reach reels style, Zohaib 9 Dec 2026): ref = YouTube Short yQQzy3B6sbQ 
 - B-roll photo/clip inserts when the talk names a thing (product, money, place).
 Used for 2-3 daily reach-only reels (Raj Shamani motivation clips; Zohaib says Raj allows clipping) on mictalkclips. Never change his voice or face with AI (Delhi HC order).
 
+RULE 23 (2026-12-11, M79): **never re-cut a brand's FINISHED clips.** If the campaign footage already has a burned title card,
+burned captions or an end card (= short clips the brand made/posted itself), do not clip it - look for the full episode on the
+campaign page (Discord / brief) or skip the campaign. Brands replace sources mid-campaign and reject old-source posts (2nd Opinion
+rejected all 3 of ours on 10 Dec after swapping the Dropbox clips for the full episode). Every batch run: re-open the campaign
+page + footage link before cutting a new moment for a campaign; if the source changed, note it in campaign_status.json
+(`source_url`). The precheck campaign gate blocks 2nd Opinion until the new source is recorded.
+
 ### 2026-12-10 — daily self-review (01:20 IST). Audited best 48h = vulcan_royalty_offer (152 views @4h, skip 43.6%), worst =
 opinion_father_absence (0 views / 0 reach @7h). No CR rejections (50 submissions, all Pending, 0 approved). Both PASS precheck.
 Scores (content; profile still caps ~4/15): royalty_offer 64, father_absence 60.
@@ -974,3 +990,41 @@ Scores (content; profile still caps ~4/15): royalty_offer 64, father_absence 60.
 - **Test this batch (unchanged one variable, M76 plan): hook names the on-screen shark** (Barbara, Daymond) vs the 4 earlier
   "This founder / This offer" Vulcan hooks (median skip 43.1 %). Success = median skip <= 38 % at 48 h. Plus first Gurudev
   reels (calm spiritual podcast, new audience) - judge skip + views at 48 h.
+
+### 2026-12-11 — daily self-review (01:20 IST). Audited best 48h = vulcan_barbara_rats (142 views @17h, skip 36.4 %), worst =
+vulcan_daymond_zoo (0 views / 0 reach @8h) and gurudev_pinch_salt (128 @13h, skip 56.5 %), plus the 3 REJECTED 2nd Opinion
+submissions. All 3 audited reels PASS precheck. Scores (content; profile still caps ~4/15): barbara_rats 64, daymond_zoo 58,
+pinch_salt 55.
+- Observed (frames 0/1/3/mid/last): barbara = Barbara's face, eyes open, looking off-screen + name tag at 1 s; 3 s Robert, mid
+  Ian standing wide, last back of Daymond's head. daymond_zoo = Daymond on frame 0 with EYES CLOSED; 3 s wide shot from behind
+  (Daymond tiny, no face), mid + last Robert. pinch_salt = one continuous close-up for 18.7 s, eyes half-closed on frame 0,
+  hook is a metaphor ("stress is like salt"), nothing changes but zoom snaps. Hypothesis (Low, n=1 each): open eyes + a
+  concrete, slightly shocking fact (hundreds of rats in her house) is what separates barbara from the other two.
+- Measured: barbara 0-3 s motion 17.3 (≥ 16) → 36.4 %; pinch_salt 13.1 (seated) → 56.5 % - both fit M52 (≥ 16 median 33 %,
+  < 16 median 54 %). Vulcan seated reels 10.0-15.6 → 41.7-44.7 %.
+- **M79 High (new) — first Content Rewards REJECTIONS: all 3 2nd Opinion submissions** (stowed_away IG 118 + FB 287 views,
+  father_absence IG). Reason (brand): "We have submitted the entire episode to be used as the source of the clips. The previous
+  source was clips that we'd already created." We followed the brief of 9 Dec ("ONLY their Dropbox clips"), but M71 had already
+  seen that those clips were the brand's finished edits (burned title card, captions, end card) and we cut them anyway; the
+  folder went empty on 10 Dec (batch run noted it) and nobody connected that to the 2 live submissions. → **FIX (code gate +
+  rule):** campaign_status.json `2nd_opinion` = paused (precheck FAILS any 2nd Opinion reel until the new full-episode
+  `source_url` is recorded; tested: stowed_away → FAIL "campaign not paused (2nd_opinion)"), RULE 23 (never re-cut a brand's
+  finished clips; re-open campaign page + footage link every batch run). **Owner:** "Start appeal" is open on each rejection
+  (we followed the brief that was live on 9 Dec) - his call. How we'll know: no rejection for "wrong source" again.
+- **M80 Data (corrects M45)** — built a face-share check (YuNet + SFace: share of the reel where the frame-0 person is on
+  screen) to code-enforce rule 1's "named person on screen for most of the reel". Measured on 22 reels with skip: share does NOT
+  predict skip (≥ 0.5 → 43.5 %, n=13; < 0.5 → 37.0 %, n=9; best reel elon_spacex_delivery share 0.07). So no gate shipped (a gate
+  without evidence = noise); rule 1 now says the named person must own frame 0 + the first 3 s, not the whole reel.
+- **M81 Watch (repeat of M76, 6th zero-reach reel) — vulcan_daymond_zoo 0 views / 0 reach @8h** (other reels have 100+ by 4 h;
+  every reel at 0 views after 6 h has stayed at 0: father_absence 0 @7h → 0 @32h, speed x2 0 @124-132 h, carvana x2). Same
+  campaign as barbara_rats (121 reach the same morning), same caption pattern, same file specs. Not a time slot (zeros at 03:25,
+  07:24, 12:25 x3, 15:27 UTC). Only the IG app shows why (copyright / "not eligible for recommendation" / Account status).
+  Hypothesis (Low-Med): source audio with music (Shark Tank stings, Radiovana jingles, 2nd Opinion's own music bed) → IG
+  restricts. **Owner action (3rd ask):** open daymond_zoo + father_absence in the IG app and screenshot any notice.
+- Process: 10 Dec all 3 posts on time (03:27 / 07:26 / 12:25 UTC) and submitted within 2-3 min. gurudev_proud_failure is still
+  approved=false with approve_from 11 Dec 00:00 IST (slot 09:00 IST) - the 11 Dec batch run must approve it or the 09:00 slot is
+  empty (this review is not allowed to approve). Demond drafts still not submitted (M69/M73, owner). Aspire auto-paused by
+  metrics.py (2 zero-reach reels; campaign is out of budget anyway).
+- Experiment (rule 1, named on-screen shark in hook): barbara 36.4 % (best skip since speed_pack_of_gum) vs zoo 0 reach -
+  n=1 judgeable, young → verdict at 48 h (13 Dec). Gurudev first reel 56.5 % → judge with proud_failure at 48 h; if both
+  ≥ 50 %, stop Gurudev (its brief forbids the cuts that lower skip).

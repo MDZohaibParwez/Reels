@@ -11,6 +11,26 @@
         "carvana"
       ],
       "reason": "IG did not distribute it: carvana_13_years reach 0 @31h, carvana_three_things reach 0 @16h, mazda_serenade reach 33 @40h, while BOXABL/Cal reels posted the same days got 66-117 reach. All 3 carry #paidad @gocarvana #carvanapartner (campaign-required) and are re-cuts of Carvana's own published podcast. Cause unknown (branded-content / unoriginal match / account status) - owner must check the reels in the IG app."
+    },
+    "aspire": {
+      "status": "paused",
+      "since": "2026-12-10",
+      "match": [
+        "aspire"
+      ],
+      "reason": "auto (metrics.py): low reach 2026-12-04_speed_discipline_rules reach 0 @124h, 2026-12-04_speed_six_figures reach 0 @132h"
+    },
+    "2nd_opinion": {
+      "status": "paused",
+      "since": "2026-12-10",
+      "match": [
+        "2nd opinion",
+        "2ndopinion",
+        "thetwindoctors",
+        "the2ndopinion"
+      ],
+      "reason": "CR REJECTED all 3 submissions (stowed_away IG+FB, father_absence IG) on 10 Dec: 'We have submitted the entire episode to be used as the source of the clips. The previous source was clips that we'd already created.' The Dropbox kit we used = the brand's own finished clips (burned title card + captions + end card, M71); folder is empty since 10 Dec. Un-pause ONLY after downloading the NEW full-episode source from the campaign page and recording its link here (source_url) - never re-cut the old clips.",
+      "source_url": null
     }
   },
   "account": {
