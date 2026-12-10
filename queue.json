@@ -1676,12 +1676,16 @@
       "edit": "premium.py",
       "approved": true,
       "posted": true,
-      "submitted": false,
+      "submitted": true,
       "score": 71,
       "precheck": "PASS 2026-12-10",
       "approved_by": "auto-CEO 2026-12-10",
       "post_url": "https://www.instagram.com/reel/DgwnIyYB3CJ/",
-      "posted_at": "2026-12-10T07:26:00Z"
+      "posted_at": "2026-12-10T07:26:00Z",
+      "submitted_platforms": [
+        "instagram"
+      ],
+      "submitted_at": "2026-12-10T07:28:18Z"
     },
     {
       "id": "2026-12-11_gurudev_proud_failure",
