@@ -1726,11 +1726,17 @@
       "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-10_vulcan_daymond_zoo.mp4",
       "edit": "premium.py",
       "approved": true,
-      "posted": false,
-      "submitted": false,
+      "posted": true,
+      "submitted": true,
       "score": 70,
       "precheck": "PASS 2026-12-10",
-      "approved_by": "auto-CEO 2026-12-10"
+      "approved_by": "auto-CEO 2026-12-10",
+      "post_url": "https://www.instagram.com/reel/DgxJaVYtai5/",
+      "posted_at": "2026-12-10T12:25:08Z",
+      "submitted_platforms": [
+        "instagram"
+      ],
+      "submitted_at": "2026-12-10T12:28:35Z"
     }
   ],
   "auto_submit": true,
