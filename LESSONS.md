@@ -1064,3 +1064,8 @@ pinch_salt 55.
 - Watch: Demond reels measure 0-3 s motion 17.9 (a gesturing speaker + v2 zoom snaps) - no --seated needed.
 - **Test this batch:** first IG + FB paying talk campaign with a non-celebrity therapist (Demond / Keir Gaines, relatable
   friendship topic, stage look) vs Vulcan Shark Tank (median skip 43 %). Judge skip + FB views at 48 h.
+
+### 2026-12-11 21:00 IST poster — FB submit on Content Rewards works even when the 3 checks stay grey
+- For a pasted Facebook link the three circles in "Submit clip" never turn green (checks run on submit, not on paste).
+  Tick the box and press "Submit clip" anyway, wait ~20 s for "Clip submitted", confirm on /c/submissions ("Open on Facebook").
+  Used https://www.facebook.com/reel/<video id> (demond_full_fulfilled, 12 min after posting). Do not give up on grey circles (see M75).

@@ -1855,10 +1855,12 @@
       "post_url": "https://www.instagram.com/reel/Dg0DAFCIWbR/",
       "posted_at": "2026-12-11T15:27:19Z",
       "submitted_platforms": [
-        "instagram"
+        "instagram",
+        "facebook"
       ],
       "submitted_at": "2026-12-11T15:28:32Z",
-      "fb_post_url": "https://www.facebook.com/1373322172540123/videos/1785315015887625"
+      "fb_post_url": "https://www.facebook.com/1373322172540123/videos/1785315015887625",
+      "fb_submitted_at": "2026-12-11T15:40:45Z"
     },
     {
       "id": "2026-12-12_demond_kids_mask",
