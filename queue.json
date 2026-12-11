@@ -1817,12 +1817,14 @@
       "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-11_vulcan_crocodile_dad.mp4",
       "edit": "premium.py",
       "approved": true,
-      "posted": false,
+      "posted": true,
       "submitted": false,
       "score": 71,
       "precheck": "PASS 2026-12-11",
       "approved_by": "auto-CEO 2026-12-11",
-      "seated": "Shark Tank pitch: Ian on frame 0, shark reaction cut at 1.4 s, stage wide with family photo at 2.3 s (motion 13.4)"
+      "seated": "Shark Tank pitch: Ian on frame 0, shark reaction cut at 1.4 s, stage wide with family photo at 2.3 s (motion 13.4)",
+      "post_url": "https://www.instagram.com/reel/DgzuPCqhKaM/",
+      "posted_at": "2026-12-11T12:25:54Z"
     },
     {
       "id": "2026-12-11_demond_full_fulfilled",
