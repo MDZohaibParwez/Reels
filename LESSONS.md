@@ -1124,3 +1124,27 @@ CR rejections (58 submissions: 55 Pending, 0 approved, 3 rejected = the known 2n
   not submitted (owner, M73), 2nd Opinion appeal (owner).
 - **Next one-variable test = the M88 hook gate itself** (person + surprising personal fact, eyes to camera on frame 0) on every reel
   of the next batches. Success = median skip of the next 8 distributed reels <= 38 %. Verdict when 8 have >= 24 h.
+
+### 2026-12-12 — daily batch run (4 new premium reels: 2x Vulcan, 1x Demond NAACP, 1x Cal.com; + released demond_kids_mask)
+- Approved for 12 Dec: 09:00 demond_kids_mask (released, precheck re-run PASS), 13:00 vulcan_lori_out (72, motion 19.1), 18:00
+  demond_therapist_depression (72, motion 17.2, IG+FB), 21:00 vulcan_barbara_social (70, --seated #2). Held: 2026-12-13_cal_mum_cofounder
+  (71, seated, approve_from 13 Dec 00:00 IST - the 13 Dec batch run must approve it). All hooks person-led (M88 gate).
+- Campaigns (Discover 02:50 IST): no new talk campaign pays on Facebook. New today: Double Coverage x Sean O'Malley (Reach, IG $0.75/1K,
+  $5K) and Mindful Podcast x Miki Agrawal (Reach, IG $1/1K, $1.7K) - both YouTube footage only (rule 10) -> skipped. Vulcan $1,387 left,
+  Demond NAACP $1K left (IG+FB), Cal.com $2/1K US/UK/CA/AU. Cal.com EP 1 (Drive 19KCGmhDWtNMziAS_4DSA6Z_XeTcQ_Dh4, 4.5 GB 3840x1600
+  documentary, burned name lower-thirds) downloads fine now; co-founder is **Peer Richelsen** (whisper says "Pierre"). Used EP1 58.45-67.75,
+  101.2-104.4, 107.38-110.9, 87.05-95.15. Free: 0-26 trailer, 27-52 "sounds like a scam / turning 18" + Product Hunt, Bailey's parents
+  138-240 (walked without crawling, suit at 15, "lottery winner"), punctual mum 247-327, Peer's farm 585-620. "1014 Q&A Master" is > 10 GB
+  (stopped the download). Vulcan used: 456.55-462.25, 439.1-442.6, 494.1-506.1 (Lori out / Daymond pitch), 303.05-311.6 + 269.55-289.95
+  (Barbara social / $880K). Vulcan free now: 7-28, 70-99, 127-153, 215-240, 387-430, 462-494, 520-556. Demond used 1347.45-1392.35.
+- **M90 Medium (new, CODE) — grade gate FAILED twice on Barbara's red jacket** (podcast chroma 0.089 > 0.085, natural 0.082 > 0.075): the
+  calibration stopped at 0.90 x cap on its 24 sample frames, the gate's 16 frames measured above the cap. → **FIX (code):** grade.py
+  calibration now stops at 0.85 x cap and pulls saturation to 0.80 x cap / measured (floor 0.70 per round). Re-render: 0.085 PASS (still on
+  the line - Shark Tank's red set is the worst case; if it fails again, sample the gate frames in the calibration itself).
+- M91 Medium (repeat of M83) — Samham Drive vlog still "Too many users" (3rd day) -> 0 Samham reels. Owner option unchanged (copy to own Drive).
+- M92 Low (new) — TinyFish proxy dropped mid-crawl (ERR_TUNNEL_CONNECTION_FAILED) -> only 44 of ~103 Discover cards had their platform list
+  read; the rest were re-checked by title only. Next run: crawl with one retry per page + a fresh session on tunnel errors.
+- Watch: scan_long.py (base.en, vad_filter) returned NOTHING after the first 600 s chunk of the 50-min NAACP panel (audio is fine; a
+  manual transcribe without VAD found every line). Use the no-VAD scan for long panels until scan_long.py is fixed.
+- **Test this batch (unchanged, M88):** person + surprising personal fact hooks on all 4 (therapist with depression, Lori out over rats,
+  Barbara wants rat videos, mum didn't trust the German co-founder). Success = median skip of the next 8 distributed reels <= 38 %.
