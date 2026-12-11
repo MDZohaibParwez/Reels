@@ -15,7 +15,8 @@
   "status_2026-12-04": "still 'Accepting clips' (public page)",
   "status_2026-12-07": "PAUSED - out of budget since Dec 5 ($1,750/$1,750), Submit clip disabled",
   "status_2026-12-08": "PAUSED (still out of budget)",
-  "status_2026-12-10": "PAUSED (still out of budget)"
+  "status_2026-12-10": "PAUSED (still out of budget)",
+  "status_2026-12-11": "PAUSED (still out of budget)"
  },
  {
   "name": "GTA 6 x Foltyn",
@@ -28,7 +29,8 @@
   ],
   "rules": "GTA 6 only from Foltyn YouTube; tag Foltyn first line (IG @realfoltyn, YT @FoltynFamily, TT @klfoltyn); 0.75% engagement min; no negativity; no external logos",
   "footage": "YouTube only -> NOT usable here (YouTube bot block), skip unless Drive link",
-  "status_2026-12-10": "Accepting, but TT+YT only, YT budget was full + YouTube-only footage - skipped"
+  "status_2026-12-10": "Accepting, but TT+YT only, YT budget was full + YouTube-only footage - skipped",
+  "status_2026-12-11": "Accepting, TT+YT only + YouTube-only footage - skipped"
  },
  {
   "name": "$5,000 Lauren Hamden GTA 6 Clipping Campaign (Reach)",
@@ -43,7 +45,8 @@
   "footage": "https://www.twitch.tv/laurenhamdenn",
   "usable": "NO with scopedmoments.14 - needs a dedicated Lauren Hamden IG account",
   "status_2026-12-08": "Accepting, $4,312 left - still needs dedicated Lauren Hamden IG",
-  "status_2026-12-10": "Accepting - still needs dedicated Lauren Hamden IG"
+  "status_2026-12-10": "Accepting - still needs dedicated Lauren Hamden IG",
+  "status_2026-12-11": "Accepting (IG only) - still needs dedicated Lauren Hamden IG"
  },
  {
   "name": "Turning GTA Characters Into Cash (Bounty)",
@@ -58,7 +61,8 @@
   "budget_2026-12-07": "$550/$12,600 used",
   "usable": "NO - promotes creatorinseconds.com, an AI fake-influencer maker that sets up Fanvue subscription pages with AI replies (shady, skipped)",
   "status_2026-12-08": "Accepting, $12,145 left - still skipped (shady AI-girl promo)",
-  "status_2026-12-10": "Accepting - still skipped (shady AI-girl promo)"
+  "status_2026-12-10": "Accepting - still skipped (shady AI-girl promo)",
+  "status_2026-12-11": "Accepting (IG/TT) - still skipped (shady AI-girl promo)"
  },
  {
   "name": "DJ Tunez - GTA 6 Clipping (The Clip Ship)",
@@ -71,6 +75,7 @@
   "budget_2026-12-07": "$1,579/$4,144 used",
   "usable": "NO for this machine - IG only + must attach one of 3 album sounds in IG (our gaming IG is not in Zapier; we only use generated music)",
   "status_2026-12-08": "Accepting, $2,560 left - IG only + album sound, not usable",
-  "status_2026-12-10": "Accepting - IG only + album sound, not usable"
+  "status_2026-12-10": "Accepting - IG only + album sound, not usable",
+  "status_2026-12-11": "Accepting - IG only + album sound, not usable"
  }
 ]
