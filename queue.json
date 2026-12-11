@@ -1923,6 +1923,48 @@
       "seated": "panel sit-down: therapist Keir Gaines on frame 0 talking + gesturing, one continuous medium shot (motion 11.0)",
       "approve_from": "2026-12-12 00:00 IST",
       "hold_note": "auto-CEO 2026-12-11: passes all approval rules (precheck PASS, score 70) but HELD so it does not post on 11 Dec (the poster posts the oldest approved reel; 11 Dec already has 4). The 12 Dec batch run must approve it (approved=true) for the 12 Dec 09:00 slot. | released 2026-12-12 02:50 IST batch run (approve_from reached, precheck re-run PASS)."
+    },
+    {
+      "id": "2026-12-12_vulcan_lori_out",
+      "campaign": "Vulcan Pest Shark Tank (Vulcan Pest, $1.50/1K IG, TikTok/IG/YT, ~$1.39K left on 12 Dec) - https://contentrewards.com/c/campaigns/63d6a48f-54de-4e75-84f9-eca6ef13023b",
+      "pays_on": [
+        "instagram"
+      ],
+      "pays_note": "Campaign pays TikTok/IG/YouTube only - Facebook post is unpaid. 60% US audience needed; MVR 2,500 views -> analytics screen recording to CR support.",
+      "hook": "Lori Greiner was out because of [rats]",
+      "slot": "2026-12-12 13:00 IST",
+      "caption": "Lori Greiner was out because of rats\nOn Shark Tank, Lori Greiner told Vulcan Pest founder Ian Fleming his trap could be a real miracle cure for rats, but she didn't want to think about rats every day. Daymond John was the opposite: \"Now I can give my rat snake a break.\" @vulcan.pest\nLori out, or Daymond all in?\n#sharktank #vulcanpest #lorigreiner #daymondjohn",
+      "file": "clips/2026-12-12_vulcan_lori_out.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-12_vulcan_lori_out.mp4",
+      "edit": "premium.py",
+      "approved": true,
+      "posted": false,
+      "submitted": false,
+      "score": 72,
+      "precheck": "PASS 2026-12-12",
+      "approved_by": "auto-CEO 2026-12-12"
+    },
+    {
+      "id": "2026-12-12_demond_therapist_depression",
+      "campaign": "Demond Martin - NAACP Panel (Wellwithall, $2/1K IG + FB + TikTok + YT, $1K budget, $1K left on 12 Dec) - https://contentrewards.com/c/campaigns/ba10c29f-4eb7-4e1c-946f-ad87decedcb4",
+      "pays_on": [
+        "instagram",
+        "facebook"
+      ],
+      "pays_note": "Pays Instagram AND Facebook ($2/1K each) -> submit both posts on CR within 30 min. Brief also says: submit the public post link on Whop; 20-90 s; tag @demondtmartin or @wellwithall; no unverified health claims.",
+      "hook": "He's a therapist with [depression]",
+      "slot": "2026-12-12 18:00 IST",
+      "caption": "He's a therapist with depression\nLicensed therapist Keir Gaines on the WellWithAll NAACP panel: he told a room of publicists he lives with major depressive disorder. People ask how he can help anyone if he's depressed. His answer: it works, because he isn't afraid to be vulnerable. @demondtmartin @wellwithall\nWould you trust a therapist who says this out loud?\n#mentalhealth #therapy #vulnerability #mensmentalhealth",
+      "caption_fb": "He's a therapist with depression\nLicensed therapist Keir Gaines on the WellWithAll NAACP panel: he told a room of publicists he lives with major depressive disorder. People ask how he can help anyone if he's depressed. His answer: it works, because he isn't afraid to be vulnerable. @demondtmartin @wellwithall\nWould you trust a therapist who says this out loud?\n#mentalhealth #therapy #vulnerability #mensmentalhealth",
+      "file": "clips/2026-12-12_demond_therapist_depression.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-12_demond_therapist_depression.mp4",
+      "edit": "premium.py",
+      "approved": true,
+      "posted": false,
+      "submitted": false,
+      "score": 72,
+      "precheck": "PASS 2026-12-12",
+      "approved_by": "auto-CEO 2026-12-12"
     }
   ],
   "auto_submit": true,

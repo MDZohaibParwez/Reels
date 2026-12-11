@@ -119,7 +119,7 @@ class Grader:
                 gm, gp = _chroma_stats(out)
                 bm, bp = gm / max(sm_, 1e-3), gp / max(sp_, 1e-3)
                 self.calibration.append((round(bm, 3), round(bp, 3)))
-                if bm <= 0.96 * lim[2] and bp <= 0.96 * lim[3] and gm <= 0.90 * lim[0]: break
+                if bm <= 0.96 * lim[2] and bp <= 0.96 * lim[3] and gm <= 0.85 * lim[0]: break
                 L = self.L
                 L["vib"] *= 0.6; L["split"] *= 0.6; L["sat"] = 1 + (L["sat"] - 1) * 0.5; L["contrast"] *= 0.85
                 # 2026-12-08 (LESSONS M62): an already-saturated source (Shark Tank set, chroma 0.083) failed the ABSOLUTE
@@ -128,8 +128,10 @@ class Grader:
                 # rounds also pull saturation itself below 1 until the boost fits.
                 if it >= 5 and (bm > 0.96 * lim[2] or bp > 0.96 * lim[3]):
                     L["sat"] = min(L["sat"], 1.0) * 0.94
-                if gm > 0.90 * lim[0]:
-                    L["sat"] = min(L["sat"], 1.0) * max(0.80, 0.86 * lim[0] / gm)
+                # 2026-12-12 (LESSONS M90): Barbara's red jacket - calibration sampled 0.90x cap and stopped, the final
+                # 16-frame gate measured 0.089 > 0.085 (and 0.082 > 0.075 natural). Sampling differs -> keep a 15 % margin.
+                if gm > 0.85 * lim[0]:
+                    L["sat"] = min(L["sat"], 1.0) * max(0.70, 0.80 * lim[0] / gm)
         if verbose:
             print(f"grade: look={look} shots={len(self.shots)} " + " | ".join(
                 f"[{a}-{b}] p50 {s['p50']:.2f} wb {np.round(p['wb'], 3).tolist()} g {p['gamma']:.2f}"
