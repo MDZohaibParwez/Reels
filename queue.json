@@ -1965,6 +1965,50 @@
       "score": 72,
       "precheck": "PASS 2026-12-12",
       "approved_by": "auto-CEO 2026-12-12"
+    },
+    {
+      "id": "2026-12-12_vulcan_barbara_social",
+      "campaign": "Vulcan Pest Shark Tank (Vulcan Pest, $1.50/1K IG, TikTok/IG/YT, ~$1.39K left on 12 Dec) - https://contentrewards.com/c/campaigns/63d6a48f-54de-4e75-84f9-eca6ef13023b",
+      "pays_on": [
+        "instagram"
+      ],
+      "pays_note": "Campaign pays TikTok/IG/YouTube only - Facebook post is unpaid. 60% US audience needed; MVR 2,500 views -> analytics screen recording to CR support.",
+      "hook": "Barbara Corcoran wants to watch [rats] walk in",
+      "slot": "2026-12-12 21:00 IST",
+      "caption": "Barbara Corcoran wants to watch rats walk in\nOn Shark Tank, Barbara told Vulcan Pest founder Ian Fleming he's missing social media: she'd love to watch a rat go into the box. Ian's numbers: $880,000 sold this year at about 15% net margin, and his biggest constraint is inventory. @vulcan.pest\nRat cam: genius or gross?\n#sharktank #vulcanpest #barbaracorcoran #smallbusiness",
+      "file": "clips/2026-12-12_vulcan_barbara_social.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-12_vulcan_barbara_social.mp4",
+      "edit": "premium.py",
+      "approved": true,
+      "posted": false,
+      "submitted": false,
+      "score": 70,
+      "precheck": "PASS 2026-12-12",
+      "approved_by": "auto-CEO 2026-12-12",
+      "seated": "Shark Tank: Barbara on frame 0 talking + gesturing with a pen, rat-walks-into-trap b-roll at 4 s, shark cuts every 1-4 s (motion 14.2)"
+    },
+    {
+      "id": "2026-12-13_cal_mum_cofounder",
+      "campaign": "Cal.com - Bailey Pumfleet Founder Clipping (Clipping Culture, IG up to $2/1K, US/UK/CA/AU views only, TikTok/IG/YT) - https://contentrewards.com/c/campaigns/91e81c1b-126d-4449-84da-c4eecd21efbe",
+      "pays_on": [
+        "instagram"
+      ],
+      "pays_note": "Pays TikTok/IG/YouTube only (no Facebook); only US/UK/CA/AU views paid, under 100 followers = lowest rate. Footage: Drive folder 1lCuSSz9dSFDahyBXoZWqbrY03FzKeXUS, EP 1 (documentary).",
+      "hook": "His mum didn't trust his German [co-founder]",
+      "slot": "2026-12-13 09:00 IST",
+      "caption": "His mum didn't trust his German co-founder\nCal.com CEO Bailey Pumfleet was about to turn 18 when he told his mum about a man from Germany he was building with. Her first question: how old is he? That man was Peer Richelsen, his co-founder, and it turned into an actual business. @baileypumfleet @cal.com.inc\nWould your mum have trusted him?\n#startup #founders #entrepreneur #cofounder",
+      "file": "clips/2026-12-13_cal_mum_cofounder.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-13_cal_mum_cofounder.mp4",
+      "edit": "premium.py",
+      "approved": false,
+      "posted": false,
+      "submitted": false,
+      "score": 71,
+      "precheck": "PASS 2026-12-12",
+      "approved_by": null,
+      "seated": "documentary interview: mum on frame 0 talking + hand gestures, source cut to a wide 2-shot at 0.9 s, then Peer and Bailey intros (motion 11.6)",
+      "approve_from": "2026-12-13 00:00 IST",
+      "hold_note": "auto-CEO 2026-12-12: passes all approval rules (precheck PASS, score 71) but HELD so it does not post on 12 Dec (12 Dec already has 4 reels and its 2 seated slots are used; the poster posts the oldest approved reel). The 13 Dec batch run must approve it (approved=true) for the 13 Dec 09:00 slot."
     }
   ],
   "auto_submit": true,
