@@ -34,8 +34,20 @@ LABEL = [r"^[A-Z][\w.']+( [A-Z][\w.']+)* on ",          # "Rick Caruso on BOXABL
          r"\bis (more|not just|the future)\b", r"^this is\b", r"\bexplained\b", r"^the (story|truth) of\b"]
 
 
-def hook_checks(hook):
-    """RULE 1: <= 8 words, one [keyword], curiosity/stakes line - not a question or a topic label."""
+# 2026-12-12 (M88, Measured on 35 v3+ reels with skip rate): hooks whose SUBJECT is a thing/brand ("This offer...",
+# "This rat trap...", "Most homes...", "A whole house...", "BOXABL built...") = median skip 56.0 % (n=11, 38.7-81.8);
+# hooks led by a PERSON (named, He/His/She/They/You, "This founder") = median 37 % (n=24, 22.7-68.2).
+# Best of 10-11 Dec: "His dad was a [crocodile] hunter" 32.5 %, "Barbara Corcoran grew up with [hundreds] of rats" 36.4 %.
+THING_OPENERS = ("this", "these", "that", "those", "the", "a", "an", "most", "nothing", "every", "one")
+BRAND_OPENERS = ("boxabl", "boxabl's", "carvana", "carvana's", "vulcan", "vulcan's", "cal.com", "radiovana", "aspire")
+PERSON_NOUNS = ("founder", "founders", "guy", "man", "woman", "kid", "kids", "dad", "mom", "father", "mother", "ceo",
+                "shark", "sharks", "therapist", "doctor", "monk", "host", "boss", "billionaire", "millionaire", "teen",
+                "girl", "boy", "son", "daughter", "wife", "husband", "brother", "sister", "streamer", "comedian")
+
+
+def hook_checks(hook, spectacle=None):
+    """RULE 1: <= 8 words, one [keyword], curiosity/stakes line - not a question or a topic label;
+    led by a PERSON, not a thing/brand (M88) unless the reel is a declared spectacle."""
     plain = re.sub(r"[\[\]]", "", hook).strip()
     words = plain.split()
     first = words[0].lower().strip("\"'") if words else ""
@@ -44,6 +56,13 @@ def hook_checks(hook):
     yield "hook is not a question/topic opener (How/What/Why...)", first not in QWORDS and "?" not in plain, plain
     bad = [x for x in LABEL if re.search(x, plain, flags=re.I if not x.startswith("^[A-Z]") else 0)]
     yield "hook is not a topic label", not bad, (bad[0] if bad else "")
+    nxt = [w.lower().strip("\"',.:") for w in words[1:4]]
+    thing = (first in BRAND_OPENERS) or (first in THING_OPENERS and not any(w in PERSON_NOUNS for w in nxt))
+    if spectacle and thing:
+        yield "hook led by a person (thing-led allowed: declared spectacle)", True, f"{plain!r}; spectacle: {spectacle}"
+    else:
+        yield ("hook led by a PERSON, not a thing/brand (M88: thing-led median skip 56 % vs person-led 37 %) - "
+               "rewrite e.g. 'This offer had a $10 catch' -> 'Kevin wanted a [$10] cut'"), not thing, plain
 
 
 FACE_MODEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "face_detection_yunet_2023mar.onnx")
@@ -249,7 +268,7 @@ def main():
     if hook is None:
         check("hook given (--hook or queue 'hook')", False, "missing")
     else:
-        for name, ok, info in hook_checks(hook):
+        for name, ok, info in hook_checks(hook, a.spectacle or (own or {}).get("spectacle")):
             check(name, ok, info)
 
     # Campaign gate (2026-12-04, M44): campaigns whose reels IG does not distribute are paused in campaign_status.json.

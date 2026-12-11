@@ -18,6 +18,8 @@ from datetime import datetime, timezone
 
 COLS = ["ts", "url", "views", "reach", "avg_watch_s", "skip_rate"]
 LOW_AGE = 48   # h: M67 (2026-12-09) - IG's first batch can arrive 1-2 days late; never call a reel "not distributed" before 48 h
+ZERO_AGE = 6   # h: M87 (2026-12-12) - but a reel with reach 0 (not even followers) at >= 6 h has NEVER recovered (8/8: carvana x2,
+               # speed x2, father_absence 0 @7->55h, daymond_zoo 0 @8->31h, rat_training 0 @12h): zero at 6 h = final.
 
 
 def num(x):
@@ -71,12 +73,14 @@ def account_alarm(rows_by_reel, status_file, now, dry, last=8, low=50, min_age=1
     # M67 (2026-12-09): reach only grows, and IG often sends the first test batch 1-2 days late (fifteen_min reach 20 @28h
     # -> 107 @51h, hinge_move 17 -> 51). So a reel counts as LOW only once it is >= LOW_AGE h old; a reel with reach
     # >= low counts as OK at any age >= 3 h; young low-reach reels are UNKNOWN and skipped (they fired a false alarm).
-    known = [x for x in rows_by_reel if x[3] not in paused and ((x[1] >= low and x[2] >= 3) or x[2] >= max(min_age, LOW_AGE))]
+    known = [x for x in rows_by_reel if x[3] not in paused and ((x[1] >= low and x[2] >= 3) or x[2] >= max(min_age, LOW_AGE)
+                                                             or (x[1] == 0 and x[2] >= ZERO_AGE))]   # M87
     recent = sorted([x[:3] for x in known], key=lambda x: x[2])[:last]
     bad = [x for x in recent if x[1] < low]
     msgs = []
     if len(bad) >= trigger:
-        st["account"] = {"status": "check", "since": st.get("account", {}).get("since") or now.strftime("%Y-%m-%d"),
+        st["account"] = {"status": "check", "since": (st.get("account", {}).get("since") if st.get("account", {}).get("status") == "check"
+                                   else None) or now.strftime("%Y-%m-%d"),
                          "checked": now.strftime("%Y-%m-%dT%H:%MZ"),
                          "reason": f"{len(bad)} of the last {len(recent)} mature reels have reach < {low}: " +
                                    ", ".join(f"{i} {r}" for i, r, h in bad)}
@@ -145,7 +149,10 @@ def main():
         views, reach = int(num(d["views"]) or 0), int(num(d["reach"]) or 0)
         r.update(views=views, reach=reach, skip_rate=num(d["skip_rate"]), avg_watch_s=num(d["avg_watch_s"]),
                  views_checked_at=now.strftime("%Y-%m-%dT%H:%M:%SZ"))
-        if reach < 50 and age < LOW_AGE:
+        if reach == 0 and ZERO_AGE <= age < LOW_AGE:
+            alerts.append(f"ZERO REACH @{age:.0f}h (final - M87: 0 at >= {ZERO_AGE} h never recovered): {r['id']} {d['url']} "
+                          f"-> owner: open it in the IG app (Account Status / 'not eligible for recommendation' / copyright)")
+        elif reach < 50 and age < LOW_AGE:
             alerts.append(f"young: {r['id']} reach {reach} @{age:.0f}h - not judged until {LOW_AGE} h (M67: late first batch is normal)")
         elif reach == 0:
             alerts.append(f"ZERO REACH after {age:.0f}h: {r['id']} {d['url']} -> check the reel in the IG app "
@@ -160,6 +167,11 @@ def main():
     if mature:
         print(f"\nmature (>=48h) n={len(mature)}: median views {statistics.median(o[1] for o in mature)}, "
               f"median skip {statistics.median(o[3] for o in mature)}%")
+    # M87: share of zero-reach reels among the last 12 posts (a reel at 0 is a lost payout - watch the trend)
+    last12 = sorted(all_rows, key=lambda x: x[2])[:12]
+    z = [x[0] for x in last12 if x[1] == 0 and x[2] >= ZERO_AGE]
+    if z:
+        alerts.append(f"ZERO-REACH SHARE: {len(z)} of the last {len(last12)} posts never got distributed: {', '.join(z)}")
     alerts += auto_pause(low_reach, a.campaign_status, now, a.dry)
     alerts += account_alarm(all_rows, a.campaign_status, now, a.dry)
     alerts += process_misses(q, now)

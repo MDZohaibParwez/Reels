@@ -452,7 +452,7 @@ def main():
     # Run the same hook gate as precheck.py BEFORE rendering (preview too), so a bad hook can't cost a render.
     import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from precheck import hook_checks
-    bad = [f"{n} ({d})" for n, ok, d in hook_checks(S["hook"]) if not ok]
+    bad = [f"{n} ({d})" for n, ok, d in hook_checks(S["hook"], S.get("spectacle")) if not ok]
     if bad: raise SystemExit("HOOK FAIL before render: " + "; ".join(bad))
     # 2026-12-02 (LESSONS M31): faceless, static openings were our 4 worst reels -> same opening gate as precheck,
     # on the a-roll, BEFORE any render. Faceless on purpose? scenes.json "spectacle": "<what moves on frame 0>".

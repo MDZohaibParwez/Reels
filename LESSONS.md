@@ -17,6 +17,12 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
    on-screen share over the WHOLE reel (YuNet + SFace) did not lower skip - share ≥ 0.5 median 43.5% (n=13) vs < 0.5 37.0%
    (n=9; elon_spacex_delivery 0.07 share = 30.5%). So: named person on frame 0 and talking through 0-3 s (rule 19); after
    that, cut to whoever tells the story best. Eyes open on frame 0 (Watch: zoo + salt open on closed eyes).
+   **(2026-12-12, M88, CODE GATE) The hook's SUBJECT is a PERSON, never a thing/brand.** Measured on 35 v3+ reels: person-led
+   hooks median skip 37.8 % (n=24) vs thing/brand-led ("This offer had a $10 catch", "This rat trap resets itself", "Most homes
+   don't...", "BOXABL built...") 56.0 % (n=11). Best formula = person + surprising personal fact: "His dad was a [crocodile]
+   hunter" 32.5 %, "Speed can't even buy a pack of [gum]" 28.0 %. precheck.py + premium.py (before render) FAIL a hook that opens
+   with This/These/That/The/A/An/Most/Nothing/Every/One/brand unless a person noun follows ("This founder...") or the reel is a
+   declared `--spectacle`.
 2. **Frame 0 = a FACE talking (celebrity/host, face ≥ 10% of frame width in the first second)** — Measured 2026-12-02 on
    all 24 reels: face-first reels 117-203 views (15/15, median 140); faceless openings median 118 and ALL 4 reels under
    70 views (static doors, building, exterior). **Code-enforced:** precheck.py + premium.py (before render) FAIL a
@@ -244,7 +250,7 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
        (clip 24.5 %, colour 1.83x, skin error 20.9°). Gate first measured HSV saturation on the final reel - wrong
        (dark pixels and white text) - fixed to vectorscope chroma on graded footage vs source.
 
-## METRICS (Instagram via Metricool + Content Rewards, read 2026-12-11 01:30 IST; CR: 53 submissions - 50 Pending, 0 approved, **3 REJECTED** (all 2nd Opinion, M79))
+## METRICS (Instagram via Metricool + Content Rewards, read 2026-12-12 01:25 IST; CR: 58 submissions - 55 Pending, 0 approved, **3 REJECTED** (all 2nd Opinion, M79; none new))
 CR view counts == Instagram views (re-checked 4 Dec). **Main number = SKIP RATE** (% who swipe away in the first 3 s):
 r = -0.84 vs views (Measured, 27 reels). Reach is ~100-130 for almost every reel (IG's first test batch); a high skip
 rate cuts that batch short (< 70 reach), a low one fills it - but nothing has earned a 2nd batch yet (best 203).
@@ -252,10 +258,12 @@ Refresh: Metricool call in `tools/metrics.py` docstring → `python3 tools/metri
 auto-pauses non-distributed campaigns).
 | group | n | median views | median skip |
 |---|---|---|---|
-| all mature (≥ 48h, 11 Dec) | 45 | **126** | **42.5%** |
-| current rules (grade engine + SFX pack, posted 6-10 Dec) | 12 | 124.5 | 43.1% (n=10; 5 of 12 mature) |
-| hook names the on-screen shark (Vulcan, 10 Dec, experiment) | 2 | 142 / 0 | 36.4% (n=1, 17h); zoo 0 reach @8h |
-| Gurudev (calm, seated, brief bans cuts) | 1 | 128 | 56.5% (13h) |
+| all mature (≥ 48h, 12 Dec) | 44 | **128** | **43.0%** |
+| current rules (grade engine + SFX pack, posted 6-11 Dec) | 16 | 117.5 | 43.1% (n=12) - **4 of 16 got 0 reach** (M87) |
+| **hook led by a PERSON** (named / He / His / They / You / "This founder") - v3+ | 24 | - | **37.8%** (22.7-68.2) |
+| **hook led by a THING/BRAND** ("This offer/trap/home", "Most homes", "BOXABL built") - v3+ | 11 | - | **56.0%** (38.7-81.8) → code gate M88 |
+| Gurudev (calm seated, brief bans cuts) | 2 | 128 / 128 | 56.5 / 56.8 → **PAUSED** (M89) |
+| hook names the on-screen shark (Vulcan, 10 Dec, experiment) | 2 | 142 / 0 | 36.4% (n=1, 40h); zoo 0 reach @31h → verdict ITERATE (M88: person-led, not naming, is the variable) |
 | Vulcan Shark Tank + SFX pack (8-9 Dec) | 4 | 134 | 43.1% (41.7-44.7) |
 | 2nd Opinion (9 Dec, one-word caps) | 2 | 118 / 0 | 42.2% (n=1); FB 282 (CR) |
 | 0-3 s movement ≥ 5 (precheck) | 20 | **138** | **36%** |
@@ -319,12 +327,16 @@ auto-pauses non-distributed campaigns).
 | vulcan_deal (SFX pack, seated, 36h) | 138 | 110 | 41.7 | 9.5 | 10.0 |
 | vulcan_sales (SFX pack, seated, 40h) | 130 | 105 | 42.5 | 8.8 | 13.8 |
 | vulcan_royalty_offer (29h) | 152 | 118 | 43.6 | 10.9 | 15.6 |
-| vulcan_barbara_rats (17h, named shark in hook) | 142 | 121 | **36.4** | 7.4 | 17.3 |
-| gurudev_pinch_salt (13h, seated, calm) | 128 | 101 | 56.5 | 5.8 | 13.1 |
-| vulcan_daymond_zoo (8h, named shark in hook) | **0** | **0** | – | – | 15.7 |
+| vulcan_barbara_rats (40h, named shark in hook) | 142 | 121 | **36.4** | 7.4 | 17.3 |
+| gurudev_pinch_salt (36h, seated, calm) | 128 | 101 | 56.5 | 5.8 | 13.1 |
+| vulcan_daymond_zoo (31h, named shark in hook) | **0** | **0** | – | – | 15.7 |
+| vulcan_crocodile_dad (7h, seated, person-led story hook) | 147 | 125 | **32.5** | 10.5 | 13.4 |
+| gurudev_proud_failure (16h, seated, calm) | 128 | 110 | 56.8 | 6.2 | 13.0 |
+| vulcan_rat_training (12h, face DOWN on frame 0) | **0** | **0** | – | – | 22.1 |
+| demond_full_fulfilled (4h; FB 89 on CR) | **0** | **0** | – | – | 17.9 |
 | vulcan_trap_resets (37h, NOT submitted - M60 repeat) | 127 | 113 | 44.7 | 6.8 | - |
 | opinion_stowed_away (41h; FB 287) **CR REJECTED IG+FB** | 118 | 109 | 42.2 | 5.4 | 19.9 |
-| opinion_father_absence (32h; FB not submitted) **CR REJECTED** | **0** | **0** | – | – | 15.6 |
+| opinion_father_absence (55h; FB not submitted) **CR REJECTED** | **0** | **0** | – | – | 15.6 |
 (2 pre-machine reels from 14 Nov also on CR: 115, 124.)
 Topic (Measured, pre-v3): celeb avg 143 (n=7) · product/spectacle avg 127 (n=4) · **business avg 49 (n=2)**.
 **Slot verdict (2026-11-26): 21:00 is NOT the problem — REJECTED.** Keep the 4 slots; avoid business/abstract topics (rule 3).
@@ -1069,3 +1081,46 @@ pinch_salt 55.
 - For a pasted Facebook link the three circles in "Submit clip" never turn green (checks run on submit, not on paste).
   Tick the box and press "Submit clip" anyway, wait ~20 s for "Clip submitted", confirm on /c/submissions ("Open on Facebook").
   Used https://www.facebook.com/reel/<video id> (demond_full_fulfilled, 12 min after posting). Do not give up on grey circles (see M75).
+
+### 2026-12-12 — daily self-review (01:25 IST). Audited best 48h = vulcan_crocodile_dad (147 views @7h, skip 32.5 % = best since
+speed_pack_of_gum), worst = vulcan_rat_training (0 views / 0 reach @12h) and gurudev_proud_failure (128 @16h, skip 56.8 %). No new
+CR rejections (58 submissions: 55 Pending, 0 approved, 3 rejected = the known 2nd Opinion ones). All 3 audited reels PASS precheck
+(old gates). Scores (content; profile still caps ~4/15): crocodile_dad 68, rat_training 56, proud_failure 55.
+- Observed (frames 0/1/3/mid/last): crocodile_dad = Ian's face to camera, eyes open, hook = a personal fact about HIM ("His dad was
+  a [crocodile] hunter"), 3 s = his family photo from the bush (story b-roll), last = Lori reacting + question. rat_training =
+  frame 0-3 s Ian bent over the trap, face DOWN under the cap (no eyes; YuNet still measured "face 0.47"), hook about the PRODUCT
+  ("He trains rats to trust his trap" - grammatically a person, really a mechanism), mid = Robert listening. proud_failure =
+  Gurudev close-up, eyes to the side, 3 s = wide seated shot (him tiny), advice hook ("Gurudev: be proud of every failure").
+- **M88 High (repeat of M3/M6 "informational hooks" - fix was a word gate for labels/questions → now a SUBJECT gate, CODE).**
+  Measured on all 35 v3+ reels with skip: thing/brand-led hooks median 56.0 % (n=11: 38.7-81.8) vs person-led 37.8 % (n=24).
+  Inside one campaign (Vulcan) same direction: thing-led royalty_offer 43.6 / trap_resets 44.7 vs person-led crocodile 32.5 /
+  barbara 36.4 / deal 42.2. Confound: 9 of the 11 thing-led are BOXABL product reels (owner stopped BOXABL 8 Dec). → **FIX (code):**
+  precheck.py `hook_checks` FAILS a hook opening with This/These/That/The/A/An/Most/Nothing/Every/One or a brand, unless a person
+  noun follows ("This founder") or the reel is a declared spectacle; premium.py runs the same gate BEFORE render (passes scenes
+  "spectacle"). Tested: all 11 historical thing-led hooks FAIL, the 24 person-led PASS; premium.py with "This offer had a [$10]
+  catch" exits "HOOK FAIL before render"; a 7 s test render with "His dad was a [crocodile] hunter" rendered (grade PASS, frames
+  0/1/3/6.5 s checked; only FAIL = length, expected for a test). premium_v2_example hook updated. How we'll know: median skip of the
+  next 8 reels <= 38 % (vs 43.1 % current rules).
+- **M89 Experiment verdict — Gurudev = STOP (code pause).** Plan of 11 Dec: "if both >= 50 %, stop Gurudev". pinch_salt 56.5 %
+  (36 h), proud_failure 56.8 % (16 h; skip has been stable from 13 h to 36 h on pinch_salt). Its brief bans the cuts/action that
+  lower our skip (M52), so every reel is a calm seated close-up. → campaign_status.json `gurudev` paused (precheck FAILS any Gurudev
+  reel; tested on proud_failure → "FAIL campaign not paused (gurudev)"). Un-pause only with a changed brief or a moment with real
+  action in 0-3 s + a person-led concrete hook, one test reel.
+- **M87 Critical (repeat of M59/M76/M81 zero-reach → 4th time; asks were only text) — 8 reels have 0 views / 0 reach, and it is
+  speeding up: 4 of the 16 posts of 8-11 Dec** (father_absence, daymond_zoo, rat_training, demond_full_fulfilled @5h), across 3
+  campaigns. Every reel at 0 after 6 h stayed at 0 (8/8). Ruled out today (Measured): file specs (profile/level/fps/B-frames/
+  moov/elst/audio identical), caption shape (@/# counts, links), slot, footage re-use (no overlap in footage_used.json), and
+  **eyes closed / no face on frame 0 (= IG cover)**: looked like a pattern on the last 16 (zero 6/8 vs ok 2/8), but over all 56
+  reels with MediaPipe blink scores the zero-reach rate is the same (6/42 vs 2/14 = 14 % both) → not the cause. Public IG page of
+  rat_training shows no notice (logged out). Cause = Unknown; only the IG app shows it. → **FIX (code, detection):** metrics.py
+  `ZERO_AGE = 6`: reach 0 at >= 6 h counts as final (alert "ZERO REACH ... final" + feeds the account alarm), and a
+  "ZERO-REACH SHARE" line for the last 12 posts. Account alarm fired again (3 of last 8) → precheck WARNs on every reel.
+  **Owner action (4th ask, sent):** open rat_training / daymond_zoo in the IG app → is there "not eligible for recommendation",
+  a copyright/music notice, or anything in Settings → Account status? Screenshot back. Facebook is fine (Speed reels: FB 8.9K /
+  22K views while IG 0).
+- Process: 11 Dec all 4 posts on slot (03:25 / 07:25 / 12:25 / 15:27 UTC), all submitted (Demond IG + FB within 13 min). No
+  misses. demond_kids_mask (slot 12 Dec 09:00 IST) is still approved=false by design - the 12 Dec batch run must approve it
+  (precheck PASS incl. the new hook gate: "He fakes being [impressed] by his kids"). Old open items unchanged: Demond 8 Dec drafts
+  not submitted (owner, M73), 2nd Opinion appeal (owner).
+- **Next one-variable test = the M88 hook gate itself** (person + surprising personal fact, eyes to camera on frame 0) on every reel
+  of the next batches. Success = median skip of the next 8 distributed reels <= 38 %. Verdict when 8 have >= 24 h.

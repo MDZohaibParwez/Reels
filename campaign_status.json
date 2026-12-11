@@ -31,14 +31,23 @@
       ],
       "reason": "CR REJECTED all 3 submissions (stowed_away IG+FB, father_absence IG) on 10 Dec: 'We have submitted the entire episode to be used as the source of the clips. The previous source was clips that we'd already created.' The Dropbox kit we used = the brand's own finished clips (burned title card + captions + end card, M71); folder is empty since 10 Dec. Un-pause ONLY after downloading the NEW full-episode source from the campaign page and recording its link here (source_url) - never re-cut the old clips.",
       "source_url": null
+    },
+    "gurudev": {
+      "status": "paused",
+      "since": "2026-12-12",
+      "match": [
+        "@gurudev",
+        "#artofliving",
+        "gurudev",
+        "sri sri"
+      ],
+      "reason": "Experiment verdict (LESSONS M89): both Gurudev reels skip >= 50 % - pinch_salt 56.5 % (36 h, 101 reach), proud_failure 56.8 % (16 h, 110 reach) vs account median 43 %. The brief forbids fast cuts / hype edits, so the only lever that lowers our skip (action + cuts in 0-3 s, M52) is banned; seated calm close-ups = 54-57 % every time. Un-pause only if the brief changes or a moment with real action/visual change in 0-3 s is found AND the hook is a concrete personal fact (M88), tested on ONE reel."
     }
   },
   "account": {
-    "status": "ok",
-    "since": "2026-12-07",
-    "checked": "2026-12-08T19:50Z",
-    "reason": "3 of the last 8 mature reels have reach < 50: 2026-12-05_boxabl_ceilings_tall 23, 2026-12-04_speed_discipline_rules 0, 2026-12-04_speed_six_figures 0",
-    "cleared": "2026-12-08T19:55Z",
-    "cleared_why": "M67 (2026-12-09): the alarm counted reels at 12-28 h; reach arrives late (fifteen_min 20 @28h -> 107 @51h, hinge_move 17 -> 51). Judged at >= 48 h only 2 of the last 8 are low (both Speed: six_figures + discipline_rules 0 reach = per-reel problem). Vulcan 8 Dec got 105-110 reach in 12-16 h."
+    "status": "check",
+    "since": "2026-12-12",
+    "checked": "2026-12-11T19:59Z",
+    "reason": "3 of the last 8 mature reels have reach < 50: 2026-12-11_vulcan_rat_training 0, 2026-12-10_vulcan_daymond_zoo 0, 2026-12-09_opinion_father_absence 0"
   }
 }
