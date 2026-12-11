@@ -1847,11 +1847,13 @@
       "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-11_demond_full_fulfilled.mp4",
       "edit": "premium.py",
       "approved": true,
-      "posted": false,
+      "posted": true,
       "submitted": false,
       "score": 71,
       "precheck": "PASS 2026-12-11",
-      "approved_by": "auto-CEO 2026-12-11"
+      "approved_by": "auto-CEO 2026-12-11",
+      "post_url": "https://www.instagram.com/reel/Dg0DAFCIWbR/",
+      "posted_at": "2026-12-11T15:27:19Z"
     },
     {
       "id": "2026-12-12_demond_kids_mask",
