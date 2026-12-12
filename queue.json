@@ -1926,9 +1926,11 @@
       "post_url": "https://www.instagram.com/reel/Dg1VGLTA-dF/",
       "posted_at": "2026-12-12T03:24:45Z",
       "submitted_platforms": [
-        "instagram"
+        "instagram",
+        "facebook"
       ],
-      "submitted_at": "2026-12-12T03:26:17Z"
+      "submitted_at": "2026-12-12T03:26:17Z",
+      "fb_post_url": "https://www.facebook.com/1373322172540123/videos/1187067404271157"
     },
     {
       "id": "2026-12-12_vulcan_lori_out",
