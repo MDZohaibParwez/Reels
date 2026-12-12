@@ -1,81 +1,85 @@
 [
- {
-  "name": "Boeshi GTA 6 Clipping",
-  "link": "https://contentrewards.com/c/campaigns/5c01ecdb-a148-4489-ba26-5aadbbb5bf69",
-  "joined": "before 2026-11-14 (already joined)",
-  "cpm": "$1.00/1K, min $3, max $300/clip",
-  "platforms": [
-   "tiktok",
-   "instagram",
-   "youtube"
-  ],
-  "budget_2026-12-03": "$1,585/$1,750 used - almost full, may fill before review",
-  "rules": "Boeshi GTA 6 Twitch moments only (funny reactions, police chases, chaotic gameplay); drive viewers to twitch.tv/darealboeshi. Full brief: https://app.notion.com/p/Boeshi-Clipping-Full-Rules-Brief-4158e335832381febd29c4548e838f42",
-  "footage": "Boeshi Twitch VODs/clips https://www.twitch.tv/darealboeshi/videos (yt-dlp works on Twitch; clips page sorted by views = moment finder)",
-  "status_2026-12-04": "still 'Accepting clips' (public page)",
-  "status_2026-12-07": "PAUSED - out of budget since Dec 5 ($1,750/$1,750), Submit clip disabled",
-  "status_2026-12-08": "PAUSED (still out of budget)",
-  "status_2026-12-10": "PAUSED (still out of budget)",
-  "status_2026-12-11": "PAUSED (still out of budget)"
- },
- {
-  "name": "GTA 6 x Foltyn",
-  "link": "https://contentrewards.com/c/campaigns/ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
-  "joined": "2026-11-26",
-  "cpm": "$1.50/1K TikTok+YouTube only (YT budget $1,491/$1,500 = full on 3 Dec)",
-  "platforms": [
-   "tiktok",
-   "youtube"
-  ],
-  "rules": "GTA 6 only from Foltyn YouTube; tag Foltyn first line (IG @realfoltyn, YT @FoltynFamily, TT @klfoltyn); 0.75% engagement min; no negativity; no external logos",
-  "footage": "YouTube only -> NOT usable here (YouTube bot block), skip unless Drive link",
-  "status_2026-12-10": "Accepting, but TT+YT only, YT budget was full + YouTube-only footage - skipped",
-  "status_2026-12-11": "Accepting, TT+YT only + YouTube-only footage - skipped"
- },
- {
-  "name": "$5,000 Lauren Hamden GTA 6 Clipping Campaign (Reach)",
-  "link": "https://contentrewards.com/c/campaigns/dd617572-f0f7-4754-8df5-4c0deb81763a",
-  "joined": "2026-12-07",
-  "cpm": "$1.50/1K IG only, min $15, max $250",
-  "platforms": [
-   "instagram"
-  ],
-  "budget_2026-12-07": "$687/$5,000 used",
-  "rules": "reachclipping.com/Sisters: IG Reels only; account MUST be a dedicated/branded Lauren Hamden account (else rejected); bio must have https://lozzahamden.click/; #LaurenHamden + tag @LaurenHamden; 50%+ US/CA/AU/UK/NZ audience; 10K view min; no logos, no AI, not negative; submit within 30 min",
-  "footage": "https://www.twitch.tv/laurenhamdenn",
-  "usable": "NO with scopedmoments.14 - needs a dedicated Lauren Hamden IG account",
-  "status_2026-12-08": "Accepting, $4,312 left - still needs dedicated Lauren Hamden IG",
-  "status_2026-12-10": "Accepting - still needs dedicated Lauren Hamden IG",
-  "status_2026-12-11": "Accepting (IG only) - still needs dedicated Lauren Hamden IG"
- },
- {
-  "name": "Turning GTA Characters Into Cash (Bounty)",
-  "link": "https://contentrewards.com/c/campaigns/749b47da-47bb-4122-8bb3-1b4a60d8f0d5",
-  "joined": "no",
-  "cpm": "$1.50/1K IG/TikTok/X, max $200",
-  "platforms": [
-   "instagram",
-   "tiktok",
-   "x"
-  ],
-  "budget_2026-12-07": "$550/$12,600 used",
-  "usable": "NO - promotes creatorinseconds.com, an AI fake-influencer maker that sets up Fanvue subscription pages with AI replies (shady, skipped)",
-  "status_2026-12-08": "Accepting, $12,145 left - still skipped (shady AI-girl promo)",
-  "status_2026-12-10": "Accepting - still skipped (shady AI-girl promo)",
-  "status_2026-12-11": "Accepting (IG/TT) - still skipped (shady AI-girl promo)"
- },
- {
-  "name": "DJ Tunez - GTA 6 Clipping (The Clip Ship)",
-  "link": "https://contentrewards.com/c/campaigns/8a23aeae-4bde-477c-9787-8e7b0ef0f455",
-  "joined": "no",
-  "cpm": "$1.00/1K IG only, min $2, max $400",
-  "platforms": [
-   "instagram"
-  ],
-  "budget_2026-12-07": "$1,579/$4,144 used",
-  "usable": "NO for this machine - IG only + must attach one of 3 album sounds in IG (our gaming IG is not in Zapier; we only use generated music)",
-  "status_2026-12-08": "Accepting, $2,560 left - IG only + album sound, not usable",
-  "status_2026-12-10": "Accepting - IG only + album sound, not usable",
-  "status_2026-12-11": "Accepting - IG only + album sound, not usable"
- }
+  {
+    "name": "Boeshi GTA 6 Clipping",
+    "link": "https://contentrewards.com/c/campaigns/5c01ecdb-a148-4489-ba26-5aadbbb5bf69",
+    "joined": "before 2026-11-14 (already joined)",
+    "cpm": "$1.00/1K, min $3, max $300/clip",
+    "platforms": [
+      "tiktok",
+      "instagram",
+      "youtube"
+    ],
+    "budget_2026-12-03": "$1,585/$1,750 used - almost full, may fill before review",
+    "rules": "Boeshi GTA 6 Twitch moments only (funny reactions, police chases, chaotic gameplay); drive viewers to twitch.tv/darealboeshi. Full brief: https://app.notion.com/p/Boeshi-Clipping-Full-Rules-Brief-4158e335832381febd29c4548e838f42",
+    "footage": "Boeshi Twitch VODs/clips https://www.twitch.tv/darealboeshi/videos (yt-dlp works on Twitch; clips page sorted by views = moment finder)",
+    "status_2026-12-04": "still 'Accepting clips' (public page)",
+    "status_2026-12-07": "PAUSED - out of budget since Dec 5 ($1,750/$1,750), Submit clip disabled",
+    "status_2026-12-08": "PAUSED (still out of budget)",
+    "status_2026-12-10": "PAUSED (still out of budget)",
+    "status_2026-12-11": "PAUSED (still out of budget)",
+    "status_2026-12-12": "PAUSED (still out of budget)"
+  },
+  {
+    "name": "GTA 6 x Foltyn",
+    "link": "https://contentrewards.com/c/campaigns/ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
+    "joined": "2026-11-26",
+    "cpm": "$1.50/1K TikTok+YouTube only (YT budget $1,491/$1,500 = full on 3 Dec)",
+    "platforms": [
+      "tiktok",
+      "youtube"
+    ],
+    "rules": "GTA 6 only from Foltyn YouTube; tag Foltyn first line (IG @realfoltyn, YT @FoltynFamily, TT @klfoltyn); 0.75% engagement min; no negativity; no external logos",
+    "footage": "YouTube only -> NOT usable here (YouTube bot block), skip unless Drive link",
+    "status_2026-12-10": "Accepting, but TT+YT only, YT budget was full + YouTube-only footage - skipped",
+    "status_2026-12-11": "Accepting, TT+YT only + YouTube-only footage - skipped"
+  },
+  {
+    "name": "$5,000 Lauren Hamden GTA 6 Clipping Campaign (Reach)",
+    "link": "https://contentrewards.com/c/campaigns/dd617572-f0f7-4754-8df5-4c0deb81763a",
+    "joined": "2026-12-07",
+    "cpm": "$1.50/1K IG only, min $15, max $250",
+    "platforms": [
+      "instagram"
+    ],
+    "budget_2026-12-07": "$687/$5,000 used",
+    "rules": "reachclipping.com/Sisters: IG Reels only; account MUST be a dedicated/branded Lauren Hamden account (else rejected); bio must have https://lozzahamden.click/; #LaurenHamden + tag @LaurenHamden; 50%+ US/CA/AU/UK/NZ audience; 10K view min; no logos, no AI, not negative; submit within 30 min",
+    "footage": "https://www.twitch.tv/laurenhamdenn",
+    "usable": "NO with scopedmoments.14 - needs a dedicated Lauren Hamden IG account",
+    "status_2026-12-08": "Accepting, $4,312 left - still needs dedicated Lauren Hamden IG",
+    "status_2026-12-10": "Accepting - still needs dedicated Lauren Hamden IG",
+    "status_2026-12-11": "Accepting (IG only) - still needs dedicated Lauren Hamden IG",
+    "status_2026-12-12": "Accepting, $4,309 left (IG only) - still needs dedicated Lauren Hamden IG"
+  },
+  {
+    "name": "Turning GTA Characters Into Cash (Bounty)",
+    "link": "https://contentrewards.com/c/campaigns/749b47da-47bb-4122-8bb3-1b4a60d8f0d5",
+    "joined": "no",
+    "cpm": "$1.50/1K IG/TikTok/X, max $200",
+    "platforms": [
+      "instagram",
+      "tiktok",
+      "x"
+    ],
+    "budget_2026-12-07": "$550/$12,600 used",
+    "usable": "NO - promotes creatorinseconds.com, an AI fake-influencer maker that sets up Fanvue subscription pages with AI replies (shady, skipped)",
+    "status_2026-12-08": "Accepting, $12,145 left - still skipped (shady AI-girl promo)",
+    "status_2026-12-10": "Accepting - still skipped (shady AI-girl promo)",
+    "status_2026-12-11": "Accepting (IG/TT) - still skipped (shady AI-girl promo)",
+    "status_2026-12-12": "Accepting, $12,041 left (IG/TT) - still skipped (shady AI-girl promo)"
+  },
+  {
+    "name": "DJ Tunez - GTA 6 Clipping (The Clip Ship)",
+    "link": "https://contentrewards.com/c/campaigns/8a23aeae-4bde-477c-9787-8e7b0ef0f455",
+    "joined": "no",
+    "cpm": "$1.00/1K IG only, min $2, max $400",
+    "platforms": [
+      "instagram"
+    ],
+    "budget_2026-12-07": "$1,579/$4,144 used",
+    "usable": "NO for this machine - IG only + must attach one of 3 album sounds in IG (our gaming IG is not in Zapier; we only use generated music)",
+    "status_2026-12-08": "Accepting, $2,560 left - IG only + album sound, not usable",
+    "status_2026-12-10": "Accepting - IG only + album sound, not usable",
+    "status_2026-12-11": "Accepting - IG only + album sound, not usable",
+    "status_2026-12-12": "Accepting, $2,072 left - IG only + album sound, not usable"
+  }
 ]
