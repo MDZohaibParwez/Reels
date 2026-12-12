@@ -1975,11 +1975,13 @@
       "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-12_demond_therapist_depression.mp4",
       "edit": "premium.py",
       "approved": true,
-      "posted": false,
+      "posted": true,
       "submitted": false,
       "score": 72,
       "precheck": "PASS 2026-12-12",
-      "approved_by": "auto-CEO 2026-12-12"
+      "approved_by": "auto-CEO 2026-12-12",
+      "post_url": "https://www.instagram.com/reel/Dg2TCiHsC3z/",
+      "posted_at": "2026-12-12T12:25:48Z"
     },
     {
       "id": "2026-12-12_vulcan_barbara_social",
