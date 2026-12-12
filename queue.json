@@ -2003,12 +2003,14 @@
       "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-12_vulcan_barbara_social.mp4",
       "edit": "premium.py",
       "approved": true,
-      "posted": false,
+      "posted": true,
       "submitted": false,
       "score": 70,
       "precheck": "PASS 2026-12-12",
       "approved_by": "auto-CEO 2026-12-12",
-      "seated": "Shark Tank: Barbara on frame 0 talking + gesturing with a pen, rat-walks-into-trap b-roll at 4 s, shark cuts every 1-4 s (motion 14.2)"
+      "seated": "Shark Tank: Barbara on frame 0 talking + gesturing with a pen, rat-walks-into-trap b-roll at 4 s, shark cuts every 1-4 s (motion 14.2)",
+      "post_url": "https://www.instagram.com/reel/Dg2nn5qMs1x/",
+      "posted_at": "2026-12-12T15:26:09Z"
     },
     {
       "id": "2026-12-13_cal_mum_cofounder",
