@@ -1915,14 +1915,16 @@
       "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-12_demond_kids_mask.mp4",
       "edit": "premium.py",
       "approved": true,
-      "posted": false,
+      "posted": true,
       "submitted": false,
       "score": 70,
       "precheck": "PASS 2026-12-12",
       "approved_by": "auto-CEO 2026-12-12",
       "seated": "panel sit-down: therapist Keir Gaines on frame 0 talking + gesturing, one continuous medium shot (motion 11.0)",
       "approve_from": "2026-12-12 00:00 IST",
-      "hold_note": "auto-CEO 2026-12-11: passes all approval rules (precheck PASS, score 70) but HELD so it does not post on 11 Dec (the poster posts the oldest approved reel; 11 Dec already has 4). The 12 Dec batch run must approve it (approved=true) for the 12 Dec 09:00 slot. | released 2026-12-12 02:50 IST batch run (approve_from reached, precheck re-run PASS)."
+      "hold_note": "auto-CEO 2026-12-11: passes all approval rules (precheck PASS, score 70) but HELD so it does not post on 11 Dec (the poster posts the oldest approved reel; 11 Dec already has 4). The 12 Dec batch run must approve it (approved=true) for the 12 Dec 09:00 slot. | released 2026-12-12 02:50 IST batch run (approve_from reached, precheck re-run PASS).",
+      "post_url": "https://www.instagram.com/reel/Dg1VGLTA-dF/",
+      "posted_at": "2026-12-12T03:24:45Z"
     },
     {
       "id": "2026-12-12_vulcan_lori_out",
