@@ -2075,6 +2075,45 @@
       "seated": "documentary interview: mum on frame 0 talking + hand gestures, source cut to a wide 2-shot at 0.9 s, then Peer and Bailey intros (motion 11.6)",
       "approve_from": "2026-12-13 00:00 IST",
       "hold_note": "auto-CEO 2026-12-12: passes all approval rules (precheck PASS, score 71) but HELD so it does not post on 12 Dec (12 Dec already has 4 reels and its 2 seated slots are used; the poster posts the oldest approved reel). The 13 Dec batch run must approve it (approved=true) for the 13 Dec 09:00 slot. | released 2026-12-13 02:50 IST batch run (approve_from reached, precheck re-run PASS)."
+    },
+    {
+      "id": "2026-12-13_samham_pump_jacket",
+      "campaign": "Samham x ClipFarm (Clip Farm, $1.75/1K IG + TikTok + YT, $7.4K of $8K left, 40%+ Tier-1 audience) - https://contentrewards.com/c/campaigns/fb026000-5eea-4300-be75-ce548251a7c9",
+      "pays_on": [
+        "instagram"
+      ],
+      "pays_note": "Campaign pays TikTok/IG/YouTube only - Facebook post is unpaid. Brief: Samham at Nike HQ is the story, readable subs, caption #samham + @samham, approved footage only (full vlog Dropbox nike-vlog-final.mp4), 2,000+ views, 0.5% engagement, keep 30 days.",
+      "hook": "He inflated his Nike jacket with a [pump]",
+      "slot": "2026-12-13 13:00 IST",
+      "caption": "He inflated his Nike jacket with a pump\nSamham tries an unreleased Nike jacket at Nike HQ: it starts as a windbreaker, you plug in a pump, press twice and it fills with air. @samham\nWould you wear a jacket you pump up?\n#samham #nike #nikehq #sneakerhead",
+      "file": "clips/2026-12-13_samham_pump_jacket.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-13_samham_pump_jacket.mp4",
+      "edit": "premium.py",
+      "approved": false,
+      "posted": false,
+      "submitted": false,
+      "score": 72,
+      "precheck": "PASS 2026-12-13"
+    },
+    {
+      "id": "2026-12-13_vulcan_stop_selling",
+      "campaign": "Vulcan Pest Shark Tank (Vulcan Pest, $1.50/1K IG, TikTok/IG/YT, ~$1.39K left on 13 Dec) - https://contentrewards.com/c/campaigns/63d6a48f-54de-4e75-84f9-eca6ef13023b",
+      "pays_on": [
+        "instagram"
+      ],
+      "pays_note": "Campaign pays TikTok/IG/YouTube only - Facebook post is unpaid. 60% US audience needed; MVR 2,500 views -> analytics screen recording to CR support.",
+      "hook": "Robert told him to stop [selling]",
+      "slot": "2026-12-13 18:00 IST",
+      "caption": "Robert told him to stop selling\nOn Shark Tank, Vulcan Pest founder Ian Fleming had three offers on the table. Barbara asked why he kept looking at Daymond John, and Ian's answer set up the best one-liner of the pitch. @vulcan.pest\nWas Daymond the right shark?\n#sharktank #vulcanpest #daymondjohn #robertherjavec",
+      "file": "clips/2026-12-13_vulcan_stop_selling.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-13_vulcan_stop_selling.mp4",
+      "edit": "premium.py",
+      "seated": "Shark Tank: Robert talking on frame 0, cut to Ian at 2.2 s and Lori at 3.3 s, shark cuts every 1-4 s (motion 11.9)",
+      "approved": false,
+      "posted": false,
+      "submitted": false,
+      "score": 70,
+      "precheck": "PASS 2026-12-13"
     }
   ],
   "auto_submit": true,

@@ -518,6 +518,24 @@ def main():
     if over: raise SystemExit("TEXT OVER FACE before render: " + "; ".join(over))
     name_win = name_window(a.aroll, S, hook_end)   # M68: lower-third only inside one shot with a face
     name_y = name_vs_text(a.aroll, S, name_win, caps, hook_end, hook_h)   # M74: never on top of captions / hook
+    # 2026-12-13 (LESSONS M94): vulcan_stop_selling 1.0 s drew the live caption ("you can stop") ON the hook's last line
+    # ("selling") - hook_y 1130 (moved down off a tight face) + cap_low 1610: caption block top 1380 < hook bottom 1420.
+    # No gate checked hook vs caption, only eyes (M34) and the name tag (M74). Gate before render: every caption shown
+    # in the hook window (and in the end-question window) must start >= 44 px below that text block's last baseline; cap_low is pushed
+    # down to fit (max 1720 = above IG's bottom UI), else exit.
+    lows = []
+    for c, placed, hgt in caps:
+        s = c[0]["s"]
+        if s < hook_end + 0.2: lows.append((S.get("hook_y", 300) + hook_h, hgt, "hook"))
+        elif end_placed and s >= end_t: lows.append((S.get("end_y", 360) + end_h + 110, hgt, "end question"))
+    if lows:
+        cap_low = S.get("cap_low", S.get("cap_y", 1330))
+        need = max(int(b + 44 + h) for b, h, _ in lows)   # +descender/glow of the hook's last line
+        if need > cap_low:
+            if need > 1720:
+                raise SystemExit(f"CAPTION OVER HOOK before render: a caption needs cap_low {need} (> 1720) to clear the "
+                                 f"{'/'.join(sorted(set(w for *_, w in lows)))} text - raise hook_y/end_y or shorten the hook")
+            print(f"cap_low {cap_low} -> {need} (caption would overlap the hook/end text, M94)"); S["cap_low"] = need
 
     # cards
     bgs = {"paper": paper_bg(acc), "ink": ink_bg(acc), "pip": paper_bg(acc)}
