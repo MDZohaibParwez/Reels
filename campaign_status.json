@@ -42,12 +42,23 @@
         "sri sri"
       ],
       "reason": "Experiment verdict (LESSONS M89): both Gurudev reels skip >= 50 % - pinch_salt 56.5 % (36 h, 101 reach), proud_failure 56.8 % (16 h, 110 reach) vs account median 43 %. The brief forbids fast cuts / hype edits, so the only lever that lowers our skip (action + cuts in 0-3 s, M52) is banned; seated calm close-ups = 54-57 % every time. Un-pause only if the brief changes or a moment with real action/visual change in 0-3 s is found AND the hook is a concrete personal fact (M88), tested on ONE reel."
+    },
+    "demond": {
+      "status": "paused",
+      "since": "2026-12-12",
+      "match": [
+        "demond",
+        "@demondtmartin",
+        "wellwithall",
+        "naacp"
+      ],
+      "reason": "auto (metrics.py, M93 2026-12-13): IG reach 0 on 3 of 3 reels - full_fulfilled 0 @28h, kids_mask 0 @16h, therapist_depression 0 @7h (same days Vulcan lori_out got 121 reach). Facebook DID distribute them (CR: 211 / 7 / 251 views). Observed: every frame carries the brand's big burned '@DemondtMartin' watermark mid-frame (source = their own published panel video). Hypothesis (Med): IG treats it as unoriginal/reposted content. Un-pause only with evidence: owner sees a notice in the IG app, or a source WITHOUT the burned handle, tested on ONE reel."
     }
   },
   "account": {
     "status": "check",
     "since": "2026-12-12",
-    "checked": "2026-12-11T19:59Z",
+    "checked": "2026-12-12T19:52Z",
     "reason": "3 of the last 8 mature reels have reach < 50: 2026-12-11_vulcan_rat_training 0, 2026-12-10_vulcan_daymond_zoo 0, 2026-12-09_opinion_father_absence 0"
   }
 }

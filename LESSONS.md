@@ -216,6 +216,10 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
     `metrics.py` auto-pauses a campaign when >= 2 AND >= half of its reels have reach < 50 after 12 h (= IG is not
     distributing it). Before joining/making reels for a campaign, check it is not paused there. Un-pause only with
     evidence (owner found + fixed the cause).
+    **(2026-12-13, M93, CODE)** reach 0 at ≥ 6 h now counts as final in the campaign auto-pause too (not only after 48 h), and
+    reels with reach ≥ 50 at ≥ 3 h count as judged OK → a campaign pauses as soon as ≥ 2 AND ≥ half of its judged reels are
+    zero-reach. **Every batch run runs metrics.py (Metricool rows) BEFORE choosing a campaign**, so a fresh zero pauses it the
+    same day. Never pick footage with another account's big burned handle/watermark across the frame (Demond: 3/3 zero on IG).
 
 19. **ACTION in the first 3 s (2026-12-05, M52, code gate).** Pick moments where the people on screen MOVE or DO
     something (walking through the factory, kicking the wall, unfolding, reacting big) - not a seated talking head.
@@ -250,7 +254,7 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
        (clip 24.5 %, colour 1.83x, skin error 20.9°). Gate first measured HSV saturation on the final reel - wrong
        (dark pixels and white text) - fixed to vectorscope chroma on graded footage vs source.
 
-## METRICS (Instagram via Metricool + Content Rewards, read 2026-12-12 01:25 IST; CR: 58 submissions - 55 Pending, 0 approved, **3 REJECTED** (all 2nd Opinion, M79; none new))
+## METRICS (Instagram via Metricool + Content Rewards, read 2026-12-13 01:25 IST; CR: 64 submissions - 61 Pending, 0 approved, **3 REJECTED** (all 2nd Opinion, M79; none new))
 CR view counts == Instagram views (re-checked 4 Dec). **Main number = SKIP RATE** (% who swipe away in the first 3 s):
 r = -0.84 vs views (Measured, 27 reels). Reach is ~100-130 for almost every reel (IG's first test batch); a high skip
 rate cuts that batch short (< 70 reach), a low one fills it - but nothing has earned a 2nd batch yet (best 203).
@@ -258,7 +262,10 @@ Refresh: Metricool call in `tools/metrics.py` docstring → `python3 tools/metri
 auto-pauses non-distributed campaigns).
 | group | n | median views | median skip |
 |---|---|---|---|
-| all mature (≥ 48h, 12 Dec) | 44 | **128** | **43.0%** |
+| all mature (≥ 48h, 13 Dec) | 46 | **128** | **43.0%** |
+| **M88 person-led hook gate (posted 12 Dec+)** | 1 distributed | 134 | **34.5%** (lori_out) - target median ≤ 38 % over 8 |
+| **Demond NAACP (IG + FB, burned @DemondtMartin watermark)** | 3 | **0 / 0 / 0 IG** | – ; FB 211 / 7 / 251 → **PAUSED (M93)** |
+| **zero-reach rate by campaign** (reach 0 @≥ 6 h) | | | Demond 3/3 · Carvana 2/3 · Aspire 2/5 · 2nd Opinion 1/2 · Vulcan 2/11 · BOXABL 0/34 · Gurudev 0/2 · Cal 0/1 |
 | current rules (grade engine + SFX pack, posted 6-11 Dec) | 16 | 117.5 | 43.1% (n=12) - **4 of 16 got 0 reach** (M87) |
 | **hook led by a PERSON** (named / He / His / They / You / "This founder") - v3+ | 24 | - | **37.8%** (22.7-68.2) |
 | **hook led by a THING/BRAND** ("This offer/trap/home", "Most homes", "BOXABL built") - v3+ | 11 | - | **56.0%** (38.7-81.8) → code gate M88 |
@@ -330,10 +337,14 @@ auto-pauses non-distributed campaigns).
 | vulcan_barbara_rats (40h, named shark in hook) | 142 | 121 | **36.4** | 7.4 | 17.3 |
 | gurudev_pinch_salt (36h, seated, calm) | 128 | 101 | 56.5 | 5.8 | 13.1 |
 | vulcan_daymond_zoo (31h, named shark in hook) | **0** | **0** | – | – | 15.7 |
-| vulcan_crocodile_dad (7h, seated, person-led story hook) | 147 | 125 | **32.5** | 10.5 | 13.4 |
-| gurudev_proud_failure (16h, seated, calm) | 128 | 110 | 56.8 | 6.2 | 13.0 |
+| vulcan_crocodile_dad (31h, seated, person-led story hook) | 147 | 125 | **32.5** | 10.5 | 13.4 |
+| gurudev_proud_failure (40h, seated, calm) | 131 | 110 | 57.1 | 6.2 | 13.0 |
 | vulcan_rat_training (12h, face DOWN on frame 0) | **0** | **0** | – | – | 22.1 |
-| demond_full_fulfilled (4h; FB 89 on CR) | **0** | **0** | – | – | 17.9 |
+| demond_full_fulfilled (28h; FB 211 on CR) | **0** | **0** | – | – | 17.9 |
+| demond_kids_mask (16h, seated; FB 7) | **0** | **0** | – | – | - |
+| demond_therapist_depression (7h; FB 251) | **0** | **0** | – | – | 17.2 |
+| vulcan_lori_out (12h, person-led hook, M88) | 134 | 121 | **34.5** | 7.4 | 19.1 |
+| vulcan_barbara_social (4h, seated, young) | 0 | 0 | – | – | - |
 | vulcan_trap_resets (37h, NOT submitted - M60 repeat) | 127 | 113 | 44.7 | 6.8 | - |
 | opinion_stowed_away (41h; FB 287) **CR REJECTED IG+FB** | 118 | 109 | 42.2 | 5.4 | 19.9 |
 | opinion_father_absence (55h; FB not submitted) **CR REJECTED** | **0** | **0** | – | – | 15.6 |
@@ -1148,3 +1159,31 @@ CR rejections (58 submissions: 55 Pending, 0 approved, 3 rejected = the known 2n
   manual transcribe without VAD found every line). Use the no-VAD scan for long panels until scan_long.py is fixed.
 - **Test this batch (unchanged, M88):** person + surprising personal fact hooks on all 4 (therapist with depression, Lori out over rats,
   Barbara wants rat videos, mum didn't trust the German co-founder). Success = median skip of the next 8 distributed reels <= 38 %.
+
+### 2026-12-13 — daily self-review (01:25 IST). Audited best 48h = vulcan_lori_out (134 views @12h, skip 34.5 %) (crocodile_dad 147 /
+32.5 % was audited yesterday), worst = demond_therapist_depression (0 views / 0 reach @7h; FB 251) - 3rd Demond reel at IG 0. No new
+CR rejections (64 submissions: 61 Pending, 0 approved, 3 rejected = the known 2nd Opinion ones). Scores (content; profile caps ~4/15):
+lori_out 68 (PASS), therapist_depression 57 (PASS except the new campaign gate).
+- Observed (frames 0/1/3/mid/last): lori_out = Lori's face on frame 0 talking, named lower-third at 1 s, hook = a person + a surprising
+  reason ("Lori Greiner was out because of [rats]"), 3 s = Ian smiling to camera, mid = paper card with trap b-roll, last = Kevin + question.
+  therapist = one seated medium shot for 29 s, eyes off-camera, and the brand's big semi-transparent **"@DemondtMartin" burned across
+  mid-frame on every frame** (our hook sits right under it). Same on kids_mask + full_fulfilled.
+- Measured: lori_out 0-3 s motion 19.1 (≥ 16) → 34.5 % = 2nd distributed reel in a row ≤ 35 % with a person-led hook (crocodile 32.5).
+  Demond IG 0/3 vs FB 211/7/251 views on CR → Facebook distributes the same file, Instagram does not.
+- **M93 Critical (repeat of M44/M59/M76/M81/M87 zero-reach → 6th time; last fix = alert text + owner ask) — the machine kept making
+  Demond reels after the first one hit 0.** full_fulfilled was 0 @~6 h when the 12 Dec batch ran; it still made + posted kids_mask and
+  therapist_depression → 3/3 Demond reels at IG reach 0, 3 slots burned. Cause of the stall in our process: metrics.py auto_pause only
+  judged reels ≥ 48 h old, so a campaign with 3 final zeros (M87: 0 at ≥ 6 h = final, now 11/11) stayed "active". → **FIX (code):**
+  auto_pause judges reach 0 @≥ 6 h as final and reach ≥ 50 @≥ 3 h as OK; ran on today's data → `demond` PAUSED (3 of 3), Vulcan stays
+  active (2 of 11), account alarm back to 3/8 (paused campaigns are excluded). Tested: precheck on therapist_depression → "FAIL campaign
+  not paused (demond)"; lori_out still PASS. RULE 18 amended: batch run runs metrics.py BEFORE picking a campaign.
+  Zero rate by campaign (Measured): Demond 3/3, Carvana 2/3, Aspire 2/5, 2nd Opinion 1/2, Vulcan 2/11, BOXABL 0/34. Hypothesis (Med):
+  IG withholds reels it matches to content already published by others - footage that carries another account's burned handle (Demond)
+  or that many clippers post at the same time (fresh campaigns) - while our old BOXABL library cuts never hit 0. Unknown until the owner
+  looks in the IG app (5th ask). Tried an OCR gate for burned handles (tesseract, 12 frames): too noisy (missed kids_mask, read
+  "@mictalkceli") → not shipped; the campaign gate + rule do the job.
+- Experiment verdicts: named on-screen shark (10 Dec) = closed, superseded by M88 (person-led hook) - barbara 36.4 % vs zoo 0 reach was a
+  distribution miss, not a hook result. M88 test: 1 of 8 distributed reels in (lori_out 34.5 %); keep, judge at 8.
+- Process (12 Dec): all 4 posts on slot (03:24 / 07:26 / 12:25 / 15:26 UTC), all submitted (Demond IG + FB). No misses, no failed
+  renders. Open owner items unchanged: Demond 8 Dec drafts (M73), 2nd Opinion appeal, IG app check of the zero reels.
+- How we'll know: no campaign gets a 3rd reel after 2 zero-reach reels; next zero-reach share (last 12 posts) < 3/12.

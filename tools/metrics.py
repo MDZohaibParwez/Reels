@@ -45,7 +45,10 @@ def auto_pause(low_reach, status_file, now, dry):
         st = {"campaigns": {}}
     msgs = []
     for key, reels in low_reach.items():
-        old = [x for x in reels if x[2] >= LOW_AGE]   # M67: low reach is only final after 48 h
+        # M67: low reach is only final after 48 h. M93 (2026-12-13): but reach 0 at >= ZERO_AGE h is final too (11/11 never
+        # recovered), and a reel with reach >= 50 at >= 3 h is a known OK - otherwise a campaign with 3/3 zero-reach reels
+        # (Demond NAACP 11-12 Dec) stayed active for 2 more days and burned 3 slots.
+        old = [x for x in reels if x[2] >= LOW_AGE or (x[1] == 0 and x[2] >= ZERO_AGE) or (x[1] >= 50 and x[2] >= 3)]
         bad = [x for x in old if x[1] < 50]
         c = st["campaigns"].get(key, {})
         # share test: BOXABL has 2 low-reach reels out of 29 (high skip, normal) - that is not a distribution block
@@ -53,7 +56,8 @@ def auto_pause(low_reach, status_file, now, dry):
             st["campaigns"][key] = dict(c, status="paused", since=now.strftime("%Y-%m-%d"),
                                         match=c.get("match") or [key],
                                         reason="auto (metrics.py): low reach " + ", ".join(f"{i} reach {r} @{h}h" for i, r, h in bad))
-            msgs.append(f"CAMPAIGN PAUSED: {key} ({len(bad)} reels reach < 50 after 12 h) -> campaign_status.json; tell the owner")
+            msgs.append(f"CAMPAIGN PAUSED: {key} ({len(bad)} of {len(old)} judged reels not distributed: reach 0 @>= {ZERO_AGE} h "
+                        f"or < 50 @>= {LOW_AGE} h) -> campaign_status.json; tell the owner")
     if msgs and not dry:
         open(status_file, "w").write(json.dumps(st, indent=2, ensure_ascii=False) + "\n")
     return msgs
