@@ -1187,3 +1187,40 @@ lori_out 68 (PASS), therapist_depression 57 (PASS except the new campaign gate).
 - Process (12 Dec): all 4 posts on slot (03:24 / 07:26 / 12:25 / 15:26 UTC), all submitted (Demond IG + FB). No misses, no failed
   renders. Open owner items unchanged: Demond 8 Dec drafts (M73), 2nd Opinion appeal, IG app check of the zero reels.
 - How we'll know: no campaign gets a 3rd reel after 2 zero-reach reels; next zero-reach share (last 12 posts) < 3/12.
+
+### 2026-12-13 — daily batch run (5 new premium reels: 2x Samham Nike HQ, 2x Vulcan, 1x Cal.com; + released cal_mum_cofounder)
+- Approved for 13 Dec: 09:00 cal_mum_cofounder (released, precheck re-run PASS), 13:00 samham_pump_jacket (72, motion 24.7), 18:00
+  vulcan_stop_selling (70, --seated #2), 21:00 vulcan_daymond_work (70, motion 22.1; Daymond's eyes down on frame 0). Held for 14 Dec
+  (approve_from 14 Dec 00:00 IST - the 14 Dec batch run must approve them): 09:00 cal_lottery_parents (70, seated), 13:00 samham_huarache
+  (71, --seated: standing + pointing but motion 15.5). 14 Dec's 2 seated slots are therefore USED. All hooks person-led (M88).
+- Campaigns (Discover 02:55 IST): the only talk-adjacent card paying IG **+ FB** is **Mad Honey Hunters of the Himalayas** (NM Trade
+  Company BV, documentary, IG $1 + FB $1 + TT $1.5/1K, $2,966 of $11.5K left, 81 creators) - NOT joined: the brand sells "mad honey"
+  (an intoxicating honey) and the brief says "post our clips" (= the brand's finished clips, RULE 23) -> owner decision. YMH "December 2B1C"
+  = TikTok/YT only. Joined list: Samham $564/$8K spent, Vulcan $614/$2K, Cal $269/$10.5K (all accepting).
+- **Samham footage now works:** the campaign page links a Dropbox 1080p25 file (`nike-vlog-final.mp4`, 480 MB, 12.4 min; curl `...&dl=1`
+  works) - the Drive full vlog is a > 4.6 GB master (don't download). Local name `samham_dbx.mp4`. Brief (Google Doc
+  1nTvEkEj9O7WaPQdbjk74dQrPdUDDvjMWmJrZI_TEHWg): make the visit the story, hook in 2 s, readable subs, real edit, `#samham` + `@samham`,
+  no sponsorship implication, 40 %+ Tier-1, 2,000+ views, 0.5 % engagement, keep 30 days. Used 476.5-519.85 (pump jacket), 145.6-169.75
+  (Huaraches / 110s). Free: pool dare 24-37, "just do it" 42-63, Jordan favourites 64-118, time capsule 123-139, LeBron 6'8" logo
+  233-246 + LeBron cried at his mum's cafe 247-256, juice/bagel taste test 256-334, gym banter 335-408, LeBron building 409-434, drills
+  444-456, London vs New York tech-fleece debate with Zoe Spencer 538-740 (handheld 2-shot: facetrack zoom 1.3 showed backs of heads,
+  burned `@zoespencer__` 542.5-544.5 -> needs a wider crop or skip). Vulcan used 534.3-555 + 398.8-415.6. Vulcan free now: 7-28, 70-99
+  (dad's voice = crocodile topic again), 127-153 (better mousetrap patents), 215-240, 462-494, 520-534. Cal EP1 used 194.3-201.6,
+  213.6-219, 223.25-228.75, 231.45-239.05 (parents). Cal free: 138-186 (walked without crawling, suit at 15 - b-roll with burned doc
+  subtitles), Peer's farm 585-620.
+- **M94 Medium (new, CODE) — live caption drawn ON the hook.** vulcan_stop_selling 1.0 s ("you can stop" over "selling") and
+  samham_huarache 1.0 s ("started" over "shoes"): to keep the hook off tight faces we set hook_y 1060-1130, and cap_low 1610 put the
+  caption block inside the hook's last line. No gate checked hook vs caption (only eyes M34 and the name tag M74). → **FIX (code):**
+  premium.py, before render: every caption shown in the hook window (and the end-question window) must start >= 44 px below that text
+  block; cap_low is pushed down to fit (max 1720), else exit "CAPTION OVER HOOK". Tested: huarache 4-line hook -> exit (needs 1844) ->
+  hook shortened to 3 lines + hook_y 1040 -> cap_low 1678, frames 0/1/3 clean; stop_selling hook_y 1060 -> cap_low 1624, clean.
+- **M95 Medium (new, caught in preview) — name tag + hook named Daymond while IAN was on screen.** Shark Tank plays Daymond's offer audio
+  over Ian's reaction shot (407-408.5); the name_window gate (M68) only checks that SOME face is there. Fix used: start the piece on
+  Daymond's own shot (398.8). Stronger fix (code, next run): name_window should compare the face to a reference crop of the named
+  person with SFace (the M80 face-share code already does YuNet + SFace) and fail when it is someone else.
+- M96 Low (repeat of M66) — the TinyFish session died ~45 min into the run (404 on CDP). All CR reads were done in the first 30 min;
+  rule: do every CR step (Discover, campaign pages, joins) right after login.
+- M97 Low (process) — 15 min lost on a reel planned from a 2-person handheld moment (Samham tech-fleece debate): facetrack can't keep
+  2 people in a 9:16 window. Rule: for vlog footage pick solo-to-camera moments (sample frames every 2 s first).
+- **Test this batch:** first ACTION vlog footage (Samham walking / trying a jacket, motion 24.7) vs Shark Tank seated cutaways. M88
+  person-led hooks continue (judge at 8 distributed reels).
