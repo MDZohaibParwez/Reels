@@ -1646,42 +1646,42 @@
 "e": 555.0
 },
 {
-"reel": "2026-12-13_samham_huarache",
+"reel": "2026-12-14_samham_huarache",
 "src": "samham_dbx.mp4",
 "fp": "480002096",
 "s": 149.05,
 "e": 150.95
 },
 {
-"reel": "2026-12-13_samham_huarache",
+"reel": "2026-12-14_samham_huarache",
 "src": "samham_dbx.mp4",
 "fp": "480002096",
 "s": 145.6,
 "e": 148.55
 },
 {
-"reel": "2026-12-13_samham_huarache",
+"reel": "2026-12-14_samham_huarache",
 "src": "samham_dbx.mp4",
 "fp": "480002096",
 "s": 153.0,
 "e": 155.15
 },
 {
-"reel": "2026-12-13_samham_huarache",
+"reel": "2026-12-14_samham_huarache",
 "src": "samham_dbx.mp4",
 "fp": "480002096",
 "s": 157.2,
 "e": 162.6
 },
 {
-"reel": "2026-12-13_samham_huarache",
+"reel": "2026-12-14_samham_huarache",
 "src": "samham_dbx.mp4",
 "fp": "480002096",
 "s": 162.7,
 "e": 168.15
 },
 {
-"reel": "2026-12-13_samham_huarache",
+"reel": "2026-12-14_samham_huarache",
 "src": "samham_dbx.mp4",
 "fp": "480002096",
 "s": 168.3,
@@ -1716,24 +1716,10 @@
 "e": 239.05
 },
 {
-"reel": "2026-12-14_vulcan_daymond_work",
+"reel": "2026-12-13_vulcan_daymond_work",
 "src": "vulcan_st.mp4",
 "fp": "2504237650",
-"s": 406.75,
-"e": 411.85
-},
-{
-"reel": "2026-12-14_vulcan_daymond_work",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 393.6,
-"e": 406.7
-},
-{
-"reel": "2026-12-14_vulcan_daymond_work",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 411.85,
+"s": 398.8,
 "e": 415.6
 }
 ]

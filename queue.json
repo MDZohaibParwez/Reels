@@ -1711,6 +1711,43 @@
       "cr_views": 128
     },
     {
+      "id": "2026-12-10_vulcan_daymond_zoo",
+      "campaign": "Vulcan Pest Shark Tank (Vulcan Pest, $1.50/1K IG, TikTok/IG/YT, $1.48K left) - https://contentrewards.com/c/campaigns/63d6a48f-54de-4e75-84f9-eca6ef13023b",
+      "pays_on": [
+        "instagram"
+      ],
+      "pays_note": "Campaign pays TikTok/IG/YouTube only - Facebook post is unpaid. 60% US audience needed; MVR 2,500 views -> analytics screen recording to CR support.",
+      "hook": "Daymond John's rat [snake] ate his eggs",
+      "slot": "2026-12-10 18:00 IST",
+      "seated": "Shark Tank farm story: Daymond on frame 0, reaction cuts every 1-3 s (motion 15.7)",
+      "caption": "Daymond John's rat snake ate his eggs\nOn Shark Tank, Daymond told Vulcan Pest founder Ian Fleming about his farm: guinea hens for ticks, then rats, then a rat snake that ate the eggs. Then he walked through feral cats and birds of prey. It's a zoo. @vulcan.pest\nSnake, cats, or a Vulcan trap?\n#sharktank #daymondjohn #farmlife #ratproblem",
+      "file": "clips/2026-12-10_vulcan_daymond_zoo.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-10_vulcan_daymond_zoo.mp4",
+      "edit": "premium.py",
+      "approved": true,
+      "posted": true,
+      "submitted": true,
+      "score": 70,
+      "precheck": "PASS 2026-12-10",
+      "approved_by": "auto-CEO 2026-12-10",
+      "post_url": "https://www.instagram.com/reel/DgxJaVYtai5/",
+      "posted_at": "2026-12-10T12:25:08Z",
+      "submitted_platforms": [
+        "instagram"
+      ],
+      "submitted_at": "2026-12-10T12:28:35Z",
+      "fb_post_url": "https://www.facebook.com/1373322172540123/videos/1954495649293363",
+      "views": 0,
+      "reach": 0,
+      "skip_rate": null,
+      "avg_watch_s": 0.0,
+      "views_checked_at": "2026-12-12T19:52:11Z",
+      "status": "Pending",
+      "cr_status": "Pending",
+      "cr_checked_at": "2026-12-12T19:55:00Z",
+      "cr_views": 0
+    },
+    {
       "id": "2026-12-11_gurudev_proud_failure",
       "campaign": "Gurudev Podcast Clipping (Clip Farm, $1.25/1K IG, IG/YT/X only, $3.2K IG budget, joined 10 Dec) - https://contentrewards.com/c/campaigns/cfdca3fe-26df-4679-bae7-7ed4542a2703",
       "pays_on": [
@@ -1748,43 +1785,6 @@
       "cr_checked_at": "2026-12-12T19:55:00Z",
       "cr_views": 128,
       "status": "Pending"
-    },
-    {
-      "id": "2026-12-10_vulcan_daymond_zoo",
-      "campaign": "Vulcan Pest Shark Tank (Vulcan Pest, $1.50/1K IG, TikTok/IG/YT, $1.48K left) - https://contentrewards.com/c/campaigns/63d6a48f-54de-4e75-84f9-eca6ef13023b",
-      "pays_on": [
-        "instagram"
-      ],
-      "pays_note": "Campaign pays TikTok/IG/YouTube only - Facebook post is unpaid. 60% US audience needed; MVR 2,500 views -> analytics screen recording to CR support.",
-      "hook": "Daymond John's rat [snake] ate his eggs",
-      "slot": "2026-12-10 18:00 IST",
-      "seated": "Shark Tank farm story: Daymond on frame 0, reaction cuts every 1-3 s (motion 15.7)",
-      "caption": "Daymond John's rat snake ate his eggs\nOn Shark Tank, Daymond told Vulcan Pest founder Ian Fleming about his farm: guinea hens for ticks, then rats, then a rat snake that ate the eggs. Then he walked through feral cats and birds of prey. It's a zoo. @vulcan.pest\nSnake, cats, or a Vulcan trap?\n#sharktank #daymondjohn #farmlife #ratproblem",
-      "file": "clips/2026-12-10_vulcan_daymond_zoo.mp4",
-      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-10_vulcan_daymond_zoo.mp4",
-      "edit": "premium.py",
-      "approved": true,
-      "posted": true,
-      "submitted": true,
-      "score": 70,
-      "precheck": "PASS 2026-12-10",
-      "approved_by": "auto-CEO 2026-12-10",
-      "post_url": "https://www.instagram.com/reel/DgxJaVYtai5/",
-      "posted_at": "2026-12-10T12:25:08Z",
-      "submitted_platforms": [
-        "instagram"
-      ],
-      "submitted_at": "2026-12-10T12:28:35Z",
-      "fb_post_url": "https://www.facebook.com/1373322172540123/videos/1954495649293363",
-      "views": 0,
-      "reach": 0,
-      "skip_rate": null,
-      "avg_watch_s": 0.0,
-      "views_checked_at": "2026-12-12T19:52:11Z",
-      "status": "Pending",
-      "cr_status": "Pending",
-      "cr_checked_at": "2026-12-12T19:55:00Z",
-      "cr_views": 0
     },
     {
       "id": "2026-12-11_vulcan_rat_training",
@@ -2089,11 +2089,12 @@
       "file": "clips/2026-12-13_samham_pump_jacket.mp4",
       "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-13_samham_pump_jacket.mp4",
       "edit": "premium.py",
-      "approved": false,
+      "approved": true,
       "posted": false,
       "submitted": false,
       "score": 72,
-      "precheck": "PASS 2026-12-13"
+      "precheck": "PASS 2026-12-13",
+      "approved_by": "auto-CEO 2026-12-13"
     },
     {
       "id": "2026-12-13_vulcan_stop_selling",
@@ -2109,11 +2110,77 @@
       "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-13_vulcan_stop_selling.mp4",
       "edit": "premium.py",
       "seated": "Shark Tank: Robert talking on frame 0, cut to Ian at 2.2 s and Lori at 3.3 s, shark cuts every 1-4 s (motion 11.9)",
+      "approved": true,
+      "posted": false,
+      "submitted": false,
+      "score": 70,
+      "precheck": "PASS 2026-12-13",
+      "approved_by": "auto-CEO 2026-12-13"
+    },
+    {
+      "id": "2026-12-13_vulcan_daymond_work",
+      "campaign": "Vulcan Pest Shark Tank (Vulcan Pest, $1.50/1K IG, TikTok/IG/YT, ~$1.39K left on 13 Dec) - https://contentrewards.com/c/campaigns/63d6a48f-54de-4e75-84f9-eca6ef13023b",
+      "pays_on": [
+        "instagram"
+      ],
+      "pays_note": "Campaign pays TikTok/IG/YouTube only - Facebook post is unpaid. 60% US audience needed; MVR 2,500 views -> analytics screen recording to CR support.",
+      "hook": "Daymond wanted [15%] for doing the work",
+      "slot": "2026-12-13 21:00 IST",
+      "caption": "Daymond wanted 15% for doing the work\nOn Shark Tank, Daymond John told Vulcan Pest founder Ian Fleming he brings more value than the other sharks, then offered $100K for 15% because he would have to put in the work. @vulcan.pest\nWould you give Daymond the extra 5%?\n#sharktank #vulcanpest #daymondjohn #smallbusiness",
+      "file": "clips/2026-12-13_vulcan_daymond_work.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-13_vulcan_daymond_work.mp4",
+      "edit": "premium.py",
+      "approved": true,
+      "posted": false,
+      "submitted": false,
+      "score": 70,
+      "precheck": "PASS 2026-12-13",
+      "watch": "Daymond's eyes look down at his notes on frame 0.",
+      "approved_by": "auto-CEO 2026-12-13"
+    },
+    {
+      "id": "2026-12-14_cal_lottery_parents",
+      "campaign": "Cal.com - Bailey Pumfleet Founder Clipping (Clipping Culture, IG up to $2/1K, US/UK/CA/AU views only, TikTok/IG/YT) - https://contentrewards.com/c/campaigns/91e81c1b-126d-4449-84da-c4eecd21efbe",
+      "pays_on": [
+        "instagram"
+      ],
+      "pays_note": "Campaign pays TikTok/IG/YouTube only - Facebook post is unpaid. Paid on US/UK/CA/AU viewers.",
+      "hook": "His dad calls his startup a [lottery] win",
+      "slot": "2026-12-14 09:00 IST",
+      "approve_from": "2026-12-14 00:00 IST",
+      "caption": "His dad calls his startup a lottery win\nCal.com CEO Bailey Pumfleet's parents on watching their son build a company from a bedroom in England with a co-founder in Germany. His mum: as long as he's happy. @baileypumfleet @cal.com.inc\nWould your parents be this proud?\n#startup #founders #entrepreneur #parents",
+      "file": "clips/2026-12-14_cal_lottery_parents.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-14_cal_lottery_parents.mp4",
+      "edit": "premium.py",
+      "seated": "documentary interview: dad on frame 0 talking + gesturing, cut to mum at 5.4 s, wide 2-shot pip at 19 s (seated parents)",
       "approved": false,
       "posted": false,
       "submitted": false,
       "score": 70,
-      "precheck": "PASS 2026-12-13"
+      "precheck": "PASS 2026-12-13",
+      "hold_note": "auto-CEO 2026-12-13: passes all approval rules (precheck PASS, score 70) but HELD so it does not post on 13 Dec (13 Dec already has 4 reels incl. 2 seated; the poster posts the oldest approved reel). The 14 Dec batch run must approve it (approved=true) for the 14 Dec 09:00 slot."
+    },
+    {
+      "id": "2026-12-14_samham_huarache",
+      "campaign": "Samham x ClipFarm (Clip Farm, $1.75/1K IG + TikTok + YT, $7.4K of $8K left, 40%+ Tier-1 audience) - https://contentrewards.com/c/campaigns/fb026000-5eea-4300-be75-ce548251a7c9",
+      "pays_on": [
+        "instagram"
+      ],
+      "pays_note": "Campaign pays TikTok/IG/YouTube only - Facebook post is unpaid. Brief: Samham at Nike HQ is the story, readable subs, caption #samham + @samham, approved footage only (full vlog Dropbox nike-vlog-final.mp4), 2,000+ views, 0.5% engagement, keep 30 days.",
+      "hook": "He didn't know Huaraches were for [basketball]",
+      "slot": "2026-12-14 13:00 IST",
+      "approve_from": "2026-12-14 00:00 IST",
+      "caption": "He didn't know Huaraches were for basketball\nSamham at the Nike HQ history wall: he only just learned the Air Huarache started as a basketball shoe, then finds Air Max 95s, or as London calls them, 110s. @samham\nWhat do you call Air Max 95s?\n#samham #nike #airmax #sneakerhead",
+      "file": "clips/2026-12-14_samham_huarache.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-14_samham_huarache.mp4",
+      "edit": "premium.py",
+      "seated": "standing at the Nike history wall talking to camera + pointing, punch-ins at 1 s and 2 s, cut at 1.9 s (motion 15.5, just under the 16 action gate)",
+      "approved": false,
+      "posted": false,
+      "submitted": false,
+      "score": 71,
+      "precheck": "PASS 2026-12-13",
+      "hold_note": "auto-CEO 2026-12-13: passes all approval rules (precheck PASS with --seated, score 71) but HELD: 13 Dec already has 4 reels and both seated slots are used (the poster posts the oldest approved reel). The 14 Dec batch run must approve it for the 14 Dec 13:00 slot."
     }
   ],
   "auto_submit": true,
