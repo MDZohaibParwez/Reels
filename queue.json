@@ -2068,7 +2068,7 @@
       "edit": "premium.py",
       "approved": true,
       "posted": true,
-      "submitted": false,
+      "submitted": true,
       "score": 71,
       "precheck": "PASS 2026-12-12",
       "approved_by": "auto-CEO 2026-12-13",
@@ -2076,7 +2076,11 @@
       "approve_from": "2026-12-13 00:00 IST",
       "hold_note": "auto-CEO 2026-12-12: passes all approval rules (precheck PASS, score 71) but HELD so it does not post on 12 Dec (12 Dec already has 4 reels and its 2 seated slots are used; the poster posts the oldest approved reel). The 13 Dec batch run must approve it (approved=true) for the 13 Dec 09:00 slot. | released 2026-12-13 02:50 IST batch run (approve_from reached, precheck re-run PASS).",
       "post_url": "https://www.instagram.com/reel/Dg36AncTpkg/",
-      "posted_at": "2026-12-13T03:25:38Z"
+      "posted_at": "2026-12-13T03:25:38Z",
+      "submitted_platforms": [
+        "instagram"
+      ],
+      "submitted_at": "2026-12-13T03:27:07Z"
     },
     {
       "id": "2026-12-13_samham_pump_jacket",
