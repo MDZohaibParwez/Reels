@@ -2098,12 +2098,16 @@
       "edit": "premium.py",
       "approved": true,
       "posted": true,
-      "submitted": false,
+      "submitted": true,
       "score": 72,
       "precheck": "PASS 2026-12-13",
       "approved_by": "auto-CEO 2026-12-13",
       "post_url": "https://www.instagram.com/reel/Dg4Vj9qJd-q/",
-      "posted_at": "2026-12-13T07:26:47Z"
+      "posted_at": "2026-12-13T07:26:47Z",
+      "submitted_platforms": [
+        "instagram"
+      ],
+      "submitted_at": "2026-12-13T07:27:53Z"
     },
     {
       "id": "2026-12-13_vulcan_stop_selling",
