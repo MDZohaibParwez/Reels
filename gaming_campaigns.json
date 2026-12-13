@@ -17,7 +17,8 @@
     "status_2026-12-08": "PAUSED (still out of budget)",
     "status_2026-12-10": "PAUSED (still out of budget)",
     "status_2026-12-11": "PAUSED (still out of budget)",
-    "status_2026-12-12": "PAUSED (still out of budget)"
+    "status_2026-12-12": "PAUSED (still out of budget)",
+    "status_2026-12-13": "PAUSED (still out of budget)"
   },
   {
     "name": "GTA 6 x Foltyn",
@@ -48,7 +49,8 @@
     "status_2026-12-08": "Accepting, $4,312 left - still needs dedicated Lauren Hamden IG",
     "status_2026-12-10": "Accepting - still needs dedicated Lauren Hamden IG",
     "status_2026-12-11": "Accepting (IG only) - still needs dedicated Lauren Hamden IG",
-    "status_2026-12-12": "Accepting, $4,309 left (IG only) - still needs dedicated Lauren Hamden IG"
+    "status_2026-12-12": "Accepting, $4,309 left (IG only) - still needs dedicated Lauren Hamden IG",
+    "status_2026-12-13": "Accepting (IG only) - still needs dedicated Lauren Hamden IG"
   },
   {
     "name": "Turning GTA Characters Into Cash (Bounty)",
@@ -65,7 +67,8 @@
     "status_2026-12-08": "Accepting, $12,145 left - still skipped (shady AI-girl promo)",
     "status_2026-12-10": "Accepting - still skipped (shady AI-girl promo)",
     "status_2026-12-11": "Accepting (IG/TT) - still skipped (shady AI-girl promo)",
-    "status_2026-12-12": "Accepting, $12,041 left (IG/TT) - still skipped (shady AI-girl promo)"
+    "status_2026-12-12": "Accepting, $12,041 left (IG/TT) - still skipped (shady AI-girl promo)",
+    "status_2026-12-13": "Accepting (IG/TT) - still skipped (shady AI-girl promo)"
   },
   {
     "name": "DJ Tunez - GTA 6 Clipping (The Clip Ship)",
@@ -80,6 +83,7 @@
     "status_2026-12-08": "Accepting, $2,560 left - IG only + album sound, not usable",
     "status_2026-12-10": "Accepting - IG only + album sound, not usable",
     "status_2026-12-11": "Accepting - IG only + album sound, not usable",
-    "status_2026-12-12": "Accepting, $2,072 left - IG only + album sound, not usable"
+    "status_2026-12-12": "Accepting, $2,072 left - IG only + album sound, not usable",
+    "status_2026-12-13": "Accepting (IG only) - album sound + no gaming IG in Zapier, not usable"
   }
 ]
