@@ -2125,11 +2125,13 @@
       "edit": "premium.py",
       "seated": "Shark Tank: Robert talking on frame 0, cut to Ian at 2.2 s and Lori at 3.3 s, shark cuts every 1-4 s (motion 11.9)",
       "approved": true,
-      "posted": false,
+      "posted": true,
       "submitted": false,
       "score": 70,
       "precheck": "PASS 2026-12-13",
-      "approved_by": "auto-CEO 2026-12-13"
+      "approved_by": "auto-CEO 2026-12-13",
+      "post_url": "https://www.instagram.com/reel/Dg432UCBbku/",
+      "posted_at": "2026-12-13T12:26:18Z"
     },
     {
       "id": "2026-12-13_vulcan_daymond_work",
