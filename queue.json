@@ -2296,7 +2296,10 @@
       "approved": false,
       "posted": false,
       "submitted": false,
-      "score": null
+      "score": 71,
+      "precheck": "PASS 2026-12-14",
+      "approve_from": "2026-12-15 00:00 IST",
+      "hold_note": "auto-CEO 2026-12-14: passes all approval rules (precheck PASS, score 71) but HELD: IG max 2 reels/day (M98), 14 Dec is full; the poster posts the oldest approved reel. The 15 Dec batch run must approve it for the 15 Dec 13:00 slot."
     },
     {
       "id": "2026-12-16_samham_time_capsule",
@@ -2314,7 +2317,8 @@
       "approved": false,
       "posted": false,
       "submitted": false,
-      "score": null
+      "score": null,
+      "seated": "standing at the Phil Knight time capsule talking to camera, hand on the capsule, pip card at 6.3 s, ends with his ear on the capsule (motion 11.4)"
     }
   ],
   "auto_submit": true,

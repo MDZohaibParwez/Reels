@@ -1,0 +1,20 @@
+{
+ "frames": 14,
+ "clipped_pct": 0.23,
+ "crushed_pct": 0.0,
+ "sat_mean": 0.06,
+ "sat_p95": 0.186,
+ "look": "podcast",
+ "skin_hue_err_deg": 6.5,
+ "checks": {
+  "highlights not clipped (< 2 % pure white)": true,
+  "blacks not crushed (< 3 % pure black)": true,
+  "not oversaturated (chroma mean <= 0.085)": true,
+  "skin on the skin-tone line (< 12 deg)": true,
+  "colour boost vs source mean <= 1.35x": true,
+  "colour boost vs source p95 <= 1.25x": true
+ },
+ "chroma_boost_mean": 1.09,
+ "chroma_boost_p95": 1.17,
+ "pass": true
+}

@@ -1282,3 +1282,38 @@ approved, 3 rejected = the known 2nd Opinion ones). All 3 PASS precheck (old gat
   poster note). Old owner items unchanged: IG-app check of the zero reels, Demond 8 Dec drafts, 2nd Opinion appeal.
 - How we'll know: 14-16 Dec ≥ 5/6 IG posts reach ≥ 50 (slot experiment); M88 median skip ≤ 38 % at 8 distributed reels (now 3: 34.5).
 
+
+### 2026-12-14 — daily batch run (4 new premium reels: 2x Vulcan founder podcast, 2x Samham Nike HQ; + released samham_huarache; cal_lottery PARKED)
+- IG slots (M98): 14 Dec 09:00 **vulcan_401k_loan** (new, 70, --seated) + 13:00 samham_huarache (released, precheck re-run PASS). Held with
+  approve_from (next batch must approve): 15 Dec 09:00 samham_lebron_cried, 15 Dec 13:00 vulcan_audition, 16 Dec 09:00 samham_time_capsule.
+  **cal_lottery_parents PARKED** (`"parked": true`, slot null): Cal.com IG pays $0.00/1K under 100 followers (13 Dec poster note) and IG now
+  has only 2 slots/day - a paying reel took its 14 Dec 09:00 slot. Release only when followers >= 100 or a slot would stay empty.
+- Campaigns (Discover 03:00 IST, 105 cards): again **no talk campaign pays on Facebook**. New/big: TJR $100K (Reach, $0.50/1K IG/TT/YT,
+  1,142 clippers, footage = YouTube/Kick, trading educator) - skipped (YouTube rule 10 + 1,142 clippers = the "everyone posts the same
+  footage" zero-reach risk, M93 hypothesis); Samsung Galaxy Foldable (ClippedIn, $2/1K IG+TT, approved assets only, product ads) - skipped.
+  Joined: Vulcan $618/$2K spent, Samham $4,008/$8K spent (Samham fills fast - ~$600/day).
+- **Vulcan founder podcast = new source** (Drive 16Fv37z0M1NMcFYACpfhh3B_iIgWyhxc3, 33.5 min 1080p, host Nick + Ian, clean single-speaker
+  shots, first 53 s = trailer with burned motion text). facetrack `--zoom 1.35 --face-y 0.32` (1.6 cut the cap off). Used 1019.3-1041.65 +
+  1309.6-1317.45 ($190K / 401k / $1M in 11 months), 1457.5-1475.3 + 1509.82-1515 (audition "I've heard enough"). Free: Botswana hornbill
+  childhood 594-612, failed edible-packaging coffee company 669-686, Sean Woods "50 mice in a night" 706-761, 3D-printing at a college
+  788-845, first rat caught + released 873-887, dad terminally ill + wife's father died the same 2 weeks 1069-1150 (heavy), waking at 2 a.m.
+  over cash flow 1335-1380, line of thousands at the LA audition 1431-1456, walking through the Shark Tank doors (rugby World Cup) 1545-1602,
+  "social media = great equalizer" 1706-1766. Shark Tank segment is almost used up (free: 127-153 patents, 214.8-240 catch & release, 462-494).
+- Samham used: 247.62-256.6 + 233-245.4 (LeBron cafe + 6'8" logo), 123.5-142.9 (Phil Knight time capsule, ear on it = "Cristiano Ronaldo,
+  SIUUU"). Free: just-do-it talk 42-63, Jordan favourites 64-118 (mostly his back at a display case), juice/bagel taste test 256-334, gym
+  banter 335-408, LeBron building 409-434, drills 444-456. Pool dare 24-37 = 2-person + burned @jacksdayinthelife -> skip.
+- **M101 Medium (new, CODE) — facetrack followed a burned-in GRAPHIC.** Samham's source shows a "LeBron James / Height 6'8.5"" card with a
+  big face photo; YuNet's biggest face = the photo, so the window jumped off Samham for 2 s, and `--follow` could not help (it only looks
+  at faces >= 25 % of the biggest; Samham in the wide shot was smaller). → **FIX (code):** facetrack.py `--follow-min` (share of the biggest
+  face that --follow considers); `--follow "9.1-21.5:center" --follow-min 0.04` kept him centred. Frames 10-14 s checked. The graphic itself
+  is covered by a pip card that shows it whole.
+- **M102 Medium (new, CODE) — a held reel blocked the next day's seated slots.** cal_lottery (id 2026-12-14, seated) still counted as one of
+  14 Dec's 2 seated reels after it was taken off the schedule. → **FIX (code):** precheck.py seated count skips `"parked": true` reels.
+- M103 Medium (repeat of M100 eyes gate, caught by the gate before queueing) — samham_time_capsule frame 0 = eyes down (blink 0.46). Fix
+  used: piece 1 = first 0.45 s of audio with video from 0.47 s later (`vs`), then the normal piece - eyes open on frame 0, lip offset only
+  0.45 s. Same trick for any FAIL where the first words matter.
+- Low: watch note of 12 Dec closed in code - scan_long.py now runs WITHOUT VAD by default (`--vad` to turn it on). Process slips (no
+  impact on output): gdown run from the repo root again (M78 .gitignore caught it - always `cd downloads/src` in the SAME command, not in a
+  backgrounded subshell); a `while pgrep -f ...` wait loop matched itself and stalled the render chain ~6 min (wait on a file instead).
+- Test this batch: unchanged (M98 2 IG posts/day at 09:00 + 13:00; M88 person-led hooks). First founder-podcast reels (money story,
+  audition story) vs Shark Tank cutaways.
