@@ -6,3 +6,6 @@ __pycache__/
 /*.mov
 /*.zip
 /*.txt
+
+# 2026-12-14: per-run source downloads (multi-GB) live here, never commit them
+/downloads/src/
