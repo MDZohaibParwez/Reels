@@ -2317,8 +2317,11 @@
       "approved": false,
       "posted": false,
       "submitted": false,
-      "score": null,
-      "seated": "standing at the Phil Knight time capsule talking to camera, hand on the capsule, pip card at 6.3 s, ends with his ear on the capsule (motion 11.4)"
+      "score": 70,
+      "seated": "standing at the Phil Knight time capsule talking to camera, hand on the capsule, pip card at 6.3 s, ends with his ear on the capsule (motion 11.4)",
+      "precheck": "PASS 2026-12-14",
+      "approve_from": "2026-12-16 00:00 IST",
+      "hold_note": "auto-CEO 2026-12-14: passes all approval rules (precheck PASS, score 70) but HELD: IG max 2 reels/day (M98), 14 + 15 Dec are full; the poster posts the oldest approved reel. The 16 Dec batch run must approve it for the 16 Dec 09:00 slot."
     }
   ],
   "auto_submit": true,
