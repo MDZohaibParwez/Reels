@@ -145,7 +145,9 @@ def action_checks(f, seated, day, others, gaming=False):
                f"or declare --seated \"<why>\" (max {MAX_SEATED_PER_DAY}/day)"), False, \
             f"motion {m}; premium reels < 16 = median skip 54% vs 33% (M52)"
         return
-    used = [r.get("id") for r in others if str(r.get("id", "")).startswith(day) and r.get("seated")]
+    # 2026-12-14: a "parked" reel (held with no slot, e.g. Cal.com while IG pays $0.00/1K under 100 followers) will not post
+    # on its id's day, so it must not use up that day's seated slots.
+    used = [r.get("id") for r in others if str(r.get("id", "")).startswith(day) and r.get("seated") and not r.get("parked")]
     yield f"seated/low-motion reel declared, max {MAX_SEATED_PER_DAY} per day", len(used) < MAX_SEATED_PER_DAY, \
         f"motion {m}; seated: {seated}; already today: {used or 'none'}"
 

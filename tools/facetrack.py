@@ -35,6 +35,9 @@ def main():
     # --follow "0-16.2:right,16.2-30:left" = follow the left-/right-most face (among faces >= 25% of the biggest)
     # in those aroll seconds -> the SPEAKER stays on screen.
     ap.add_argument("--follow", default="", help='speaker side per time range, e.g. "0-9:left,9-22:right" (or center)')
+    # 2026-12-14: a burned-in GRAPHIC with a big face photo (Samham's "LeBron James 6'8.5" card) is the biggest face, and the
+    # speaker in a wide shot is < 25 % of its area, so --follow never saw him. --follow-min lowers that share for --follow ranges.
+    ap.add_argument("--follow-min", type=float, default=0.25, help="--follow considers faces >= this share of the biggest face")
     a = ap.parse_args()
     follow = [(float(r.split(":")[0].split("-")[0]), float(r.split(":")[0].split("-")[1]), r.split(":")[1])
               for r in a.follow.split(",") if r.strip()]
@@ -77,7 +80,7 @@ def main():
                     face = fs[0]
                     side = next((sd for t0, t1, sd in follow if t0 <= fi / FPS < t1), None)
                     if side in ("left", "right", "center"):
-                        big = [f for f in fs if f[2] * f[3] >= 0.25 * fs[0][2] * fs[0][3]]
+                        big = [f for f in fs if f[2] * f[3] >= a.follow_min * fs[0][2] * fs[0][3]]
                         if side == "center":
                             face = min(big, key=lambda f: abs((f[0] + f[2] / 2) * k - sw / 2))
                         else:

@@ -58,7 +58,7 @@
   "account": {
     "status": "check",
     "since": "2026-12-12",
-    "checked": "2026-12-13T19:53Z",
+    "checked": "2026-12-13T21:17Z",
     "reason": "4 of the last 8 mature reels have reach < 50: 2026-12-13_vulcan_stop_selling 1, 2026-12-12_vulcan_barbara_social 0, 2026-12-11_vulcan_rat_training 0, 2026-12-10_vulcan_daymond_zoo 0"
   },
   "ig_slots": {

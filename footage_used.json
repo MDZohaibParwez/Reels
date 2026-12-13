@@ -1721,5 +1721,89 @@
 "fp": "2504237650",
 "s": 398.8,
 "e": 415.6
+},
+{
+"reel": "2026-12-15_samham_lebron_cried",
+"src": "samham_dbx.mp4",
+"fp": "480002096",
+"s": 247.62,
+"e": 256.6
+},
+{
+"reel": "2026-12-15_samham_lebron_cried",
+"src": "samham_dbx.mp4",
+"fp": "480002096",
+"s": 233.0,
+"e": 245.4
+},
+{
+"reel": "2026-12-16_samham_time_capsule",
+"src": "samham_dbx.mp4",
+"fp": "480002096",
+"s": 129.48,
+"e": 135.78
+},
+{
+"reel": "2026-12-16_samham_time_capsule",
+"src": "samham_dbx.mp4",
+"fp": "480002096",
+"s": 123.5,
+"e": 129.26
+},
+{
+"reel": "2026-12-16_samham_time_capsule",
+"src": "samham_dbx.mp4",
+"fp": "480002096",
+"s": 135.82,
+"e": 142.9
+},
+{
+"reel": "2026-12-14_vulcan_401k_loan",
+"src": "vulcan_podcast.mp4",
+"fp": "394592728",
+"s": 1019.3,
+"e": 1027.5
+},
+{
+"reel": "2026-12-14_vulcan_401k_loan",
+"src": "vulcan_podcast.mp4",
+"fp": "394592728",
+"s": 1028.2,
+"e": 1032.5
+},
+{
+"reel": "2026-12-14_vulcan_401k_loan",
+"src": "vulcan_podcast.mp4",
+"fp": "394592728",
+"s": 1039.75,
+"e": 1041.65
+},
+{
+"reel": "2026-12-14_vulcan_401k_loan",
+"src": "vulcan_podcast.mp4",
+"fp": "394592728",
+"s": 1309.6,
+"e": 1317.45
+},
+{
+"reel": "2026-12-15_vulcan_audition",
+"src": "vulcan_podcast.mp4",
+"fp": "394592728",
+"s": 1457.5,
+"e": 1468.3
+},
+{
+"reel": "2026-12-15_vulcan_audition",
+"src": "vulcan_podcast.mp4",
+"fp": "394592728",
+"s": 1468.78,
+"e": 1475.3
+},
+{
+"reel": "2026-12-15_vulcan_audition",
+"src": "vulcan_podcast.mp4",
+"fp": "394592728",
+"s": 1509.82,
+"e": 1515.0
 }
 ]
