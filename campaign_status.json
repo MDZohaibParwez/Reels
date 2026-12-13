@@ -58,7 +58,16 @@
   "account": {
     "status": "check",
     "since": "2026-12-12",
-    "checked": "2026-12-12T19:52Z",
-    "reason": "3 of the last 8 mature reels have reach < 50: 2026-12-11_vulcan_rat_training 0, 2026-12-10_vulcan_daymond_zoo 0, 2026-12-09_opinion_father_absence 0"
+    "checked": "2026-12-13T19:53Z",
+    "reason": "4 of the last 8 mature reels have reach < 50: 2026-12-13_vulcan_stop_selling 1, 2026-12-12_vulcan_barbara_social 0, 2026-12-11_vulcan_rat_training 0, 2026-12-10_vulcan_daymond_zoo 0"
+  },
+  "ig_slots": {
+    "allowed": [
+      "09:00",
+      "13:00"
+    ],
+    "since": "2026-12-14",
+    "until_verdict": "2026-12-17 review",
+    "reason": "M98: since 8 Dec 18:00+21:00 IST IG posts 6/8 zero-reach (>= 6 h) vs 09:00+13:00 2/12 (Fisher p=0.02); inside Vulcan 4/6 vs 1/6. Experiment: max 2 IG reels/day at 09:00 + 13:00 IST. Verdict 17 Dec: keep if >= 5 of 6 posts get reach >= 50."
   }
 }

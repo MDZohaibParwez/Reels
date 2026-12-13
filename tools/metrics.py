@@ -20,6 +20,8 @@ COLS = ["ts", "url", "views", "reach", "avg_watch_s", "skip_rate"]
 LOW_AGE = 48   # h: M67 (2026-12-09) - IG's first batch can arrive 1-2 days late; never call a reel "not distributed" before 48 h
 ZERO_AGE = 6   # h: M87 (2026-12-12) - but a reel with reach 0 (not even followers) at >= 6 h has NEVER recovered (8/8: carvana x2,
                # speed x2, father_absence 0 @7->55h, daymond_zoo 0 @8->31h, rat_training 0 @12h): zero at 6 h = final.
+ZERO_MAX = 2   # M99 (2026-12-14): "zero" = reach <= 2. vulcan_stop_selling had reach 1 / 1 view @7 h (= the page itself) and was
+               # filed as "young, not judged" instead of zero, so it fed neither the campaign pause nor the zero share.
 
 
 def num(x):
@@ -48,7 +50,7 @@ def auto_pause(low_reach, status_file, now, dry):
         # M67: low reach is only final after 48 h. M93 (2026-12-13): but reach 0 at >= ZERO_AGE h is final too (11/11 never
         # recovered), and a reel with reach >= 50 at >= 3 h is a known OK - otherwise a campaign with 3/3 zero-reach reels
         # (Demond NAACP 11-12 Dec) stayed active for 2 more days and burned 3 slots.
-        old = [x for x in reels if x[2] >= LOW_AGE or (x[1] == 0 and x[2] >= ZERO_AGE) or (x[1] >= 50 and x[2] >= 3)]
+        old = [x for x in reels if x[2] >= LOW_AGE or (x[1] <= ZERO_MAX and x[2] >= ZERO_AGE) or (x[1] >= 50 and x[2] >= 3)]
         bad = [x for x in old if x[1] < 50]
         c = st["campaigns"].get(key, {})
         # share test: BOXABL has 2 low-reach reels out of 29 (high skip, normal) - that is not a distribution block
@@ -78,7 +80,7 @@ def account_alarm(rows_by_reel, status_file, now, dry, last=8, low=50, min_age=1
     # -> 107 @51h, hinge_move 17 -> 51). So a reel counts as LOW only once it is >= LOW_AGE h old; a reel with reach
     # >= low counts as OK at any age >= 3 h; young low-reach reels are UNKNOWN and skipped (they fired a false alarm).
     known = [x for x in rows_by_reel if x[3] not in paused and ((x[1] >= low and x[2] >= 3) or x[2] >= max(min_age, LOW_AGE)
-                                                             or (x[1] == 0 and x[2] >= ZERO_AGE))]   # M87
+                                                             or (x[1] <= ZERO_MAX and x[2] >= ZERO_AGE))]   # M87
     recent = sorted([x[:3] for x in known], key=lambda x: x[2])[:last]
     bad = [x for x in recent if x[1] < low]
     msgs = []
@@ -96,6 +98,28 @@ def account_alarm(rows_by_reel, status_file, now, dry, last=8, low=50, min_age=1
     if msgs and not dry:
         open(status_file, "w").write(json.dumps(st, indent=2, ensure_ascii=False) + "\n")
     return msgs
+
+
+def slot_table(q, now, days=7):
+    """M98 (2026-12-14): zero-reach rate by IST posting slot over the last `days` days (reels >= ZERO_AGE h old).
+    Since 8 Dec the 18:00 + 21:00 IST posts were 6/8 zero-reach at >= 6 h (+ daymond_work 0 @4 h) vs 09:00 + 13:00 2/12
+    (Fisher p = 0.02). Printed every
+    review so the slot experiment (campaign_status.json "ig_slots", precheck slot gate) is judged on fresh numbers."""
+    by = {}
+    for r in q["reels"]:
+        if not r.get("posted_at") or r.get("reach") is None:
+            continue
+        pa = datetime.strptime(r["posted_at"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
+        age = (now - pa).total_seconds() / 3600
+        if age < ZERO_AGE or age > days * 24 + 12:
+            continue
+        ist = (pa.hour * 60 + pa.minute + 330) % 1440
+        slot = min(["09:00", "13:00", "18:00", "21:00"], key=lambda s: abs(int(s[:2]) * 60 + int(s[3:]) - ist))
+        by.setdefault(slot, []).append(r["reach"] <= ZERO_MAX)
+    if not by:
+        return []
+    return ["ZERO-REACH BY SLOT (last %d days, IST): " % days +
+            " · ".join(f"{s} {sum(v)}/{len(v)}" for s, v in sorted(by.items()))]
 
 
 def process_misses(q, now):
@@ -153,12 +177,12 @@ def main():
         views, reach = int(num(d["views"]) or 0), int(num(d["reach"]) or 0)
         r.update(views=views, reach=reach, skip_rate=num(d["skip_rate"]), avg_watch_s=num(d["avg_watch_s"]),
                  views_checked_at=now.strftime("%Y-%m-%dT%H:%M:%SZ"))
-        if reach == 0 and ZERO_AGE <= age < LOW_AGE:
+        if reach <= ZERO_MAX and ZERO_AGE <= age < LOW_AGE:
             alerts.append(f"ZERO REACH @{age:.0f}h (final - M87: 0 at >= {ZERO_AGE} h never recovered): {r['id']} {d['url']} "
                           f"-> owner: open it in the IG app (Account Status / 'not eligible for recommendation' / copyright)")
         elif reach < 50 and age < LOW_AGE:
             alerts.append(f"young: {r['id']} reach {reach} @{age:.0f}h - not judged until {LOW_AGE} h (M67: late first batch is normal)")
-        elif reach == 0:
+        elif reach <= ZERO_MAX:
             alerts.append(f"ZERO REACH after {age:.0f}h: {r['id']} {d['url']} -> check the reel in the IG app "
                           f"(Account Status / not eligible for recommendation / branded content)")
         out.append((r["id"], views, reach, r["skip_rate"], r["avg_watch_s"], round(age), r.get("edit", "")))
@@ -173,11 +197,12 @@ def main():
               f"median skip {statistics.median(o[3] for o in mature)}%")
     # M87: share of zero-reach reels among the last 12 posts (a reel at 0 is a lost payout - watch the trend)
     last12 = sorted(all_rows, key=lambda x: x[2])[:12]
-    z = [x[0] for x in last12 if x[1] == 0 and x[2] >= ZERO_AGE]
+    z = [x[0] for x in last12 if x[1] <= ZERO_MAX and x[2] >= ZERO_AGE]
     if z:
         alerts.append(f"ZERO-REACH SHARE: {len(z)} of the last {len(last12)} posts never got distributed: {', '.join(z)}")
     alerts += auto_pause(low_reach, a.campaign_status, now, a.dry)
     alerts += account_alarm(all_rows, a.campaign_status, now, a.dry)
+    alerts += slot_table(q, now)
     alerts += process_misses(q, now)
     for al in alerts:
         print(al)

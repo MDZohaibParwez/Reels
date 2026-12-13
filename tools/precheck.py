@@ -150,6 +150,48 @@ def action_checks(f, seated, day, others, gaming=False):
         f"motion {m}; seated: {seated}; already today: {used or 'none'}"
 
 
+EYES_CLOSED = 0.45   # mean eyeBlink blendshape of the biggest face; calibrated 14 Dec on frame 0 of 11 reels
+
+
+def eyes_checks(f, spectacle=None):
+    """M100 (2026-12-14, CODE; 3rd repeat of a written rule - RULE 1 "eyes open on frame 0"): MediaPipe FaceLandmarker
+    blendshapes on frames 0.0 + 0.1 s. FAIL when the biggest face has its eyes closed / looking down on the first frame with a
+    face (mean eyeBlink >= 0.45). Calibration: daymond_work 0.50 (eyes down, approved anyway 13 Dec), daymond_zoo 0.62 (closed) vs open-eyed
+    pump_jacket 0.03, stop_selling 0.04, lori_out 0.14, crocodile_dad 0.02, cal_mum 0.38. No face found by MediaPipe = WARN only
+    (hook text over the face / face down - the YuNet gate above judges presence). Fix a FAIL by starting the piece 0.1-0.5 s
+    later on an open-eyed frame. Missing mediapipe/model = WARN (never block the pipeline on the environment)."""
+    model = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "face_landmarker.task")
+    if spectacle:
+        return []
+    try:
+        import numpy as np, mediapipe as mp
+        from mediapipe.tasks.python import vision, BaseOptions
+        lm = vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(
+            base_options=BaseOptions(model_asset_path=model), output_face_blendshapes=True, num_faces=3))
+    except Exception as e:
+        print(f"WARN eyes-open gate skipped ({str(e)[:60]})")
+        return []
+    scores = []
+    for t in (0.0, 0.1):
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t), "-i", f, "-frames:v", "1", "-vf", "scale=540:960",
+                              "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+        if len(raw) != 540 * 960 * 3:
+            continue
+        r = lm.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.frombuffer(raw, np.uint8).reshape(960, 540, 3).copy()))
+        if not r.face_blendshapes:
+            scores.append(None); continue
+        i = max(range(len(r.face_landmarks)), key=lambda k: max(p.x for p in r.face_landmarks[k]) - min(p.x for p in r.face_landmarks[k]))
+        b = {c.category_name: c.score for c in r.face_blendshapes[i]}
+        scores.append(round((b["eyeBlinkLeft"] + b["eyeBlinkRight"]) / 2, 2))
+    lm.close()   # explicit: the destructor at interpreter exit prints a TypeError traceback
+    known = [x for x in scores if x is not None]
+    if not known:
+        print("WARN eyes-open gate: MediaPipe found no face on frames 0 / 0.1 s - look at frame 0 yourself (eyes to camera?)")
+        return []
+    return [("eyes open on frame 0 (RULE 1, M100)", known[0] < EYES_CLOSED,   # frame 0 = IG cover
+             f"blink {scores} (>= {EYES_CLOSED} = closed/down)")]
+
+
 def opening_checks(f, spectacle=None):
     """RULE 2 gate (2026-12-02, LESSONS M31). Measured on all 24 posted reels: every reel with a face >= 10% of the
     frame width in its first second got 117-203 views (16/16); all 4 reels under 70 views had no face there
@@ -188,6 +230,34 @@ def campaign_checks(caption, campaign, status_file="campaign_status.json"):
     return out
 
 
+def slot_checks(own, others, status_file):
+    """M98 (2026-12-14, CODE): Instagram posting-slot gate. campaign_status.json "ig_slots": {"allowed": ["09:00", "13:00"], ...}
+    -> a reel whose queue slot is another IST time FAILS, and so does a 3rd approved/posted IG reel on the same date (the poster
+    posts the OLDEST approved reel at every run and ignores "slot", so the daily count is what really keeps evenings empty).
+    Why: since 8 Dec the 18:00 + 21:00 IST posts were 6/8 zero-reach vs 09:00 + 13:00 2/12 (Fisher p = 0.02), across campaigns
+    (inside Vulcan 4/6 vs 1/6). FB-only reels (queue "platforms" without "instagram") are exempt."""
+    try:
+        cfg = json.load(open(status_file)).get("ig_slots") or {}
+    except Exception:
+        cfg = {}
+    allowed = cfg.get("allowed")
+    if not allowed or not own:
+        return []
+    if "instagram" not in [p.lower() for p in own.get("platforms", ["instagram"])]:
+        return [("IG slot gate (not an Instagram reel)", True, "")]
+    m = re.match(r"(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})", own.get("slot") or "")
+    if not m:
+        return [(f"queue slot set (IG slots {allowed})", False, f"slot {own.get('slot')!r}")]
+    day, hm = m.groups()
+    if cfg.get("since") and day < cfg["since"]:
+        return [(f"IG slot gate (slot before {cfg['since']}, not judged)", True, "")]
+    same = [r.get("id") for r in others if (r.get("slot") or "").startswith(day) and (r.get("approved") or r.get("posted"))
+            and "instagram" in [p.lower() for p in r.get("platforms", ["instagram"])]]
+    return [(f"IG slot is one of {allowed} (M98 experiment since {cfg.get('since')})", hm in allowed,
+             f"slot {own.get('slot')}" + ("" if hm in allowed else f" -> hold it for the next free {'/'.join(allowed)} slot (approve_from)")),
+            (f"max {len(allowed)} IG reels approved/posted on {day}", len(same) < len(allowed), f"already: {same or 'none'}")]
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--campaign-status", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "campaign_status.json"))
@@ -222,6 +292,8 @@ def main():
     y0 = luma(a.file, 0.0)
     check("frame 0 not black", y0 is not None and y0 > 22, f"YAVG {y0}")
     for name, ok, info in opening_checks(a.file, a.spectacle or (own or {}).get("spectacle")):
+        check(name, ok, info)
+    for name, ok, info in eyes_checks(a.file, a.spectacle or (own or {}).get("spectacle")):
         check(name, ok, info)
     for name, ok, info in motion_checks(a.file):
         check(name, ok, info)
@@ -274,6 +346,10 @@ def main():
     # Campaign gate (2026-12-04, M44): campaigns whose reels IG does not distribute are paused in campaign_status.json.
     for name, ok, info in campaign_checks(a.caption or (own or {}).get("caption", ""), (own or {}).get("campaign", ""),
                                           a.campaign_status):
+        check(name, ok, info)
+
+    # Slot gate (2026-12-14, M98): evening IG posts were 6/8 zero-reach since 8 Dec -> only the allowed slots, max N per day.
+    for name, ok, info in slot_checks(own, others, a.campaign_status):
         check(name, ok, info)
 
     # Account alarm (2026-12-08, M59): metrics.py sets campaign_status.json "account" when IG stops distributing the

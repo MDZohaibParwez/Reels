@@ -233,6 +233,15 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
     where the camera moves with the people measures low. Those two used the day's 2 `--seated` slots - compare their skip
     with the >= 16 reels before changing the gate.
 
+20. **IG SLOTS = 09:00 + 13:00 IST ONLY, max 2 Instagram reels per day (2026-12-14, M98, CODE GATE, experiment).** Measured since
+    8 Dec: 18:00 + 21:00 IST posts 6/8 zero-reach at >= 6 h (+ daymond_work 0 @4 h) vs 09:00 + 13:00 2/12 (Fisher p = 0.02);
+    inside Vulcan alone 4/6 vs 1/6. campaign_status.json `"ig_slots": {"allowed": ["09:00","13:00"]}` → precheck.py FAILS a reel
+    whose queue slot is 18:00 / 21:00 and a 3rd approved/posted IG reel on the same date. **Batch run: make max 2 IG reels per
+    day; anything extra is held with `approve_from` for the next free 09:00/13:00 slot.** The poster posts the oldest approved
+    reel at each run - so 18:00 / 21:00 poster runs find nothing approved and must post nothing on IG. FB-only reels
+    (`"platforms"` without instagram) are exempt. Verdict 17 Dec review: keep if >= 5 of the 6 posts of 14-16 Dec get reach
+    >= 50; metrics.py prints "ZERO-REACH BY SLOT" every day.
+
 17. **COLOUR GRADING = tools/grade.py, LIVE FROM 2026-12-05 06:00 IST on EVERY reel of EVERY channel** (owner 2026-12-05:
     "colour grading video ko aur kharab kar rahi hai ... master karo, har reel mein, har channel mein"; source = his two
     Colour Grading courses: correct before stylize, scopes not eyes, protect skin first, match shots, no neon / crushed
@@ -254,7 +263,7 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
        (clip 24.5 %, colour 1.83x, skin error 20.9°). Gate first measured HSV saturation on the final reel - wrong
        (dark pixels and white text) - fixed to vectorscope chroma on graded footage vs source.
 
-## METRICS (Instagram via Metricool + Content Rewards, read 2026-12-13 01:25 IST; CR: 64 submissions - 61 Pending, 0 approved, **3 REJECTED** (all 2nd Opinion, M79; none new))
+## METRICS (Instagram via Metricool + Content Rewards, read 2026-12-14 01:20 IST; CR: 68 submissions - 65 Pending, 0 approved, **3 REJECTED** (all 2nd Opinion, M79; none new))
 CR view counts == Instagram views (re-checked 4 Dec). **Main number = SKIP RATE** (% who swipe away in the first 3 s):
 r = -0.84 vs views (Measured, 27 reels). Reach is ~100-130 for almost every reel (IG's first test batch); a high skip
 rate cuts that batch short (< 70 reach), a low one fills it - but nothing has earned a 2nd batch yet (best 203).
@@ -262,10 +271,11 @@ Refresh: Metricool call in `tools/metrics.py` docstring → `python3 tools/metri
 auto-pauses non-distributed campaigns).
 | group | n | median views | median skip |
 |---|---|---|---|
-| all mature (≥ 48h, 13 Dec) | 46 | **128** | **43.0%** |
-| **M88 person-led hook gate (posted 12 Dec+)** | 1 distributed | 134 | **34.5%** (lori_out) - target median ≤ 38 % over 8 |
+| all mature (≥ 48h, 14 Dec) | 48 | **129** | **43.0%** |
+| **M88 person-led hook gate (posted 12 Dec+)** | 3 distributed | 134 | **34.5%** (lori_out 34.5, cal_mum 37.0, samham_pump 34.2) - target median ≤ 38 % over 8 |
+| **IG slot since 8 Dec (reach ≤ 2 @≥ 6 h = zero)** | | | **18:00 + 21:00 IST: 6/8 zero** · 09:00 + 13:00: 2/12 → M98 slot gate |
 | **Demond NAACP (IG + FB, burned @DemondtMartin watermark)** | 3 | **0 / 0 / 0 IG** | – ; FB 211 / 7 / 251 → **PAUSED (M93)** |
-| **zero-reach rate by campaign** (reach 0 @≥ 6 h) | | | Demond 3/3 · Carvana 2/3 · Aspire 2/5 · 2nd Opinion 1/2 · Vulcan 2/11 · BOXABL 0/34 · Gurudev 0/2 · Cal 0/1 |
+| **zero-reach rate by campaign** (reach ≤ 2 @≥ 6 h) | | | Demond 3/3 · Carvana 2/3 · Aspire 2/5 · 2nd Opinion 1/2 · Vulcan 4/11 (+ daymond_work 0 @4h) · BOXABL 0/34 · Gurudev 0/2 · Cal 0/2 · Samham 0/1 |
 | current rules (grade engine + SFX pack, posted 6-11 Dec) | 16 | 117.5 | 43.1% (n=12) - **4 of 16 got 0 reach** (M87) |
 | **hook led by a PERSON** (named / He / His / They / You / "This founder") - v3+ | 24 | - | **37.8%** (22.7-68.2) |
 | **hook led by a THING/BRAND** ("This offer/trap/home", "Most homes", "BOXABL built") - v3+ | 11 | - | **56.0%** (38.7-81.8) → code gate M88 |
@@ -336,7 +346,7 @@ auto-pauses non-distributed campaigns).
 | vulcan_royalty_offer (29h) | 152 | 118 | 43.6 | 10.9 | 15.6 |
 | vulcan_barbara_rats (40h, named shark in hook) | 142 | 121 | **36.4** | 7.4 | 17.3 |
 | gurudev_pinch_salt (36h, seated, calm) | 128 | 101 | 56.5 | 5.8 | 13.1 |
-| vulcan_daymond_zoo (31h, named shark in hook) | **0** | **0** | – | – | 15.7 |
+| vulcan_daymond_zoo (79h, named shark in hook, 18:00) | **0** | **0** | – | – | 15.7 |
 | vulcan_crocodile_dad (31h, seated, person-led story hook) | 147 | 125 | **32.5** | 10.5 | 13.4 |
 | gurudev_proud_failure (40h, seated, calm) | 131 | 110 | 57.1 | 6.2 | 13.0 |
 | vulcan_rat_training (12h, face DOWN on frame 0) | **0** | **0** | – | – | 22.1 |
@@ -344,7 +354,11 @@ auto-pauses non-distributed campaigns).
 | demond_kids_mask (16h, seated; FB 7) | **0** | **0** | – | – | - |
 | demond_therapist_depression (7h; FB 251) | **0** | **0** | – | – | 17.2 |
 | vulcan_lori_out (12h, person-led hook, M88) | 134 | 121 | **34.5** | 7.4 | 19.1 |
-| vulcan_barbara_social (4h, seated, young) | 0 | 0 | – | – | - |
+| vulcan_barbara_social (28h, seated, 21:00 slot) | **0** | **0** | – | – | - |
+| cal_mum_cofounder (16h, seated, 09:00) | 109 | 100 | 37.0 | 6.7 | 11.6 |
+| samham_pump_jacket (12h, vlog walk, 13:00) | 142 | 115 | **34.2** | 9.9 | 24.7 |
+| vulcan_stop_selling (7h, seated, 18:00) | **1** | **1** | (100) | 0.4 | 11.7 |
+| vulcan_daymond_work (4h, eyes down frame 0, 21:00) | **0** | **0** | – | – | 22.1 |
 | vulcan_trap_resets (37h, NOT submitted - M60 repeat) | 127 | 113 | 44.7 | 6.8 | - |
 | opinion_stowed_away (41h; FB 287) **CR REJECTED IG+FB** | 118 | 109 | 42.2 | 5.4 | 19.9 |
 | opinion_father_absence (55h; FB not submitted) **CR REJECTED** | **0** | **0** | – | – | 15.6 |
@@ -1231,3 +1245,40 @@ lori_out 68 (PASS), therapist_depression 57 (PASS except the new campaign gate).
   (mouse down/up), then "Clip submitted" appears.
 - mictalkclips IG has followers_count = 1 (Graph API, 13 Dec) -> Cal.com IG views currently earn nothing. Batch/review runs: weigh
   this before approving more Cal.com reels (e.g. 2026-12-14_cal_lottery_parents) unless the follower count is 100+.
+
+### 2026-12-14 — daily self-review (01:20 IST). Audited best 48h = samham_pump_jacket (142 views @12h, skip 34.2 %), worst =
+vulcan_stop_selling (1 view / reach 1 @7h) + vulcan_daymond_work (0 / 0 @4h). No new CR rejections (68 submissions: 65 Pending, 0
+approved, 3 rejected = the known 2nd Opinion ones). All 3 PASS precheck (old gates). Scores (content; profile caps ~4/15): pump_jacket
+72, stop_selling 64, daymond_work 60.
+- Observed (frames 0/1/3/mid/last): pump_jacket = Samham standing, eyes to camera, talking on frame 0, walks/handles the jacket, 3 s =
+  looking down at the pump, last = question over him. stop_selling = Robert to camera, eyes open, cuts to Ian 2.2 s / Lori 3.3 s, caption
+  "offers"/"because" fragments, last = Ian smiling + question - content is fine and it still got reach 1. daymond_work = Daymond
+  looking DOWN at his notes on frame 0 (the batch noted it and approved anyway - RULE 1 says eyes open), Barbara at mid, Ian at end.
+- **M98 Critical (repeat of M59/M76/M81/M87/M93 zero-reach → 7th time; last fixes were per-campaign pauses + alerts) — the zero-reach
+  reels cluster in the EVENING slots, not in one campaign.** Measured (reach ≤ 2 at ≥ 6 h, posts since 8 Dec): 18:00 IST 4/5, 21:00 IST
+  2/3 (+ daymond_work 0 @4 h) = 6/8 vs 09:00 1/6 + 13:00 1/6 = 2/12, Fisher p = 0.02. Inside Vulcan only (same footage, same edit):
+  evening 4/6 vs morning 1/6. The same day (13 Dec) Cal 09:00 and Samham 13:00 got reach 100/115 while both evening Vulcan reels died.
+  Hypothesis (Medium): IG gives this ~1-follower page about 2 distributed reels per day (3rd/4th post of the day = no test batch);
+  alternative: the evening IST time itself. Can't separate yet - both say: no IG posts at 18:00/21:00. Per-campaign pause (M93) would
+  have blamed Vulcan wrongly (Vulcan morning reels: 105-121 reach). Demond stays paused (3/3 incl. its 09:00 reel + burned watermark).
+  → **FIX (code):** campaign_status.json `ig_slots.allowed = ["09:00","13:00"]`; precheck.py `slot_checks` FAILS a reel slotted 18:00/
+  21:00 IST and a 3rd approved/posted IG reel on the same date (the poster ignores "slot", so the daily count is what keeps evenings
+  empty); RULE 20. metrics.py prints "ZERO-REACH BY SLOT" each run. Tested: huarache moved to 18:00 → FAIL; 3rd approved reel on 14 Dec
+  → FAIL; real 14 Dec queue (cal 09:00, huarache 13:00) → PASS; reels before 14 Dec not judged.
+  **Experiment (one variable = IG posts/day 4 → 2, morning slots):** success = ≥ 5 of the 6 IG posts of 14-16 Dec get reach ≥ 50.
+  Verdict at the 17 Dec review: keep / revert. Content keeps M88 person-led hooks (unchanged).
+- **M99 Medium (new, CODE) — reach 1 counted as "young", not zero.** stop_selling had 1 view / reach 1 @7 h (= the page itself), so
+  metrics.py filed it "not judged until 48 h" - it fed neither the zero share nor the campaign/account checks. → **FIX:** `ZERO_MAX = 2`
+  (reach ≤ 2 = zero) everywhere in metrics.py. Re-run: stop_selling now "ZERO REACH @7h (final)", account alarm 4 of last 8.
+- **M100 Medium (3rd repeat of a written rule: RULE 1 "eyes open on frame 0" - zoo + salt 10 Dec, daymond_work 13 Dec approved with
+  "eyes down" noted) → CODE gate.** precheck.py `eyes_checks`: MediaPipe FaceLandmarker (tools/models/face_landmarker.task) blink
+  blendshape of the biggest face on frame 0 (0.1 s if no face) ≥ 0.45 = FAIL. Calibrated on 11 reels: daymond_work 0.50 + zoo 0.62 FAIL;
+  pump 0.03, stop_selling 0.04, lori 0.13, crocodile 0.02, cal_mum 0.38, lottery 0.07, huarache 0.40 PASS. No face found = WARN
+  (rat_training face down under the cap: MediaPipe sees nothing, YuNet did). Not a distribution fix (M87: eyes don't explain zero
+  reach) - it is a hook-quality rule that was broken knowingly. Fix a FAIL by starting the piece 0.1-0.5 s later.
+- Process (13 Dec): all 4 posts on slot (03:25 / 07:26 / 12:26 / 15:26 UTC), all submitted on CR (Pending). No misses, no failed renders.
+  Held for today: cal_lottery_parents 09:00 + samham_huarache 13:00 (both PASS incl. new gates) = today's 2 IG slots are FULL → the
+  14 Dec batch must hold every new reel for 15 Dec (approve_from). Cal.com IG pays $0.00/1K while the page has < 100 followers (13 Dec
+  poster note). Old owner items unchanged: IG-app check of the zero reels, Demond 8 Dec drafts, 2nd Opinion appeal.
+- How we'll know: 14-16 Dec ≥ 5/6 IG posts reach ≥ 50 (slot experiment); M88 median skip ≤ 38 % at 8 distributed reels (now 3: 34.5).
+
