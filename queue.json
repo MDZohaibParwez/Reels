@@ -2097,11 +2097,13 @@
       "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-13_samham_pump_jacket.mp4",
       "edit": "premium.py",
       "approved": true,
-      "posted": false,
+      "posted": true,
       "submitted": false,
       "score": 72,
       "precheck": "PASS 2026-12-13",
-      "approved_by": "auto-CEO 2026-12-13"
+      "approved_by": "auto-CEO 2026-12-13",
+      "post_url": "https://www.instagram.com/reel/Dg4Vj9qJd-q/",
+      "posted_at": "2026-12-13T07:26:47Z"
     },
     {
       "id": "2026-12-13_vulcan_stop_selling",
