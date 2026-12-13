@@ -1224,3 +1224,10 @@ lori_out 68 (PASS), therapist_depression 57 (PASS except the new campaign gate).
   2 people in a 9:16 window. Rule: for vlog footage pick solo-to-camera moments (sample frames every 2 s first).
 - **Test this batch:** first ACTION vlog footage (Samham walking / trying a jacket, motion 24.7) vs Shark Tank seated cutaways. M88
   person-led hooks continue (judge at 8 distributed reels).
+
+### 2026-12-13 09:00 IST poster — Cal.com IG pays $0.00 for this account; new "Hold to confirm" step
+- After "Submit clip", Content Rewards showed a second dialog on the Cal.com campaign: "Instagram pays by your account, not by this Reel...
+  Under 100 followers, every view earns the lowest rate, $0.00/1K. No exceptions." Press and HOLD "Hold to confirm" ~2 s
+  (mouse down/up), then "Clip submitted" appears.
+- mictalkclips IG has followers_count = 1 (Graph API, 13 Dec) -> Cal.com IG views currently earn nothing. Batch/review runs: weigh
+  this before approving more Cal.com reels (e.g. 2026-12-14_cal_lottery_parents) unless the follower count is 100+.
