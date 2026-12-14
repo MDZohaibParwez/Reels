@@ -2531,6 +2531,29 @@
    "approved_by": null,
    "approve_from": "2026-12-16 00:00 IST",
    "hold_note": "auto-CEO 2026-12-15: passes all approval rules (precheck PASS, score 72) but HELD: IG max 2 reels/day (M98) and 15 Dec is full (vulcan_fifty_mice 09:00 + vulcan_audition 13:00); the poster posts the oldest approved reel at every run. The 16 Dec batch run must approve it for its 13:00 slot."
+  },
+  {
+   "id": "2026-12-17_vulcan_first_rat",
+   "campaign": "Vulcan Pest Shark Tank (Vulcan Pest, $1.50/1K IG, TikTok/IG/YT, $1,310 of $2K left on 15 Dec) - https://contentrewards.com/c/campaigns/63d6a48f-54de-4e75-84f9-eca6ef13023b",
+   "pays_on": [
+    "instagram"
+   ],
+   "pays_note": "Campaign pays TikTok/IG/YouTube only - Facebook post is unpaid. Vulcan brief: tag @vulcan.pest + say Vulcan Pest, plain subtitles, 60% US audience, MVR 2,500 views -> analytics screen recording. Footage: founder podcast (Drive 16Fv37z0M1NMcFYACpfhh3B_iIgWyhxc3).",
+   "hook": "He set his first rat [free]",
+   "slot": "2026-12-17 09:00 IST",
+   "seated": "founder podcast: Ian to camera, tracked close-up, paper card 9.8 s + trap pip 13.4 s, host laugh 15.1-16 s, ends on 'released it' (RULE 24)",
+   "file": "clips/2026-12-17_vulcan_first_rat.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-17_vulcan_first_rat.mp4",
+   "edit": "premium.py",
+   "caption": "He set his first rat free\nVulcan Pest founder Ian Fleming tested his 3D-printed prototypes at a friend's horse ranch in the Santa Cruz mountains. He'll never forget the first rat he caught - he videotaped it, drove to a field and released it. @vulcan.pest\nWould you release a rat you caught?\n#vulcanpest #founderstory #entrepreneur #prototype",
+   "approved": false,
+   "posted": false,
+   "submitted": false,
+   "score": 70,
+   "precheck": "PASS 2026-12-15",
+   "approved_by": null,
+   "approve_from": "2026-12-17 00:00 IST",
+   "hold_note": "auto-CEO 2026-12-15: passes all approval rules (precheck PASS, score 70) but HELD: IG max 2 reels/day (M98); 15 + 16 Dec are full. The 17 Dec batch run must approve it for 17 Dec 09:00 (re-run precheck: budget gate M107)."
   }
  ],
  "auto_submit": true,

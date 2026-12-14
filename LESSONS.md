@@ -1362,3 +1362,32 @@ numbers/stakes and the payoff in the LAST 3 s (401k_loan 69 % watch-through → 
 reel ends right on the payoff line (no trailing chat). Cards only after 3.3 s (code gate M105), ideally after the midpoint. Founder
 podcast (Vulcan) free moments that fit: 2 a.m. cash-flow 1335-1380, 50 mice in a night 706-761, failed coffee company 669-686.
 
+
+### 2026-12-15 — daily batch run (4 new premium reels, all Vulcan founder podcast (RULE 24 story arc); Samham OUT OF BUDGET -> 2 held Samham reels parked)
+- IG slots: 15 Dec 09:00 **vulcan_fifty_mice** (new, 71) + 13:00 vulcan_audition (released, precheck re-run PASS) = approved. Held with
+  approve_from (16 Dec batch must approve): 16 Dec 09:00 vulcan_2am_cashflow (71), 16 Dec 13:00 vulcan_shark_doors (72), 17 Dec 09:00
+  vulcan_first_rat. All seated (founder podcast close-up), all person-led hooks, all end on the payoff line (RULE 24).
+- Campaigns (Discover 02:55 IST, 105 cards; TinyFish sign-in worked again, M106 closed): **Samham "Paused - out of budget since Dec 14"
+  ($8,000/$8,000)**. Vulcan $690/$2K spent ($1,310 left, ~$72/day). Joined **Raw Law Media Podcast** (Clipping Mart, $2/1K IG/YT/TT, $1K,
+  new today) - NOT usable: footage = YouTube only (rEjJx0OCSwg, rule 10); brief (Drive PDF 1_ckqoDIsd4Zb-VEd0eZlCyA9Zzgz346e) also needs
+  the Raw Law logo/CTA on screen all clip (Drive folder 1B-n3YgYg07T2bj__qGDQj4MGDN-cf0ll = logos only), host shown in each clip, Tony
+  Buzbee named on screen, @rawlawmedia, paid-promotion disclosure, 60 % US. -> owner: drop the episode file in Drive to unlock it.
+  Skipped: Dr. Guillaume Dulude (pool $10.5K, needs 10K total views to qualify), Plotsy Santa film (IG paid by follower country, < 100
+  followers = lowest rate), Lick The Rapper (YouTube episodes), IRL Dating Show (pays FB too, but not accepting clips, $343 left).
+  Again no talk campaign with budget pays on Facebook. **Variety rule (2-3 campaigns/day) NOT met: Vulcan is the only usable campaign**
+  (Cal IG = $0.00/1K under 100 followers, Samham out of budget, Demond/Gurudev/2nd Opinion/Carvana/Aspire paused, BOXABL banned by owner).
+- **M107 High (new, CODE) — 2 queued reels for a campaign that had run out of budget.** The 14 Dec batch read Samham "$4,008 / $8K spent,
+  fills ~$600/day" and still held samham_lebron_cried (15 Dec 09:00) + samham_time_capsule (16 Dec 09:00); Samham hit $8K on 14 Dec, so
+  both slots would have earned $0 (CR: "views keep counting, earnings settle only if the brand adds budget"). The 15 Dec batch caught it
+  only because it read the campaign page. → **FIX (code):** campaign_status.json `"budgets"` {key: match, left, burn_per_day, checked};
+  precheck.py `budget_checks` FAILS a reel whose projected budget on its slot day (left - burn x days) is < $50, WARNs when the record is
+  missing or > 1 day old. Samham added as `paused` (out of budget). lebron_cried + time_capsule `parked` (M102: parked reels free the
+  seated count). Tested: fifty_mice / audition PASS ("$1310 on 2026-12-15"), time_capsule FAIL (budget $0 + paused). **Batch rule: update
+  `budgets` from every used campaign's CR page each run.**
+- Low (process): first premium preview of each reel showed TEXT OVER FACE / CARD TEXT FAIL -> the gates caught them before render
+  (hook_y 960 / end_y 860 / cap_low 1610 for the tight podcast close-up; card text <= 15 chars). 2 CPUs: run renders one at a time,
+  plan_words (whisper medium) ~2-3 min per reel - start it in the background right after assemble.
+- Founder podcast free moments left: Botswana hornbill childhood 594-612, failed edible-coffee company 669-686, 2 years of prototyping
+  848-853, catch-and-release choice 891-912, social media = great equalizer + Sean Woods launch 1706-1766, rugby World Cup intro 1545-1567.
+  Used today: 725-764 (50 mice), 1350-1379 (2am cashflow), 1569-1602 (Shark Tank doors), 860-884 (first rat released).
+- Test this batch: RULE 24 story arc on every reel (one speaker, chain, payoff in the last 3 s) - the 17 Dec review judges watch-through.
