@@ -2251,11 +2251,14 @@
       "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-14_vulcan_401k_loan.mp4",
       "edit": "premium.py",
       "approved": true,
-      "posted": false,
+      "posted": true,
       "submitted": false,
       "score": 70,
       "approved_by": "auto-CEO 2026-12-14",
-      "precheck": "PASS 2026-12-14"
+      "precheck": "PASS 2026-12-14",
+      "post_url": "https://www.instagram.com/reel/Dg6e95MJfvy/",
+      "posted_at": "2026-12-14T03:27:22Z",
+      "ig_media_id": "18122963272792927"
     },
     {
       "id": "2026-12-15_samham_lebron_cried",
