@@ -2403,20 +2403,21 @@
    ],
    "pays_note": "Campaign pays TikTok/IG/YouTube only - Facebook post is unpaid. Brief: Samham at Nike HQ is the story, readable subs, caption #samham + @samham, approved footage only (Dropbox nike-vlog-final.mp4), 2,000+ views, 0.5% engagement, keep 30 days.",
    "hook": "He found where [LeBron] cried at Nike",
-   "slot": "2026-12-15 09:00 IST",
+   "slot": null,
    "caption": "He found where LeBron cried at Nike\nSamham at Nike HQ: Glo's Cafe was LeBron James' mum's favourite spot, and LeBron cried when he saw it. Then he stands next to the 6'8\" LeBron logo. @samham\nTaller than LeBron, or nah?\n#samham #nike #lebronjames #nikehq",
    "file": "clips/2026-12-15_samham_lebron_cried.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-15_samham_lebron_cried.mp4",
    "edit": "premium.py",
-   "approved": true,
+   "approved": false,
    "posted": false,
    "submitted": false,
    "score": 70,
    "seated": "walking selfie through Glo's Cafe talking to camera (tracking shot, motion metric blind M58: 14.6), cut to him at the LeBron logo at 9 s",
    "precheck": "PASS 2026-12-14",
    "approve_from": "2026-12-15 00:00 IST",
-   "hold_note": null,
-   "approved_by": "auto-CEO 2026-12-15"
+   "hold_note": "auto-CEO 2026-12-15: UN-APPROVED - Samham campaign is OUT OF BUDGET since 14 Dec (CR page: $8,000/$8,000, 'Paused'), so a post earns $0. Its 15 Dec 09:00 slot went to vulcan_fifty_mice. Release only if the brand adds budget.",
+   "approved_by": null,
+   "parked": true
   },
   {
    "id": "2026-12-15_vulcan_audition",
@@ -2449,7 +2450,7 @@
    ],
    "pays_note": "Campaign pays TikTok/IG/YouTube only - Facebook post is unpaid. Brief: Samham at Nike HQ is the story, readable subs, caption #samham + @samham, approved footage only (Dropbox nike-vlog-final.mp4), 2,000+ views, 0.5% engagement, keep 30 days.",
    "hook": "He put his ear to Nike's [time capsule]",
-   "slot": "2026-12-16 09:00 IST",
+   "slot": null,
    "caption": "He put his ear to Nike's time capsule\nSamham finds the Phil Knight campus time capsule at Nike HQ, sealed with products from 2026 and opening in 20 years, then tries to hear what's inside. @samham\nWhat would you put inside?\n#samham #nike #timecapsule #nikehq",
    "file": "clips/2026-12-16_samham_time_capsule.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-16_samham_time_capsule.mp4",
@@ -2460,8 +2461,30 @@
    "score": 70,
    "seated": "standing at the Phil Knight time capsule talking to camera, hand on the capsule, pip card at 6.3 s, ends with his ear on the capsule (motion 11.4)",
    "precheck": "PASS 2026-12-14",
-   "approve_from": "2026-12-16 00:00 IST",
-   "hold_note": "auto-CEO 2026-12-14: passes all approval rules (precheck PASS, score 70) but HELD: IG max 2 reels/day (M98), 14 + 15 Dec are full; the poster posts the oldest approved reel. The 16 Dec batch run must approve it for the 16 Dec 09:00 slot."
+   "approve_from": null,
+   "hold_note": "auto-CEO 2026-12-15: HELD - Samham campaign out of budget since 14 Dec ($0 left). 16 Dec slots went to Vulcan. Release only if the brand adds budget.",
+   "parked": true
+  },
+  {
+   "id": "2026-12-15_vulcan_fifty_mice",
+   "campaign": "Vulcan Pest Shark Tank (Vulcan Pest, $1.50/1K IG, TikTok/IG/YT, $1,310 of $2K left on 15 Dec) - https://contentrewards.com/c/campaigns/63d6a48f-54de-4e75-84f9-eca6ef13023b",
+   "pays_on": [
+    "instagram"
+   ],
+   "pays_note": "Campaign pays TikTok/IG/YouTube only - Facebook post is unpaid. Vulcan brief: tag @vulcan.pest + say Vulcan Pest, plain subtitles, 60% US audience, MVR 2,500 views -> analytics screen recording. Footage: founder podcast (Drive 16Fv37z0M1NMcFYACpfhh3B_iIgWyhxc3).",
+   "hook": "He watched a trap catch [50 mice] overnight",
+   "slot": "2026-12-15 09:00 IST",
+   "seated": "founder podcast: Ian talking to camera, tracked close-up, host reaction cutaway 9.2-10.9 s, paper card 10.9 s + trap demo pip 15.9 s; one story ending on the payoff (RULE 24)",
+   "file": "clips/2026-12-15_vulcan_fifty_mice.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-15_vulcan_fifty_mice.mp4",
+   "edit": "premium.py",
+   "caption": "He watched a trap catch 50 mice overnight\nVulcan Pest founder Ian Fleming saw Sean Woods' viral video \"I caught 50 mice in a single night\" and wanted that trap - then found out it doesn't work on rats. His engineering mind couldn't stop, and that was the beginning of Vulcan Pest. @vulcan.pest\nEver had a rat problem at home?\n#vulcanpest #founderstory #entrepreneur #pestcontrol",
+   "approved": true,
+   "posted": false,
+   "submitted": false,
+   "score": 71,
+   "precheck": "PASS 2026-12-15",
+   "approved_by": "auto-CEO 2026-12-15"
   }
  ],
  "auto_submit": true,
