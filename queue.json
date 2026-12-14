@@ -2230,13 +2230,17 @@
       "seated": "standing at the Nike history wall talking to camera + pointing, punch-ins at 1 s and 2 s, cut at 1.9 s (motion 15.5, just under the 16 action gate)",
       "approved": true,
       "posted": true,
-      "submitted": false,
+      "submitted": true,
       "score": 71,
       "precheck": "PASS 2026-12-14 (re-run)",
       "hold_note": "auto-CEO 2026-12-13: passes all approval rules (precheck PASS with --seated, score 71) but HELD: 13 Dec already has 4 reels and both seated slots are used (the poster posts the oldest approved reel). The 14 Dec batch run must approve it for the 14 Dec 13:00 slot. | released 2026-12-14 02:50 IST batch run (approve_from reached, precheck re-run PASS).",
       "approved_by": "auto-CEO 2026-12-14",
       "post_url": "https://www.instagram.com/reel/Dg66v63hg_w/",
-      "posted_at": "2026-12-14T07:29:38Z"
+      "posted_at": "2026-12-14T07:29:38Z",
+      "submitted_platforms": [
+        "instagram"
+      ],
+      "submitted_at": "2026-12-14T07:30:40Z"
     },
     {
       "id": "2026-12-14_vulcan_401k_loan",
