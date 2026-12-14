@@ -2506,6 +2506,27 @@
    "score": 71,
    "precheck": "PASS 2026-12-15",
    "approved_by": "auto-CEO 2026-12-15"
+  },
+  {
+   "id": "2026-12-16_vulcan_shark_doors",
+   "campaign": "Vulcan Pest Shark Tank (Vulcan Pest, $1.50/1K IG, TikTok/IG/YT, $1,310 of $2K left on 15 Dec) - https://contentrewards.com/c/campaigns/63d6a48f-54de-4e75-84f9-eca6ef13023b",
+   "pays_on": [
+    "instagram"
+   ],
+   "pays_note": "Campaign pays TikTok/IG/YouTube only - Facebook post is unpaid. Vulcan brief: tag @vulcan.pest + say Vulcan Pest, plain subtitles, 60% US audience, MVR 2,500 views -> analytics screen recording. Footage: founder podcast (Drive 16Fv37z0M1NMcFYACpfhh3B_iIgWyhxc3).",
+   "hook": "His heart pounded outside the [Shark Tank] doors",
+   "slot": "2026-12-16 13:00 IST",
+   "seated": "founder podcast: Ian to camera, tracked close-up, paper card 12.6 s + Shark Tank doors-open pip 15.5 s, ends on 'it felt natural' (RULE 24)",
+   "file": "clips/2026-12-16_vulcan_shark_doors.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-16_vulcan_shark_doors.mp4",
+   "edit": "premium.py",
+   "caption": "His heart pounded outside the Shark Tank doors\nVulcan Pest founder Ian Fleming, a rugby player all his life, says waiting behind the Shark Tank doors felt like a World Cup walkout: producers hyping him up, heart racing, then \"go\" - and after all the practice it felt natural. @vulcan.pest\nEver been this nervous before a pitch?\n#sharktank #vulcanpest #founderstory #pitch",
+   "approved": true,
+   "posted": false,
+   "submitted": false,
+   "score": 72,
+   "precheck": "PASS 2026-12-15",
+   "approved_by": "auto-CEO 2026-12-15"
   }
  ],
  "auto_submit": true,
