@@ -79,5 +79,41 @@
   "since": "2026-12-14",
   "until_verdict": "2026-12-17 review",
   "reason": "M98: since 8 Dec 18:00+21:00 IST IG posts 6/8 zero-reach (>= 6 h) vs 09:00+13:00 2/12 (Fisher p=0.02); inside Vulcan 4/6 vs 1/6. Experiment: max 2 IG reels/day at 09:00 + 13:00 IST. Verdict 17 Dec: keep if >= 5 of 6 posts get reach >= 50."
+ },
+ "budgets": {
+  "_note": "M107: written by the batch run from each CR campaign page (left = $ still up for grabs). precheck FAILS a reel whose slot day is past the projected run-out.",
+  "vulcan": {
+   "match": [
+    "@vulcan.pest",
+    "vulcan pest"
+   ],
+   "left": 1310,
+   "total": 2000,
+   "burn_per_day": 72,
+   "checked": "2026-12-15",
+   "note": "$618 spent 14 Dec -> $690 15 Dec"
+  },
+  "samham": {
+   "match": [
+    "#samham",
+    "@samham"
+   ],
+   "left": 0,
+   "total": 8000,
+   "burn_per_day": 600,
+   "checked": "2026-12-15",
+   "note": "out of budget since 14 Dec"
+  },
+  "cal": {
+   "match": [
+    "@baileypumfleet",
+    "cal.com"
+   ],
+   "left": 10094,
+   "total": 10500,
+   "burn_per_day": 20,
+   "checked": "2026-12-15",
+   "note": "IG pays $0.00/1K under 100 followers"
+  }
  }
 }

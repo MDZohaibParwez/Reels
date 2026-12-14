@@ -2485,6 +2485,27 @@
    "score": 71,
    "precheck": "PASS 2026-12-15",
    "approved_by": "auto-CEO 2026-12-15"
+  },
+  {
+   "id": "2026-12-16_vulcan_2am_cashflow",
+   "campaign": "Vulcan Pest Shark Tank (Vulcan Pest, $1.50/1K IG, TikTok/IG/YT, $1,310 of $2K left on 15 Dec) - https://contentrewards.com/c/campaigns/63d6a48f-54de-4e75-84f9-eca6ef13023b",
+   "pays_on": [
+    "instagram"
+   ],
+   "pays_note": "Campaign pays TikTok/IG/YouTube only - Facebook post is unpaid. Vulcan brief: tag @vulcan.pest + say Vulcan Pest, plain subtitles, 60% US audience, MVR 2,500 views -> analytics screen recording. Footage: founder podcast (Drive 16Fv37z0M1NMcFYACpfhh3B_iIgWyhxc3).",
+   "hook": "His success wakes him up at [2am]",
+   "slot": "2026-12-16 09:00 IST",
+   "seated": "founder podcast: Ian to camera, one tracked close-up the whole reel, pip 3.6 s + paper card 12.5 s, ends on the 2am payoff (RULE 24)",
+   "file": "clips/2026-12-16_vulcan_2am_cashflow.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-16_vulcan_2am_cashflow.mp4",
+   "edit": "premium.py",
+   "caption": "His success wakes him up at 2am\nVulcan Pest founder Ian Fleming: the quicker you grow, the tighter cashflow gets, because you have to buy more inventory. At least once a week he wakes up at 1 or 2am worrying about cashflow, can't sleep, and just starts working. @vulcan.pest\nWould you trade sleep for fast growth?\n#vulcanpest #founderstory #entrepreneur #cashflow",
+   "approved": true,
+   "posted": false,
+   "submitted": false,
+   "score": 71,
+   "precheck": "PASS 2026-12-15",
+   "approved_by": "auto-CEO 2026-12-15"
   }
  ],
  "auto_submit": true,

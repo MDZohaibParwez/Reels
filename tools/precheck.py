@@ -256,6 +256,34 @@ def campaign_checks(caption, campaign, status_file="campaign_status.json"):
     return out
 
 
+def budget_checks(own, caption, campaign, status_file):
+    """M107 (2026-12-15, CODE): campaign BUDGET gate. Samham filled ~$600/day; the 14 Dec batch read "$4,008 / $8K spent" and still
+    held 2 Samham reels for 15-16 Dec - the campaign ran out on 14 Dec, so both slots would have earned $0. campaign_status.json
+    "budgets": {key: {"match": [...], "left": $, "burn_per_day": $, "checked": "YYYY-MM-DD"}} (written by the batch run from the CR
+    campaign page). FAIL when the projected budget at the reel's slot day is < $50 (left - burn x days since checked); WARN when the
+    reel's campaign has no budget record or it is > 1 day old (batch run must re-read the CR page)."""
+    import datetime as _dt
+    try:
+        b = json.load(open(status_file)).get("budgets") or {}
+    except Exception:
+        b = {}
+    text = f"{caption}\n{campaign}".lower()
+    rec = next(((k, v) for k, v in b.items() if isinstance(v, dict) and any(m.lower() in text for m in v.get("match", []))), None)
+    if not rec:
+        return [("WARN campaign budget known (campaign_status.json budgets)", True, "no budget record - read the CR page and add one")]
+    k, v = rec
+    m = re.match(r"(\d{4}-\d{2}-\d{2})", (own or {}).get("slot") or "")
+    day = _dt.date.fromisoformat(m.group(1)) if m else _dt.date.today()
+    chk = _dt.date.fromisoformat(v["checked"])
+    proj = float(v.get("left", 0)) - float(v.get("burn_per_day", 0)) * max((day - chk).days, 0)
+    out = [(f"campaign budget left at slot day ({k})", proj >= 50,
+            f"${v.get('left')} left on {v['checked']}, burn ${v.get('burn_per_day', 0)}/day -> ~${proj:.0f} on {day}"
+            + ("" if proj >= 50 else " -> out of budget, a post earns $0: park it / pick another campaign"))]
+    if (_dt.date.today() - chk).days > 1:
+        out.append(("WARN budget record fresh (<= 1 day)", True, f"checked {v['checked']} - re-read the CR campaign page"))
+    return out
+
+
 def slot_checks(own, others, status_file):
     """M98 (2026-12-14, CODE): Instagram posting-slot gate. campaign_status.json "ig_slots": {"allowed": ["09:00", "13:00"], ...}
     -> a reel whose queue slot is another IST time FAILS, and so does a 3rd approved/posted IG reel on the same date (the poster
@@ -375,6 +403,11 @@ def main():
     # Campaign gate (2026-12-04, M44): campaigns whose reels IG does not distribute are paused in campaign_status.json.
     for name, ok, info in campaign_checks(a.caption or (own or {}).get("caption", ""), (own or {}).get("campaign", ""),
                                           a.campaign_status):
+        check(name, ok, info)
+
+    # Budget gate (2026-12-15, M107): a reel slotted after its campaign's budget runs out earns $0.
+    for name, ok, info in budget_checks(own, a.caption or (own or {}).get("caption", ""), (own or {}).get("campaign", ""),
+                                        a.campaign_status):
         check(name, ok, info)
 
     # Slot gate (2026-12-14, M98): evening IG posts were 6/8 zero-reach since 8 Dec -> only the allowed slots, max N per day.
