@@ -2252,13 +2252,17 @@
       "edit": "premium.py",
       "approved": true,
       "posted": true,
-      "submitted": false,
+      "submitted": true,
       "score": 70,
       "approved_by": "auto-CEO 2026-12-14",
       "precheck": "PASS 2026-12-14",
       "post_url": "https://www.instagram.com/reel/Dg6e95MJfvy/",
       "posted_at": "2026-12-14T03:27:22Z",
-      "ig_media_id": "18122963272792927"
+      "ig_media_id": "18122963272792927",
+      "submitted_platforms": [
+        "instagram"
+      ],
+      "submitted_at": "2026-12-14T03:28:29Z"
     },
     {
       "id": "2026-12-15_samham_lebron_cried",
