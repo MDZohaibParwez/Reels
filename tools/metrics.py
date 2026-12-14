@@ -13,7 +13,7 @@ Step 2: python3 tools/metrics.py rows.json [--queue queue.json] [--dry]
 Why (LESSONS M37, 2026-12-03): Content Rewards view counts == Instagram views, but Metricool also gives the skip
 rate, which explains views (r = -0.84 over 27 reels). Judge every reel and every experiment on skip rate first.
 """
-import argparse, json, os, re, statistics, sys
+import argparse, json, os, re, statistics, subprocess, sys
 from datetime import datetime, timezone
 
 COLS = ["ts", "url", "views", "reach", "avg_watch_s", "skip_rate"]
@@ -22,6 +22,25 @@ ZERO_AGE = 6   # h: M87 (2026-12-12) - but a reel with reach 0 (not even followe
                # speed x2, father_absence 0 @7->55h, daymond_zoo 0 @8->31h, rat_training 0 @12h): zero at 6 h = final.
 ZERO_MAX = 2   # M99 (2026-12-14): "zero" = reach <= 2. vulcan_stop_selling had reach 1 / 1 view @7 h (= the page itself) and was
                # filed as "young, not judged" instead of zero, so it fed neither the campaign pause nor the zero share.
+
+
+SECOND_BATCH = 200  # reach: M104 (2026-12-15) - IG's first test batch tops out at ~100-130 reach; >= 200 = it earned a 2nd batch
+
+
+def duration_s(r, root):
+    """Reel length in s (cached in queue.json as duration_s). Needed for watch_pct = avg watch / length (M104)."""
+    if r.get("duration_s"):
+        return r["duration_s"]
+    f = os.path.join(root, r.get("file") or "")
+    if not r.get("file") or not os.path.exists(f):
+        return None
+    try:
+        d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f],
+                                 capture_output=True, text=True, timeout=30).stdout.strip())
+    except Exception:
+        return None
+    r["duration_s"] = round(d, 2)
+    return r["duration_s"]
 
 
 def num(x):
@@ -177,6 +196,13 @@ def main():
         views, reach = int(num(d["views"]) or 0), int(num(d["reach"]) or 0)
         r.update(views=views, reach=reach, skip_rate=num(d["skip_rate"]), avg_watch_s=num(d["avg_watch_s"]),
                  views_checked_at=now.strftime("%Y-%m-%dT%H:%M:%SZ"))
+        # M104: watch-through = avg watch / reel length. The only 3 reels with views > 180 are the top 3 on this number.
+        dur = duration_s(r, os.path.dirname(os.path.abspath(a.queue)))
+        if dur and r["avg_watch_s"] and reach >= 50:
+            r["watch_pct"] = round(100 * r["avg_watch_s"] / dur, 1)
+        if reach >= SECOND_BATCH:
+            alerts.append(f"2ND BATCH: {r['id']} reach {reach} @{age:.0f}h (first test batch tops out ~130) - watch-through "
+                          f"{r.get('watch_pct', '-')} % - study it: what made people watch to the end?")
         if reach <= ZERO_MAX and ZERO_AGE <= age < LOW_AGE:
             alerts.append(f"ZERO REACH @{age:.0f}h (final - M87: 0 at >= {ZERO_AGE} h never recovered): {r['id']} {d['url']} "
                           f"-> owner: open it in the IG app (Account Status / 'not eligible for recommendation' / copyright)")
@@ -185,12 +211,19 @@ def main():
         elif reach <= ZERO_MAX:
             alerts.append(f"ZERO REACH after {age:.0f}h: {r['id']} {d['url']} -> check the reel in the IG app "
                           f"(Account Status / not eligible for recommendation / branded content)")
-        out.append((r["id"], views, reach, r["skip_rate"], r["avg_watch_s"], round(age), r.get("edit", "")))
+        out.append((r["id"], views, reach, r["skip_rate"], r["avg_watch_s"], round(age), r.get("edit", ""), r.get("watch_pct")))
         low_reach.setdefault(camp_key(r.get("campaign", "")), []).append((r["id"], reach, round(age)))
         all_rows.append((r["id"], reach, age, camp_key(r.get("campaign", ""))))
-    print(f"{'reel':45} views reach skip%  watch  age_h  edit")
+    print(f"{'reel':45} views reach skip%  watch watch%  age_h  edit")
     for o in sorted(out, key=lambda o: (o[3] is None, o[3] or 0)):
-        print(f"{o[0]:45} {o[1]:5} {o[2]:5} {o[3] if o[3] is not None else '-':>5} {o[4] or 0:6.1f} {o[5]:5}  {o[6]}")
+        print(f"{o[0]:45} {o[1]:5} {o[2]:5} {o[3] if o[3] is not None else '-':>5} {o[4] or 0:6.1f} "
+              f"{o[7] if o[7] is not None else '-':>6} {o[5]:5}  {o[6]}")
+    wp = sorted([o for o in out if o[7] is not None], key=lambda o: -o[7])
+    if wp:
+        print(f"\nWATCH-THROUGH (avg watch / length, reach >= 50; M104 - top of this list = the reels IG pushes further): "
+              f"median {statistics.median(o[7] for o in wp)} % (n={len(wp)})")
+        for o in wp[:5]:
+            print(f"  {o[7]:5.1f} %  {o[0]}  views {o[1]} reach {o[2]} skip {o[3]}")
     mature = [o for o in out if o[5] >= 48 and o[3] is not None]
     if mature:
         print(f"\nmature (>=48h) n={len(mature)}: median views {statistics.median(o[1] for o in mature)}, "

@@ -194,6 +194,30 @@ def eyes_checks(f, spectacle=None):
              f"blink {scores} (>= {EYES_CLOSED} = closed/down)")]
 
 
+def card_cover_checks(f, upto=3.2, step=0.1, cover=0.40):
+    """M105 (2026-12-15, CODE; repeat of rule 19 / M53 "the speaker stays on screen 0-3 s"): FAIL when a full-screen paper card
+    (premium.py cream paper, >= 40 % of the frame) is visible in 0-3.0 s. samham_huarache: card in at 2.9 s -> 3.0 s frame = beige
+    card + blurred word instead of Samham. Detector tested 15 Dec on 31 premium reels: earliest card otherwise 3.4 s (proud_failure,
+    skip 57.9 %); huarache 3.0 s; reels with pip/no paper cards = none. Paper = r>200, g>195, b>175, warm (r-b 8..45)."""
+    try:
+        import numpy as np
+        w, h = 90, 160
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-t", str(upto + 0.05), "-i", f, "-vf", f"fps={round(1 / step)},scale={w}:{h}",
+                              "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+        a = np.frombuffer(raw, np.uint8).reshape(-1, h, w, 3).astype(int)
+    except Exception as e:
+        print(f"WARN card-cover gate skipped ({str(e)[:60]})")
+        return []
+    hit = None
+    for i, fr in enumerate(a):
+        r, g, b = fr[..., 0], fr[..., 1], fr[..., 2]
+        paper = (r > 200) & (g > 195) & (b > 175) & (r - b > 8) & (r - b < 45) & (abs(r - g) < 15)
+        if paper.mean() >= cover:
+            hit = round(i * step, 1); break
+    return [("speaker owns 0-3 s: no full-screen card before 3.2 s (rule 19, M105)", hit is None,
+             "none" if hit is None else f"card covers the frame at {hit} s - start it >= 3.3 s")]
+
+
 def opening_checks(f, spectacle=None):
     """RULE 2 gate (2026-12-02, LESSONS M31). Measured on all 24 posted reels: every reel with a face >= 10% of the
     frame width in its first second got 117-203 views (16/16); all 4 reels under 70 views had no face there
@@ -299,6 +323,9 @@ def main():
         check(name, ok, info)
     for name, ok, info in motion_checks(a.file):
         check(name, ok, info)
+    if not a.spectacle and not (own or {}).get("spectacle"):
+        for name, ok, info in card_cover_checks(a.file):
+            check(name, ok, info)
     gaming = "gaming" in os.path.abspath(a.file).lower() or "gaming" in os.path.basename(a.queue).lower()
     day = (own or {}).get("id", "")[:10] or me[:10]
     for name, ok, info in action_checks(a.file, a.seated or (own or {}).get("seated"), day, others, gaming):

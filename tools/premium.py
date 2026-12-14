@@ -26,6 +26,8 @@ one accent colour from the footage (+ dark version, cream, near-black), textures
 A-roll for talking & resting, full-screen cards for value lines, pip card (text top + video inset), SFX on every card.
 """
 import argparse, json, os, re, subprocess, sys, tempfile, colorsys
+
+EARLY_CARD_S = 3.3   # M105: no card before this time (slide-in starts ~0.1 s before t0, must clear 3.0 s)
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -486,6 +488,12 @@ def main():
     print("accent", "#%02X%02X%02X" % acc)
     forced = [clean(x) for x in S.get("special", [])]
     cards = sorted(S.get("cards", []), key=lambda c: c["t0"])
+    # 2026-12-15 (LESSONS M105, repeat of rule 19 / M53 "speaker stays on screen 0-3 s"): samham_huarache's paper card slid in
+    # at 2.9 s and covered the speaker (frame 3.0 = beige card + blurred "All"). Written rule broken -> gate before render.
+    if cards and cards[0]["t0"] < EARLY_CARD_S and not S.get("allow_early_card"):
+        raise SystemExit(f"EARLY CARD before render: first card starts at {cards[0]['t0']} s - the speaker must own 0-3 s "
+                         f"(rule 19, M105). Move it to >= {EARLY_CARD_S} s (scenes \"allow_early_card\": true only for a "
+                         f"declared spectacle)")
     hook_end = S.get("hook_end", 2.6); end_text = S.get("end_text", ""); end_t = dur - 2.2
 
     # captions: words inside cards are shown by the card, not as captions

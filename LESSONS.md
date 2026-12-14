@@ -263,7 +263,7 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
        (clip 24.5 %, colour 1.83x, skin error 20.9°). Gate first measured HSV saturation on the final reel - wrong
        (dark pixels and white text) - fixed to vectorscope chroma on graded footage vs source.
 
-## METRICS (Instagram via Metricool + Content Rewards, read 2026-12-14 01:20 IST; CR: 68 submissions - 65 Pending, 0 approved, **3 REJECTED** (all 2nd Opinion, M79; none new))
+## METRICS (Instagram via Metricool, read 2026-12-15 01:20 IST; CR NOT read this run - TinyFish sign-in refused (M106); last CR read 14 Dec: 68 submissions - 65 Pending, 0 approved, **3 REJECTED** (all 2nd Opinion, M79))
 CR view counts == Instagram views (re-checked 4 Dec). **Main number = SKIP RATE** (% who swipe away in the first 3 s):
 r = -0.84 vs views (Measured, 27 reels). Reach is ~100-130 for almost every reel (IG's first test batch); a high skip
 rate cuts that batch short (< 70 reach), a low one fills it - but nothing has earned a 2nd batch yet (best 203).
@@ -271,9 +271,10 @@ Refresh: Metricool call in `tools/metrics.py` docstring → `python3 tools/metri
 auto-pauses non-distributed campaigns).
 | group | n | median views | median skip |
 |---|---|---|---|
-| all mature (≥ 48h, 14 Dec) | 48 | **129** | **43.0%** |
-| **M88 person-led hook gate (posted 12 Dec+)** | 3 distributed | 134 | **34.5%** (lori_out 34.5, cal_mum 37.0, samham_pump 34.2) - target median ≤ 38 % over 8 |
-| **IG slot since 8 Dec (reach ≤ 2 @≥ 6 h = zero)** | | | **18:00 + 21:00 IST: 6/8 zero** · 09:00 + 13:00: 2/12 → M98 slot gate |
+| all mature (≥ 48h, 15 Dec) | 49 | **130** | **42.5%** |
+| **WATCH-THROUGH = avg watch / length (M104, reach ≥ 50)** | 47 | top 3 = the only reels > 180 views: 401k_loan **69 %** (408), pack_of_gum 64 % (181), spacex 59 % (203) | median 34.6 % |
+| **M88 person-led hook gate (posted 12 Dec+)** | 4 distributed | 139 | **35.9%** (lori_out 34.5, cal_mum 37.0, samham_pump 34.8, 401k_loan 40.2) - target median ≤ 38 % over 8 |
+| **IG slot since 8 Dec (reach ≤ 2 @≥ 6 h = zero)** | | | **18:00 + 21:00 IST: 6/8 zero** · 09:00 + 13:00: 2/12 → M98 slot gate · **M98 test 14-16 Dec: 1 of 2 so far ≥ 50** (401k 326, huarache 0) |
 | **Demond NAACP (IG + FB, burned @DemondtMartin watermark)** | 3 | **0 / 0 / 0 IG** | – ; FB 211 / 7 / 251 → **PAUSED (M93)** |
 | **zero-reach rate by campaign** (reach ≤ 2 @≥ 6 h) | | | Demond 3/3 · Carvana 2/3 · Aspire 2/5 · 2nd Opinion 1/2 · Vulcan 4/11 (+ daymond_work 0 @4h) · BOXABL 0/34 · Gurudev 0/2 · Cal 0/2 · Samham 0/1 |
 | current rules (grade engine + SFX pack, posted 6-11 Dec) | 16 | 117.5 | 43.1% (n=12) - **4 of 16 got 0 reach** (M87) |
@@ -348,7 +349,7 @@ auto-pauses non-distributed campaigns).
 | gurudev_pinch_salt (36h, seated, calm) | 128 | 101 | 56.5 | 5.8 | 13.1 |
 | vulcan_daymond_zoo (79h, named shark in hook, 18:00) | **0** | **0** | – | – | 15.7 |
 | vulcan_crocodile_dad (31h, seated, person-led story hook) | 147 | 125 | **32.5** | 10.5 | 13.4 |
-| gurudev_proud_failure (40h, seated, calm) | 131 | 110 | 57.1 | 6.2 | 13.0 |
+| gurudev_proud_failure (88h, seated, calm) | 134 | 112 | 57.9 | 6.1 | 13.0 |
 | vulcan_rat_training (12h, face DOWN on frame 0) | **0** | **0** | – | – | 22.1 |
 | demond_full_fulfilled (28h; FB 211 on CR) | **0** | **0** | – | – | 17.9 |
 | demond_kids_mask (16h, seated; FB 7) | **0** | **0** | – | – | - |
@@ -356,7 +357,9 @@ auto-pauses non-distributed campaigns).
 | vulcan_lori_out (12h, person-led hook, M88) | 134 | 121 | **34.5** | 7.4 | 19.1 |
 | vulcan_barbara_social (28h, seated, 21:00 slot) | **0** | **0** | – | – | - |
 | cal_mum_cofounder (16h, seated, 09:00) | 109 | 100 | 37.0 | 6.7 | 11.6 |
-| samham_pump_jacket (12h, vlog walk, 13:00) | 142 | 115 | **34.2** | 9.9 | 24.7 |
+| samham_pump_jacket (36h, vlog walk, 13:00) | 144 | 116 | **34.8** | 9.8 | 24.7 |
+| **vulcan_401k_loan (16h, founder podcast, seated, 09:00) - 1st reel ever with a 2nd batch** | **408** | **326** | 40.2 | **15.4 (69 %)** | 8.8 |
+| samham_huarache (12h, seated, 13:00, card at 2.9 s) | **0** | **0** | – | – | 15.5 |
 | vulcan_stop_selling (7h, seated, 18:00) | **1** | **1** | (100) | 0.4 | 11.7 |
 | vulcan_daymond_work (4h, eyes down frame 0, 21:00) | **0** | **0** | – | – | 22.1 |
 | vulcan_trap_resets (37h, NOT submitted - M60 repeat) | 127 | 113 | 44.7 | 6.8 | - |
@@ -1317,3 +1320,45 @@ approved, 3 rejected = the known 2nd Opinion ones). All 3 PASS precheck (old gat
   backgrounded subshell); a `while pgrep -f ...` wait loop matched itself and stalled the render chain ~6 min (wait on a file instead).
 - Test this batch: unchanged (M98 2 IG posts/day at 09:00 + 13:00; M88 person-led hooks). First founder-podcast reels (money story,
   audition story) vs Shark Tank cutaways.
+
+### 2026-12-15 — daily self-review (01:20 IST). Audited best 48h = vulcan_401k_loan (408 views / reach 326 @16h, skip 40.2 %, avg
+watch 15.4 s of 22.4 s), worst = samham_huarache (0 views / 0 reach @12h, 13:00 slot). CR NOT read (M106). Both PASS the old precheck;
+huarache FAILS the new card gate (M105). Scores (content; profile caps ~4/15): 401k_loan 74, huarache 60.
+- Observed (frames 0/1/3/mid/last): 401k = one tracked close-up of Ian the whole reel, eyes to camera, hook = person + money stakes
+  ("He bet his [401k] on a rat trap"), 3 s = "$190,000" big accent number, story runs $190K → 401k loan → $1M in 11 months, payoff in
+  the last seconds, card only at 12.7 s. huarache = Samham side-on pointing on frame 0, face at 1 s, **paper card slides over him at
+  2.9 s** (3.0 s frame = beige card + blurred "All"; card text "All this time / we're rolling around" = no value line), Air Max wall mid.
+- **M104 Win (Measured) — first reel EVER past IG's first test batch** (reach 326; every other reel tops out at 100-131). Measured on
+  47 distributed reels: watch-through (avg watch / length) median 34.6 %; the only 3 reels above 180 views are exactly the top 3 on
+  watch-through: 401k 69 %, pack_of_gum 64 % (181), spacex 59 % (203). Skip is NOT what separates them (401k 40.2 % = average). Their
+  shared shape (Observed, n=3): ONE person talking to camera the whole time, one story with a number/stakes chain, payoff at the end
+  (nothing to gain by swiping early). Hypothesis (Medium): watch-through decides the 2nd batch; skip only decides the first.
+  → **FIX (code, measurement):** metrics.py stores `duration_s` + `watch_pct` per reel, prints a WATCH-THROUGH top-5 and "2ND BATCH" for
+  reach ≥ 200. → **RULE 24** below. Confound: founder podcast = fresh source few clippers use (fits the M93 hypothesis too).
+- **M105 Medium (repeat of rule 19 / M53 "speaker stays on screen 0-3 s" - written rule, 2nd breach) → CODE gates.** huarache's card
+  covered the speaker from 2.9 s. → **FIX (code):** premium.py exits "EARLY CARD before render" when the first card t0 < 3.3 s
+  (`"allow_early_card": true` only for a declared spectacle); precheck.py `card_cover_checks` FAILS a reel whose 0-3.2 s shows a
+  full-screen paper card (≥ 40 % cream paper). Tested: huarache FAIL (3.0 s); 401k, pump_jacket, lebron_cried (card 3.6 s), audition,
+  time_capsule, proud_failure (3.4 s), pinch_salt, barking PASS; premium.py with a card at 2.5 s → exit before render; same test with the
+  card at 4.0 s → 8 s render from the 401k video area, grade PASS, frames 0/1/3/4.5/7 s checked (card at 4.5 s, speaker 0-3 s).
+  Not a reach fix (huarache's 0 reach is the distribution problem below) - it is a broken rule.
+- **M98 Watch (8th zero-reach, first in a MORNING slot since the slot gate)** — huarache 0 @12h at 13:00, 4 h after 401k started its
+  2nd batch. Slot test (14-16 Dec, need ≥ 5/6 reach ≥ 50) = 1/2 so far → 15 + 16 Dec must ALL get reach or the verdict is LOST.
+  Not changed mid-test (one variable). Hypothesis (Low, n=1): the page's daily push goes to the reel IG is already pushing - watch
+  whether the 13:00 reel dies on days the 09:00 reel takes a 2nd batch. Owner IG-app check still the only way to see the cause (6th ask).
+- **M106 High (process, new) — TinyFish (browser for Content Rewards) sign-in was refused this run** → no CR status / rejections read
+  today, and the 09:00 IST poster needs the same browser to submit on CR within 30 min (else payout lost, M60/M75). **Owner action:
+  reconnect TinyFish in connector settings before 09:00 IST.**
+- Process (14 Dec): both IG posts on slot (03:27 / 07:29 UTC), submitted on CR within ~1 min, FB posted. No failed renders. Held for
+  15 Dec (batch must approve): samham_lebron_cried 09:00, vulcan_audition 13:00 (same founder-podcast source as 401k) - both PASS
+  the new card gate.
+- Experiments: M88 person-led hooks 4 of 8 distributed reels in, median skip 35.9 % (target ≤ 38 %) - on track. M98 slots: 1/2.
+  **Next one-variable test (after the M98 verdict, 17 Dec): RULE 24 story arc** (one speaker, number chain, payoff in the last 3 s) on
+  every reel vs the current mix; success = median watch-through ≥ 45 % (vs 34.6 %) over 8 distributed reels.
+- How we'll know: no reel with a card before 3.3 s is ever queued; watch_pct printed every review; a 2nd "2ND BATCH" reel within 8 posts.
+
+RULE 24 (2026-12-15, M104 - watch-through): pick moments where ONE person tells ONE complete story to camera with a chain of concrete
+numbers/stakes and the payoff in the LAST 3 s (401k_loan 69 % watch-through → 2nd batch; pack_of_gum 64 %; spacex 59 %). Cut so the
+reel ends right on the payoff line (no trailing chat). Cards only after 3.3 s (code gate M105), ideally after the midpoint. Founder
+podcast (Vulcan) free moments that fit: 2 a.m. cash-flow 1335-1380, 50 mice in a night 706-761, failed coffee company 669-686.
+
