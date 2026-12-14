@@ -2500,12 +2500,14 @@
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-16_vulcan_2am_cashflow.mp4",
    "edit": "premium.py",
    "caption": "His success wakes him up at 2am\nVulcan Pest founder Ian Fleming: the quicker you grow, the tighter cashflow gets, because you have to buy more inventory. At least once a week he wakes up at 1 or 2am worrying about cashflow, can't sleep, and just starts working. @vulcan.pest\nWould you trade sleep for fast growth?\n#vulcanpest #founderstory #entrepreneur #cashflow",
-   "approved": true,
+   "approved": false,
    "posted": false,
    "submitted": false,
    "score": 71,
    "precheck": "PASS 2026-12-15",
-   "approved_by": "auto-CEO 2026-12-15"
+   "approved_by": null,
+   "approve_from": "2026-12-16 00:00 IST",
+   "hold_note": "auto-CEO 2026-12-15: passes all approval rules (precheck PASS, score 71) but HELD: IG max 2 reels/day (M98) and 15 Dec is full (vulcan_fifty_mice 09:00 + vulcan_audition 13:00); the poster posts the oldest approved reel at every run. The 16 Dec batch run must approve it for its 09:00 slot."
   },
   {
    "id": "2026-12-16_vulcan_shark_doors",
@@ -2521,12 +2523,14 @@
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-16_vulcan_shark_doors.mp4",
    "edit": "premium.py",
    "caption": "His heart pounded outside the Shark Tank doors\nVulcan Pest founder Ian Fleming, a rugby player all his life, says waiting behind the Shark Tank doors felt like a World Cup walkout: producers hyping him up, heart racing, then \"go\" - and after all the practice it felt natural. @vulcan.pest\nEver been this nervous before a pitch?\n#sharktank #vulcanpest #founderstory #pitch",
-   "approved": true,
+   "approved": false,
    "posted": false,
    "submitted": false,
    "score": 72,
    "precheck": "PASS 2026-12-15",
-   "approved_by": "auto-CEO 2026-12-15"
+   "approved_by": null,
+   "approve_from": "2026-12-16 00:00 IST",
+   "hold_note": "auto-CEO 2026-12-15: passes all approval rules (precheck PASS, score 72) but HELD: IG max 2 reels/day (M98) and 15 Dec is full (vulcan_fifty_mice 09:00 + vulcan_audition 13:00); the poster posts the oldest approved reel at every run. The 16 Dec batch run must approve it for its 13:00 slot."
   }
  ],
  "auto_submit": true,
