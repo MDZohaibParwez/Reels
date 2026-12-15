@@ -241,6 +241,8 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
     reel at each run - so 18:00 / 21:00 poster runs find nothing approved and must post nothing on IG. FB-only reels
     (`"platforms"` without instagram) are exempt. Verdict 17 Dec review: keep if >= 5 of the 6 posts of 14-16 Dec get reach
     >= 50; metrics.py prints "ZERO-REACH BY SLOT" every day.
+    **VERDICT (2026-12-16, one day early - already decided): LOST.** 1 of 4 posts reached >= 50 (max possible 3/6). fewer posts + morning
+    slots do not fix zero reach. The 2/day morning setting stays only as a CONSTANT while the look test (RULE 25, M108) runs.
 
 17. **COLOUR GRADING = tools/grade.py, LIVE FROM 2026-12-05 06:00 IST on EVERY reel of EVERY channel** (owner 2026-12-05:
     "colour grading video ko aur kharab kar rahi hai ... master karo, har reel mein, har channel mein"; source = his two
@@ -263,7 +265,7 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
        (clip 24.5 %, colour 1.83x, skin error 20.9°). Gate first measured HSV saturation on the final reel - wrong
        (dark pixels and white text) - fixed to vectorscope chroma on graded footage vs source.
 
-## METRICS (Instagram via Metricool, read 2026-12-15 01:20 IST; CR NOT read this run - TinyFish sign-in refused (M106); last CR read 14 Dec: 68 submissions - 65 Pending, 0 approved, **3 REJECTED** (all 2nd Opinion, M79))
+## METRICS (Instagram via Metricool + Content Rewards, read 2026-12-16 01:20 IST; CR = Metricool on every reel, 0 differences. CR: 72 submissions - 69 Pending, 0 approved, **3 REJECTED** (the known 2nd Opinion ones, M79; no new ones))
 CR view counts == Instagram views (re-checked 4 Dec). **Main number = SKIP RATE** (% who swipe away in the first 3 s):
 r = -0.84 vs views (Measured, 27 reels). Reach is ~100-130 for almost every reel (IG's first test batch); a high skip
 rate cuts that batch short (< 70 reach), a low one fills it - but nothing has earned a 2nd batch yet (best 203).
@@ -271,10 +273,13 @@ Refresh: Metricool call in `tools/metrics.py` docstring → `python3 tools/metri
 auto-pauses non-distributed campaigns).
 | group | n | median views | median skip |
 |---|---|---|---|
-| all mature (≥ 48h, 15 Dec) | 49 | **130** | **42.5%** |
+| all mature (≥ 48h, 16 Dec, incl. zeros) | 64 | **124.5** | **41.2%** (reach ≥ 50) |
+| **ZERO-REACH RATE BY PERIOD (M108)** | 68 | 21-30 Nov **0/24** · 2-5 Dec 4/16 · 6-10 Dec 2/12 · 11-15 Dec **10/16** | – |
+| **posted 12 Dec+ vs baseline 21-24 Nov** | 12 vs 13 | ALL posts: **0** vs 131 · only distributed posts: 139 (n=4) vs 136 (n=11) | distributed: **35.9 %** vs 40.8 %; watch-through 42.5 % vs 34.6 % → content is better, distribution is broken |
+| **look-alike of a reel of the last 7 days (similarity ≥ 0.70), since 2 Dec** | 9 | **7/9 zero reach** vs 9/35 for a different look (p = 0.007, post-hoc) | → gate M108 |
 | **WATCH-THROUGH = avg watch / length (M104, reach ≥ 50)** | 47 | top 3 = the only reels > 180 views: 401k_loan **69 %** (408), pack_of_gum 64 % (181), spacex 59 % (203) | median 34.6 % |
 | **M88 person-led hook gate (posted 12 Dec+)** | 4 distributed | 139 | **35.9%** (lori_out 34.5, cal_mum 37.0, samham_pump 34.8, 401k_loan 40.2) - target median ≤ 38 % over 8 |
-| **IG slot since 8 Dec (reach ≤ 2 @≥ 6 h = zero)** | | | **18:00 + 21:00 IST: 6/8 zero** · 09:00 + 13:00: 2/12 → M98 slot gate · **M98 test 14-16 Dec: 1 of 2 so far ≥ 50** (401k 326, huarache 0) |
+| **IG slot since 8 Dec (reach ≤ 2 @≥ 6 h = zero)** | | | **18:00 + 21:00 IST: 6/8 zero** · 09:00 + 13:00: 2/12 → M98 slot gate · **M98 test: LOST 16 Dec** (1 of 4 ≥ 50: 401k 326, huarache 0, fifty_mice 0, audition 0); last 7 days 09:00 2/7 · 13:00 3/7 · 18:00 4/5 · 21:00 3/4 |
 | **Demond NAACP (IG + FB, burned @DemondtMartin watermark)** | 3 | **0 / 0 / 0 IG** | – ; FB 211 / 7 / 251 → **PAUSED (M93)** |
 | **zero-reach rate by campaign** (reach ≤ 2 @≥ 6 h) | | | Demond 3/3 · Carvana 2/3 · Aspire 2/5 · 2nd Opinion 1/2 · Vulcan 4/11 (+ daymond_work 0 @4h) · BOXABL 0/34 · Gurudev 0/2 · Cal 0/2 · Samham 0/1 |
 | current rules (grade engine + SFX pack, posted 6-11 Dec) | 16 | 117.5 | 43.1% (n=12) - **4 of 16 got 0 reach** (M87) |
@@ -358,10 +363,12 @@ auto-pauses non-distributed campaigns).
 | vulcan_barbara_social (28h, seated, 21:00 slot) | **0** | **0** | – | – | - |
 | cal_mum_cofounder (16h, seated, 09:00) | 109 | 100 | 37.0 | 6.7 | 11.6 |
 | samham_pump_jacket (36h, vlog walk, 13:00) | 144 | 116 | **34.8** | 9.8 | 24.7 |
-| **vulcan_401k_loan (16h, founder podcast, seated, 09:00) - 1st reel ever with a 2nd batch** | **408** | **326** | 40.2 | **15.4 (69 %)** | 8.8 |
-| samham_huarache (12h, seated, 13:00, card at 2.9 s) | **0** | **0** | – | – | 15.5 |
-| vulcan_stop_selling (7h, seated, 18:00) | **1** | **1** | (100) | 0.4 | 11.7 |
-| vulcan_daymond_work (4h, eyes down frame 0, 21:00) | **0** | **0** | – | – | 22.1 |
+| **vulcan_401k_loan (40h, founder podcast, seated, 09:00) - 1st reel ever with a 2nd batch; stopped at 408 (same @16h and @40h)** | **408** | **326** | 40.2 | **15.4 (69 %)** | 8.8 |
+| vulcan_fifty_mice (16h, same podcast shot, 09:00, look 0.86) | **0** | **0** | – | – | 11.1 |
+| vulcan_audition (12h, same podcast shot, 13:00, look 0.92) | **0** | **0** | – | – | 10.9 |
+| samham_huarache (36h, seated, 13:00, card at 2.9 s) | **0** | **0** | – | – | 15.5 |
+| vulcan_stop_selling (55h, seated, 18:00) | **1** | **1** | (100) | 0.4 | 11.7 |
+| vulcan_daymond_work (52h, eyes down frame 0, 21:00) | **0** | **0** | – | – | 22.1 |
 | vulcan_trap_resets (37h, NOT submitted - M60 repeat) | 127 | 113 | 44.7 | 6.8 | - |
 | opinion_stowed_away (41h; FB 287) **CR REJECTED IG+FB** | 118 | 109 | 42.2 | 5.4 | 19.9 |
 | opinion_father_absence (55h; FB not submitted) **CR REJECTED** | **0** | **0** | – | – | 15.6 |
@@ -1403,3 +1410,43 @@ podcast (Vulcan) free moments that fit: 2 a.m. cash-flow 1335-1380, 50 mice in a
   Filter: "Accepting" + YouTube/Facebook + gaming words. Login is only needed to join, read hidden rules and submit.
 - Streamer reaction layout: trailer/game crop on top (1080x710) + webcam below (1080x640) as a 1080x1350 source for render2.py = face + action on frame 0.
 - Swear words: take timings from the medium model on the UNMUTED source (small.en was up to 0.15 s+ off), mute, then re-transcribe to confirm.
+
+### 2026-12-16 — daily self-review (01:20 IST). Audited best 48h = vulcan_401k_loan (408 views / reach 326 @40h, no growth since @16h), worst =
+vulcan_fifty_mice (0 / 0 @16h) + vulcan_audition (0 / 0 @12h). No new CR rejections (69 Pending, 0 approved, 3 known rejected). All 3 PASS the
+old precheck. Scores (content; profile caps ~4/15): 401k 74, audition 69, fifty_mice 66.
+- Observed (frames 0/1/3/mid/last): the three reels are the SAME picture - Ian, green Vulcan cap, same tight crop, same beige wall, mic
+  bottom-left, blue accent word. 401k = money stakes in the hook, "$190,000" at 3 s, payoff at the end. fifty_mice = eyes closed at 3 s, host's
+  silent face mid-reel, and the hook overstates: "He watched a trap catch 50 mice overnight" - he watched a viral VIDEO of it. audition =
+  eyes open, clean story. Nothing in hook / frame 0 / length / caption explains 408 vs 0: nobody was shown the two zeros.
+- Measured: file specs identical for zero and distributed reels (H.264 High 4.0, 30 fps, ~5.3 Mbit/s, AAC 44.1 kHz) → not encoding. Logged
+  out, fifty_mice opens normally on Instagram with no notice. Page = 1 follower, 68 posts in 24 days.
+- **M108 Critical (zero reach, repeat of M87/M93/M98; last fix = slot gate, M98) — slot theory REJECTED, new gate on LOOK.**
+  10 of the last 16 posts got 0 reach (21-30 Nov: 0 of 24). Tested on the 34 non-BOXABL reels since 2 Dec: posts in the previous 24 h (≤ 1: 2/6 vs 14/28, p = 0.66) no;
+  Vulcan vs others (7/15 vs 9/19) no; evening slot (9/14 vs 7/20, p = 0.16) weak; **looks like an IG reel of the previous 7 days
+  (similarity ≥ 0.70), all 44 reels since 2 Dec: 7/9 zero vs 9/35, p = 0.007** (non-BOXABL only: 7/8 vs 9/26, p = 0.014) (Nov BOXABL reels counted 0 zeros at ≥ 0.70, so the effect is not universal).
+  Hypothesis (Low-Medium): the page lost IG's trust in December and IG skips a reel that repeats what it just saw. Caveats: threshold chosen after
+  looking, ~7 variables tried, mixed up with campaign; 9 zeros had a different look (zoo, rat_training, barbara_social...) → look
+  cannot be the whole cause. Alternative: account-level recommendation limit (only the IG app shows it).
+  → **FIX (code):** tools/lookalike.py (frame signature similarity) + precheck.py `look_checks` FAILS an IG reel ≥ 0.70 similar to one posted /
+  approved in the 7 days before (campaign_status.json `look_gate`); metrics.py stores `look_sim` per reel and prints "ZERO-REACH BY LOOK" daily.
+  Tested: 2am_cashflow 0.91, shark_doors 0.74, first_rat 0.91 → FAIL; lori_out 0.54 → PASS; reels posted before the gate → WARN only.
+  All three held Vulcan podcast reels are parked (not deleted) → **16 + 17 Dec slots are EMPTY until the batch makes a reel that looks different.**
+  **Experiment (one variable = look):** next 4 IG posts with similarity < 0.70. ≥ 3 with reach ≥ 50 = KEEP. 2 = extend by 4. ≤ 1 = look is NOT
+  the cause → remove the gate, and treat it as an account problem: propose a posting pause on IG to the owner. This replaces the planned
+  RULE 24 test (RULE 24 stays a writing rule; watch-through cannot be measured on reels nobody sees).
+- **M109 Low (new, CODE) — metrics.py hid a zero from the account alarm and reformatted campaign_status.json.** (a) huarache's zero was skipped
+  because Samham is paused, although it is paused for BUDGET. → `pause_kind` per campaign; only "distribution" pauses are excluded.
+  (b) the status file was always written with indent 2 (file uses 1) = 228-line diffs, repeat of M86 → `save_status` keeps the file's indent.
+- **M110 High (process) — Zapier connector down at review time** (502, several retries 01:20-01:50 IST). The login code was read through the
+  Gmail connector instead (same mailbox; search `from:noreply@contentrewards.com newer_than:1h`, the snippet shows the code). Instagram +
+  Facebook posting has NO such fallback: if Zapier is still down at 09:00 IST the poster cannot post. Owner: reconnect Zapier.
+- Process (15 Dec): both IG posts on slot (03:29 / 07:24 UTC), submitted within 1-3 min, FB posted. No failed renders. CR budget: Vulcan $728 / $2,000
+  ($1,272 left); Samham page shows $428 left but still "Paused". fifteen_min had cr_status "Pending" but was never submitted (M60) → corrected.
+- Open owner items: IG app → Settings → Account Status screenshot (7th ask, now the deciding one), Demond 8 Dec drafts, 2nd Opinion appeal.
+- How we'll know: no queued IG reel ≥ 0.70 similar; "ZERO-REACH BY LOOK" + the 4-post verdict above; RULE 25 followed by the batch.
+
+RULE 25 (2026-12-16, M108 - every IG reel must LOOK different from the last 7 days): before planning, run `python3 tools/lookalike.py <clip>` on the
+rough cut (< 0.70 needed, precheck enforces it). Max ONE reel per source + framing per week. Ways to get there: another person or scene, the wide
+two-shot instead of the tight close-up, a b-roll-led cut (Vulcan: real catch footage / product demos / Shark Tank floor), another campaign. Real variety
+only - never mirroring, filters, noise or speed tricks to fool a duplicate check. If nothing different is available, leave the slot EMPTY
+and say so - a look-alike most likely gets 0 views and burns the moment. The hook must also be literally true (fifty_mice: he saw a video of it).

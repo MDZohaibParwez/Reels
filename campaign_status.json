@@ -10,7 +10,8 @@
     "radiovana",
     "carvana"
    ],
-   "reason": "IG did not distribute it: carvana_13_years reach 0 @31h, carvana_three_things reach 0 @16h, mazda_serenade reach 33 @40h, while BOXABL/Cal reels posted the same days got 66-117 reach. All 3 carry #paidad @gocarvana #carvanapartner (campaign-required) and are re-cuts of Carvana's own published podcast. Cause unknown (branded-content / unoriginal match / account status) - owner must check the reels in the IG app."
+   "reason": "IG did not distribute it: carvana_13_years reach 0 @31h, carvana_three_things reach 0 @16h, mazda_serenade reach 33 @40h, while BOXABL/Cal reels posted the same days got 66-117 reach. All 3 carry #paidad @gocarvana #carvanapartner (campaign-required) and are re-cuts of Carvana's own published podcast. Cause unknown (branded-content / unoriginal match / account status) - owner must check the reels in the IG app.",
+   "pause_kind": "distribution"
   },
   "aspire": {
    "status": "paused",
@@ -18,7 +19,8 @@
    "match": [
     "aspire"
    ],
-   "reason": "auto (metrics.py): low reach 2026-12-04_speed_discipline_rules reach 0 @124h, 2026-12-04_speed_six_figures reach 0 @132h"
+   "reason": "auto (metrics.py): low reach 2026-12-04_speed_discipline_rules reach 0 @124h, 2026-12-04_speed_six_figures reach 0 @132h",
+   "pause_kind": "distribution"
   },
   "2nd_opinion": {
    "status": "paused",
@@ -30,7 +32,8 @@
     "the2ndopinion"
    ],
    "reason": "CR REJECTED all 3 submissions (stowed_away IG+FB, father_absence IG) on 10 Dec: 'We have submitted the entire episode to be used as the source of the clips. The previous source was clips that we'd already created.' The Dropbox kit we used = the brand's own finished clips (burned title card + captions + end card, M71); folder is empty since 10 Dec. Un-pause ONLY after downloading the NEW full-episode source from the campaign page and recording its link here (source_url) - never re-cut the old clips.",
-   "source_url": null
+   "source_url": null,
+   "pause_kind": "rejected"
   },
   "gurudev": {
    "status": "paused",
@@ -41,7 +44,8 @@
     "gurudev",
     "sri sri"
    ],
-   "reason": "Experiment verdict (LESSONS M89): both Gurudev reels skip >= 50 % - pinch_salt 56.5 % (36 h, 101 reach), proud_failure 56.8 % (16 h, 110 reach) vs account median 43 %. The brief forbids fast cuts / hype edits, so the only lever that lowers our skip (action + cuts in 0-3 s, M52) is banned; seated calm close-ups = 54-57 % every time. Un-pause only if the brief changes or a moment with real action/visual change in 0-3 s is found AND the hook is a concrete personal fact (M88), tested on ONE reel."
+   "reason": "Experiment verdict (LESSONS M89): both Gurudev reels skip >= 50 % - pinch_salt 56.5 % (36 h, 101 reach), proud_failure 56.8 % (16 h, 110 reach) vs account median 43 %. The brief forbids fast cuts / hype edits, so the only lever that lowers our skip (action + cuts in 0-3 s, M52) is banned; seated calm close-ups = 54-57 % every time. Un-pause only if the brief changes or a moment with real action/visual change in 0-3 s is found AND the hook is a concrete personal fact (M88), tested on ONE reel.",
+   "pause_kind": "skip_rate"
   },
   "demond": {
    "status": "paused",
@@ -52,7 +56,8 @@
     "wellwithall",
     "naacp"
    ],
-   "reason": "auto (metrics.py, M93 2026-12-13): IG reach 0 on 3 of 3 reels - full_fulfilled 0 @28h, kids_mask 0 @16h, therapist_depression 0 @7h (same days Vulcan lori_out got 121 reach). Facebook DID distribute them (CR: 211 / 7 / 251 views). Observed: every frame carries the brand's big burned '@DemondtMartin' watermark mid-frame (source = their own published panel video). Hypothesis (Med): IG treats it as unoriginal/reposted content. Un-pause only with evidence: owner sees a notice in the IG app, or a source WITHOUT the burned handle, tested on ONE reel."
+   "reason": "auto (metrics.py, M93 2026-12-13): IG reach 0 on 3 of 3 reels - full_fulfilled 0 @28h, kids_mask 0 @16h, therapist_depression 0 @7h (same days Vulcan lori_out got 121 reach). Facebook DID distribute them (CR: 211 / 7 / 251 views). Observed: every frame carries the brand's big burned '@DemondtMartin' watermark mid-frame (source = their own published panel video). Hypothesis (Med): IG treats it as unoriginal/reposted content. Un-pause only with evidence: owner sees a notice in the IG app, or a source WITHOUT the burned handle, tested on ONE reel.",
+   "pause_kind": "distribution"
   },
   "samham": {
    "status": "paused",
@@ -62,14 +67,15 @@
     "@samham",
     "samham"
    ],
-   "reason": "Out of budget: CR campaign page 15 Dec 02:55 IST shows $8,000 / $8,000 spent, 'Paused - Out of budget since Dec 14'. Views keep counting but new earnings settle only if the brand adds budget. Un-pause when the CR page shows budget left again (held: samham_lebron_cried, samham_time_capsule)."
+   "reason": "Out of budget: CR campaign page 15 Dec 02:55 IST shows $8,000 / $8,000 spent, 'Paused - Out of budget since Dec 14'. Views keep counting but new earnings settle only if the brand adds budget. Un-pause when the CR page shows budget left again (held: samham_lebron_cried, samham_time_capsule). | 16 Dec 01:20 IST: page shows $7,572 / $8,000 ($428 left) but still 'Paused - Out of budget since Dec 14' -> stays paused until it says accepting.",
+   "pause_kind": "budget"
   }
  },
  "account": {
   "status": "check",
   "since": "2026-12-12",
-  "checked": "2026-12-14T19:51Z",
-  "reason": "4 of the last 8 mature reels have reach < 50: 2026-12-14_samham_huarache 0, 2026-12-13_vulcan_daymond_work 0, 2026-12-13_vulcan_stop_selling 1, 2026-12-12_vulcan_barbara_social 0"
+  "checked": "2026-12-15T19:58Z",
+  "reason": "5 of the last 8 mature reels have reach < 50: 2026-12-15_vulcan_audition 0, 2026-12-15_vulcan_fifty_mice 0, 2026-12-14_samham_huarache 0, 2026-12-13_vulcan_daymond_work 0, 2026-12-13_vulcan_stop_selling 1"
  },
  "ig_slots": {
   "allowed": [
@@ -77,8 +83,8 @@
    "13:00"
   ],
   "since": "2026-12-14",
-  "until_verdict": "2026-12-17 review",
-  "reason": "M98: since 8 Dec 18:00+21:00 IST IG posts 6/8 zero-reach (>= 6 h) vs 09:00+13:00 2/12 (Fisher p=0.02); inside Vulcan 4/6 vs 1/6. Experiment: max 2 IG reels/day at 09:00 + 13:00 IST. Verdict 17 Dec: keep if >= 5 of 6 posts get reach >= 50."
+  "reason": "M98: since 8 Dec 18:00+21:00 IST IG posts 6/8 zero-reach (>= 6 h) vs 09:00+13:00 2/12 (Fisher p=0.02); inside Vulcan 4/6 vs 1/6. Experiment: max 2 IG reels/day at 09:00 + 13:00 IST. Verdict 17 Dec: keep if >= 5 of 6 posts get reach >= 50.",
+  "verdict": "2026-12-16: LOST early (1 of 4 posts reached >= 50, max possible 3/6, needed 5/6). Slots / posts per day are NOT the cause. Kept as a constant (2/day, mornings) while the look test (M108) runs; not proof that mornings help."
  },
  "budgets": {
   "_note": "M107: written by the batch run from each CR campaign page (left = $ still up for grabs). precheck FAILS a reel whose slot day is past the projected run-out.",
@@ -87,11 +93,11 @@
     "@vulcan.pest",
     "vulcan pest"
    ],
-   "left": 1310,
+   "left": 1272,
    "total": 2000,
-   "burn_per_day": 72,
-   "checked": "2026-12-15",
-   "note": "$618 spent 14 Dec -> $690 15 Dec"
+   "burn_per_day": 55,
+   "checked": "2026-12-16",
+   "note": "$618 spent 14 Dec -> $690 15 Dec -> $728 16 Dec"
   },
   "samham": {
    "match": [
@@ -101,8 +107,8 @@
    "left": 0,
    "total": 8000,
    "burn_per_day": 600,
-   "checked": "2026-12-15",
-   "note": "out of budget since 14 Dec"
+   "checked": "2026-12-16",
+   "note": "page: $428 left but campaign still Paused / out of budget since 14 Dec - treat as 0"
   },
   "cal": {
    "match": [
@@ -115,5 +121,11 @@
    "checked": "2026-12-15",
    "note": "IG pays $0.00/1K under 100 followers"
   }
+ },
+ "look_gate": {
+  "max_sim": 0.7,
+  "days": 7,
+  "since": "2026-12-16",
+  "reason": "M108: since 2 Dec reels >= 0.70 similar to an IG reel of the previous 7 days got zero reach 7/9 vs 9/35 (p=0.007, post-hoc). Hypothesis under test: verdict after 4 distinct-look IG posts - keep if >= 3 reach >= 50; if <= 1, the cause is the ACCOUNT, remove this gate."
  }
 }

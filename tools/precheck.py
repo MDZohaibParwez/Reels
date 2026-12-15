@@ -312,6 +312,30 @@ def slot_checks(own, others, status_file):
             (f"max {len(allowed)} IG reels approved/posted on {day}", len(same) < len(allowed), f"already: {same or 'none'}")]
 
 
+def look_checks(f, own, others, status_file, queue):
+    """M108 (2026-12-16, CODE): LOOK-REPEAT gate. fifty_mice (0.86 similar to 401k_loan, posted the day before) and audition (0.92
+    similar to fifty_mice) both got 0 reach; since 2 Dec reels >= 0.70 similar to an IG reel of the previous 7 days: 7/9 zero-reach
+    vs 9/35 for the rest. Hypothesis under test - config in campaign_status.json "look_gate" {"max_sim", "days", "since"}."""
+    try:
+        cfg = json.load(open(status_file)).get("look_gate") or {}
+    except Exception:
+        cfg = {}
+    if not cfg or not own or "instagram" not in [p.lower() for p in own.get("platforms", ["instagram"])]:
+        return []
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from lookalike import neighbours, ist
+    near = neighbours(f, own, others, os.path.dirname(os.path.abspath(queue)), cfg.get("days", 7))
+    s, i = near[0] if near else (0.0, None)
+    t = ist(own)
+    name = f"does not LOOK like an IG reel of the last {cfg.get('days', 7)} days (similarity < {cfg['max_sim']}, M108)"
+    info = f"{s:.2f} vs {i}" if i else "nothing recent"
+    if s < cfg["max_sim"]:
+        return [(name, True, info)]
+    if t and t.strftime("%Y-%m-%d") < cfg.get("since", ""):
+        return [("WARN " + name, True, info + f" - went out before the gate ({cfg['since']}), not judged")]
+    return [(name, False, info + " -> other scene / person / framing (RULE 25), or hold it until that reel is 7 days old")]
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--campaign-status", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "campaign_status.json"))
@@ -413,6 +437,14 @@ def main():
     # Slot gate (2026-12-14, M98): evening IG posts were 6/8 zero-reach since 8 Dec -> only the allowed slots, max N per day.
     for name, ok, info in slot_checks(own, others, a.campaign_status):
         check(name, ok, info)
+
+    # Look-repeat gate (2026-12-16, M108): same shot, same crop as a reel of the last 7 days.
+    if not gaming:
+        try:
+            for name, ok, info in look_checks(a.file, own, others, a.campaign_status, a.queue):
+                check(name, ok, info)
+        except Exception as e:
+            check("look-repeat gate ran (M108)", False, str(e)[:100])
 
     # Account alarm (2026-12-08, M59): metrics.py sets campaign_status.json "account" when IG stops distributing the
     # whole page. Not a FAIL (the reel itself is fine) - but say it loudly on every check until the owner clears it.

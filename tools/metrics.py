@@ -56,6 +56,15 @@ def camp_key(campaign):
     return m.group(1).lower() if m else "?"
 
 
+def save_status(st, path):
+    """Keep the file's own indent (repeat of M86 on campaign_status.json: indent 1 -> 2 = a 228-line diff for a 2-line change)."""
+    try:
+        ind = len(re.match(r"\{\n( *)", open(path).read()).group(1)) or 2
+    except (OSError, AttributeError):
+        ind = 2
+    open(path, "w").write(json.dumps(st, indent=ind, ensure_ascii=False) + "\n")
+
+
 def auto_pause(low_reach, status_file, now, dry):
     """M44 (2026-12-04): a campaign whose reels IG does not distribute (>= 2 reels AND >= half of its reels with reach < 50 after >= 12 h)
     is paused in campaign_status.json, so precheck.py blocks new reels for it. Owner must find the cause first.
@@ -74,13 +83,13 @@ def auto_pause(low_reach, status_file, now, dry):
         c = st["campaigns"].get(key, {})
         # share test: BOXABL has 2 low-reach reels out of 29 (high skip, normal) - that is not a distribution block
         if len(bad) >= 2 and len(bad) >= 0.5 * len(old) and c.get("status") != "paused" and not c.get("keep_active"):
-            st["campaigns"][key] = dict(c, status="paused", since=now.strftime("%Y-%m-%d"),
+            st["campaigns"][key] = dict(c, status="paused", pause_kind="distribution", since=now.strftime("%Y-%m-%d"),
                                         match=c.get("match") or [key],
                                         reason="auto (metrics.py): low reach " + ", ".join(f"{i} reach {r} @{h}h" for i, r, h in bad))
             msgs.append(f"CAMPAIGN PAUSED: {key} ({len(bad)} of {len(old)} judged reels not distributed: reach 0 @>= {ZERO_AGE} h "
                         f"or < 50 @>= {LOW_AGE} h) -> campaign_status.json; tell the owner")
     if msgs and not dry:
-        open(status_file, "w").write(json.dumps(st, indent=2, ensure_ascii=False) + "\n")
+        save_status(st, status_file)
     return msgs
 
 
@@ -94,7 +103,10 @@ def account_alarm(rows_by_reel, status_file, now, dry, last=8, low=50, min_age=1
         st = json.load(open(status_file))
     except Exception:
         st = {"campaigns": {}}
-    paused = {k for k, c in st.get("campaigns", {}).items() if c.get("status") == "paused"}   # already explained (Carvana)
+    # Already explained (Carvana, Demond) = left out. M109 (2026-12-16): only DISTRIBUTION pauses explain a zero. Samham was paused for
+    # budget, so its zero-reach huarache was silently missing from the alarm list.
+    paused = {k for k, c in st.get("campaigns", {}).items()
+              if c.get("status") == "paused" and c.get("pause_kind", "distribution") == "distribution"}
     # M67 (2026-12-09): reach only grows, and IG often sends the first test batch 1-2 days late (fifteen_min reach 20 @28h
     # -> 107 @51h, hinge_move 17 -> 51). So a reel counts as LOW only once it is >= LOW_AGE h old; a reel with reach
     # >= low counts as OK at any age >= 3 h; young low-reach reels are UNKNOWN and skipped (they fired a false alarm).
@@ -115,7 +127,7 @@ def account_alarm(rows_by_reel, status_file, now, dry, last=8, low=50, min_age=1
         st["account"].update(status="ok", cleared=now.strftime("%Y-%m-%dT%H:%MZ"))
         msgs.append("account distribution back to normal (alarm cleared)")
     if msgs and not dry:
-        open(status_file, "w").write(json.dumps(st, indent=2, ensure_ascii=False) + "\n")
+        save_status(st, status_file)
     return msgs
 
 
@@ -139,6 +151,25 @@ def slot_table(q, now, days=7):
         return []
     return ["ZERO-REACH BY SLOT (last %d days, IST): " % days +
             " · ".join(f"{s} {sum(v)}/{len(v)}" for s, v in sorted(by.items()))]
+
+
+def look_table(q, root, since="2026-12-02"):
+    """M108 (2026-12-16): store look_sim (similarity to the closest IG reel of the 7 days before) per reel and print zero-reach rate by
+    look, so the look-repeat gate is judged on fresh numbers."""
+    from lookalike import neighbours
+    hi, lo = [], []
+    for r in q["reels"]:
+        if not r.get("posted_at") or r["posted_at"][:10] < since or r.get("reach") is None:
+            continue
+        if r.get("look_sim") is None:
+            try:
+                near = neighbours(os.path.join(root, r["file"]), r, [x for x in q["reels"] if x is not r], root)
+            except Exception as e:
+                print("look_sim failed:", r["id"], str(e)[:80]); continue
+            r["look_sim"], r["look_like"] = near[0] if near else (0.0, None)
+        (hi if r["look_sim"] >= 0.70 else lo).append(r["reach"] <= ZERO_MAX)
+    return [f"ZERO-REACH BY LOOK (posted since {since}): similar to a reel of the last 7 days (>= 0.70) {sum(hi)}/{len(hi)} · "
+            f"different look {sum(lo)}/{len(lo)}"]
 
 
 def process_misses(q, now):
@@ -236,6 +267,7 @@ def main():
     alerts += auto_pause(low_reach, a.campaign_status, now, a.dry)
     alerts += account_alarm(all_rows, a.campaign_status, now, a.dry)
     alerts += slot_table(q, now)
+    alerts += look_table(q, os.path.dirname(os.path.abspath(a.queue)))
     alerts += process_misses(q, now)
     for al in alerts:
         print(al)
