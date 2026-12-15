@@ -1396,3 +1396,10 @@ podcast (Vulcan) free moments that fit: 2 a.m. cash-flow 1335-1380, 50 mice in a
 - TinyFish MCP tools failed to load (INVALID_RESULT). contentrewards.com was reachable from the session shell, so local headless
   Playwright Chromium (proxy = $HTTPS_PROXY, `--remote-debugging-port=9222`, then connect_over_cdp) did the same email-code login
   and "Submit clip". The new post tile was preselected; tick the box + "Submit clip". Posted 03:29:40 UTC, submitted 03:30 UTC.
+
+### 2026-12-15 18:10 IST gaming run — how to find gaming campaigns without login
+- The 8-14 Dec gaming runs re-checked only 5 known campaigns and found nothing. https://contentrewards.com/sitemap-campaigns.xml lists every
+  campaign; each public page gives status, $/1K, platforms and budget in plain HTML (curl works, no login, ~1 min for all).
+  Filter: "Accepting" + YouTube/Facebook + gaming words. Login is only needed to join, read hidden rules and submit.
+- Streamer reaction layout: trailer/game crop on top (1080x710) + webcam below (1080x640) as a 1080x1350 source for render2.py = face + action on frame 0.
+- Swear words: take timings from the medium model on the UNMUTED source (small.en was up to 0.15 s+ off), mute, then re-transcribe to confirm.

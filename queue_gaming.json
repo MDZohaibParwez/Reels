@@ -84,5 +84,26 @@
   "posted_at": "2026-12-07 17:42 IST",
   "note": "Instagram skipped: no gaming IG account in Zapier (only Mic Talk Clips + one unnamed id).",
   "submit_block": "2026-12-07 17:55 IST: Boeshi campaign out of budget since 5 Dec ($1,750/$1,750, Paused) - Submit clip button disabled. YouTube @scopedmoments.14 IS now linked in Content Rewards."
+ },
+ {
+  "id": "gta_kotor_ludwig",
+  "made_on": "2026-12-15",
+  "file": "clips/gaming/2026-12-15_kotor-ludwig.mp4",
+  "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/gaming/2026-12-15_kotor-ludwig.mp4",
+  "source": "Ludwig Twitch VOD https://www.twitch.tv/videos/2955020382 (from 7:03:45; jump cuts, 1.15x, swear words muted)",
+  "moment": "Ludwig + Squeex react to the KOTOR Remake trailer at The Game Awards: 'They didn't forget!' -> 'I need a cigarette'",
+  "campaign": "Star Wars: Knights of the Old Republic - Remake (Reach)",
+  "campaign_link": "https://contentrewards.com/c/campaigns/3d795017-57d5-41b6-9bec-d848f38697c6",
+  "cpm": "$1.75/1K (YT, IG, TikTok, X), min 2,857 views",
+  "hook": "He lost it over this [REMAKE]",
+  "caption": "He lost it over this remake 😭 They didn't forget KOTOR\nLudwig & Squeex react to the Knights of the Old Republic Remake trailer, live at twitch.tv/ludwig\nWho are you picking: light side or dark side?\n#Kotor #whoisrevan #starwars #gaming #gamingshorts",
+  "yt_title": "He lost it over this remake 😭 KOTOR #Kotor #whoisrevan #Shorts",
+  "x_text": "He lost it over the KOTOR Remake trailer 😭 \"They didn't forget!\" (Ludwig & Squeex on Twitch) Light side or dark side? #Kotor #whoisrevan",
+  "score": 76,
+  "precheck": "PASS (20.7s)",
+  "approved": false,
+  "approval_reason": "Content passes (precheck PASS, 76/100). HELD only because the Reach brief says 'No AI-generated content or AI edits' and 'one strike' = removed from every Reach campaign for good. Footage is 100% real with no AI visuals/voice, but the cutting is done by this automated machine. Zohaib must decide: set approved=true only after he says so.",
+  "posted": false,
+  "submitted": false
  }
 ]
