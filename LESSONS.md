@@ -1437,9 +1437,9 @@ old precheck. Scores (content; profile caps ~4/15): 401k 74, audition 69, fifty_
 - **M109 Low (new, CODE) — metrics.py hid a zero from the account alarm and reformatted campaign_status.json.** (a) huarache's zero was skipped
   because Samham is paused, although it is paused for BUDGET. → `pause_kind` per campaign; only "distribution" pauses are excluded.
   (b) the status file was always written with indent 2 (file uses 1) = 228-line diffs, repeat of M86 → `save_status` keeps the file's indent.
-- **M110 High (process) — Zapier connector down at review time** (502, several retries 01:20-01:50 IST). The login code was read through the
+- **M110 High (process) — Zapier connector SIGNED OUT at review time** (502 from 01:20 IST, then at 01:35 IST "user needs to sign in"). The login code was read through the
   Gmail connector instead (same mailbox; search `from:noreply@contentrewards.com newer_than:1h`, the snippet shows the code). Instagram +
-  Facebook posting has NO such fallback: if Zapier is still down at 09:00 IST the poster cannot post. Owner: reconnect Zapier.
+  Facebook posting has NO such fallback: until the owner signs in again (claude.ai → connector settings → Zapier) the poster cannot post.
 - Process (15 Dec): both IG posts on slot (03:29 / 07:24 UTC), submitted within 1-3 min, FB posted. No failed renders. CR budget: Vulcan $728 / $2,000
   ($1,272 left); Samham page shows $428 left but still "Paused". fifteen_min had cr_status "Pending" but was never submitted (M60) → corrected.
 - Open owner items: IG app → Settings → Account Status screenshot (7th ask, now the deciding one), Demond 8 Dec drafts, 2nd Opinion appeal.
