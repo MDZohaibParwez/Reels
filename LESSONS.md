@@ -1391,3 +1391,8 @@ podcast (Vulcan) free moments that fit: 2 a.m. cash-flow 1335-1380, 50 mice in a
   848-853, catch-and-release choice 891-912, social media = great equalizer + Sean Woods launch 1706-1766, rugby World Cup intro 1545-1567.
   Used today: 725-764 (50 mice), 1350-1379 (2am cashflow), 1569-1602 (Shark Tank doors), 860-884 (first rat released).
 - Test this batch: RULE 24 story arc on every reel (one speaker, chain, payoff in the last 3 s) - the 17 Dec review judges watch-through.
+
+### 2026-12-15 09:00 IST poster — TinyFish down; Content Rewards submit done from the session's own Chromium
+- TinyFish MCP tools failed to load (INVALID_RESULT). contentrewards.com was reachable from the session shell, so local headless
+  Playwright Chromium (proxy = $HTTPS_PROXY, `--remote-debugging-port=9222`, then connect_over_cdp) did the same email-code login
+  and "Submit clip". The new post tile was preselected; tick the box + "Submit clip". Posted 03:29:40 UTC, submitted 03:30 UTC.
