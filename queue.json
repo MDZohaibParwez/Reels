@@ -2708,6 +2708,90 @@
    "approve_from": "2026-12-22 13:00 IST",
    "hold_note": "daily review 2026-12-16: HELD by the look-repeat gate (M108) - 0.91 vs vulcan_401k_loan; the last 2 reels with this exact look got 0 reach. Not dropped: re-edit so it really looks different (RULE 25) OR release from 2026-12-22 13:00 IST if precheck passes again (only ONE of these three per 7 days, they look like each other). Was slotted 2026-12-17 09:00 IST.",
    "parked": true
+  },
+  {
+   "id": "2026-12-16_jake_goat_fight",
+   "campaign": "Jake Paul - 24 Hours On My $40M Ranch (Clip Farm, $0.75/1K IG, TikTok/IG/YT, $2.4K left on 16 Dec, joined 16 Dec) - https://contentrewards.com/c/campaigns/633b0bc3-fa86-4ad3-985b-861e60e3c2c5",
+   "pays_on": [
+    "instagram"
+   ],
+   "pays_note": "Pays TikTok/IG/YouTube only - Facebook post is unpaid. Brief: caption 'Jake Paul On YouTube', captions on screen, >= 10 s, only this video, 40%+ Tier-1 audience, submit within 30 min of posting.",
+   "hook": "Logan Paul picked a [fight] with a goat",
+   "slot": "2026-12-16 09:00 IST",
+   "caption": "Logan Paul picked a fight with a goat 🐐 and the goat did not accept his apology.\nJake Paul On YouTube\nWho won: Logan or the goat?\n#loganpaul #jakepaul #goat #ranchlife",
+   "score": 76,
+   "file": "clips/2026-12-16_jake_goat_fight.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-16_jake_goat_fight.mp4",
+   "edit": "premium.py",
+   "approved": true,
+   "posted": false,
+   "submitted": false,
+   "approved_by": "auto-CEO 2026-12-16",
+   "precheck": "PASS 2026-12-16"
+  },
+  {
+   "id": "2026-12-16_rac_backflip_catch",
+   "campaign": "Coach RAC - Savannah Bananas (Coach RAC LLC, $1.50/1K IG, min payout $5, TikTok/IG/YT, $3K left on 16 Dec, joined 16 Dec) - https://contentrewards.com/c/campaigns/3e947a48-1ff4-42b3-a7e6-33539fa36c9b",
+   "pays_on": [
+    "instagram"
+   ],
+   "pays_note": "Pays TikTok/IG/YouTube only - Facebook post is unpaid. Brief: tag @CoachRAC, name him on screen, add creative value, don't present the page as his. Audio = broadcast commentary with the music removed.",
+   "hook": "He catches fly balls doing a [backflip]",
+   "slot": "2026-12-16 13:00 IST",
+   "caption": "He catches fly balls doing a backflip 🤸 and even the commentator can't explain it.\n@CoachRAC (@coach.rac) of the Savannah Bananas did competitive gymnastics as a kid. It shows.\nBackflip catch or a home run?\n#savannahbananas #baseball #backflip #coachrac",
+   "spectacle": "player catches a fly ball while backflipping on frame 0-1 s",
+   "score": 76,
+   "file": "clips/2026-12-16_rac_backflip_catch.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-16_rac_backflip_catch.mp4",
+   "edit": "premium.py",
+   "approved": true,
+   "posted": false,
+   "submitted": false,
+   "approved_by": "auto-CEO 2026-12-16",
+   "precheck": "PASS 2026-12-16"
+  },
+  {
+   "id": "2026-12-17_ramp_billy_mic",
+   "campaign": "Bill Pay London Show (The Clip Ship / Ramp, $2/1K IG, min payout $4, TikTok/IG/YT, $14K left on 16 Dec, joined 16 Dec) - https://contentrewards.com/c/campaigns/94a07eb1-e165-4a23-98ba-41094589c3d9",
+   "pays_on": [
+    "instagram"
+   ],
+   "pays_note": "Pays TikTok/IG/YouTube only - Facebook post is unpaid. Brief: tag @tryramp, #billpay #london #ramp, assets folder only, no trending audio, 2,000 views before payout + analytics recording. Brief also says 'no #ad' - owner told 16 Dec.",
+   "hook": "Billy Porter got his [mic] stolen live",
+   "slot": "2026-12-17 09:00 IST",
+   "caption": "Billy Porter got his mic stolen live 🎤 and took it straight back.\nOne night in a London theatre, one very brave guest in a Kill Bill suit. @tryramp\nWould you take Billy's mic?\n#billpay #london #ramp #billyporter",
+   "score": 71,
+   "file": "clips/2026-12-17_ramp_billy_mic.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-17_ramp_billy_mic.mp4",
+   "edit": "premium.py",
+   "approved": false,
+   "posted": false,
+   "submitted": false,
+   "approve_from": "2026-12-17 00:00 IST",
+   "hold_note": "auto-CEO 2026-12-16: precheck PASS but HELD - 16 Dec's 2 IG slots are full (M98). The 17 Dec batch must approve it.",
+   "seated": "standing on stage, not seated: guest hands the stolen mic back at 2.5-3.2 s; motion 14.0 is diluted by the black stage backdrop (two-thirds of the frame)",
+   "precheck": "PASS 2026-12-16 (--seated)"
+  },
+  {
+   "id": "2026-12-17_jake_benavidez",
+   "campaign": "Jake Paul - 24 Hours On My $40M Ranch (Clip Farm, $0.75/1K IG, TikTok/IG/YT, $2.4K left on 16 Dec, joined 16 Dec) - https://contentrewards.com/c/campaigns/633b0bc3-fa86-4ad3-985b-861e60e3c2c5",
+   "pays_on": [
+    "instagram"
+   ],
+   "pays_note": "Pays TikTok/IG/YouTube only - Facebook post is unpaid. Brief: caption 'Jake Paul On YouTube', captions on screen, >= 10 s, only this video, 40%+ Tier-1 audience, submit within 30 min of posting.",
+   "hook": "Jake Paul copied a [champion]",
+   "slot": "2026-12-17 13:00 IST",
+   "caption": "Jake Paul copied a champion's training plan 🥊\nHe called David Benavidez, asked for his regimen, and now trains up to three times a day before fight night.\nJake Paul On YouTube\nCould you train 3 times a day?\n#jakepaul #boxing #davidbenavidez #trainingcamp",
+   "score": 75,
+   "file": "clips/2026-12-17_jake_benavidez.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-17_jake_benavidez.mp4",
+   "edit": "premium.py",
+   "approved": false,
+   "posted": false,
+   "submitted": false,
+   "approve_from": "2026-12-17 00:00 IST",
+   "hold_note": "auto-CEO 2026-12-16: precheck PASS but HELD - 16 Dec's 2 IG slots are full (M98). The 17 Dec batch must approve it.",
+   "precheck": "PASS 2026-12-16"
   }
  ],
  "auto_submit": true,

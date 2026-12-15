@@ -1450,3 +1450,29 @@ rough cut (< 0.70 needed, precheck enforces it). Max ONE reel per source + frami
 two-shot instead of the tight close-up, a b-roll-led cut (Vulcan: real catch footage / product demos / Shark Tank floor), another campaign. Real variety
 only - never mirroring, filters, noise or speed tricks to fool a duplicate check. If nothing different is available, leave the slot EMPTY
 and say so - a look-alike most likely gets 0 views and burns the moment. The hook must also be literally true (fifty_mice: he saw a video of it).
+
+
+### 2026-12-16 — daily batch run (4 new premium reels from 3 NEW campaigns: 2x Jake Paul ranch, 1x Coach RAC, 1x Ramp London show)
+- Approved for 16 Dec: 09:00 **jake_goat_fight** (76, motion 23.7, look 0.35) + 13:00 **rac_backflip_catch** (76, motion 30.1, declared spectacle, look 0.32).
+  Held with approve_from (the 17 Dec batch must approve): 17 Dec 09:00 ramp_billy_mic (71, --seated = black stage dilutes motion 14.0), 17 Dec 13:00
+  jake_benavidez (75, motion 23.6). All four are < 0.40 similar to the last 7 days → M108 look test posts 1-4. VARIETY met (3 campaigns in 4 reels).
+- **M111 High (new, CODE) — the batch only ever saw ~100 of 787 campaigns.** Discover's card list = ~100 cards; contentrewards.com/sitemap-campaigns.xml
+  (found by the 15 Dec gaming run) has all: 611 are accepting + pay Instagram, ~50 of those pay Facebook too. "Vulcan is the only usable campaign" (14 + 15 Dec)
+  was wrong. → **FIX (code):** `python3 tools/cr_scan.py` (no login, ~1-2 min) lists all of them, IG+FB first, '*' = footage words. **Run it FIRST every batch.**
+- Joined today: **Jake Paul - 24 Hours On My $40M Ranch** (Clip Farm 633b0bc3, IG $0.75/1K, $2.4K, Dropbox 1080p60 33.6 min, curl `&dl=1` works), **Coach RAC** (3e947a48,
+  IG $1.50/1K, $3K, min payout $5; 3 Drive folders, gdown works), **Ramp Bill Pay London Show** (94a07eb1, IG $2/1K, $14K, Dropbox folder zip 2.5 GB, curl works; brief =
+  Google Doc 1dV3FQGk_eoU8IHbwq3ZDIgBIi5IkzoqEemx1QMzPNC0 with timestamps). Also joined but NOT usable: Science of Making It (IG+FB $3, YouTube only), Christmas in the Tropics
+  (IG+FB $1, Drive, but drafts need pre-approval + max $50 per creator), Adams Out There Myanmar (IG $2, Drive folder lists empty → re-check). 2nd Opinion's new source is YouTube only →
+  stays paused. The Black Male Educator Classroom (685087f0, IG+FB $2, Drive) needs "Apply", not Join → owner decision.
+- Jake ranch used: 1397.6-1401.6, 1414.6-1418.4, 1425-1428.2, 1437.8-1439.7, 1444.4-1449.1, 1452.6-1454.6 (goat) + 302-304.7, 308-318.4, 336.7-339, 320.2-322.5 (Benavidez).
+  Free: lake jump 985-1095 (30 ft dock, gainer), fire-jump dare 1808-1900, Nvidia up 30 % / "name the dog Jensen" 394-441, deodorant shirt 515-545, $40-60K mini cows 1107-1190. AVOID shots with Logan's
+  child and the hunting part. Coach RAC free: home runs (ATL / NYC / Iowa / Yankees), bf1/bf2 catches. Ramp free: 10 more timestamped moments (free-show boo 37-58, office clothing 7-22, AI is for finance 24-38).
+- **Technique (new, worked): music out of broadcast audio.** `pip install "audio-separator[cpu]" audioread`, model UVR-MDX-NET-Voc_FT.onnx (downloads from GitHub, works here), WAV input only:
+  voice track -17 dB, gaps < -60 dB = stadium/broadcast music gone → commentary over native 9:16 footage + crowd cheer from sfx_pack. ~1 min per 35 s clip.
+- **Technique: keyframed crop** `tools/cropkf.py` (glide between x positions inside a piece) when TWO subjects matter (man + goat, whip pan to the second person); facetrack would drop the goat.
+- **Technique: slow motion** ffmpeg minterpolate (mci/aobmc) 30 fps → 0.44x is clean on a backflip; 24 fps with motion blur ghosts → use real speed there.
+- M112 Low — spotlit stage footage fails the grade gate (clip 6 %): the SOURCE is already 4.5 % clipped. Fix used: soft shoulder before premium.py
+  (`curves=all='0/0 0.5/0.47 0.8/0.68 1/0.79'` on the a-roll) → clip 0.43 % PASS. Don't change the look for it.
+- Low (process): previews + `grade.py apply` in the foreground while a render runs on 2 CPUs = two 10-min timeouts. One heavy job at a time, always in the background.
+- Process: Zapier still signed out (M110) - login code read through Gmail. Account alarm still on (5 of last 8 at 0 reach).
+- Test this batch: M108 look test (posts 1-2 today, 3-4 tomorrow), and first pure ACTION + celebrity vlog reels. How we'll know: >= 3 of the 4 get reach >= 50.

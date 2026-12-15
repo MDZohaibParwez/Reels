@@ -93,11 +93,11 @@
     "@vulcan.pest",
     "vulcan pest"
    ],
-   "left": 1272,
+   "left": 1269,
    "total": 2000,
    "burn_per_day": 55,
    "checked": "2026-12-16",
-   "note": "$618 spent 14 Dec -> $690 15 Dec -> $728 16 Dec"
+   "note": "$618 14 Dec -> $690 15 Dec -> $731 16 Dec"
   },
   "samham": {
    "match": [
@@ -120,6 +120,39 @@
    "burn_per_day": 20,
    "checked": "2026-12-15",
    "note": "IG pays $0.00/1K under 100 followers"
+  },
+  "jake_ranch": {
+   "match": [
+    "Jake Paul On YouTube",
+    "633b0bc3"
+   ],
+   "left": 2400,
+   "total": 2400,
+   "burn_per_day": 300,
+   "checked": "2026-12-16",
+   "note": "launched 16 Dec, $0 spent; burn = guess (celebrity campaigns fill fast) - re-read every run"
+  },
+  "coach_rac": {
+   "match": [
+    "@coachrac",
+    "3e947a48"
+   ],
+   "left": 3000,
+   "total": 3000,
+   "burn_per_day": 100,
+   "checked": "2026-12-16",
+   "note": "launched 16 Dec, $0 spent; burn = guess"
+  },
+  "ramp_london": {
+   "match": [
+    "@tryramp",
+    "94a07eb1"
+   ],
+   "left": 14040,
+   "total": 14040,
+   "burn_per_day": 1000,
+   "checked": "2026-12-16",
+   "note": "launched 16 Dec, $0 spent; burn = guess"
   }
  },
  "look_gate": {
