@@ -1550,3 +1550,8 @@ reel (YT Speedrun style "Right BGM" short, 36s): motion-graphic edit, big keywor
   for "wrong" words); at least 2 graphic inserts that EXPLAIN (UI card, bar/progress, number pop, before/after) not
   decoration; 1 reaction B-roll beat on the payoff; frame 0 = the payoff. Before each batch, one quick web scan of what is
   trending in short-form edits/hooks right now and write 1 line of what you applied in the queue entry ("trend_note").
+- RULE 31 (owner 17 Dec 2026): "sound sasti ya robot jaisi nahi honi chahiye". The old synth beds (energy.wav/pad.wav from
+  sfx.py) are replaced as DEFAULT by real-sounding instrumental tracks made with ElevenLabs Music (no vocals, owned output):
+  tools/music/energy_pro.mp3 (118 BPM drums/bass/guitar) and tools/music/calm_pro.mp3 (80 BPM piano/guitar/strings).
+  premium.py uses them for the BGM arc (RULE 29). Make new ones the same way when they start to repeat too much; never use
+  copyrighted music. SFX (whoosh/impact/riser) still come from sfx.py.

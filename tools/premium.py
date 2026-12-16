@@ -102,6 +102,16 @@ def layout_tokens(tokens, maxw, gap=0.28, lead=1.18, align="center"):
     return out, y
 
 
+def music_path(assets, name):
+    """RULE 31 (owner 17 Dec 2026): real-sounding music made with ElevenLabs lives in tools/music/*.mp3 (committed).
+    Look in assets first, then tools/music (same stem, .wav or .mp3)."""
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "music")
+    stem = os.path.splitext(name)[0]
+    for cand in (os.path.join(assets, name), os.path.join(here, name), os.path.join(here, stem + ".mp3"), os.path.join(assets, stem + ".wav")):
+        if os.path.exists(cand): return cand
+    return os.path.join(assets, name)
+
+
 def draw_tokens(img, placed, ox, oy, visible, shadow=True, ages=None, box=None, stroke=0, glow=0, dark_glow=False):
     """Draw revealed tokens. ages[i] = frames since the word appeared -> 3-frame rise + fade."""
     lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
@@ -906,19 +916,19 @@ def main():
         ev = [(os.path.join(a.assets, f), max(t0, 0.0), db) for f, t0, db in ev if t0 < dur - 0.1]
         if S.get("sfx", "pack") == "pack":
             ev, mute = pack_events(a.aroll, dur, cards, card_exits, spec_times, reveal, S)
-        inputs = ["-i", a.aroll, "-stream_loop", "-1", "-i", os.path.join(a.assets, S.get("music", "energy.wav"))]
+        inputs = ["-i", a.aroll, "-stream_loop", "-1", "-i", music_path(a.assets, S.get("music", "energy_pro.mp3"))]
         for f, _, _ in ev: inputs += ["-i", f]
         # RULE 29 (owner ref 17 Dec 2026): BGM ARC - energetic bed from the start to the middle, then cross-fade to a
         # CALM bed (pad.wav) from the middle to the end. Turn off with scenes "bgm_arc": false; move with "calm_at" (s).
-        arc = S.get("bgm_arc", True) and dur > 8 and os.path.exists(os.path.join(a.assets, S.get("calm_music", "pad.wav")))
+        arc = S.get("bgm_arc", True) and dur > 8 and os.path.exists(music_path(a.assets, S.get("calm_music", "calm_pro.mp3")))
         mid = float(S.get("calm_at", dur * 0.5)); xf = 0.8
         if arc:
-            inputs += ["-stream_loop", "-1", "-i", os.path.join(a.assets, S.get("calm_music", "pad.wav"))]
+            inputs += ["-stream_loop", "-1", "-i", music_path(a.assets, S.get("calm_music", "calm_pro.mp3"))]
             ci = 3 + len(ev); cms = int((mid - xf / 2) * 1000)
             bed = (f"[2:a]atrim=0:{mid + xf / 2:.2f},aformat=channel_layouts=stereo,aresample=44100,"
                    f"afade=t=out:st={mid - xf / 2:.2f}:d={xf}[en];"
                    f"[{ci}:a]atrim=0:{dur - mid + xf / 2:.2f},aformat=channel_layouts=stereo,aresample=44100,"
-                   f"volume={S.get('calm_db_boost', 4)}dB,afade=t=in:d={xf},adelay={cms}|{cms}[ca];"
+                   f"volume={S.get('calm_db_boost', 0)}dB,afade=t=in:d={xf},adelay={cms}|{cms}[ca];"
                    f"[en][ca]amix=inputs=2:normalize=0:duration=longest,atrim=0:{dur}")
         else:
             bed = f"[2:a]atrim=0:{dur},aformat=channel_layouts=stereo,aresample=44100"
