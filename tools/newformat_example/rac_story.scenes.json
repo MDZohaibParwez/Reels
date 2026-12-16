@@ -1,0 +1,102 @@
+{
+ "hook": "He got cut. Then [homered] at Yankee Stadium",
+ "hook_end": 2.4,
+ "hook_y": 215,
+ "hook_size": 84,
+ "cap_low": 1480,
+ "cap_y": 1480,
+ "accent": "#45E0FF",
+ "spectacle": "home-run swing at Yankee Stadium on frame 0",
+ "name": [
+  "Coach RAC",
+  "Savannah Bananas"
+ ],
+ "name_y": 1560,
+ "name_t": [
+  5.08,
+  5.98
+ ],
+ "special": [
+  "launched",
+  "right",
+  "missile",
+  "seats",
+  "smashes",
+  "trend",
+  "continues",
+  "cruz"
+ ],
+ "cuts": [
+  1.47,
+  2.5,
+  3.3,
+  4.13,
+  5.03,
+  6.03,
+  7.33,
+  9.53,
+  11.73,
+  13.93,
+  14.73,
+  16.63,
+  18.23,
+  19.73
+ ],
+ "suspense_t": 1.0,
+ "calm_at": 7.4,
+ "label": "HOW HE GOT HERE",
+ "context_y": 1290,
+ "context": [
+  {
+   "t0": 7.4,
+   "t1": 9.45,
+   "text": "*2021:* signs with the Nationals, undrafted",
+   "src": "athletics.biola.edu 15 Jul 2021; coachrac.com/about"
+  },
+  {
+   "t0": 9.6,
+   "t1": 11.65,
+   "text": "*2022:* released by the Nationals",
+   "src": "Biola Magazine 2025 'Banana Bonanza'"
+  },
+  {
+   "t0": 11.8,
+   "t1": 13.88,
+   "text": "*1.5 years* of coaching videos, then the Bananas",
+   "src": "coachrac.com/about"
+  }
+ ],
+ "stamps": [
+  {
+   "t0": 3.5,
+   "t1": 4.1,
+   "text": "GONE",
+   "x": 540,
+   "y": 900,
+   "size": 190,
+   "color": "#45E0FF",
+   "rot": 6
+  },
+  {
+   "t0": 9.75,
+   "t1": 11.65,
+   "text": "CUT",
+   "x": 760,
+   "y": 330,
+   "size": 190
+  },
+  {
+   "t0": 15.0,
+   "t1": 16.55,
+   "text": "AGAIN, IN ATLANTA",
+   "x": 540,
+   "y": 560,
+   "size": 84,
+   "color": "#45E0FF",
+   "rot": 4
+  }
+ ],
+ "end_text": "Would you have quit?",
+ "end_y": 195,
+ "bed_under": 6
+}

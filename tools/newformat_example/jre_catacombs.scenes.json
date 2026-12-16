@@ -1,0 +1,103 @@
+{
+ "hook": "Teens got [lost] under Paris for 3 days",
+ "hook_end": 2.4,
+ "hook_y": 1030,
+ "hook_size": 82,
+ "cap_low": 1610,
+ "cap_y": 1420,
+ "accent": "#35D0FF",
+ "special": [
+  "lost",
+  "guess",
+  "catacombs",
+  "30",
+  "mile",
+  "maze",
+  "186",
+  "whoa",
+  "miles",
+  "crazy",
+  "sense",
+  "teenagers",
+  "days",
+  "1.5",
+  "kilometers",
+  "length",
+  "passages",
+  "underground"
+ ],
+ "cuts": [
+  1.52,
+  2.0,
+  3.72,
+  4.74,
+  5.5,
+  8.8
+ ],
+ "suspense_t": 13.46,
+ "calm_at": 13.5,
+ "context": [
+  {
+   "t0": 2.65,
+   "t1": 5.4,
+   "text": "Over *6* *million* Parisians are buried down here",
+   "src": "sortiraparis.com forbidden catacombs article"
+  }
+ ],
+ "cards": [
+  {
+   "t0": 6.04,
+   "t1": 8.8,
+   "style": "gfx",
+   "src": "c1.mp4",
+   "cap_y": 1420
+  },
+  {
+   "t0": 9.66,
+   "t1": 13.46,
+   "style": "gfx",
+   "src": "c2.mp4",
+   "cap_y": 1020,
+   "fact": [
+    {
+     "text": "20 m deep, like a 5-story building",
+     "src": "catacombes.paris.fr/en/history"
+    },
+    {
+     "text": "Access banned since a 1955 order",
+     "src": "sortiraparis.com forbidden catacombs article"
+    }
+   ]
+  },
+  {
+   "t0": 13.46,
+   "t1": 16.0,
+   "style": "gfx",
+   "src": "c3.mp4",
+   "cap_y": 1560,
+   "fact": {
+    "text": "186 miles is about New York to Boston in a straight line (190 mi)",
+    "src": "computed from city coordinates (haversine)"
+   }
+  },
+  {
+   "t0": 16.0,
+   "t1": 17.92,
+   "style": "gfx",
+   "src": "c4.mp4",
+   "cap_y": 1020
+  },
+  {
+   "t0": 17.92,
+   "t1": 19.72,
+   "style": "gfx",
+   "src": "c5.mp4",
+   "cap_y": 1020
+  }
+ ],
+ "dings": [
+  13.95
+ ],
+ "end_text": "",
+ "music_db": -17
+}

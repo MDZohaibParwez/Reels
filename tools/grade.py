@@ -114,12 +114,15 @@ class Grader:
             sidx = np.linspace(0, len(sm) - 1, min(24, len(sm))).astype(int)
             src = [cv2.resize(sm[i], (216, 384), interpolation=cv2.INTER_CUBIC) for i in sidx]
             sm_, sp_ = _chroma_stats(src)
+            # 2026-12-17 (M115): JRE neon sign (source chroma 0.11) was pulled to 0.76x of its own colour by the absolute cap -> grey skin,
+            # pale neon. The cap exists to stop US adding colour: a source that is already above it may keep its own colour (<= 1.0x).
+            cap = max(0.85 * lim[0], 0.97 * sm_)
             for it in range(14):
                 out = [self.apply(f, int(i)).astype(np.uint8) for f, i in zip(src, sidx)]
                 gm, gp = _chroma_stats(out)
                 bm, bp = gm / max(sm_, 1e-3), gp / max(sp_, 1e-3)
                 self.calibration.append((round(bm, 3), round(bp, 3)))
-                if bm <= 0.96 * lim[2] and bp <= 0.96 * lim[3] and gm <= 0.85 * lim[0]: break
+                if bm <= 0.96 * lim[2] and bp <= 0.96 * lim[3] and gm <= cap: break
                 L = self.L
                 L["vib"] *= 0.6; L["split"] *= 0.6; L["sat"] = 1 + (L["sat"] - 1) * 0.5; L["contrast"] *= 0.85
                 # 2026-12-08 (LESSONS M62): an already-saturated source (Shark Tank set, chroma 0.083) failed the ABSOLUTE
@@ -130,8 +133,8 @@ class Grader:
                     L["sat"] = min(L["sat"], 1.0) * 0.94
                 # 2026-12-12 (LESSONS M90): Barbara's red jacket - calibration sampled 0.90x cap and stopped, the final
                 # 16-frame gate measured 0.089 > 0.085 (and 0.082 > 0.075 natural). Sampling differs -> keep a 15 % margin.
-                if gm > 0.85 * lim[0]:
-                    L["sat"] = min(L["sat"], 1.0) * max(0.70, 0.80 * lim[0] / gm)
+                if gm > cap:
+                    L["sat"] = min(L["sat"], 1.0) * max(0.70, 0.96 * cap / gm)
         if verbose:
             print(f"grade: look={look} shots={len(self.shots)} " + " | ".join(
                 f"[{a}-{b}] p50 {s['p50']:.2f} wb {np.round(p['wb'], 3).tolist()} g {p['gamma']:.2f}"
@@ -244,6 +247,8 @@ def check_frames(frames, look="podcast", src_frames=None):
         # the real "did WE overdo it" test: chroma boost vs the ungraded source (5 Dec: new grade 1.15x, old v2 ~1.6x+)
         sm, sp = _chroma_stats(src_frames); gm, gp = _chroma_stats(frames)
         rep["chroma_boost_mean"] = round(gm / max(sm, 1e-3), 2); rep["chroma_boost_p95"] = round(gp / max(sp, 1e-3), 2)
+        k = "not oversaturated (chroma mean <= %.3f)" % LIM[look][0]     # M115: never above the source's own colour
+        rep["checks"][k] = rep["sat_mean"] <= max(LIM[look][0], 1.03 * sm)
         rep["checks"]["colour boost vs source mean <= %.2fx" % LIM[look][2]] = rep["chroma_boost_mean"] <= LIM[look][2]
         rep["checks"]["colour boost vs source p95 <= %.2fx" % LIM[look][3]] = rep["chroma_boost_p95"] <= LIM[look][3]
     else:

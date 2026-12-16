@@ -1,0 +1,130 @@
+{
+ "hook": "He thinks he can [fight off] a cougar",
+ "hook_end": 2.4,
+ "hook_y": 990,
+ "cap_low": 1600,
+ "cap_y": 1268,
+ "accent": "#FF4030",
+ "special": [
+  "perplexity",
+  "dead",
+  "hell",
+  "cougar",
+  "repel",
+  "predator",
+  "advantage",
+  "unarmed",
+  "human",
+  "leap",
+  "kills",
+  "elk",
+  "close",
+  "face",
+  "jaws",
+  "jujitsu",
+  "165",
+  "man",
+  "strong",
+  "kill",
+  "sized",
+  "versus"
+ ],
+ "cuts": [
+  2.37,
+  3.39,
+  5.19,
+  6.07,
+  7.62
+ ],
+ "suspense_t": 13.38,
+ "calm_at": 13.4,
+ "context": [
+  {
+   "t0": 3.45,
+   "t1": 6.0,
+   "text": "Male cougars can weigh up to *200* lb",
+   "src": "National Park Service, nps.gov/romo mountain lion page"
+  }
+ ],
+ "cards": [
+  {
+   "t0": 9.66,
+   "t1": 13.38,
+   "style": "gfx",
+   "src": "c1.mp4",
+   "cap_y": 1420
+  },
+  {
+   "t0": 13.38,
+   "t1": 17.88,
+   "style": "gfx",
+   "src": "c2.mp4",
+   "cap_y": 900
+  },
+  {
+   "t0": 17.88,
+   "t1": 20.11,
+   "style": "gfx",
+   "src": "c3.mp4",
+   "cap_y": 1560,
+   "fact": {
+    "text": "Cougars leap up to 18 ft, an NBA rim is 10 ft",
+    "src": "nps.gov/romo mountain lion page; NBA rim height 10 ft"
+   }
+  },
+  {
+   "t0": 20.11,
+   "t1": 21.78,
+   "style": "gfx",
+   "src": "c4.mp4",
+   "cap_y": 1020
+  },
+  {
+   "t0": 21.78,
+   "t1": 25.04,
+   "style": "gfx",
+   "src": "c5.mp4",
+   "cap_y": 1020,
+   "fact": {
+    "text": "An average bull elk weighs 700 lb, 4x a 160 lb cougar",
+    "src": "rmef.org/elk-facts"
+   }
+  },
+  {
+   "t0": 25.04,
+   "t1": 25.88,
+   "style": "gfx",
+   "src": "c6.mp4",
+   "cap_y": 900
+  },
+  {
+   "t0": 25.88,
+   "t1": 27.28,
+   "style": "gfx",
+   "src": "c7.mp4",
+   "cap_y": 900
+  },
+  {
+   "t0": 27.28,
+   "t1": 28.36,
+   "style": "gfx",
+   "src": "c8.mp4",
+   "cap_y": 1020
+  },
+  {
+   "t0": 28.36,
+   "t1": 29.85,
+   "style": "gfx",
+   "src": "c9.mp4",
+   "cap_y": 1020
+  }
+ ],
+ "dings": [
+  18.8,
+  22.4
+ ],
+ "end_text": "",
+ "music_db": -16,
+ "hook_size": 82,
+ "context_y": 1330
+}

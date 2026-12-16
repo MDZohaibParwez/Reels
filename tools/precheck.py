@@ -42,7 +42,7 @@ THING_OPENERS = ("this", "these", "that", "those", "the", "a", "an", "most", "no
 BRAND_OPENERS = ("boxabl", "boxabl's", "carvana", "carvana's", "vulcan", "vulcan's", "cal.com", "radiovana", "aspire")
 PERSON_NOUNS = ("founder", "founders", "guy", "man", "woman", "kid", "kids", "dad", "mom", "father", "mother", "ceo",
                 "shark", "sharks", "therapist", "doctor", "monk", "host", "boss", "billionaire", "millionaire", "teen",
-                "girl", "boy", "son", "daughter", "wife", "husband", "brother", "sister", "streamer", "comedian")
+                "girl", "boy", "student", "students", "son", "daughter", "wife", "husband", "brother", "sister", "streamer", "comedian")
 
 
 def hook_checks(hook, spectacle=None):

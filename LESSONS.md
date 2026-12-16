@@ -1555,3 +1555,44 @@ reel (YT Speedrun style "Right BGM" short, 36s): motion-graphic edit, big keywor
   tools/music/energy_pro.mp3 (118 BPM drums/bass/guitar) and tools/music/calm_pro.mp3 (80 BPM piano/guitar/strings).
   premium.py uses them for the BGM arc (RULE 29). Make new ones the same way when they start to repeat too much; never use
   copyrighted music. SFX (whoosh/impact/riser) still come from sfx.py.
+- HOW TO BUILD THE NEW FORMAT (17 Dec batch, details in that day's log): graphics = `tools/mg.py` -> premium.py card style `gfx`; `stamps`; `cap_style` keyword (default); sound check =
+  whisper the final file; `--remix` for sound-only changes. Examples: scenes + build files in tools/newformat_example/.
+
+### 2026-12-17 — daily batch run (4 NEW-FORMAT reels, 0 approved, scores 75 / 74 / 72 / 66 by a blind reviewer; 3 campaigns: 2x Perplexity x Joe Rogan, 1x MyPip Dragons' Den, 1x Coach RAC; rules 27-31 applied for the first time)
+- Campaigns (cr_scan.py 02:50 IST: 795 live, 620 accept + pay IG, 49 of those pay FB too). **Joined: Perplexity x Joe Rogan** (Clip Farm cad69b79, $2/1K IG, $15.8K, launched
+  today, 0 clippers; 13 pre-cut 1080p JRE clips on Dropbox, links in Google Doc 1KkyBibUanjdisTufWGCOBkwMJEyq6Rer0_iVJskLdZA, `&dl=1` + curl works) and **MyPip Dragons' Den**
+  (ClipUp b1c694dd, $1.25/1K Tier-1, $2.1K; one 10:38 1080p pitch on Drive 1pG9FKpqUQMpXTOPm0jfHIPsYabhcVTxD, brief with timestamps; IG layout is fixed: black frame, hook above,
+  captions below; **owner must upload each reel's insights to https://forms.gle/RuLhUD8UvsYAz7CA8 or it is not paid**). Joined but NOT used: Mad Honey Hunters (488d8a64, IG+FB $1) - needs
+  the link realmadhoney.com/clip in OUR bio and forbids saying the honey is intoxicating -> owner decision; Parrot (44d6e9e6) - drafts need pre-approval + app link in bio.
+  **Still no FB-paying campaign that fits** (FB ones need a dedicated page, UGC, Whop-only rules, or sell health products / betting).
+  Jake Paul ranch brief says "NO theme pages/networks, no recycled content" -> our clips page can be rejected there; last choice from now on.
+- The 2 reels held from 16 Dec (ramp_billy_mic 71, jake_benavidez 75) are below 78 AND still carry the old black outline (RULE 27) -> not approved, slots freed.
+- **M115 High (new, CODE) — the grade cap washed colourful footage out.** JRE neon set: source chroma is above our absolute cap, so the calibration pulled it to 0.76x of its own colour
+  (grey skin, pale neon). -> grade.py: a source may keep its own colour (cap = max(limit, 0.97-1.03x source)); the boost limits stay.
+- **M116 Medium (new, CODE) — facetrack followed a wall ornament** for 0.4 s (MyPip, Michele) and the window ran off her. -> a far-away "face" without a cut is ignored until it stays
+  ~0.5 s. Also new: `--size 1080x940` for boxed layouts.
+- **M117 High (new, CODE) — music + SFX louder than the voice on a quiet source.** MyPip's first line could not be understood on the final mix (checked by re-transcribing the MIX, not the
+  source). -> premium.py levels the voice first (dynaudnorm + light compression), bed = voice mean - 13 dB, SFX from the levelled voice, softer frame-0 hit when somebody talks on frame 0.
+  **New check for every reel: whisper the FINAL file - if a line is missing, the mix is wrong.** `--remix out.mp4` redoes only the sound in ~15 s instead of a 5-min render.
+- **M118 Low (CODE)** — 2-5 raw frames flashed after a card that should end the reel -> the last card is stretched to the end. 
+- **M119 Medium (CODE)** — without the outline (RULE 27) the same-colour glow swallowed coloured caption words (unreadable on a white shirt). -> new default caption style "keyword"
+  (heavy sans, 1-3 words, accent only on the words in `special` + numbers, tight dark shadow, phrase ends on the keyword). `"cap_style": "serif"` = old look.
+- **New tools (RULE 30):** `tools/mg.py` = motion-graphic inserts (versus, height bars, number roll, guess board with strike-through, equation, question, split = speaker + the REAL on-screen
+  answer with highlighter, or speaker + graphic). premium.py: card style `gfx`, `stamps` ("OUT" / "CUT" / "GONE"), `box` + `hook_persist` (campaign layouts), card `fact` (a sourced fact on a
+  graphic counts for RULE 26).
+- **Recipes that worked:** (1) podcast: full-bleed faces 0-9 s -> versus card -> split with the real answer -> height graphic -> laugh. (2) silent sports footage + broadcast voice (vocals only,
+  audio-separator) + OUR timeline notes over a 4x slow-motion close-up = a story nobody else has.
+- JRE clips free: #2 Derek "better answer in 5 seconds", #5 Jurassic Park raptor, #9 cemeteries vs Rhode Island (swear words), #8 Perplexity Computer, #12 "just press Perplexity". Skip #3 / #6 / #10
+  (suicide, genocide, politics) on this page. MyPip free: Dragons play the game 141-200, "$100M a month" 42-49 + live build 62-140. RAC free: Iowa 4K, UNC, Wrigley flip.
+- Process: the cloud browser closed itself after ~45 min again (M66) -> read ALL campaign pages right after login.
+- **M120 Medium (new, CODE) — captions / SFX up to 0.19 s early at the end of a reel.** assemble.py made every piece ~1 frame longer than planned. -> pieces snapped to whole frames, PCM joins;
+  865 of 865 frames, cuts exactly on plan.
+- **M121 High (process) — the editor scored his own reels too high.** My scores 79 / 77 / 80 / 75; a blind second reviewer (fresh agent, same rubric, calibrated on 401k = 74 and goat = 73):
+  cougar 72, MyPip 73, RAC 68, catacombs 66. It found real faults I had missed (missing caption words, near-silent 7 s, a card that crossed out the closer guess). After one fix round: MyPip 75, cougar 74,
+  RAC 72. -> **RULE: the approval score comes from a blind reviewer, never from the editor.** Give it the files + captions + rubric + the two anchor reels, forbid queue.json / LESSONS.md.
+  Result today: **0 approved** (min_score 78) - both slots stay empty unless the owner releases a reel.
+- Scale note: the rubric gives the PAGE 15 points and our page gets 4, so the maximum is 89 and 78 means 87 % of everything the edit can earn. A better bio / profile is worth more points than
+  another edit round. Owner decision (not changed by us).
+- **Disclosure:** the Perplexity brief wants a "gotta try this" line = a paid recommendation, so those captions carry #ad. Owner can decide for the other campaigns.
+- Test this batch: new format (RULE 30) + originality notes on every reel. Cannot be judged while page reach is ~1/day (M114).
+- M110 update: the Zapier connector answers again at 04:51 IST (Instagram, Facebook Pages, Gmail, YouTube connections listed). Posting through it was not tested in this run.

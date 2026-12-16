@@ -38,13 +38,15 @@ def main():
     # 2026-12-14: a burned-in GRAPHIC with a big face photo (Samham's "LeBron James 6'8.5" card) is the biggest face, and the
     # speaker in a wide shot is < 25 % of its area, so --follow never saw him. --follow-min lowers that share for --follow ranges.
     ap.add_argument("--follow-min", type=float, default=0.25, help="--follow considers faces >= this share of the biggest face")
+    ap.add_argument("--size", default="1080x1920", help="output WxH (2026-12-17: boxed campaign layouts, e.g. 1080x960)")
     a = ap.parse_args()
+    OW, OH = [int(v) for v in a.size.split("x")]
     follow = [(float(r.split(":")[0].split("-")[0]), float(r.split(":")[0].split("-")[1]), r.split(":")[1])
               for r in a.follow.split(",") if r.strip()]
     sw, sh, dur = probe(a.src)
     usable_h = sh * (1 - a.bottom_cut)
-    wh = min(usable_h, sw * 16 / 9) / a.zoom          # window height in source px
-    ww = wh * 9 / 16
+    wh = min(usable_h, sw * OH / OW) / a.zoom          # window height in source px
+    ww = wh * OW / OH
     det = cv2.FaceDetectorYN.create(MODEL, "", (320, 320), 0.6, 0.3, 50)
     dsw = 640; dsh = int(round(sh * dsw / sw)); det.setInputSize((dsw, dsh)); k = sw / dsw
 
@@ -55,7 +57,7 @@ def main():
                             "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", tmpv],
                            stdin=subprocess.PIPE)
     cx, cy = sw / 2, wh * a.face_y        # camera = position of the face we follow (source px)
-    vx = vy = 0.0; tx, ty = cx, cy; prev_small = None; boxes = []; last_face = None; fi = 0
+    vx = vy = 0.0; tx, ty = cx, cy; prev_small = None; boxes = []; last_face = None; fi = 0; lost = 0
     omega = 2 * np.pi * 1.1                # spring stiffness (~1 s settle), critically damped
     dt = 1 / FPS
     while True:
@@ -69,6 +71,7 @@ def main():
                           cv2.cvtColor(prev_small, cv2.COLOR_BGR2GRAY).astype(np.int16)).mean()
             cut = diff > 28
         prev_small = small
+        if cut: lost = 0
         if fi % 2 == 0 or cut:
             _, faces = det.detect(small)
             face = None
@@ -88,7 +91,10 @@ def main():
                     elif last_face is not None and not cut:
                         near = [f for f in fs if abs((f[0] + f[2] / 2) * k - last_face[0]) < sw * 0.25
                                 and f[2] * f[3] > 0.5 * fs[0][2] * fs[0][3]]
-                        if near: face = near[0]
+                        if near: face = near[0]; lost = 0
+                        else:   # 2026-12-17 (M116): a wall ornament / blur was "the biggest face" for a few frames and the window ran off the
+                            lost += 1                      # speaker (mypip 20.4 s). Far-away face without a cut = ignored until it stays ~0.5 s.
+                            if lost < 8: face = None
             if face is not None:
                 fx, fy, fw, fh = [float(v) * k for v in face[:4]]
                 tx, ty = fx + fw / 2, fy + fh / 2

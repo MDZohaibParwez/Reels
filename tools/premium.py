@@ -22,8 +22,13 @@ scenes.json:
                                              # RULE 26 (M114): OUR added facts, not spoken in the clip. >= 3 notes / >= 6 s on every IG
                                              # reel slotted from 18 Dec ("context_y": top of the panel, auto 190 / 1375; "label": "FACT")
   "end_text": "House or $50K cash?",         # question shown the last ~2.2 s (loop/CTA)
-  "music_db": -27
+  "music_db": -27,
+  "box": [520, 1480],                        # 2026-12-17 boxed layout (campaign rule: black frame, video in the middle): everything
+                                             # outside these rows is black; gfx cards are pasted inside the box
+  "hook_persist": true                       # hook stays on screen for the whole reel (campaign rule)
 }
+gfx card (RULE 30, 2026-12-17): {"t0", "t1", "style": "gfx", "src": "card.mp4"} = a finished motion graphic (tools/mg.py) shown full frame
+(or inside the box); live captions keep running on top ("caps": false = none, "cap_y": own caption height for this card).
 Style fundamentals (from the references): 2 fonts only (thin sans Inter Light + special serif Lora Bold Italic),
 one accent colour from the footage (+ dark version, cream, near-black), textures (paper / halftone / film grain),
 A-roll for talking & resting, full-screen cards for value lines, pip card (text top + video inset), SFX on every card.
@@ -40,7 +45,8 @@ LORA = "/usr/share/fonts/truetype/google-fonts/Lora-Italic-Variable.ttf"
 STOP = set("""a an the and or but so to of in on at for with from by is are was were be been am i you he she it we they me
 him her us them my your his its our their this that these those there here what which who how why when where just like
 really very do does did done have has had not no yes yeah oh okay ok um uh gonna wanna can could would should will
-all any some more most much many if then than as about into out up down over also too get got go going one""".split())
+all any some more most much many if then than as about into out up down over also too get got go going one think it'll i'll you'll
+they'll we'll dude sounds pretty that's there's let's don't doesn't didn't i've we've okay know thing things mean kind actually because right with their under""".split())
 
 
 def font(kind, size):
@@ -128,8 +134,11 @@ def draw_tokens(img, placed, ox, oy, visible, shadow=True, ages=None, box=None, 
         if shadow: ds.text((X, Y + 4), t, font=f, fill=(0, 0, 0, int(al * 0.85)), anchor="ls", stroke_width=stroke + 4)
         if glow:  # 2026-12-03 owner: captions "thoda glowing" - soft outer glow in the word's own colour
             gc = (0, 0, 0) if dark_glow and c == (255, 255, 255) else c  # 2026-12-03: white glow vanished on a cream hoodie
-            dg.text((X, Y), t, font=f, fill=gc + (int(al * (0.95 if c != (255, 255, 255) or dark_glow else 0.55)),), anchor="ls",
-                    stroke_width=stroke + 5)
+            # 2026-12-17: without the black stroke (RULE 27) a same-colour glow at 0.95 + stroke ate the coloured word (cougar preview:
+            # "Perplexity" unreadable). Coloured words now get a tight dark glow, so the letters keep their edges.
+            if c != (255, 255, 255): gc, ga, gw = (0, 0, 0), 0.60, 2
+            else: ga, gw = (0.95, stroke + 5) if dark_glow else (0.0, 0)
+            if ga: dg.text((X, Y), t, font=f, fill=gc + (int(al * ga),), anchor="ls", stroke_width=gw)
         # RULE 27 (owner 17 Dec 2026): NO black outline on any caption/text. Readability comes from the soft blurred
         # shadow (and dark glow on bright footage) only - never from a hard stroke around the letters.
         d.text((X, Y), t, font=f, fill=c + (al,), anchor="ls")
@@ -141,12 +150,13 @@ def draw_tokens(img, placed, ox, oy, visible, shadow=True, ages=None, box=None, 
 
 
 # ---------------------------------------------------------------- captions (A-roll)
-def chunk_words(words, maxn=3):
+def chunk_words(words, maxn=3, stop_after=()):
     out, cur = [], []
     for i, w in enumerate(words):
         cur.append(w); nxt = words[i + 1] if i + 1 < len(words) else None
         txt = " ".join(x["w"] for x in cur)
-        if (len(cur) >= maxn or len(txt) >= 15 or re.search(r"[.,!?;:]$", w["w"]) or nxt is None or nxt["s"] - w["e"] > 0.35):
+        if (len(cur) >= maxn or len(txt) >= 15 or re.search(r"[.,!?;:]$", w["w"]) or nxt is None or nxt["s"] - w["e"] > 0.35
+                or clean(w["w"]) in stop_after):   # keyword captions: the phrase ENDS on the keyword (no third line under it)
             out.append(cur); cur = []
     for k, c in enumerate(out):
         c_end = out[k + 1][0]["s"] if k + 1 < len(out) else c[-1]["e"] + 0.6
@@ -158,12 +168,14 @@ def pick_special(chunk, forced):
     for f in forced:  # forced words in the order given in scenes.json (brand name first wins)
         for j, w in enumerate(chunk):
             if clean(w["w"]) == f: return j
+    if CAP_STYLE == "keyword" and forced and not any(re.search(r"\d", w["w"]) for w in chunk): return None   # accent = only the words chosen in "special" + numbers
     cands = [(len(clean(w["w"])), j) for j, w in enumerate(chunk) if clean(w["w"]) not in STOP and len(clean(w["w"])) >= 4]
     if any(re.search(r"\d", w["w"]) for w in chunk):  # numbers are always the special word
         return next(j for j, w in enumerate(chunk) if re.search(r"\d", w["w"]))
     return max(cands)[1] if cands else None
 
 
+CAP_STYLE = "keyword"   # scenes.json "cap_style": "keyword" (default since 17 Dec 2026, RULE 30) | "serif" (old thin sans + serif word)
 ONE_WORD_COLS = [(64, 224, 255), (255, 72, 72), (92, 235, 120), (255, 255, 255)]
 
 
@@ -174,6 +186,14 @@ def caption_layout(chunk, sp, accent, one_word=None):
         if sp is not None: toks.append((w["w"].strip(",."), font("serif", 150), accent, {}))
         else: toks.append((w["w"], font("xbold", 118), ONE_WORD_COLS[one_word % len(ONE_WORD_COLS)], {}))
         return layout_tokens(toks, 980)
+    if CAP_STYLE == "keyword":   # RULE 30 (2026-12-17): 1-3 BIG words, heavy sans, ONE accent colour on the keyword, keyword on its own line
+        for j, w in enumerate(chunk):
+            if j == sp:
+                t = w["w"].strip(",.").upper(); size = 138
+                while font("xbold", size).getlength(t) > 900: size -= 6
+                toks.append((t, font("xbold", size), accent, {"br": j > 0}))
+            else: toks.append((w["w"], font("xbold", 84), (255, 255, 255), {"br": sp is not None and j == sp + 1}))
+        return layout_tokens(toks, 960, lead=1.0)
     for j, w in enumerate(chunk):
         if j == sp: toks.append((w["w"].strip(",."), font("serif", 128), accent, {"br": j > 0}))
         elif sp is None: toks.append((w["w"], font("xbold", 76), (255, 255, 255), {}))
@@ -487,12 +507,13 @@ def pack_events(aroll, dur, cards, card_exits, spec_times, reveal, S):
         x = rnd.choice(c[:max(3, len(c) // 2)] if maxdur else c); used.add(x["file"]); return os.path.join(PACK_ROOT, x["file"])
     vpk, vmean = _peak_db(aroll)
     cuts = sorted(set([round(c["t0"], 2) for c in cards] + [round(t, 2) for t in card_exits] + [round(t, 2) for t in S.get("cuts", [])]))
-    want = [("explosions", 0.0, 5.0, "impact"), ("whoosh", 0.0, 8.0, "whoosh")]
+    want = [("explosions", 0.0, 10.0 if S.get("_talk0") else 5.0, "impact"), ("whoosh", 0.0, 12.0 if S.get("_talk0") else 8.0, "whoosh")]   # M117: somebody talks on frame 0 -> the hit must not bury the first words
     for t in cuts:
         if 0.4 < t < dur - 0.5: want.append(("whoosh", t - 0.1, 8.0, "whoosh"))
     if reveal and reveal > 2.0:
         want.append(("risers", None, 11.0, ("riser", reveal)))
         want.append(("action_sound", reveal, 7.0, "impact"))
+    for q in S.get("stamps", []): want.append(("percussion", q["t0"], 7.0, "impact"))
     for t in S.get("dings", []): want.append(("money" if S.get("ding_cat") != "positive" else "positive", t, 11.0, "ding"))
     lastpop = -9
     for t in spec_times:
@@ -524,9 +545,11 @@ def main():
     ap.add_argument("aroll"); ap.add_argument("words"); ap.add_argument("scenes"); ap.add_argument("out")
     ap.add_argument("--assets", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets"))
     ap.add_argument("--track", help="facetrack.py --track json: punch-ins zoom on the face")
+    ap.add_argument("--remix", help="an already rendered reel of the SAME scenes: keep its picture, redo only music / SFX / levels (~15 s, 2026-12-17)")
     ap.add_argument("--preview", help="comma list of seconds -> write PNG frames only (fast look before a full render;\n                    pip b-roll frames are not exact in preview)")
     a = ap.parse_args()
     S = json.load(open(a.scenes)); words = json.load(open(a.words))
+    globals()["CAP_STYLE"] = S.get("cap_style", "keyword")
     if S.get("allow_text_over_face"): globals()["text_over_face"] = lambda *x: []
     # 2026-11-26 (LESSONS M27): a 9-word hook rendered fine and only failed precheck AFTER the full render -> re-render.
     # Run the same hook gate as precheck.py BEFORE rendering (preview too), so a bad hook can't cost a render.
@@ -566,6 +589,7 @@ def main():
     print("accent", "#%02X%02X%02X" % acc)
     forced = [clean(x) for x in S.get("special", [])]
     cards = sorted(S.get("cards", []), key=lambda c: c["t0"])
+    if cards and 0 < dur - cards[-1]["t1"] < 0.4: cards[-1]["t1"] = dur + 0.1   # 2026-12-17: 2-5 raw a-roll frames flashed after a card that should end the reel (catacombs)
     # 2026-12-15 (LESSONS M105, repeat of rule 19 / M53 "speaker stays on screen 0-3 s"): samham_huarache's paper card slid in
     # at 2.9 s and covered the speaker (frame 3.0 = beige card + blurred "All"). Written rule broken -> gate before render.
     if cards and cards[0]["t0"] < EARLY_CARD_S and not S.get("allow_early_card"):
@@ -575,10 +599,10 @@ def main():
     hook_end = S.get("hook_end", 2.6); end_text = S.get("end_text", ""); end_t = dur - 2.2
 
     # captions: words inside cards are shown by the card, not as captions
-    in_card = lambda t: any(c["t0"] - 0.05 <= t < c["t1"] for c in cards)
+    in_card = lambda t: any(c["t0"] - 0.05 <= t < c["t1"] for c in cards if not (c.get("style") == "gfx" and c.get("caps", True)))
     cap_words = [w for w in words if not in_card(w["s"])]
     ONEW = bool(S.get("one_word"))
-    chunks = chunk_words(cap_words, 1 if ONEW else 3)
+    chunks = chunk_words(cap_words, 1 if ONEW else 3, forced if CAP_STYLE == "keyword" else ())
     caps = []; spec_times = []
     for ci, c in enumerate(chunks):
         sp = pick_special(c, forced)
@@ -591,9 +615,12 @@ def main():
     # hook layout
     htoks = []
     for t in re.findall(r"\[[^\]]+\]|[^\s\[\]]+", S["hook"]):
-        if t.startswith("["): htoks.append((t[1:-1], font("serif", 156), acc, {}))
-        else: htoks.append((t, font("xbold", 92), (255, 255, 255), {}))
-    hook_placed, hook_h = layout_tokens(htoks, 940)
+        if t.startswith("["): htoks.append((t[1:-1].upper(), font("xbold", S.get("hook_size", 92) * 130 // 92), acc, {}) if CAP_STYLE == "keyword"
+                                     else (t[1:-1], font("serif", S.get("hook_size", 92) * 156 // 92), acc, {}))
+        else: htoks.append((t, font("xbold", S.get("hook_size", 92)), (255, 255, 255), {}))
+    ki = next((i for i, t in enumerate(re.findall(r"\[[^\]]+\]|[^\s\[\]]+", S["hook"])) if t.startswith("[")), None)
+    if CAP_STYLE == "keyword" and ki is not None and 0 < len(htoks) - 1 - ki <= 2: htoks[ki + 1][3]["br"] = True   # "FIGHT OFF / a cougar", not "FIGHT OFF a / cougar"
+    hook_placed, hook_h = layout_tokens(htoks, 940, lead=1.1 if CAP_STYLE == "keyword" else 1.18)
     etoks = [(t, font("xbold", 74), (255, 255, 255), {}) for t in end_text.split()]
     end_placed, end_h = layout_tokens(etoks, 920) if end_text else ([], 0)
     # 2026-12-02 (LESSONS M34): hook / end question landed on the speaker's eyes 3x in one batch (and before, M29) -
@@ -626,9 +653,11 @@ def main():
     ctx = context_notes(a.aroll, S, words, cards, caps, hook_end, end_t if end_text else dur, acc)   # M114
 
     # cards
-    bgs = {"paper": paper_bg(acc), "ink": ink_bg(acc), "pip": paper_bg(acc)}
+    bgs = {"paper": paper_bg(acc), "ink": ink_bg(acc), "pip": paper_bg(acc), "gfx": Image.new("RGBA", (W, H), (0, 0, 0, 255))}
+    BOX = S.get("box")
     for c in cards:
         st = c.get("style", "paper")
+        if st == "gfx": c["_groups"] = []; continue
         if c.get("text"):
             raw = c["text"].split(); n = len(raw); span = (c["t1"] - c["t0"]) * 0.6
             cw = [{"w": x.strip("*"), "s": c["t0"] + span * i / max(n, 1), "sp": x.startswith("*")} for i, x in enumerate(raw)]
@@ -690,7 +719,7 @@ def main():
     V2 = S.get("v2", True)
     G = {"sat": 1.65, "warm": 1.7, "lift": 0.10, "gain": 1.18, "bloom": 0.20, "auto": True}; G.update(S.get("grade", {}))
     GR = None; gr_samples = []; src_samples = []
-    if V2:
+    if V2 and not a.remix:
         # 2026-12-05: grade_v2 (1.65x saturation + warmth + bloom on everything) made reels look WORSE (orange skin,
         # neon skies, 8 % clipped whites). Now the colourist pipeline from the owner's grading courses: per-shot
         # correction + shot matching + restrained look + skin protection + roll-off (tools/grade.py).
@@ -735,11 +764,12 @@ def main():
     times = [float(x) for x in a.preview.split(",")] if a.preview else None
     dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", a.aroll, "-vf", f"fps={FPS},scale={W}:{H}", "-f", "rawvideo",
                             "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
-    enc = None if times else subprocess.Popen(
+    enc = None if times or a.remix else subprocess.Popen(
         ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-maxrate", f"{vkbps}k", "-bufsize", f"{2 * vkbps}k",
          "-g", "30", "-pix_fmt", "yuv420p", vid], stdin=subprocess.PIPE)
     nfr = int(round(dur * FPS)); fi = 0; prev_card_end = -9
+    if a.remix: vid = a.remix; nfr = 0
     while fi < nfr:
         buf = dec.stdout.read(W * H * 3)
         if len(buf) < W * H * 3: break
@@ -778,6 +808,15 @@ def main():
             cv = bgs[st].copy()
             if st == "ink":
                 o = orb(acc, 170, np.sin(t * 3)); cv.alpha_composite(o, (W // 2 - o.width // 2, 1180 - o.height // 2))
+            if st == "gfx":
+                gh = (BOX[1] - BOX[0]) if BOX else H
+                if card.get("_dec") is None:
+                    card["_dec"] = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(card.get("ss", 0) + (t - card["t0"])), "-i", card["src"], "-vf",
+                                                     f"fps={FPS},scale={W}:{gh}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+                pb = card["_dec"].stdout.read(W * gh * 3)
+                if len(pb) == W * gh * 3: card["_last"] = Image.fromarray(np.frombuffer(pb, np.uint8).reshape(gh, W, 3))
+                if card.get("_last") is not None: cv.paste(card["_last"], (0, BOX[0] if BOX else 0))
+                if times: card["_dec"].kill(); card["_dec"] = None      # preview: exact frame for every asked time
             if st == "pip" and card.get("src"):
                 # wide b-roll inset (e.g. the whole home / the lot) from its own source, 16:9 at full width
                 if card.get("_dec") is None:
@@ -824,7 +863,9 @@ def main():
                 img = cv
             card["_img"] = cv
             if t + 1 / FPS >= card["t1"]: prev_card_end = card["t1"]
-        else:
+        if BOX:   # boxed campaign layout: black outside the box (after zoom / shake / card slide, so the frame never moves)
+            blk = Image.new("RGBA", (W, H), (0, 0, 0, 255)); blk.paste(img.crop((0, BOX[0], W, BOX[1])), (0, BOX[0])); img = blk
+        if card is None or (card.get("style") == "gfx" and card.get("caps", True)):
             # ---- captions
             for c, placed, hgt in caps:
                 if c[0]["s"] - 0.02 <= t < c[-1]["_end"]:
@@ -833,15 +874,17 @@ def main():
                     # captions drop to the lower band while a low hook / end question uses the middle (scenes "cap_low")
                     CY = S.get("cap_y", 1330)
                     cy0 = S.get("cap_low", CY) if (t < hook_end + 0.2 or (end_placed and t >= end_t)) else CY
+                    if card is not None: cy0 = card.get("cap_y", cy0)
                     PLAIN = S.get("plain_caps", False)  # campaigns that forbid glow/outline/animated subtitles (Vulcan Pest)
                     draw_tokens(img, placed, 60, cy0 - hgt, vis, ages=None if PLAIN else ages,
                                 stroke=0 if PLAIN else S.get("cap_stroke", 4 if V2 else 3), glow=0 if PLAIN else (12 if V2 else 0),
                                 dark_glow=S.get("cap_dark_glow", False))
                     break
         # ---- hook (frame 0, fully visible on frame 0)
-        if t < hook_end + 0.2:
-            al = 1.0 if t < hook_end else 1 - (t - hook_end) / 0.2
-            ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ov.alpha_composite(topgrad)
+        if t < hook_end + 0.2 or S.get("hook_persist"):
+            al = 1.0 if t < hook_end or S.get("hook_persist") else 1 - (t - hook_end) / 0.2
+            ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            if not BOX: ov.alpha_composite(topgrad)
             draw_tokens(ov, hook_placed, 70, S.get("hook_y", 300), set(range(len(htoks))), ages=None, stroke=4,
                         glow=14 if V2 else 0)  # hook_y: move the hook off a big close-up face (2026-11-26)
             if V2 and t < 0.27:   # fly-in: hook lands from 112% in 8 frames (readable on frame 0)
@@ -854,18 +897,31 @@ def main():
         if name_win and name_win[0] <= t < name_win[1] and not card:
             ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             d = ImageDraw.Draw(ov); y0 = name_y
+            nw = max(font("bold", 46).getlength(name[0]), font("med", 34).getlength(name[1]) if len(name) > 1 else 0)
+            d.rounded_rectangle((58, y0 - 14, 96 + nw + 26, y0 + 92), 16, fill=(12, 13, 18, 205))   # 2026-12-17: white name vanished on skin / bright shirts
             d.rectangle((70, y0, 77, y0 + 74), fill=acc + (255,))
             d.text((96, y0 + 34), name[0], font=font("bold", 46), fill=(255, 255, 255, 255), anchor="ls")
             if len(name) > 1: d.text((96, y0 + 74), name[1], font=font("med", 34), fill=(225, 225, 225, 255), anchor="ls")
             na = min(1.0, (t - name_win[0]) / 0.12, (name_win[1] - t) / 0.12)
             if na < 1: ov.putalpha(ov.getchannel("A").point(lambda v: int(v * na)))
             img.alpha_composite(ov)
+        # ---- stamps (RULE 30, 2026-12-17): {"t0","t1","text","x","y","color","rot","size"} = rubber-stamp pop ("OUT", "$0", "DEAL") on the beat
+        for q in S.get("stamps", []):
+            if q["t0"] <= t < q["t1"]:
+                f = font("xbold", q.get("size", 120)); col = hexrgb(q.get("color", "#FF3B30")); w0 = int(f.getlength(q["text"])) + 90; h0 = int(f.size * 1.35)
+                st_im = Image.new("RGBA", (w0, h0), (0, 0, 0, 0)); sd = ImageDraw.Draw(st_im)
+                sd.rounded_rectangle((4, 4, w0 - 5, h0 - 5), 24, fill=(12, 12, 16, 205), outline=col + (255,), width=10)
+                sd.text((w0 / 2, h0 / 2), q["text"], font=f, fill=col + (255,), anchor="mm")
+                st_im = st_im.rotate(q.get("rot", 9), expand=True, resample=Image.BICUBIC); k = 1 + 0.9 * (1 - ease_out((t - q["t0"]) / 0.14))
+                if k > 1.01: st_im = st_im.resize((int(st_im.width * k), int(st_im.height * k)))
+                lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); lay.paste(st_im, (int(q["x"] - st_im.width / 2), int(q["y"] - st_im.height / 2))); img.alpha_composite(lay)
         # ---- context notes (RULE 26)
         for n in ctx:
             if n[0] <= t < n[1] and not card: draw_context(img, n, t, acc, S.get("label", "CONTEXT"))
         # ---- end question
         if end_placed and t >= end_t and not card:
-            ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ov.alpha_composite(topgrad)
+            ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            if not BOX: ov.alpha_composite(topgrad)
             ages = {i: int((t - end_t) * FPS) for i in range(len(etoks))}
             draw_tokens(ov, end_placed, 80, S.get("end_y", 360), set(range(len(etoks))), ages=ages, stroke=3)
             ImageDraw.Draw(ov).text((W / 2, S.get("end_y", 360) + 20 + end_h + 70), "@mictalkclips", font=font("bold", 40),
@@ -885,13 +941,19 @@ def main():
         fi += 1
     dec.stdout.close(); dec.wait()
     if times: print("preview frames written"); return
-    enc.stdin.close(); enc.wait()
+    if enc: enc.stdin.close(); enc.wait()
 
     # ---- audio (all generated, copyright-free)
     if any(not os.path.exists(os.path.join(a.assets, f)) for f in
            ("whoosh.wav", "pad.wav", "impact.wav", "energy.wav", "swish.wav", "hit.wav", "pop.wav", "riser.wav")):
         subprocess.run(["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "sfx.py"), a.assets], check=True)
     mixed = os.path.join(tmp, "mix.mp4")
+    # 2026-12-17 (M117): the Dragons' Den pitch is recorded quiet and uneven; a fixed bed (-15 dB) + SFX set from the PEAK sat 7 dB ABOVE the voice
+    # in 4 of 10 windows (first line not understood by whisper on the final mix). Now: the voice is levelled first (dynaudnorm), SFX and bed
+    # are set from the levelled voice: bed mean = voice mean - "bed_under" (default 13 dB, before ducking).
+    voice = os.path.join(tmp, "voice.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.aroll, "-vn", "-af", "highpass=f=70,dynaudnorm=f=200:g=5:p=0.75:m=12:s=6,acompressor=threshold=-22dB:ratio=3:attack=5:release=150:makeup=4dB,alimiter=limit=0.8:level=0" if S.get("level_voice", True) else "anull",
+                    "-ac", "2", "-ar", "44100", voice], check=True)
     if S.get("original_audio"):
         # 2026-12-03: campaigns that say "original audio only, no music" (Jo Koy / Eclipse) -> no bed, no SFX.
         inputs = ["-i", a.aroll]
@@ -915,8 +977,12 @@ def main():
             ev.append(("riser.wav", reveal - 1.1, -11)); mute = f",volume='if(between(t,{reveal - 1.1:.2f},{reveal:.2f}),0.07,1)':eval=frame"
         ev = [(os.path.join(a.assets, f), max(t0, 0.0), db) for f, t0, db in ev if t0 < dur - 0.1]
         if S.get("sfx", "pack") == "pack":
-            ev, mute = pack_events(a.aroll, dur, cards, card_exits, spec_times, reveal, S)
-        inputs = ["-i", a.aroll, "-stream_loop", "-1", "-i", music_path(a.assets, S.get("music", "energy_pro.mp3"))]
+            S["_talk0"] = bool(words) and words[0]["s"] < 0.6
+            ev, mute = pack_events(voice, dur, cards, card_exits, spec_times, reveal, S)
+        mus = music_path(a.assets, S.get("music", "energy_pro.mp3")); vm, mm = _peak_db(voice)[1], _peak_db(mus, 30)[1]
+        bed_db = S["music_db"] if "music_db" in S and not S.get("level_voice", True) else vm - S.get("bed_under", 13) - mm
+        print(f"levels: voice mean {vm:.1f} dB, bed gain {bed_db:.1f} dB")
+        inputs = ["-i", voice, "-stream_loop", "-1", "-i", mus]
         for f, _, _ in ev: inputs += ["-i", f]
         # RULE 29 (owner ref 17 Dec 2026): BGM ARC - energetic bed from the start to the middle, then cross-fade to a
         # CALM bed (pad.wav) from the middle to the end. Turn off with scenes "bgm_arc": false; move with "calm_at" (s).
@@ -933,7 +999,7 @@ def main():
         else:
             bed = f"[2:a]atrim=0:{dur},aformat=channel_layouts=stereo,aresample=44100"
         fl = [f"[1:a]aformat=channel_layouts=stereo,aresample=44100,asplit=2[v][vsc]",
-              f"{bed},volume={S.get('music_db', -15)}dB{mute},"
+              f"{bed},volume={bed_db:.1f}dB{mute},"
               f"afade=t=out:st={max(dur - 1.2, 0)}:d=1.2[m0]",
               "[m0][vsc]sidechaincompress=threshold=0.03:ratio=6:attack=10:release=280[m]"]
         mix = "[v][m]"
@@ -960,10 +1026,15 @@ def main():
     subprocess.run(["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "loudfix.py"), mixed, a.out], check=True)
     if GR is not None and gr_samples:
         rep = _grade.check_frames(gr_samples, S.get("look", "podcast"), src_samples)
-        rep["context"] = [{k: n[k] for k in ("t0", "t1", "text", "src")} for n in S.get("context", [])]   # precheck originality gate (M114)
+        # 2026-12-17: a gfx card that shows a sourced fact of ours (card "fact": {"text", "src"}, >= 2 s) is also added context
+        rep["context"] = [{k: n[k] for k in ("t0", "t1", "text", "src")} for n in S.get("context", [])] + \
+                         [{"t0": c["t0"], "t1": c["t1"], **f} for c in cards for f in ([c["fact"]] if isinstance(c.get("fact"), dict) else c.get("fact", [])) if c["t1"] - c["t0"] >= 2.0]   # precheck originality gate (M114)
         json.dump(rep, open(a.out + ".grade.json", "w"), indent=1)
         _grade.embed(a.out, rep)
         print("grade scopes:", "PASS" if rep["pass"] else "FAIL", {k: v for k, v in rep.items() if k != "checks"})
+    if a.remix:
+        import grade as _g; rep = _g.read_report(a.remix)
+        if rep: json.dump(rep, open(a.out + ".grade.json", "w"), indent=1); _g.embed(a.out, rep)
     print("rendered", a.out)
 
 

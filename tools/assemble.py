@@ -23,18 +23,22 @@ for p in plan["pieces"]:
             print(f"OVERLAP: {src} {p['s']}-{p['e']} already used in {u['reel']} ({u['s']}-{u['e']}) -> pick a new moment",
                   file=sys.stderr)
 W, H = plan["size"]
+# 2026-12-17 (M120): every piece ended up to 1 frame + 1 AAC packet (~23 ms) longer than planned -> 0.19 s drift over 17 pieces, so captions, notes
+# and SFX came early at the end of the reel. Pieces are now snapped to whole frames (plan.json is rewritten) and joined with PCM audio.
+for p in plan["pieces"]: p["e"] = round(p["s"] + round((p["e"] - p["s"]) * 30) / 30, 4)
+json.dump(plan, open(sys.argv[1], "w"))
 tmp = tempfile.mkdtemp(); parts = []
 for i, p in enumerate(plan["pieces"]):
     d = p["e"] - p["s"]
     vsrc = p.get("v", p["a"]); vs = p.get("vs", p["s"])
     crop = (f"crop={p['crop']}," if p.get("crop") else "")
     vf = f"{crop}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps=30,format=yuv420p"
-    f = os.path.join(tmp, f"p{i:02d}.mp4"); parts.append(f)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(vs), "-t", str(d), "-i", vsrc,
-                    "-ss", str(p["s"]), "-t", str(d), "-i", p["a"],
+    f = os.path.join(tmp, f"p{i:02d}.mov"); parts.append(f)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(vs), "-t", str(d + 0.3), "-i", vsrc,
+                    "-ss", str(p["s"]), "-t", str(d + 0.3), "-i", p["a"],
                     "-map", "0:v", "-map", "1:a", "-vf", vf, "-af", "aresample=44100,aformat=channel_layouts=stereo",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-c:a", "aac", "-b:a", "192k",
-                    "-t", str(d), f], check=True)
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-c:a", "pcm_s16le",
+                    "-frames:v", str(round(d * 30)), "-t", f"{round(d * 30) / 30:.4f}", f], check=True)
 # 2026-12-03 (LESSONS M39): touring_elon 181.3 began on 4 black fade frames -> reel opened on black for 0.13 s and
 # precheck still passed (hook text lifts YAVG, face check looks at the whole 0-1 s). Refuse any piece whose first
 # frame is near-black; print where the picture really starts.
@@ -52,7 +56,7 @@ if blk and os.environ.get("ALLOW_BLACK") != "1":
     raise SystemExit("BLACK FRAMES: " + "; ".join(blk) + "  (fade-in from the source; ALLOW_BLACK=1 to override)")
 lst = os.path.join(tmp, "l.txt")
 open(lst, "w").write("".join(f"file '{x}'\n" for x in parts))
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", out], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", out], check=True)
 if reel:
     used = [u for u in used if u["reel"] != reel] + [{"reel": reel, "src": canon(p["a"]), "fp": fp(p["a"]), "s": p["s"], "e": p["e"]}
                                                     for p in plan["pieces"]]

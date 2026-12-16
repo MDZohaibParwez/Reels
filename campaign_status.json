@@ -138,21 +138,21 @@
     "Jake Paul On YouTube",
     "633b0bc3"
    ],
-   "left": 2400,
+   "left": 2392,
    "total": 2400,
-   "burn_per_day": 300,
-   "checked": "2026-12-16",
-   "note": "launched 16 Dec, $0 spent; burn = guess (celebrity campaigns fill fast) - re-read every run"
+   "burn_per_day": 50,
+   "checked": "2026-12-17",
+   "note": "$8 spent after 1 day. Brief (read 17 Dec): 'NO theme pages/networks', 'No reposted or recycled content' - our page is a clips page = rejection risk, use other campaigns first"
   },
   "coach_rac": {
    "match": [
     "@coachrac",
     "3e947a48"
    ],
-   "left": 3000,
+   "left": 2811,
    "total": 3000,
-   "burn_per_day": 100,
-   "checked": "2026-12-16",
+   "burn_per_day": 190,
+   "checked": "2026-12-17",
    "note": "launched 16 Dec, $0 spent; burn = guess"
   },
   "ramp_london": {
@@ -162,9 +162,31 @@
    ],
    "left": 14040,
    "total": 14040,
+   "burn_per_day": 100,
+   "checked": "2026-12-17",
+   "note": "still $0 spent on 17 Dec"
+  },
+  "perplexity_jre": {
+   "match": [
+    "cad69b79",
+    "#perplexity"
+   ],
+   "left": 15763,
+   "total": 15763,
    "burn_per_day": 1000,
-   "checked": "2026-12-16",
-   "note": "launched 16 Dec, $0 spent; burn = guess"
+   "checked": "2026-12-17",
+   "note": "launched 17 Dec, $0 spent; burn = guess"
+  },
+  "mypip": {
+   "match": [
+    "b1c694dd",
+    "#mypip"
+   ],
+   "left": 2082,
+   "total": 2082,
+   "burn_per_day": 150,
+   "checked": "2026-12-17",
+   "note": "launched 15 Dec, $0 spent; burn = guess"
   }
  },
  "look_gate": {
