@@ -20,7 +20,8 @@
   "status_2026-12-12": "PAUSED (still out of budget)",
   "status_2026-12-13": "PAUSED (still out of budget)",
   "status_2026-12-14": "PAUSED (still out of budget)",
-  "status_2026-12-15": "PAUSED (still out of budget)"
+  "status_2026-12-15": "PAUSED (still out of budget)",
+  "status_2026-12-16": "PAUSED (still out of budget)"
  },
  {
   "name": "GTA 6 x Foltyn",
@@ -141,5 +142,36 @@
   "rules": "https://reachclipping.com/COREGAMING - Adapt/Silky/Jasontheween Fortnite Chapter 8 streams of 6 Dec only; #Fortnite + #creator; no logos; no AI-generated content; 50%+ English-speaking audience",
   "footage": "twitch.tv/videos/2951606311, 2951558522, 2951636176",
   "usable": "Backup - 10K view minimum is high for this channel"
+ },
+ {
+  "name": "Tyr Gameplay Clipping (ClipLaunch)",
+  "link": "https://contentrewards.com/c/campaigns/206c3009-e2eb-4e9f-bfc8-9270efdd382c",
+  "joined": "2026-12-16",
+  "cpm": "$2.00/1K on page, $1.00/1K in the rules brief; min $2, max $300",
+  "platforms": [
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "budget_2026-12-16": "$1,964 of $2,100 left, 35 clippers",
+  "rules": "https://app.notion.com/p/Tyr-Gameplay-Clipping-Full-Rules-Brief-4288e33583238155a1d2f4c5e5c2fbe7 - supplied Tyr footage only; official Tyr logo visible start to end; end CTA 'Check out Tyr on Steam'; Steam link in bio / YT description; 0.8% engagement, likes visible; 40%+ Tier 1 (US/UK/CA/AU); disclose promotion (#ad); no invented claims; say Early Access. Also asks for a staged Q&A comment from a second account - we do not do that.",
+  "footage": "Drive kit https://drive.google.com/drive/folders/1ZxKrPaA7lV32xBk7HqQU7DvMfVhIDC5H (quota-blocked 16 Dec); same official trailers on Steam (yt-dlp on hls_h264 from store.steampowered.com/api/appdetails?appids=2445260, 1080p60)",
+  "usable": "YES"
+ },
+ {
+  "name": "MujAlj",
+  "link": "https://contentrewards.com/c/campaigns/1b142212-546b-4007-84d3-492b9bde8895",
+  "joined": "no",
+  "cpm": "$1.00/1K, min $2, max $250",
+  "platforms": [
+   "tiktok",
+   "youtube",
+   "x",
+   "facebook",
+   "instagram"
+  ],
+  "budget_2026-12-16": "$864 of $1,000 left",
+  "footage": "twitch.tv/mujalj",
+  "usable": "Not now - both Twitch VODs are Just Chatting, no gameplay"
  }
 ]

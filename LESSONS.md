@@ -1482,3 +1482,8 @@ and say so - a look-alike most likely gets 0 views and burns the moment. The hoo
   REEL + showReelOnFeed, media = raw GitHub url, time a few min ahead) → getScheduledPosts shows PUBLISHED + publicUrl ~3 min after the set time.
   Log in to Content Rewards BEFORE the publish time (code via Gmail connector), then submit. 09:00 post, submitted 09:03 IST (jake_goat_fight).
 - Facebook is NOT connected in Metricool: FB posting stays blocked until Zapier is reconnected. Before any repost check queue.json + Metricool (no doubles).
+
+### 2026-12-16 17:45 IST gaming run
+- Logo overlays go on AFTER render2.py (its punch-in zoom crops anything in a corner of the source). Dark plate behind a white logo.
+- Campaign Drive kit quota-blocked → a Steam game's official trailers are on its store page: api/appdetails?appids=<id> → movies[].hls_h264 → yt-dlp (1080p60).
+- Scan YouTube-paying campaigns too: cr_scan.py only keeps Instagram ones; the gaming channel posts to YouTube + Facebook.
