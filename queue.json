@@ -2724,13 +2724,14 @@
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-16_jake_goat_fight.mp4",
    "edit": "premium.py",
    "approved": true,
-   "posted": false,
+   "posted": true,
    "submitted": false,
    "approved_by": "auto-CEO 2026-12-16",
    "precheck": "PASS 2026-12-16",
    "publish_via": "metricool (Zapier signed out, M110)",
    "metricool_uuid": "3739858665998731117",
-   "metricool_scheduled_for": "2026-12-16 09:00 IST - do NOT post this reel again; check Metricool/IG first"
+   "post_url": "https://www.instagram.com/reel/Dg_pG-rhqOa/",
+   "posted_at": "2026-12-16T03:30:00Z"
   },
   {
    "id": "2026-12-16_rac_backflip_catch",
