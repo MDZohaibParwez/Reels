@@ -1534,3 +1534,19 @@ All 3 PASS precheck. Scores (content; profile caps ~4/15): 401k 74, backflip 73,
   **Next one-variable test: RULE 26 originality layer** on every IG reel from 18 Dec. Success = page reach back to >= 100 a day on 3 of 7 days by 4 Jan.
   Failure = still < 20 a day on 5 Jan → stop clipping to this page, propose a different plan to the owner.
 - How we'll know: every IG reel from 18 Dec has >= 3 sourced notes; PAGE REACH line in each review; the owner's Account Status screenshot (8th ask, now with the exact reason).
+
+## RULES 27-30 — OWNER, 17 Dec 2026 ("sab barbaad ho raha hai, edit mein improvement chahiye")
+Context: last 6 posted reels (14-16 Dec) got 0-408 views; scores sat at 70-72, just over the old bar. Owner sent a reference
+reel (YT Speedrun style "Right BGM" short, 36s): motion-graphic edit, big keyword captions, UI cards, reaction B-roll, music arc.
+- RULE 27 — NO BLACK OUTLINE on any caption or text (hook, captions, name, end). Readability = soft blurred shadow + glow only.
+  Enforced in code: premium.py draw_tokens draws no stroke; render2.py Hook/Cap styles Outline 0.
+- RULE 28 — QUALITY GATE + CAMPAIGN ONLY (till 18 Dec night, then review): only Content Rewards campaign reels are posted;
+  no reach/non-campaign reels. Approve only score >= 78 (was 70) AND precheck PASS; max 2 posted reels per day. A 70-77
+  reel stays approved=false with hold_note "below 78". Better 1 strong reel than 4 weak ones. queue.json "min_score": 78.
+- RULE 29 — BGM ARC (from the ref): first ~3s = hook (impact/whoosh, energy starts), energetic bed from the start to the
+  middle, then cross-fade to a CALM bed from the middle to the end (holds watch-time on the payoff). In code: premium.py
+  "bgm_arc" (default on), "calm_at" seconds, "calm_music" file.
+- RULE 30 — NEW FORMAT (ref reel): every cut <= 2.5s; keyword captions (1-3 words, BIG, one accent colour, strike-through
+  for "wrong" words); at least 2 graphic inserts that EXPLAIN (UI card, bar/progress, number pop, before/after) not
+  decoration; 1 reaction B-roll beat on the payoff; frame 0 = the payoff. Before each batch, one quick web scan of what is
+  trending in short-form edits/hooks right now and write 1 line of what you applied in the queue entry ("trend_note").

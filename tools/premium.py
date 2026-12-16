@@ -120,7 +120,9 @@ def draw_tokens(img, placed, ox, oy, visible, shadow=True, ages=None, box=None, 
             gc = (0, 0, 0) if dark_glow and c == (255, 255, 255) else c  # 2026-12-03: white glow vanished on a cream hoodie
             dg.text((X, Y), t, font=f, fill=gc + (int(al * (0.95 if c != (255, 255, 255) or dark_glow else 0.55)),), anchor="ls",
                     stroke_width=stroke + 5)
-        d.text((X, Y), t, font=f, fill=c + (al,), anchor="ls", stroke_width=stroke, stroke_fill=(10, 10, 14, al))
+        # RULE 27 (owner 17 Dec 2026): NO black outline on any caption/text. Readability comes from the soft blurred
+        # shadow (and dark glow on bright footage) only - never from a hard stroke around the letters.
+        d.text((X, Y), t, font=f, fill=c + (al,), anchor="ls")
     if shadow:
         sh = sh.filter(ImageFilter.GaussianBlur(9)); img.alpha_composite(sh)
     if glow:
@@ -843,8 +845,8 @@ def main():
             ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             d = ImageDraw.Draw(ov); y0 = name_y
             d.rectangle((70, y0, 77, y0 + 74), fill=acc + (255,))
-            d.text((96, y0 + 34), name[0], font=font("bold", 46), fill=(255, 255, 255, 255), anchor="ls", stroke_width=2, stroke_fill=(0, 0, 0))
-            if len(name) > 1: d.text((96, y0 + 74), name[1], font=font("med", 34), fill=(225, 225, 225, 255), anchor="ls", stroke_width=2, stroke_fill=(0, 0, 0))
+            d.text((96, y0 + 34), name[0], font=font("bold", 46), fill=(255, 255, 255, 255), anchor="ls")
+            if len(name) > 1: d.text((96, y0 + 74), name[1], font=font("med", 34), fill=(225, 225, 225, 255), anchor="ls")
             na = min(1.0, (t - name_win[0]) / 0.12, (name_win[1] - t) / 0.12)
             if na < 1: ov.putalpha(ov.getchannel("A").point(lambda v: int(v * na)))
             img.alpha_composite(ov)
@@ -906,8 +908,22 @@ def main():
             ev, mute = pack_events(a.aroll, dur, cards, card_exits, spec_times, reveal, S)
         inputs = ["-i", a.aroll, "-stream_loop", "-1", "-i", os.path.join(a.assets, S.get("music", "energy.wav"))]
         for f, _, _ in ev: inputs += ["-i", f]
+        # RULE 29 (owner ref 17 Dec 2026): BGM ARC - energetic bed from the start to the middle, then cross-fade to a
+        # CALM bed (pad.wav) from the middle to the end. Turn off with scenes "bgm_arc": false; move with "calm_at" (s).
+        arc = S.get("bgm_arc", True) and dur > 8 and os.path.exists(os.path.join(a.assets, S.get("calm_music", "pad.wav")))
+        mid = float(S.get("calm_at", dur * 0.5)); xf = 0.8
+        if arc:
+            inputs += ["-stream_loop", "-1", "-i", os.path.join(a.assets, S.get("calm_music", "pad.wav"))]
+            ci = 3 + len(ev); cms = int((mid - xf / 2) * 1000)
+            bed = (f"[2:a]atrim=0:{mid + xf / 2:.2f},aformat=channel_layouts=stereo,aresample=44100,"
+                   f"afade=t=out:st={mid - xf / 2:.2f}:d={xf}[en];"
+                   f"[{ci}:a]atrim=0:{dur - mid + xf / 2:.2f},aformat=channel_layouts=stereo,aresample=44100,"
+                   f"volume={S.get('calm_db_boost', 4)}dB,afade=t=in:d={xf},adelay={cms}|{cms}[ca];"
+                   f"[en][ca]amix=inputs=2:normalize=0:duration=longest,atrim=0:{dur}")
+        else:
+            bed = f"[2:a]atrim=0:{dur},aformat=channel_layouts=stereo,aresample=44100"
         fl = [f"[1:a]aformat=channel_layouts=stereo,aresample=44100,asplit=2[v][vsc]",
-              f"[2:a]atrim=0:{dur},aformat=channel_layouts=stereo,aresample=44100,volume={S.get('music_db', -15)}dB{mute},"
+              f"{bed},volume={S.get('music_db', -15)}dB{mute},"
               f"afade=t=out:st={max(dur - 1.2, 0)}:d=1.2[m0]",
               "[m0][vsc]sidechaincompress=threshold=0.03:ratio=6:attack=10:release=280[m]"]
         mix = "[v][m]"
