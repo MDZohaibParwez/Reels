@@ -1476,3 +1476,9 @@ and say so - a look-alike most likely gets 0 views and burns the moment. The hoo
 - Low (process): previews + `grade.py apply` in the foreground while a render runs on 2 CPUs = two 10-min timeouts. One heavy job at a time, always in the background.
 - Process: Zapier still signed out (M110) - login code read through Gmail. Account alarm still on (5 of last 8 at 0 reach).
 - Test this batch: M108 look test (posts 1-2 today, 3-4 tomorrow), and first pure ACTION + celebrity vlog reels. How we'll know: >= 3 of the 4 get reach >= 50.
+
+### 2026-12-16 09:00 IST poster — Zapier still signed out: Instagram posted through Metricool instead
+- M113 (M110 follow-up): Metricool brand 8249015 has mictalkclips Instagram connected, so it can publish. createScheduledPost (autoPublish, instagramData type
+  REEL + showReelOnFeed, media = raw GitHub url, time a few min ahead) → getScheduledPosts shows PUBLISHED + publicUrl ~3 min after the set time.
+  Log in to Content Rewards BEFORE the publish time (code via Gmail connector), then submit. 09:00 post, submitted 09:03 IST (jake_goat_fight).
+- Facebook is NOT connected in Metricool: FB posting stays blocked until Zapier is reconnected. Before any repost check queue.json + Metricool (no doubles).
