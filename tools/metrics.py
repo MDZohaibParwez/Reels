@@ -6,7 +6,8 @@ Step 1 (MCP, not callable from here): Metricool getAnalyticsDataByMetrics
     metrics ["IGRE02","IGRE06","IGRE23","IGRE11","IGRE24","IGRE30"]
     (date-time, reel url, views, reach, avg watch time s, skip rate % = swiped away in the first 3 s)
     -> save the "rows" list (or the whole response) as rows.json
-Step 2: python3 tools/metrics.py rows.json [--queue queue.json] [--dry]
+         2nd call, metrics ["IGEV06"] -> rows [reach, evdate] = whole-page reach per day -> page.json (M114)
+Step 2: python3 tools/metrics.py rows.json --page page.json [--queue queue.json] [--dry]
     writes views / reach / skip_rate / avg_watch_s / views_checked_at into every queue reel matched by post_url,
     prints reels sorted by skip rate + medians per group, and flags reels with reach 0 after 3 h (= not distributed).
 
@@ -14,7 +15,7 @@ Why (LESSONS M37, 2026-12-03): Content Rewards view counts == Instagram views, b
 rate, which explains views (r = -0.84 over 27 reels). Judge every reel and every experiment on skip rate first.
 """
 import argparse, json, os, re, statistics, subprocess, sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 COLS = ["ts", "url", "views", "reach", "avg_watch_s", "skip_rate"]
 LOW_AGE = 48   # h: M67 (2026-12-09) - IG's first batch can arrive 1-2 days late; never call a reel "not distributed" before 48 h
@@ -116,7 +117,7 @@ def account_alarm(rows_by_reel, status_file, now, dry, last=8, low=50, min_age=1
     bad = [x for x in recent if x[1] < low]
     msgs = []
     if len(bad) >= trigger:
-        st["account"] = {"status": "check", "since": (st.get("account", {}).get("since") if st.get("account", {}).get("status") == "check"
+        st["account"] = {"daily_reach": st.get("account", {}).get("daily_reach", {}), "status": "check", "since": (st.get("account", {}).get("since") if st.get("account", {}).get("status") == "check"
                                    else None) or now.strftime("%Y-%m-%d"),
                          "checked": now.strftime("%Y-%m-%dT%H:%MZ"),
                          "reason": f"{len(bad)} of the last {len(recent)} mature reels have reach < {low}: " +
@@ -129,6 +130,27 @@ def account_alarm(rows_by_reel, status_file, now, dry, last=8, low=50, min_age=1
     if msgs and not dry:
         save_status(st, status_file)
     return msgs
+
+
+def page_reach(path, status_file, now, dry):
+    """M114 (2026-12-17): reach of the WHOLE PAGE per day. Per-reel zeros kept pointing at slots, looks and campaigns; the page total
+    (334 on 13 Dec, 127 on 14 Dec, then 1 and 1) says at once that the account is not being shown at all."""
+    data = json.load(open(path)); data = data["rows"] if isinstance(data, dict) else data
+    days = sorted((str(d), int(num(v) or 0)) for v, d in data if d)
+    today = (now + timedelta(hours=5, minutes=30)).strftime("%Y%m%d")   # Metricool days = IST; today is still running
+    full = [x for x in days if x[0] < today][-10:] or days[-10:]
+    out = ["PAGE REACH PER DAY (all content): " + " · ".join(f"{d[6:]}/{d[4:6]} {v}" for d, v in full)]
+    last = full[-2:]
+    if len(last) == 2 and max(v for _, v in last) < 20:
+        out.append(f"PAGE NOT SHOWN AT ALL: total page reach {last[0][1]} + {last[1][1]} on the last 2 full days -> account-level, not a reel "
+                   "problem: do not start another hook / slot / look test; owner checks Account Status (M114)")
+    try:
+        st = json.load(open(status_file))
+        st.setdefault("account", {})["daily_reach"] = {d: v for d, v in full}
+        if not dry: save_status(st, status_file)
+    except Exception as e:
+        out.append(f"page reach not stored: {e}")
+    return out
 
 
 def slot_table(q, now, days=7):
@@ -210,6 +232,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("rows"); ap.add_argument("--queue", default="queue.json"); ap.add_argument("--dry", action="store_true")
     ap.add_argument("--campaign-status", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "campaign_status.json"))
+    ap.add_argument("--page", help="Metricool rows of [IGEV06, evdate] (same call, separate metrics list) = whole-page reach per day (M114)")
     a = ap.parse_args()
     data = json.load(open(a.rows))
     rows = data["rows"] if isinstance(data, dict) else data
@@ -266,6 +289,7 @@ def main():
         alerts.append(f"ZERO-REACH SHARE: {len(z)} of the last {len(last12)} posts never got distributed: {', '.join(z)}")
     alerts += auto_pause(low_reach, a.campaign_status, now, a.dry)
     alerts += account_alarm(all_rows, a.campaign_status, now, a.dry)
+    if a.page: alerts += page_reach(a.page, a.campaign_status, now, a.dry)
     alerts += slot_table(q, now)
     alerts += look_table(q, os.path.dirname(os.path.abspath(a.queue)))
     alerts += process_misses(q, now)

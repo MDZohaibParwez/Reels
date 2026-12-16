@@ -18,6 +18,9 @@ scenes.json:
   "cards": [{"t0": 6.1, "t1": 8.0, "style": "paper"|"ink"|"pip", "text": "optional *special* override"},
             {"t0": 6.4, "t1": 7.9, "style": "pip", "src": "broll.mp4", "ss": 13, "speed": 6}],  # wide b-roll inset
   "punch": [[3.0, 4.6, 1.12]],               # punch-in zooms (t0, t1, zoom)
+  "context": [{"t0": 3.4, "t1": 6.0, "text": "This ranch cost him *$40M*", "src": "campaign brief"}],
+                                             # RULE 26 (M114): OUR added facts, not spoken in the clip. >= 3 notes / >= 6 s on every IG
+                                             # reel slotted from 18 Dec ("context_y": top of the panel, auto 190 / 1375; "label": "FACT")
   "end_text": "House or $50K cash?",         # question shown the last ~2.2 s (loop/CTA)
   "music_db": -27
 }
@@ -385,6 +388,69 @@ def name_vs_text(aroll, S, name_win, caps, hook_end, hook_h):
                      f"(and/or \"cap_y\") so they keep >= {GAP} px apart.")
 
 
+# ---------------------------------------------------------------- context notes (RULE 26, M114, 2026-12-17)
+CTX_W, CTX_PAD = 900, 26
+
+
+def context_toks(text, acc):
+    return [(x.strip("*"), font("bold", 54), acc if x.startswith("*") else (255, 255, 255), {}) for x in text.split()]
+
+
+def context_notes(aroll, S, words, cards, caps, hook_end, end_t, acc):
+    """Instagram's own rule (creators.instagram.com/original-content-guidelines): subtitles, a border, a credit, a speed change or a
+    new caption do NOT make a clip original; on-image text with MORE CONTEXT than what is happening, or graphics with NEW
+    INFORMATION, do. So a note must add facts the clip does not say: >= 2 content words that are neither spoken nor in the hook,
+    and they must be >= half of the note. Every note needs a source ("src") - never invent a fact. Exits before any render."""
+    notes = sorted(S.get("context", []), key=lambda n: n["t0"])
+    said = {clean(w["w"]) for w in words} | {clean(x) for x in re.sub(r"[\[\]]", "", S["hook"]).split()}
+    if notes and "context_y" not in S:   # auto: above the face, or under the captions when a tight close-up fills the top
+        for y in (190, 1375):
+            S["context_y"] = y
+            try:
+                got = context_notes(aroll, S, words, cards, caps, hook_end, end_t, acc)
+                print(f"context notes at y {y}"); return got
+            except SystemExit as e:
+                err = e
+        raise err
+    bad, out = [], []
+    y = S.get("context_y", 190)
+    for i, n in enumerate(notes):
+        t0, t1, tx = float(n["t0"]), float(n["t1"]), n["text"].strip()
+        nm = f"note '{tx[:40]}'"
+        placed, h = layout_tokens(context_toks(tx, acc), CTX_W - 2 * CTX_PAD - 14, align="left", lead=1.1)
+        bh = int(h + 46 + 2 * CTX_PAD + 14)
+        cont = [clean(x) for x in tx.split() if clean(x) and clean(x) not in STOP]
+        new = [x for x in cont if x not in said]
+        if len(new) < 2 or len(new) < 0.5 * len(cont):
+            bad.append(f"{nm}: only repeats the clip (new words: {new}) - add a fact the clip does not say")
+        if not str(n.get("src", "")).strip(): bad.append(f"{nm}: no \"src\" (where is this fact from?)")
+        if len(tx) > 60: bad.append(f"{nm}: {len(tx)} chars (max 60)")
+        if t1 - t0 < 2.0: bad.append(f"{nm}: {t1 - t0:.1f} s on screen (min 2.0 to be read)")
+        if t0 < hook_end + 0.2 or t1 > end_t: bad.append(f"{nm}: must sit between the hook ({hook_end + 0.2:.1f} s) and the end question ({end_t:.1f} s)")
+        if i and t0 < float(notes[i - 1]["t1"]): bad.append(f"{nm}: overlaps the note before it")
+        if any(t0 < c["t1"] and t1 > c["t0"] for c in cards): bad.append(f"{nm}: overlaps a full-screen card")
+        for c, _, hgt in caps:
+            if c[0]["s"] < t1 and c[-1]["_end"] > t0 and y + bh + 16 > S.get("cap_y", 1330) - hgt and y < S.get("cap_y", 1330) + 30:
+                bad.append(f"{nm}: panel y {y}-{y + bh} runs into the captions - change context_y"); break
+        bad += [x.replace("end_y", "context_y") for x in text_over_face(aroll, [(nm, t0, t1, y, bh + 40)])]   # +40: the zoom snaps move the face up under the panel
+        out.append((t0, t1, placed, h, bh, y))
+    if bad: raise SystemExit("CONTEXT NOTE FAIL before render: " + "; ".join(bad))
+    return out
+
+
+def draw_context(img, note, t, acc, label):
+    t0, t1, placed, h, bh, y = note
+    k = ease_out((t - t0) / 0.2); al = min(1.0, (t - t0) / 0.12 + 0.2, max((t1 - t) / 0.12, 0.0))
+    x = (W - CTX_W) // 2 - int((1 - k) * 160)
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+    d.rounded_rectangle((x, y, x + CTX_W, y + bh), 22, fill=(12, 13, 18, 226))
+    d.rounded_rectangle((x, y, x + 12, y + bh), 6, fill=acc + (255,))
+    d.text((x + CTX_PAD + 14, y + CTX_PAD + 28), label, font=font("bold", 32), fill=acc + (255,), anchor="ls")
+    draw_tokens(ov, placed, x + CTX_PAD + 14, y + CTX_PAD + 40, set(range(len(placed))), shadow=False)
+    if al < 1: ov.putalpha(ov.getchannel("A").point(lambda v: int(v * al)))
+    img.alpha_composite(ov)
+
+
 # ---------------------------------------------------------------- SFX from the owner's pack (RULE 19 / 19b, 2026-12-08)
 PACK_ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -544,6 +610,8 @@ def main():
                 raise SystemExit(f"CAPTION OVER HOOK before render: a caption needs cap_low {need} (> 1720) to clear the "
                                  f"{'/'.join(sorted(set(w for *_, w in lows)))} text - raise hook_y/end_y or shorten the hook")
             print(f"cap_low {cap_low} -> {need} (caption would overlap the hook/end text, M94)"); S["cap_low"] = need
+
+    ctx = context_notes(a.aroll, S, words, cards, caps, hook_end, end_t if end_text else dur, acc)   # M114
 
     # cards
     bgs = {"paper": paper_bg(acc), "ink": ink_bg(acc), "pip": paper_bg(acc)}
@@ -780,6 +848,9 @@ def main():
             na = min(1.0, (t - name_win[0]) / 0.12, (name_win[1] - t) / 0.12)
             if na < 1: ov.putalpha(ov.getchannel("A").point(lambda v: int(v * na)))
             img.alpha_composite(ov)
+        # ---- context notes (RULE 26)
+        for n in ctx:
+            if n[0] <= t < n[1] and not card: draw_context(img, n, t, acc, S.get("label", "CONTEXT"))
         # ---- end question
         if end_placed and t >= end_t and not card:
             ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ov.alpha_composite(topgrad)
@@ -862,7 +933,9 @@ def main():
                     "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur}", mixed], check=True)
     subprocess.run(["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "loudfix.py"), mixed, a.out], check=True)
     if GR is not None and gr_samples:
-        rep = _grade.check_frames(gr_samples, S.get("look", "podcast"), src_samples); json.dump(rep, open(a.out + ".grade.json", "w"), indent=1)
+        rep = _grade.check_frames(gr_samples, S.get("look", "podcast"), src_samples)
+        rep["context"] = [{k: n[k] for k in ("t0", "t1", "text", "src")} for n in S.get("context", [])]   # precheck originality gate (M114)
+        json.dump(rep, open(a.out + ".grade.json", "w"), indent=1)
         _grade.embed(a.out, rep)
         print("grade scopes:", "PASS" if rep["pass"] else "FAIL", {k: v for k, v in rep.items() if k != "checks"})
     print("rendered", a.out)

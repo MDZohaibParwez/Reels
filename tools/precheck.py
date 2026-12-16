@@ -336,6 +336,32 @@ def look_checks(f, own, others, status_file, queue):
     return [(name, False, info + " -> other scene / person / framing (RULE 25), or hold it until that reel is 7 days old")]
 
 
+def originality_checks(f, own, status_file):
+    """M114 (2026-12-17, CODE): ORIGINALITY gate. The whole page reached 1 person on 15 Dec and 1 on 16 Dec, with completely new
+    looks and campaigns. Instagram's published rule: an account that mostly posts content it did not create or MATERIALLY edit is not
+    recommended to new people, and subtitles / borders / credits / speed changes / a new caption do not count as material
+    (creators.instagram.com/original-content-guidelines). That describes our reels. Every IG reel slotted from `since` must carry
+    context notes = facts WE add (premium.py scenes "context"; stored inside the mp4, so a queue note alone can't pass it).
+    Config: campaign_status.json "originality_gate" {"since", "min_notes", "min_s"}."""
+    try:
+        cfg = json.load(open(status_file)).get("originality_gate") or {}
+    except Exception:
+        cfg = {}
+    if not cfg or not own or own.get("posted") or "instagram" not in [p.lower() for p in own.get("platforms", ["instagram"])]:
+        return []
+    m = re.match(r"\d{4}-\d{2}-\d{2}", own.get("slot") or own.get("approve_from") or own.get("id") or "")
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from grade import read_report
+    notes = (read_report(f) or {}).get("context") or []
+    sec = sum(float(n["t1"]) - float(n["t0"]) for n in notes)
+    ok = len(notes) >= cfg.get("min_notes", 3) and sec >= cfg.get("min_s", 6) and all(n.get("src") for n in notes)
+    name = f"adds our own context (>= {cfg.get('min_notes', 3)} sourced notes, >= {cfg.get('min_s', 6)} s; IG originality rule, M114)"
+    info = f"{len(notes)} notes, {sec:.1f} s"
+    if not ok and m and m.group(0) < cfg.get("since", ""):
+        return [("WARN " + name, True, info + f" - slot before {cfg['since']}, not judged")]
+    return [(name, ok, info + ("" if ok else " -> add scenes.json \"context\" facts the clip does not say and re-render (RULE 26)"))]
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--campaign-status", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "campaign_status.json"))
@@ -445,6 +471,14 @@ def main():
                 check(name, ok, info)
         except Exception as e:
             check("look-repeat gate ran (M108)", False, str(e)[:100])
+
+    # Originality gate (2026-12-17, M114): subtitles + hook text alone are "unoriginal" for Instagram.
+    if not gaming:
+        try:
+            for name, ok, info in originality_checks(a.file, own, a.campaign_status):
+                check(name, ok, info)
+        except Exception as e:
+            check("originality gate ran (M114)", False, str(e)[:100])
 
     # Account alarm (2026-12-08, M59): metrics.py sets campaign_status.json "account" when IG stops distributing the
     # whole page. Not a FAIL (the reel itself is fine) - but say it loudly on every check until the owner clears it.

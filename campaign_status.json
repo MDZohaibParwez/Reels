@@ -72,10 +72,22 @@
   }
  },
  "account": {
+  "daily_reach": {
+   "20261207": 203,
+   "20261208": 236,
+   "20261209": 268,
+   "20261210": 194,
+   "20261211": 224,
+   "20261212": 105,
+   "20261213": 334,
+   "20261214": 127,
+   "20261215": 1,
+   "20261216": 1
+  },
   "status": "check",
   "since": "2026-12-12",
-  "checked": "2026-12-15T19:58Z",
-  "reason": "5 of the last 8 mature reels have reach < 50: 2026-12-15_vulcan_audition 0, 2026-12-15_vulcan_fifty_mice 0, 2026-12-14_samham_huarache 0, 2026-12-13_vulcan_daymond_work 0, 2026-12-13_vulcan_stop_selling 1"
+  "checked": "2026-12-16T20:10Z",
+  "reason": "7 of the last 8 mature reels have reach < 50: 2026-12-16_rac_backflip_catch 0, 2026-12-16_jake_goat_fight 0, 2026-12-15_vulcan_audition 0, 2026-12-15_vulcan_fifty_mice 0, 2026-12-14_samham_huarache 0, 2026-12-13_vulcan_daymond_work 0, 2026-12-13_vulcan_stop_selling 1"
  },
  "ig_slots": {
   "allowed": [
@@ -160,5 +172,11 @@
   "days": 7,
   "since": "2026-12-16",
   "reason": "M108: since 2 Dec reels >= 0.70 similar to an IG reel of the previous 7 days got zero reach 7/9 vs 9/35 (p=0.007, post-hoc). Hypothesis under test: verdict after 4 distinct-look IG posts - keep if >= 3 reach >= 50; if <= 1, the cause is the ACCOUNT, remove this gate."
+ },
+ "originality_gate": {
+  "since": "2026-12-18",
+  "min_notes": 3,
+  "min_s": 6,
+  "reason": "M114: page reach 1 + 1 on 15 + 16 Dec. Instagram does not recommend accounts that mostly post content they did not materially edit; subtitles, credits, borders, speed changes do not count (creators.instagram.com/original-content-guidelines). Hypothesis until the owner's Account Status screenshot confirms it."
  }
 }

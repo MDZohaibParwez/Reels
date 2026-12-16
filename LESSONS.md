@@ -265,7 +265,18 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
        (clip 24.5 %, colour 1.83x, skin error 20.9°). Gate first measured HSV saturation on the final reel - wrong
        (dark pixels and white text) - fixed to vectorscope chroma on graded footage vs source.
 
-## METRICS (Instagram via Metricool + Content Rewards, read 2026-12-16 01:20 IST; CR = Metricool on every reel, 0 differences. CR: 72 submissions - 69 Pending, 0 approved, **3 REJECTED** (the known 2nd Opinion ones, M79; no new ones))
+21. **RULE 26 - ORIGINALITY LAYER (2026-12-17, M114, CODE GATE from slot 18 Dec).** Instagram does not recommend an account that mostly posts content it did
+    not create or materially edit. Its own page says subtitles, a border / watermark, a credit, a speed change or a new caption are NOT enough; on-image
+    text with more context than what is happening, narration / a storyline, or graphics with NEW information are
+    (https://creators.instagram.com/original-content-guidelines/). Until now every reel = clip + subtitles + hook.
+    a. Every IG reel needs scenes.json `"context"`: >= 3 notes, >= 6 s in total, each a TRUE fact the clip does not say, with `"src"` (campaign brief, official
+       page, the uncut source). e.g. who this person is, what it cost, what happened before / after, a number to compare with. Never invent.
+    b. premium.py refuses notes that only repeat the clip, have no source, overlap a card / hook / captions / eyes, or are shorter than 2 s. The notes are
+       stored inside the mp4; precheck.py FAILS an IG reel without them. Placement is automatic (above the face, else under the captions).
+    c. Check the campaign brief first: if it forbids added text or claims (e.g. Carvana, Jo Koy), pick another campaign.
+    d. Real added value only. This is our best reading of the rule, not a guarantee - Instagram decides.
+
+## METRICS (Instagram via Metricool + Content Rewards, read 2026-12-17 01:20 IST; CR = Metricool on every reel. CR: 74 submissions - 71 Pending, 0 approved, **3 REJECTED** (the known 2nd Opinion ones, M79; no new ones))
 CR view counts == Instagram views (re-checked 4 Dec). **Main number = SKIP RATE** (% who swipe away in the first 3 s):
 r = -0.84 vs views (Measured, 27 reels). Reach is ~100-130 for almost every reel (IG's first test batch); a high skip
 rate cuts that batch short (< 70 reach), a low one fills it - but nothing has earned a 2nd batch yet (best 203).
@@ -274,7 +285,9 @@ auto-pauses non-distributed campaigns).
 | group | n | median views | median skip |
 |---|---|---|---|
 | all mature (≥ 48h, 16 Dec, incl. zeros) | 64 | **124.5** | **41.2%** (reach ≥ 50) |
-| **ZERO-REACH RATE BY PERIOD (M108)** | 68 | 21-30 Nov **0/24** · 2-5 Dec 4/16 · 6-10 Dec 2/12 · 11-15 Dec **10/16** | – |
+| **WHOLE-PAGE REACH PER DAY (M114, Metricool IGEV06)** | | 7 Dec 203 · 8 Dec 236 · 9 Dec 268 · 10 Dec 194 · 11 Dec 224 · 12 Dec 105 · 13 Dec 334 · 14 Dec 127 · **15 Dec 1 · 16 Dec 1** | the page itself is not shown any more |
+| **17 Dec: posted 12 Dec+ (current rules) vs baseline 21-24 Nov** | 14 vs 13 | ALL posts: **0** (10 of 14 zero reach) vs 131; only distributed posts: 139 (n=4) vs 136 (n=11) | distributed only: 35.9 % vs 40.8 % |
+| **ZERO-REACH RATE BY PERIOD (M108; 16 Dec: +2/2)** | 68 | 21-30 Nov **0/24** · 2-5 Dec 4/16 · 6-10 Dec 2/12 · 11-15 Dec **10/16** | – |
 | **posted 12 Dec+ vs baseline 21-24 Nov** | 12 vs 13 | ALL posts: **0** vs 131 · only distributed posts: 139 (n=4) vs 136 (n=11) | distributed: **35.9 %** vs 40.8 %; watch-through 42.5 % vs 34.6 % → content is better, distribution is broken |
 | **look-alike of a reel of the last 7 days (similarity ≥ 0.70), since 2 Dec** | 9 | **7/9 zero reach** vs 9/35 for a different look (p = 0.007, post-hoc) | → gate M108 |
 | **WATCH-THROUGH = avg watch / length (M104, reach ≥ 50)** | 47 | top 3 = the only reels > 180 views: 401k_loan **69 %** (408), pack_of_gum 64 % (181), spacex 59 % (203) | median 34.6 % |
@@ -364,6 +377,8 @@ auto-pauses non-distributed campaigns).
 | cal_mum_cofounder (16h, seated, 09:00) | 109 | 100 | 37.0 | 6.7 | 11.6 |
 | samham_pump_jacket (36h, vlog walk, 13:00) | 144 | 116 | **34.8** | 9.8 | 24.7 |
 | **vulcan_401k_loan (40h, founder podcast, seated, 09:00) - 1st reel ever with a 2nd batch; stopped at 408 (same @16h and @40h)** | **408** | **326** | 40.2 | **15.4 (69 %)** | 8.8 |
+| jake_goat_fight (16h, NEW look 0.35, motion 23.7, celebrity, 09:00) | **0** | **0** | – | – | 23.7 |
+| rac_backflip_catch (12h, NEW look 0.32, action, 13:00) | **0** | **0** | – | – | 30.1 |
 | vulcan_fifty_mice (16h, same podcast shot, 09:00, look 0.86) | **0** | **0** | – | – | 11.1 |
 | vulcan_audition (12h, same podcast shot, 13:00, look 0.92) | **0** | **0** | – | – | 10.9 |
 | samham_huarache (36h, seated, 13:00, card at 2.9 s) | **0** | **0** | – | – | 15.5 |
@@ -372,7 +387,7 @@ auto-pauses non-distributed campaigns).
 | vulcan_trap_resets (37h, NOT submitted - M60 repeat) | 127 | 113 | 44.7 | 6.8 | - |
 | opinion_stowed_away (41h; FB 287) **CR REJECTED IG+FB** | 118 | 109 | 42.2 | 5.4 | 19.9 |
 | opinion_father_absence (55h; FB not submitted) **CR REJECTED** | **0** | **0** | – | – | 15.6 |
-(2 pre-machine reels from 14 Nov also on CR: 115, 124.)
+(2 pre-machine reels from 14 Nov also on CR: 115, 124.) FB on CR 17 Dec: demond therapist 311, full_fulfilled 216, kids_mask 12.
 Topic (Measured, pre-v3): celeb avg 143 (n=7) · product/spectacle avg 127 (n=4) · **business avg 49 (n=2)**.
 **Slot verdict (2026-11-26): 21:00 is NOT the problem — REJECTED.** Keep the 4 slots; avoid business/abstract topics (rule 3).
 $0.50-1.50/1K + $1-1.50 min payout → need ~1,000-2,000 views per clip to earn anything.
@@ -1487,3 +1502,35 @@ and say so - a look-alike most likely gets 0 views and burns the moment. The hoo
 - Logo overlays go on AFTER render2.py (its punch-in zoom crops anything in a corner of the source). Dark plate behind a white logo.
 - Campaign Drive kit quota-blocked → a Steam game's official trailers are on its store page: api/appdetails?appids=<id> → movies[].hls_h264 → yt-dlp (1080p60).
 - Scan YouTube-paying campaigns too: cr_scan.py only keeps Instagram ones; the gaming channel posts to YouTube + Facebook.
+
+### 2026-12-17 — daily self-review (01:20 IST). Best 48h: none - all 4 reels posted in the last 48 h have 0 views (jake_goat_fight @16h, rac_backflip_catch @12h,
+vulcan_audition @36h, fifty_mice @40h). Audited the 2 new ones against vulcan_401k_loan (408, @64h). No new CR rejections (71 Pending, 0 approved, 3 known).
+All 3 PASS precheck. Scores (content; profile caps ~4/15): 401k 74, backflip 73, goat 73.
+- Observed (frames 0/1/3/mid/last): goat = Logan's face + gold hook on frame 0, goat pulled by the horns at 1-3 s, card + ranch inset mid, question at the end. backflip
+  = the player under the ball on frame 0, landing at 1 s, second catch at 3 s; the same landing shot comes back mid-reel (weak: repeat). 401k = one close-up, "$190,000" at 3 s,
+  eyes closed on the last second. Nothing in hook, frame 0, length or caption explains 408 vs 0.
+- **M114 Critical (zero reach, repeat of M87 / M93 / M98 / M108; those fixes = age rule, campaign pause, slot gate, look gate) — it is the PAGE, not the reel.**
+  Measured: whole-page reach per day 334 (13 Dec), 127 (14 Dec), **1 (15 Dec), 1 (16 Dec)**. All 5 posts since 401k_loan = 0 reach: 4 campaigns, different looks, both
+  slots. M108 look test: **0 of 2** → its KEEP verdict (>= 3 of 4) is already impossible. The last 2 test posts go out on 17 Dec.
+  Hypothesis (Medium): account-level recommendation limit for unoriginal content. Instagram's published rule fits what we do (clip + subtitles + hook) and followers are
+  exempt, which matters little with 1 follower. Alternatives: another Account Status limit, a limit on a new page posting 70 reels in 26 days, or a Metricool data gap
+  (CR shows 0 as well, so unlikely). Against it: some December reels still got 100-326 reach until 14 Dec. No Instagram mail about it in the Gmail inbox (30 days).
+  Only the IG app can confirm. We kept testing things inside the reel for 10 days because no check looked at the page total.
+  → **FIX 1 (code):** RULE 26 originality layer - premium.py `"context"` notes + precheck.py originality gate (campaign_status.json `originality_gate`, slots from 18 Dec).
+  Tested: preview + two full renders from the 401k clip (grade PASS, frames checked; caption doubling in the test = captions already burned into the test source); notes that
+  repeat the clip / lack a source / hit a card → refused; a tight face → panel moves under the captions; a reel without notes → previews fine;
+  17 Dec reel → WARN only, the same reel slotted 18 Dec → FAIL; render with notes → PASS on this gate.
+  → **FIX 2 (code):** `metrics.py --page page.json` prints PAGE REACH PER DAY and "PAGE NOT SHOWN AT ALL" when the last 2 full days are < 20.
+  While that line shows: no new hook / slot / look experiments, they cannot be measured.
+- **Recovery maths (Measured from post dates + IG's rule "most of the recently posted content original in a rolling 30-day period"):** at 2 original reels a day from 18 Dec,
+  original posts outnumber the old ones around 4 Jan. An appeal, or removing old reels, in Account Status can be faster - the owner's decision only. We delete nothing (campaigns
+  want posts kept 30 days; 71 clips are Pending).
+- **Proposal to the owner (not done without him):** if Account Status shows a limit → appeal, and pause IG clips without the originality layer. If it is all green → the cause is something
+  else, and we test a short posting pause.
+- M110 still open: Zapier is signed out since 16 Dec → no Facebook posts, and the approved gaming reel (tank-jet) has no YouTube route. Instagram goes out through Metricool (M113).
+- Process (16 Dec): both IG posts on slot (03:31 / 07:27 UTC), submitted within 4 min. No failed renders. Held for 17 Dec: ramp_billy_mic 09:00, jake_benavidez 13:00 (both precheck PASS).
+- Low: CR's submissions page shows only part of the list (19 of 74 tiles) → read the JSON the page loads itself (`/api/submission/submissions`, has postUrl + views + status).
+- Experiments: M88 / RULE 24 / M108 cannot be judged while the page is at 0. **18 Dec review:** <= 1 of 4 look-test posts with reach >= 50 → remove the look gate (pre-registered).
+  **Next one-variable test: RULE 26 originality layer** on every IG reel from 18 Dec. Success = page reach back to >= 100 a day on 3 of 7 days by 4 Jan.
+  Failure = still < 20 a day on 5 Jan → stop clipping to this page, propose a different plan to the owner.
+- How we'll know: every IG reel from 18 Dec has >= 3 sourced notes; PAGE REACH line in each review; the owner's Account Status screenshot (8th ask, now with the exact reason).
