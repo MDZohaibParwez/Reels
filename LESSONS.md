@@ -1596,3 +1596,10 @@ reel (YT Speedrun style "Right BGM" short, 36s): motion-graphic edit, big keywor
 - **Disclosure:** the Perplexity brief wants a "gotta try this" line = a paid recommendation, so those captions carry #ad. Owner can decide for the other campaigns.
 - Test this batch: new format (RULE 30) + originality notes on every reel. Cannot be judged while page reach is ~1/day (M114).
 - M110 update: the Zapier connector answers again at 04:51 IST (Instagram, Facebook Pages, Gmail, YouTube connections listed). Posting through it was not tested in this run.
+- RULE 32 (owner 17 Dec 2026): PLAN TO PASS. Before editing any reel, write a short plan in the queue entry ("plan"):
+  the moment, frame 0, hook, which graphics/cards, music arc point, and a predicted score per audit area. Only build the
+  plan if it predicts >= 78; otherwise choose a better moment first. If the finished render still scores under 78, write
+  a "fail_check" in the entry (which audit area lost points and WHY: source quality, layout/letterbox, hook, pacing, text
+  size, etc.), fix the cause in the edit or in the tools (code first), re-render, and log it in the MISTAKE LOG so the same
+  cause cannot repeat. Known cause from 17 Dec batch: video shown in only the middle third with big black bars -> fill
+  the 9:16 frame (crop/zoom the source to full height, captions over the lower part) unless the source is too low-res.

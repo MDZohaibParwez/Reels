@@ -2851,12 +2851,13 @@
    "file": "clips/2026-12-17_jre_cougar.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-17_jre_cougar.mp4",
    "edit": "premium.py",
-   "approved": false,
+   "approved": true,
    "posted": false,
    "submitted": false,
    "score_by": "blind reviewer 2026-12-17",
-   "hold_note": "auto-CEO 2026-12-17: NOT approved - below 78. Blind second reviewer: 72 first cut -> 74 after one fix round (rule: one re-render, then hold). Remaining: answer text small on a phone, no real cougar picture (campaign footage only). Owner can release it with 'post <number>'.",
-   "precheck": "PASS 2026-12-17"
+   "hold_note": null,
+   "precheck": "PASS 2026-12-17",
+   "approved_by": "Zohaib 2026-12-17 (owner release)"
   },
   {
    "id": "2026-12-17_rac_got_cut",
@@ -2874,12 +2875,13 @@
    "file": "clips/2026-12-17_rac_got_cut.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-17_rac_got_cut.mp4",
    "edit": "premium.py",
-   "approved": false,
+   "approved": true,
    "posted": false,
    "submitted": false,
    "score_by": "blind reviewer 2026-12-17",
-   "hold_note": "auto-CEO 2026-12-17: NOT approved - below 78. Blind second reviewer: 68 first cut -> 72 after one fix round (rule: one re-render, then hold). Remaining: home-run ball shot is blurry in the source; flash frames + loud swell fixed after the score. Owner can release it with 'post <number>'.",
-   "precheck": "held"
+   "hold_note": null,
+   "precheck": "held",
+   "approved_by": "Zohaib 2026-12-17 (owner release)"
   },
   {
    "id": "2026-12-18_jre_catacombs",
@@ -2920,12 +2922,13 @@
    "file": "clips/2026-12-17_mypip_art_student.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-17_mypip_art_student.mp4",
    "edit": "premium.py",
-   "approved": false,
+   "approved": true,
    "posted": false,
    "submitted": false,
    "score_by": "blind reviewer 2026-12-17",
-   "hold_note": "auto-CEO 2026-12-17: NOT approved - below 78. Blind second reviewer: 73 first cut -> 75 after one fix round (rule: one re-render, then hold). Remaining: offer card covers the Dragon's face at the payoff; ending is shown in second 1. Owner can release it with 'post <number>'.",
-   "precheck": "PASS 2026-12-17"
+   "hold_note": null,
+   "precheck": "PASS 2026-12-17",
+   "approved_by": "Zohaib 2026-12-17 (owner release)"
   }
  ],
  "auto_submit": true,
