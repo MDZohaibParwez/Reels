@@ -276,16 +276,30 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
     c. Check the campaign brief first: if it forbids added text or claims (e.g. Carvana, Jo Koy), pick another campaign.
     d. Real added value only. This is our best reading of the rule, not a guarantee - Instagram decides.
 
-## METRICS (Instagram via Metricool + Content Rewards, read 2026-12-17 01:20 IST; CR = Metricool on every reel. CR: 74 submissions - 71 Pending, 0 approved, **3 REJECTED** (the known 2nd Opinion ones, M79; no new ones))
+22. **RULE 33 - PICK CAMPAIGNS BY THE VIEWS A CLIP NEEDS BEFORE IT PAYS (2026-12-18, M122, CODE GATE from slot 19 Dec).** Views needed = min payout / rate. A clip
+    below it earns $0 and nobody reviews it. Our median clip is 122 views, the best ever 408.
+    a. Batch run: `python3 tools/cr_scan.py --max-need 750` FIRST ("need" column, lowest first), then read the brief. A normal campaign needs <= 1,000.
+    b. Write `"views_to_min"` into the campaign's record in campaign_status.json `budgets`. precheck.py FAILS an IG reel (slot 19 Dec+) whose campaign needs > 1,000 or
+       has no number. One reel a day may go higher with queue `"payout_exception": "<why>"` (owner release, or a campaign that fits us far better).
+    c. Low bar is not enough: the footage must be real clips we may use, the brief must allow our context notes, no health / betting / nicotine / crypto products.
+       "need ?" = flat fee or pay by viewer country (Cal.com pays this page $0) → read the page.
+    d. Candidates read on 18 Dec (public page only, NOT joined, hidden rules unread): **Cloud Girl movie** 97fc912b ($3.50/1K, need 714, $5.9K left, trailer + film clips on Drive, Eclipse) ·
+       **Alan Frei podcast** 854169a9 ($2, need 500, $1.1K, 60 % Tier-1 / Europe views) · **DumbMoneyHunter** ed901480 ($1.20, need 333, $1.4K, tag hunter / maven; trading talk = check claims).
+       Skip: Streetbike Tommy x Joey (c78dfc62: logo needs a warning label), Fanaxo, GMGN, Humboldt.
+
+## METRICS (Instagram via Metricool + Content Rewards, read 2026-12-18 01:20 IST. CR: 76 submissions - 73 "tracking" (= below the minimum views, not waiting for a person), 0 approved, 0 paid, **3 REJECTED** (the known 2nd Opinion ones, M79; no new ones))
 CR view counts == Instagram views (re-checked 4 Dec). **Main number = SKIP RATE** (% who swipe away in the first 3 s):
 r = -0.84 vs views (Measured, 27 reels). Reach is ~100-130 for almost every reel (IG's first test batch); a high skip
 rate cuts that batch short (< 70 reach), a low one fills it - but nothing has earned a 2nd batch yet (best 203).
-Refresh: Metricool call in `tools/metrics.py` docstring → `python3 tools/metrics.py rows.json` (updates queue.json,
-auto-pauses non-distributed campaigns).
+Refresh: Metricool calls in `tools/metrics.py` docstring + `tools/cr_read.py` → `python3 tools/metrics.py rows.json --page page.json --cr cr.json`
+(updates queue.json, auto-pauses non-distributed campaigns). **Always pass --cr: Metricool lists a reel up to a day late (M122).**
 | group | n | median views | median skip |
 |---|---|---|---|
+| **18 Dec: posted 12 Dec+ (current rules) vs baseline 21-24 Nov** | 16 vs 13 | ALL posts: **0** (10 of 16 zero) vs 131; only distributed posts: **137** (n=6) vs 136 (n=11) | skip of the 17 Dec reels not in Metricool yet |
+| **RULE 26 test: posted after 14 Dec 09:00 IST** | 7 | **WITH our context notes 2/2 distributed (140 @13h, 119 @8h)** · without 0/5 | Fisher p = 0.048, n tiny, mixed up with the new format |
+| **PAYOUT PROGRESS (M122, CR)** | 76 | total 7,764 views; median clip 122; best 408 of 1,667 needed = 24 % | **0 clips ever reached a minimum → $0** |
 | all mature (≥ 48h, 16 Dec, incl. zeros) | 64 | **124.5** | **41.2%** (reach ≥ 50) |
-| **WHOLE-PAGE REACH PER DAY (M114, Metricool IGEV06)** | | 7 Dec 203 · 8 Dec 236 · 9 Dec 268 · 10 Dec 194 · 11 Dec 224 · 12 Dec 105 · 13 Dec 334 · 14 Dec 127 · **15 Dec 1 · 16 Dec 1** | the page itself is not shown any more |
+| **WHOLE-PAGE REACH PER DAY (M114, Metricool IGEV06)** | | 7 Dec 203 · 8 Dec 236 · 9 Dec 268 · 10 Dec 194 · 11 Dec 224 · 12 Dec 105 · 13 Dec 334 · 14 Dec 127 · **15 Dec 1 · 16 Dec 1** · 17 Dec not in Metricool yet (CR: 140 + 119 views) | page was not shown 15-16 Dec, **shown again 17 Dec** |
 | **17 Dec: posted 12 Dec+ (current rules) vs baseline 21-24 Nov** | 14 vs 13 | ALL posts: **0** (10 of 14 zero reach) vs 131; only distributed posts: 139 (n=4) vs 136 (n=11) | distributed only: 35.9 % vs 40.8 % |
 | **ZERO-REACH RATE BY PERIOD (M108; 16 Dec: +2/2)** | 68 | 21-30 Nov **0/24** · 2-5 Dec 4/16 · 6-10 Dec 2/12 · 11-15 Dec **10/16** | – |
 | **posted 12 Dec+ vs baseline 21-24 Nov** | 12 vs 13 | ALL posts: **0** vs 131 · only distributed posts: 139 (n=4) vs 136 (n=11) | distributed: **35.9 %** vs 40.8 %; watch-through 42.5 % vs 34.6 % → content is better, distribution is broken |
@@ -377,6 +391,8 @@ auto-pauses non-distributed campaigns).
 | cal_mum_cofounder (16h, seated, 09:00) | 109 | 100 | 37.0 | 6.7 | 11.6 |
 | samham_pump_jacket (36h, vlog walk, 13:00) | 144 | 116 | **34.8** | 9.8 | 24.7 |
 | **vulcan_401k_loan (40h, founder podcast, seated, 09:00) - 1st reel ever with a 2nd batch; stopped at 408 (same @16h and @40h)** | **408** | **326** | 40.2 | **15.4 (69 %)** | 8.8 |
+| **jre_cougar (13h, new format + 3 notes, seated podcast, 13:00; CR views)** | **140** | - | - | - | 18.8 |
+| **rac_got_cut (8h, new format + 3 notes, action, 18:00; CR views)** | **119** | - | - | - | 24.1 |
 | jake_goat_fight (16h, NEW look 0.35, motion 23.7, celebrity, 09:00) | **0** | **0** | – | – | 23.7 |
 | rac_backflip_catch (12h, NEW look 0.32, action, 13:00) | **0** | **0** | – | – | 30.1 |
 | vulcan_fifty_mice (16h, same podcast shot, 09:00, look 0.86) | **0** | **0** | – | – | 11.1 |
@@ -390,7 +406,7 @@ auto-pauses non-distributed campaigns).
 (2 pre-machine reels from 14 Nov also on CR: 115, 124.) FB on CR 17 Dec: demond therapist 311, full_fulfilled 216, kids_mask 12.
 Topic (Measured, pre-v3): celeb avg 143 (n=7) · product/spectacle avg 127 (n=4) · **business avg 49 (n=2)**.
 **Slot verdict (2026-11-26): 21:00 is NOT the problem — REJECTED.** Keep the 4 slots; avoid business/abstract topics (rule 3).
-$0.50-1.50/1K + $1-1.50 min payout → need ~1,000-2,000 views per clip to earn anything.
+Payout: every campaign has a minimum; views needed per clip = min payout / rate (1,000-3,334 on ours) → RULE 33.
 
 ## MISTAKE LOG
 ### 2026-11-24 — full audit with creator-audit-master (score of a typical pre-v3 reel: 45/100 — hook 6/20, retention 10/20, edit 12/20, story 9/15, caption 5/10, profile 3/15)
@@ -1534,6 +1550,34 @@ All 3 PASS precheck. Scores (content; profile caps ~4/15): 401k 74, backflip 73,
   **Next one-variable test: RULE 26 originality layer** on every IG reel from 18 Dec. Success = page reach back to >= 100 a day on 3 of 7 days by 4 Jan.
   Failure = still < 20 a day on 5 Jan → stop clipping to this page, propose a different plan to the owner.
 - How we'll know: every IG reel from 18 Dec has >= 3 sourced notes; PAGE REACH line in each review; the owner's Account Status screenshot (8th ask, now with the exact reason).
+
+### 2026-12-18 — daily self-review (01:20 IST). Best 48h = jre_cougar (140 views @13h), then rac_got_cut (119 @8h); worst = jake_goat_fight + rac_backflip_catch (0 / 0 @41h, 37h).
+No new CR rejections (3 known). Precheck: cougar, goat, backflip PASS; got_cut FAILS only the slot gate (18:00, owner release). Scores (content; profile 4/15): cougar 72, got_cut 72, goat 73,
+backflip 73 → **the score does not separate 140 views from 0**; distribution does.
+- **The page is being shown again (Measured, CR):** 140 + 119 views on 17 Dec, after 5 posts in a row at 0. That is the normal first test batch (~100-130 reach), not a second batch.
+- **What separates best from worst.** Observed on the frames: cougar + got_cut carry 3 sourced context notes each, graphics (versus card, jump bars, CUT stamp, timeline) and the new keyword captions
+  without outline. goat + backflip = clip + subtitles + hook, no notes. Hook type, frame 0 (face / action), length (18.6-30 s) and caption do not line up with the result: backflip and got_cut are the same
+  player, same campaign, same kind of action on frame 0 → 0 vs 119. Evening slot (18:00) worked too.
+  Measured: since 14 Dec 09:00 IST, with notes 2/2 distributed, without 0/5 (Fisher p = 0.048).
+  Hypothesis (Low-Medium): the originality layer / new format lets IG recommend us again. Alternatives: a temporary limit simply ended on 17 Dec; notes, graphics, new captions and music arc all changed at
+  once; 16 Dec went out through Metricool and 17 Dec through the Instagram connection (but 15 Dec used that too and got 0). **Not proven with n = 2.**
+- **M122 High (new, CODE) — our numbers were read wrong in two places.**
+  (a) *Pending is not "waiting for approval".* All 73 pending clips have reviewStatus "tracking": below the campaign's minimum views. 0 of 76 submissions ever got there (median 122, best 408 = 24 % of 1,667), so
+  the machine has earned $0. We chose campaigns by rate and budget, never by this number; the new ones were worse (Coach RAC 3,334, MyPip + Ramp + Jake 2,000, JRE 1,500). The one-line note in METRICS ("need
+  1,000-2,000 views") changed nothing. → **FIX (code):** RULE 33; `cr_scan.py` prints "need" and has `--max-need`; precheck payout gate; metrics.py prints PAYOUT PROGRESS daily.
+  Scan 18 Dec: 791 live, 580 Instagram campaigns with a readable minimum and >= $300 left: 23 pay from <= 500 views, 29 from <= 750, 235 from <= 1,000.
+  (b) *Metricool is a day late.* Both 17 Dec reels and the 17 Dec page reach were missing. The page alarm (M114) judged "the last 2 full days" = 15 + 16 Dec and would have said PAGE NOT SHOWN AT ALL on the day it came back.
+  → **FIX (code):** `tools/cr_read.py` (all submissions as JSON) + `metrics.py --cr` fills the gap; the page alarm says "STALE" when yesterday's row is missing.
+  Tested: dry + real run on today's data; payout gate on 6 cases (before the start date → WARN, 2,000 → FAIL, exception → PASS, 2nd exception same day → FAIL, unknown → FAIL, 714 → PASS); mypip for 09:00 = precheck PASS.
+  No renderer change today → no test render needed.
+- Observed (2 oldest clips, 14 Nov): CR stopped updating them exactly 30 days after posting. Hypothesis: views count for 30 days → the first BOXABL clips stop on 21 Dec.
+- Watch (no fix yet, no data): cougar shows mostly dark panels with small text from 10 s to the end, and Joe's face is cut at the mouth on the last frame. Compare its watch-through with got_cut (full-frame video) tomorrow.
+- **Verdicts.** M108 look test: 2 of 4 → pre-registered "extend by 4" (posts 3 + 4 were the new-format reels, so it is confounded). RULE 26 test: KEEP, runs on as planned (page reach >= 100 on 3 of 7 days by 4 Jan).
+  M98 slots: stays a constant; the 18:00 post was an owner release and was distributed.
+- **Next one-variable test (starts only after page reach >= 100 on 2 full days):** length. <= 22 s vs 28-30 s, same format, judged on watch-through; n = 3 each. Reason: the only reel with a second batch (401k_loan, 69 % watched) was 22 s.
+- Process (17 Dec): cougar 13:00 + got_cut 18:00 posted, submitted within 2 min, also on Facebook → the posting connection works again (M110 closed). No failed renders. 18 Dec: mypip at 09:00 (needs the owner's insights form to be paid); 13:00 is empty until the batch run.
+- Open owner items: Account Status screenshot (now only to confirm, not urgent), MyPip insights form, the 2 Demond drafts from 8 Dec.
+- How we'll know: from 19 Dec at least 1 of 2 daily reels comes from a campaign with need <= 1,000; PAYOUT PROGRESS best clip over 24 %; first clip at 100 % = first money. RULE 26 line keeps >= 75 % over the next 8 posts.
 
 ## RULES 27-30 — OWNER, 17 Dec 2026 ("sab barbaad ho raha hai, edit mein improvement chahiye")
 Context: last 6 posted reels (14-16 Dec) got 0-408 views; scores sat at 70-72, just over the old bar. Owner sent a reference

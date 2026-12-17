@@ -284,6 +284,36 @@ def budget_checks(own, caption, campaign, status_file):
     return out
 
 
+def payout_checks(own, others, caption, campaign, status_file):
+    """RULE 33 / M122 (2026-12-18, CODE): a clip earns $0 until it reaches the campaign's minimum (min payout / rate). Measured on all 76
+    Content Rewards submissions: 0 ever reached it - median 122 views, best 408, while the campaigns we picked need 1,000-3,334. From slot
+    `since` the campaign's "views_to_min" must be in campaign_status.json budgets (tools/cr_scan.py prints it as "need") and be <=
+    `max_views_to_min`; one reel per day may go higher when the queue entry says why ("payout_exception", e.g. owner release)."""
+    try:
+        st = json.load(open(status_file)); cfg = st.get("payout_gate") or {}
+    except Exception:
+        st, cfg = {}, {}
+    if not cfg or not own or own.get("posted") or "instagram" not in [p.lower() for p in own.get("platforms", ["instagram"])]:
+        return []
+    m = re.match(r"\d{4}-\d{2}-\d{2}", own.get("slot") or own.get("approve_from") or own.get("id") or "")
+    day = m.group(0) if m else ""
+    text = f"{caption}\n{campaign}".lower()
+    rec = next((v for v in (st.get("budgets") or {}).values() if isinstance(v, dict) and any(x.lower() in text for x in v.get("match", []))), {})
+    need, top = rec.get("views_to_min"), cfg.get("max_views_to_min", 1000)
+    name = f"campaign pays from <= {top} views per clip (RULE 33, M122)"
+    if need is not None and need <= top:
+        return [(name, True, f"needs {need}")]
+    info = (f"needs {need} views, our best clip ever has 408" if need is not None else
+            "views_to_min unknown - run tools/cr_scan.py, add it to campaign_status.json budgets")
+    if day < cfg.get("since", ""):
+        return [("WARN " + name, True, info + f" - slot before {cfg['since']}, not judged")]
+    why = own.get("payout_exception")
+    if not why:
+        return [(name, False, info + ' -> pick a lower-bar campaign, or queue "payout_exception": "<why>" (max 1 per day)')]
+    used = [r.get("id") for r in others if (r.get("slot") or "").startswith(day) and r.get("payout_exception") and (r.get("approved") or r.get("posted"))]
+    return [(f"payout exception declared, max 1 per day (RULE 33)", not used, f"{info}; {why}; already on {day}: {used or 'none'}")]
+
+
 def slot_checks(own, others, status_file):
     """M98 (2026-12-14, CODE): Instagram posting-slot gate. campaign_status.json "ig_slots": {"allowed": ["09:00", "13:00"], ...}
     -> a reel whose queue slot is another IST time FAILS, and so does a 3rd approved/posted IG reel on the same date (the poster
@@ -459,6 +489,12 @@ def main():
     for name, ok, info in budget_checks(own, a.caption or (own or {}).get("caption", ""), (own or {}).get("campaign", ""),
                                         a.campaign_status):
         check(name, ok, info)
+
+    # Payout gate (2026-12-18, M122): never again a full queue of campaigns whose minimum views we cannot reach.
+    if not gaming:
+        for name, ok, info in payout_checks(own, others, a.caption or (own or {}).get("caption", ""), (own or {}).get("campaign", ""),
+                                            a.campaign_status):
+            check(name, ok, info)
 
     # Slot gate (2026-12-14, M98): evening IG posts were 6/8 zero-reach since 8 Dec -> only the allowed slots, max N per day.
     for name, ok, info in slot_checks(own, others, a.campaign_status):

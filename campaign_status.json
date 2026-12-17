@@ -86,8 +86,8 @@
   },
   "status": "check",
   "since": "2026-12-12",
-  "checked": "2026-12-16T20:10Z",
-  "reason": "7 of the last 8 mature reels have reach < 50: 2026-12-16_rac_backflip_catch 0, 2026-12-16_jake_goat_fight 0, 2026-12-15_vulcan_audition 0, 2026-12-15_vulcan_fifty_mice 0, 2026-12-14_samham_huarache 0, 2026-12-13_vulcan_daymond_work 0, 2026-12-13_vulcan_stop_selling 1"
+  "checked": "2026-12-17T20:01Z",
+  "reason": "5 of the last 8 mature reels have reach < 50: 2026-12-16_rac_backflip_catch 0, 2026-12-16_jake_goat_fight 0, 2026-12-15_vulcan_audition 0, 2026-12-15_vulcan_fifty_mice 0, 2026-12-14_samham_huarache 0"
  },
  "ig_slots": {
   "allowed": [
@@ -109,7 +109,8 @@
    "total": 2000,
    "burn_per_day": 55,
    "checked": "2026-12-16",
-   "note": "$618 14 Dec -> $690 15 Dec -> $731 16 Dec"
+   "note": "$618 14 Dec -> $690 15 Dec -> $731 16 Dec",
+   "views_to_min": 1667
   },
   "samham": {
    "match": [
@@ -120,7 +121,8 @@
    "total": 8000,
    "burn_per_day": 600,
    "checked": "2026-12-16",
-   "note": "page: $428 left but campaign still Paused / out of budget since 14 Dec - treat as 0"
+   "note": "page: $428 left but campaign still Paused / out of budget since 14 Dec - treat as 0",
+   "views_to_min": 1715
   },
   "cal": {
    "match": [
@@ -131,7 +133,7 @@
    "total": 10500,
    "burn_per_day": 20,
    "checked": "2026-12-15",
-   "note": "IG pays $0.00/1K under 100 followers"
+   "note": "IG pays $0.00/1K under 100 followers - pays by viewer country, so no fixed views_to_min: stays blocked by RULE 33 until it pays this page"
   },
   "jake_ranch": {
    "match": [
@@ -142,7 +144,8 @@
    "total": 2400,
    "burn_per_day": 50,
    "checked": "2026-12-17",
-   "note": "$8 spent after 1 day. Brief (read 17 Dec): 'NO theme pages/networks', 'No reposted or recycled content' - our page is a clips page = rejection risk, use other campaigns first"
+   "note": "$8 spent after 1 day. Brief (read 17 Dec): 'NO theme pages/networks', 'No reposted or recycled content' - our page is a clips page = rejection risk, use other campaigns first",
+   "views_to_min": 2000
   },
   "coach_rac": {
    "match": [
@@ -153,7 +156,8 @@
    "total": 3000,
    "burn_per_day": 190,
    "checked": "2026-12-17",
-   "note": "launched 16 Dec, $0 spent; burn = guess"
+   "note": "launched 16 Dec, $0 spent; burn = guess",
+   "views_to_min": 3334
   },
   "ramp_london": {
    "match": [
@@ -164,7 +168,8 @@
    "total": 14040,
    "burn_per_day": 100,
    "checked": "2026-12-17",
-   "note": "still $0 spent on 17 Dec"
+   "note": "still $0 spent on 17 Dec",
+   "views_to_min": 2000
   },
   "perplexity_jre": {
    "match": [
@@ -175,7 +180,8 @@
    "total": 15763,
    "burn_per_day": 1000,
    "checked": "2026-12-17",
-   "note": "launched 17 Dec, $0 spent; burn = guess"
+   "note": "launched 17 Dec, $0 spent; burn = guess",
+   "views_to_min": 1500
   },
   "mypip": {
    "match": [
@@ -186,19 +192,26 @@
    "total": 2082,
    "burn_per_day": 150,
    "checked": "2026-12-17",
-   "note": "launched 15 Dec, $0 spent; burn = guess"
+   "note": "launched 15 Dec, $0 spent; burn = guess",
+   "views_to_min": 2000
   }
  },
  "look_gate": {
   "max_sim": 0.7,
   "days": 7,
   "since": "2026-12-16",
-  "reason": "M108: since 2 Dec reels >= 0.70 similar to an IG reel of the previous 7 days got zero reach 7/9 vs 9/35 (p=0.007, post-hoc). Hypothesis under test: verdict after 4 distinct-look IG posts - keep if >= 3 reach >= 50; if <= 1, the cause is the ACCOUNT, remove this gate."
+  "reason": "M108: since 2 Dec reels >= 0.70 similar to an IG reel of the previous 7 days got zero reach 7/9 vs 9/35 (p=0.007, post-hoc). Hypothesis under test: verdict after 4 distinct-look IG posts - keep if >= 3 reach >= 50; if <= 1, the cause is the ACCOUNT, remove this gate.",
+  "verdict": "2026-12-18: 2 of 4 distinct-look posts distributed (goat 0, backflip 0, cougar 140 views, got_cut 119 views) = pre-registered 'extend by 4'. Confounded: the two that worked also had the new format + context notes."
  },
  "originality_gate": {
   "since": "2026-12-18",
   "min_notes": 3,
   "min_s": 6,
   "reason": "M114: page reach 1 + 1 on 15 + 16 Dec. Instagram does not recommend accounts that mostly post content they did not materially edit; subtitles, credits, borders, speed changes do not count (creators.instagram.com/original-content-guidelines). Hypothesis until the owner's Account Status screenshot confirms it."
+ },
+ "payout_gate": {
+  "since": "2026-12-19",
+  "max_views_to_min": 1000,
+  "reason": "M122 (RULE 33): 76 Content Rewards submissions, 0 ever reached the campaign's minimum views, so $0 earned. Median clip 122 views, best 408; the campaigns used needed 1,000-3,334. cr_scan.py lists 29 Instagram campaigns that pay from <= 750 views. One exception per day with queue 'payout_exception'."
  }
 }

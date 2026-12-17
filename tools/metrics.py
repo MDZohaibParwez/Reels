@@ -7,7 +7,8 @@ Step 1 (MCP, not callable from here): Metricool getAnalyticsDataByMetrics
     (date-time, reel url, views, reach, avg watch time s, skip rate % = swiped away in the first 3 s)
     -> save the "rows" list (or the whole response) as rows.json
          2nd call, metrics ["IGEV06"] -> rows [reach, evdate] = whole-page reach per day -> page.json (M114)
-Step 2: python3 tools/metrics.py rows.json --page page.json [--queue queue.json] [--dry]
+         tools/cr_read.py -> cr.json = every Content Rewards submission with live views (M122)
+Step 2: python3 tools/metrics.py rows.json --page page.json --cr cr.json [--queue queue.json] [--dry]
     writes views / reach / skip_rate / avg_watch_s / views_checked_at into every queue reel matched by post_url,
     prints reels sorted by skip rate + medians per group, and flags reels with reach 0 after 3 h (= not distributed).
 
@@ -141,7 +142,13 @@ def page_reach(path, status_file, now, dry):
     full = [x for x in days if x[0] < today][-10:] or days[-10:]
     out = ["PAGE REACH PER DAY (all content): " + " · ".join(f"{d[6:]}/{d[4:6]} {v}" for d, v in full)]
     last = full[-2:]
-    if len(last) == 2 and max(v for _, v in last) < 20:
+    # M122 (2026-12-18): Metricool had no row for yesterday, so "the last 2 full days" were 15 + 16 Dec and this alarm would have called the
+    # page dead on the day it came back (140 + 119 views on CR). Judge only when yesterday's row exists.
+    yday = (now + timedelta(hours=5, minutes=30) - timedelta(days=1)).strftime("%Y%m%d")
+    if not full or full[-1][0] != yday:
+        out.append(f"PAGE REACH DATA IS STALE: newest full day {full[-1][0] if full else '-'}, yesterday = {yday} missing -> no page verdict today; "
+                   "use the Content Rewards views (--cr) of the newest reels instead (M122)")
+    elif len(last) == 2 and max(v for _, v in last) < 20:
         out.append(f"PAGE NOT SHOWN AT ALL: total page reach {last[0][1]} + {last[1][1]} on the last 2 full days -> account-level, not a reel "
                    "problem: do not start another hook / slot / look test; owner checks Account Status (M114)")
     try:
@@ -151,6 +158,77 @@ def page_reach(path, status_file, now, dry):
     except Exception as e:
         out.append(f"page reach not stored: {e}")
     return out
+
+
+def short(url):
+    """Post id from a reel url, so /reel/X/ and /p/X match."""
+    return str(url or "").rstrip("/").split("/")[-1]
+
+
+def ingest_cr(path, q, seen, now):
+    """M122 (2026-12-18): Content Rewards submissions (tools/cr_read.py) -> queue.json. Two blind spots closed:
+    (a) Metricool lists a reel up to a day late - both 17 Dec reels were missing while CR already showed 140 + 119 views;
+    (b) "73 Pending" was read for weeks as "waiting for the brand". reviewStatus is "tracking": a clip is only reviewed / paid once it
+    reaches the campaign's minimum views (cr_views_to_min). Returns (alerts, [(id, views, age_h, campaign key)] of reels Metricool lacks)."""
+    subs = json.load(open(path))
+    by = {short(r.get("post_url")): r for r in q["reels"] if r.get("post_url")}
+    out, fresh, prog, done = [], [], [], []
+    count = {}
+    for s in subs:
+        post, terms = s.get("socialMediaPost") or {}, s.get("cpmTerms") or {}
+        st = s.get("reviewStatus") if s.get("status") == "pending" else s.get("status")
+        count[st] = count.get(st, 0) + 1
+        views, need = int(num(post.get("views")) or 0), num(terms.get("viewsToMinimum"))
+        r = by.get(short(post.get("postUrl"))) if post.get("platform") == "instagram" else None
+        name = r["id"] if r else f"{post.get('platform')} {post.get('postId')} ({(s.get('campaignName') or '')[:24]})"
+        if need and s.get("status") == "pending":
+            prog.append((views / need, name, views, int(need)))
+            if views >= need:
+                done.append(name)
+        if not r:
+            continue
+        status = {"pending": "Pending", "approved": "Approved", "rejected": "Rejected"}.get(s.get("status"), s.get("status"))
+        if status != r.get("status") and status in ("Approved", "Rejected"):
+            out.append(f"CR STATUS CHANGED: {r['id']} {r.get('status')} -> {status} {s.get('rejectionNote') or ''}")
+        r.update(status=status, cr_status=status, cr_views=views, cr_checked_at=now.strftime("%Y-%m-%dT%H:%M:%SZ"))
+        if need:
+            r["cr_views_to_min"] = int(need)
+        pa = datetime.strptime(post["postedAt"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
+        if r["id"] not in seen and (now - pa).total_seconds() < 72 * 3600:      # older = outside the Metricool date range asked for
+            r.update(views=views, views_checked_at=r["cr_checked_at"], views_source="content rewards (Metricool not listed yet)")
+            fresh.append((r["id"], views, (now - pa).total_seconds() / 3600, camp_key(r.get("campaign", ""))))
+        else:
+            r.pop("views_source", None)
+    out.append("CR SUBMISSIONS: " + " · ".join(f"{k} {v}" for k, v in sorted(count.items())) + " ('tracking' = still below the minimum views, "
+               "NOT waiting for a person)")
+    if prog:
+        prog.sort(reverse=True)
+        out.append("PAYOUT PROGRESS (views / views needed): " + " · ".join(f"{n} {v}/{m} = {100 * f:.0f}%" for f, n, v, m in prog[:3]) +
+                   f" | at or over the minimum: {len(done)} of {len(prog)}")
+    for i, v, h, _ in fresh:
+        out.append(f"NOT IN METRICOOL YET: {i} {v} views @{h:.0f}h (Content Rewards)")
+    return out, fresh
+
+
+def context_table(q, root, since="2026-12-14T04:00"):
+    """RULE 26 test (M114 / M122): distributed or not, by whether the mp4 carries >= 3 sourced context notes. Starts after the last
+    distributed reel of the old format (401k_loan, 14 Dec 09:00 IST). Distributed = reach (or CR views) >= 50."""
+    from grade import read_report
+    t = {True: [], False: []}
+    now = datetime.now(timezone.utc)
+    for r in q["reels"]:
+        v = r.get("reach") if r.get("reach") is not None else r.get("views")
+        if not r.get("posted_at") or r["posted_at"] < since or v is None:
+            continue
+        pa = datetime.strptime(r["posted_at"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
+        if v < 50 and (now - pa).total_seconds() / 3600 < ZERO_AGE:
+            continue
+        try:
+            n = len((read_report(os.path.join(root, r["file"])) or {}).get("context") or [])
+        except Exception:
+            continue
+        t[n >= 3].append(v >= 50)
+    return [f"RULE 26 TEST (posted since 14 Dec): distributed WITH our context notes {sum(t[True])}/{len(t[True])} · without {sum(t[False])}/{len(t[False])}"]
 
 
 def slot_table(q, now, days=7):
@@ -233,13 +311,14 @@ def main():
     ap.add_argument("rows"); ap.add_argument("--queue", default="queue.json"); ap.add_argument("--dry", action="store_true")
     ap.add_argument("--campaign-status", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "campaign_status.json"))
     ap.add_argument("--page", help="Metricool rows of [IGEV06, evdate] (same call, separate metrics list) = whole-page reach per day (M114)")
+    ap.add_argument("--cr", help="Content Rewards submissions JSON from tools/cr_read.py (M122)")
     a = ap.parse_args()
     data = json.load(open(a.rows))
     rows = data["rows"] if isinstance(data, dict) else data
     q = json.load(open(a.queue))
     by = {r.get("post_url", "").rstrip("/"): r for r in q["reels"] if r.get("post_url")}
     now = datetime.now(timezone.utc)
-    out, alerts, low_reach, all_rows = [], [], {}, []
+    out, alerts, low_reach, all_rows, seen = [], [], {}, [], set()
     for row in rows:
         d = dict(zip(COLS, row))
         r = by.get(str(d["url"]).rstrip("/"))
@@ -248,6 +327,7 @@ def main():
         posted = datetime.strptime(d["ts"], "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
         age = (now - posted).total_seconds() / 3600
         views, reach = int(num(d["views"]) or 0), int(num(d["reach"]) or 0)
+        seen.add(r["id"])
         r.update(views=views, reach=reach, skip_rate=num(d["skip_rate"]), avg_watch_s=num(d["avg_watch_s"]),
                  views_checked_at=now.strftime("%Y-%m-%dT%H:%M:%SZ"))
         # M104: watch-through = avg watch / reel length. The only 3 reels with views > 180 are the top 3 on this number.
@@ -268,6 +348,12 @@ def main():
         out.append((r["id"], views, reach, r["skip_rate"], r["avg_watch_s"], round(age), r.get("edit", ""), r.get("watch_pct")))
         low_reach.setdefault(camp_key(r.get("campaign", "")), []).append((r["id"], reach, round(age)))
         all_rows.append((r["id"], reach, age, camp_key(r.get("campaign", ""))))
+    if a.cr:
+        msgs, fresh = ingest_cr(a.cr, q, seen, now)
+        alerts += msgs
+        # views stand in for reach ONLY as "shown / not shown" evidence; r["reach"] itself is never invented
+        for i, v, h, key in fresh:
+            all_rows.append((i, v, h, key)); low_reach.setdefault(key, []).append((i, v, round(h)))
     print(f"{'reel':45} views reach skip%  watch watch%  age_h  edit")
     for o in sorted(out, key=lambda o: (o[3] is None, o[3] or 0)):
         print(f"{o[0]:45} {o[1]:5} {o[2]:5} {o[3] if o[3] is not None else '-':>5} {o[4] or 0:6.1f} "
@@ -291,6 +377,7 @@ def main():
     alerts += account_alarm(all_rows, a.campaign_status, now, a.dry)
     if a.page: alerts += page_reach(a.page, a.campaign_status, now, a.dry)
     alerts += slot_table(q, now)
+    alerts += context_table(q, os.path.dirname(os.path.abspath(a.queue)))
     alerts += look_table(q, os.path.dirname(os.path.abspath(a.queue)))
     alerts += process_misses(q, now)
     for al in alerts:
