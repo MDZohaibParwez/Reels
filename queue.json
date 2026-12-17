@@ -2852,12 +2852,14 @@
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-17_jre_cougar.mp4",
    "edit": "premium.py",
    "approved": true,
-   "posted": false,
+   "posted": true,
    "submitted": false,
    "score_by": "blind reviewer 2026-12-17",
    "hold_note": null,
    "precheck": "PASS 2026-12-17",
-   "approved_by": "Zohaib 2026-12-17 (owner release)"
+   "approved_by": "Zohaib 2026-12-17 (owner release)",
+   "post_url": "https://www.instagram.com/reel/DhCotoMBNfP/",
+   "posted_at": "2026-12-17T07:26:22Z"
   },
   {
    "id": "2026-12-17_rac_got_cut",
