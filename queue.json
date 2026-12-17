@@ -2874,7 +2874,7 @@
    ],
    "pays_note": "Pays TikTok/IG/YouTube only - Facebook post is unpaid. Brief: tag @CoachRAC, name him on screen, add creative value, 9:16 high quality. Audio = broadcast commentary with the music removed + crowd from our SFX pack.",
    "hook": "He got cut. Then [homered] at Yankee Stadium",
-   "slot": null,
+   "slot": "2026-12-17 18:00 IST",
    "spectacle": "home-run swing at Yankee Stadium on frame 0",
    "caption": "He got cut by the Nationals. Then he homered at Yankee Stadium ⚾\nUndrafted in 2021, cut in early 2022, 1.5 years of coaching videos, then the Savannah Bananas. @CoachRAC (@coach.rac)\nWould you have quit after getting cut?\n#coachrac #savannahbananas #bananaball #baseball",
    "trend_note": "Scan 17 Dec (CapCut hook guide, Opus Pro): start mid-action. Applied: frame 0 = the swing, GONE / CUT / AGAIN stamps on the beat, slow-motion rewind with a sourced timeline, backflip + team hug as the payoff.",
@@ -2883,12 +2883,15 @@
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-17_rac_got_cut.mp4",
    "edit": "premium.py",
    "approved": true,
-   "posted": false,
+   "posted": true,
    "submitted": false,
    "score_by": "blind reviewer 2026-12-17",
    "hold_note": null,
-   "precheck": "held",
-   "approved_by": "Zohaib 2026-12-17 (owner release)"
+   "precheck": "PASS 2026-12-17 (only slot gate unmet: owner release, 18:00 run)",
+   "approved_by": "Zohaib 2026-12-17 (owner release)",
+   "post_url": "https://www.instagram.com/reel/DhDLMzaJWDX/",
+   "posted_at": "2026-12-17T12:27:48Z",
+   "media_id": "17916031914657227"
   },
   {
    "id": "2026-12-18_jre_catacombs",
