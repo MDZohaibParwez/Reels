@@ -2930,7 +2930,7 @@
    "pays_note": "Pays TikTok/IG/YouTube only - Facebook post is unpaid. Brief: 15-65 s, official pitch only, #mypip, IG layout = black frame + hook above + captions below for the whole clip, 0.8% engagement, 40%+ USA. OWNER ACTION after posting: screen-record the reel's insights and upload it to https://forms.gle/RuLhUD8UvsYAz7CA8 - no form, no payout.",
    "seated": "podcast/TV sit-down, but 3 different shots incl. the deal hug in the first 3 s; the campaign's black-frame layout halves the movement score",
    "hook": "This [art student] beat PhDs and got $100K",
-   "slot": "2026-12-17 09:00 IST",
+   "slot": "2026-12-18 09:00 IST",
    "caption": "This art student beat PhDs at hackathons, then got $100K on Dragons' Den 🐉\nHe built a working game in front of the Dragons with MyPip. Three said no. Michele Romanow said yes, with $0 in sales so far.\nWould you put $100K into a company with zero sales?\n#mypip #dragonsden #startup #vibecoding #gamedev",
    "trend_note": "Scan 17 Dec (CapCut hook guide, Opus Pro): show the payoff first, one story. Applied: frame 0 = the $100K offer, cuts every 1-3 s, OUT stamps x3, offer-to-valuation card, hug as the reaction beat.",
    "score": 75,
@@ -2941,9 +2941,10 @@
    "posted": false,
    "submitted": false,
    "score_by": "blind reviewer 2026-12-17",
-   "hold_note": null,
+   "hold_note": "Do NOT post on 17 Dec: 2 IG reels already posted that day (cougar 13:00, rac_got_cut 18:00) and RULE 28 = max 2/day. Post at the 18 Dec 09:00 IST run.",
    "precheck": "PASS 2026-12-17",
-   "approved_by": "Zohaib 2026-12-17 (owner release)"
+   "approved_by": "Zohaib 2026-12-17 (owner release)",
+   "not_before": "2026-12-18 09:00 IST"
   }
  ],
  "auto_submit": true,
