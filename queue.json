@@ -2884,14 +2884,18 @@
    "edit": "premium.py",
    "approved": true,
    "posted": true,
-   "submitted": false,
+   "submitted": true,
    "score_by": "blind reviewer 2026-12-17",
    "hold_note": null,
    "precheck": "PASS 2026-12-17 (only slot gate unmet: owner release, 18:00 run)",
    "approved_by": "Zohaib 2026-12-17 (owner release)",
    "post_url": "https://www.instagram.com/reel/DhDLMzaJWDX/",
    "posted_at": "2026-12-17T12:27:48Z",
-   "media_id": "17916031914657227"
+   "media_id": "17916031914657227",
+   "submitted_platforms": [
+    "instagram"
+   ],
+   "submitted_at": "2026-12-17T12:29:00Z"
   },
   {
    "id": "2026-12-18_jre_catacombs",
