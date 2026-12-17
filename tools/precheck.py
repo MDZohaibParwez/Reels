@@ -40,7 +40,7 @@ LABEL = [r"^[A-Z][\w.']+( [A-Z][\w.']+)* on ",          # "Rick Caruso on BOXABL
 # Best of 10-11 Dec: "His dad was a [crocodile] hunter" 32.5 %, "Barbara Corcoran grew up with [hundreds] of rats" 36.4 %.
 THING_OPENERS = ("this", "these", "that", "those", "the", "a", "an", "most", "nothing", "every", "one")
 BRAND_OPENERS = ("boxabl", "boxabl's", "carvana", "carvana's", "vulcan", "vulcan's", "cal.com", "radiovana", "aspire")
-PERSON_NOUNS = ("founder", "founders", "guy", "man", "woman", "kid", "kids", "dad", "mom", "father", "mother", "ceo",
+PERSON_NOUNS = ("commentator", "announcer", "host", "founder", "founders", "guy", "man", "woman", "kid", "kids", "dad", "mom", "father", "mother", "ceo",
                 "shark", "sharks", "therapist", "doctor", "monk", "host", "boss", "billionaire", "millionaire", "teen",
                 "girl", "boy", "student", "students", "son", "daughter", "wife", "husband", "brother", "sister", "streamer", "comedian")
 

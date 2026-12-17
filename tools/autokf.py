@@ -28,12 +28,30 @@ def faces(src, s, e, fps=10, dw=960):
     return [[(f[0] * k + f[2] * k / 2, f[1] * k + f[3] * k / 2, f[2] * k) for f in (det.detect(x.copy())[1] if det.detect(x.copy())[1] is not None else [])] for x in fr]
 
 
+def scene_cuts(src, s, e):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(s), "-t", str(e - s), "-i", src, "-vf", "fps=30,scale=64:36,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+    f = np.frombuffer(raw, np.uint8).reshape(-1, 36 * 64).astype(np.float32)
+    if len(f) < 6: return []
+    d = np.abs(np.diff(f, axis=0)).mean(1); m = np.median(d) + 1
+    return [round((i + 1) / 30, 3) for i in range(1, len(d) - 1) if d[i] > 14 and d[i] > 4 * m and d[i] > 2 * max(d[i - 1], d[i + 1])]
+
+
 def track(src, s, e, w=1080, h=1920, side="big", face_y=.30, ymax=None, dx=0.0, verbose=True):
     W, H = size(src); ymax = ymax or H; pts = []
     for i, fs in enumerate(faces(src, s, e)):
         if not fs: continue
         f = min(fs, key=lambda q: q[0]) if side == "left" else max(fs, key=lambda q: q[0]) if side == "right" else max(fs, key=lambda q: q[2])
         pts.append((i / 10, f[0], f[1], f[2]))
+    cuts = scene_cuts(src, s, e)   # M128: a camera cut inside the piece -> the window must JUMP with it, not glide (face slid out of frame for 3 frames)
+    if cuts:
+        out = []; b = [0.0] + cuts + [e - s]
+        for a0, a1 in zip(b, b[1:]):
+            q = [p for p in pts if a0 - .001 <= p[0] < a1] or [min(pts, key=lambda p: min(abs(p[0] - a0), abs(p[0] - a1)))]
+            X = lambda v: int(np.clip(v - w / 2 + dx * w, 0, W - w)); sm = [np.median([p[1] for p in q[max(0, i - 1):i + 2]]) for i in range(len(q))]
+            out += [(round(a0, 3), X(sm[0]))] + [(round(q[i][0], 3), X(sm[i])) for i in range(1, len(q) - 1, 2) if a0 + .05 < q[i][0] < a1 - .05] + [(round(max(a1 - .012, a0 + .01), 3), X(sm[-1]))]
+        y = int(np.clip(np.median([p[2] for p in pts]) - face_y * h, 0, ymax - h))
+        if verbose: print(f"autokf {s:.2f}-{e:.2f}: camera cuts at {cuts} -> window jumps")
+        return kf(out, w, h, y)
     if not pts: raise SystemExit(f"autokf: no face {s}-{e} in {os.path.basename(src)} -> set the crop by hand")
     t = np.array([p[0] for p in pts]); x = np.array([p[1] for p in pts]); med = np.array([np.median(x[max(0, i - 1):i + 2]) for i in range(len(x))])
     tt = np.arange(0, e - s + .05, .1); xi = np.interp(tt, t, med); k = np.ones(3) / 3; xs = np.convolve(np.pad(xi, 1, mode="edge"), k, "valid")

@@ -1,0 +1,40 @@
+{
+ "frames": 13,
+ "clipped_pct": 0.53,
+ "crushed_pct": 0.0,
+ "sat_mean": 0.074,
+ "sat_p95": 0.241,
+ "look": "podcast",
+ "skin_hue_err_deg": 13.7,
+ "checks": {
+  "highlights not clipped (< 2 % pure white)": true,
+  "blacks not crushed (< 3 % pure black)": true,
+  "not oversaturated (chroma mean <= 0.085)": true,
+  "skin on the skin-tone line (< 12 deg)": false,
+  "colour boost vs source mean <= 1.35x": true,
+  "colour boost vs source p95 <= 1.25x": true
+ },
+ "chroma_boost_mean": 1.22,
+ "chroma_boost_p95": 1.14,
+ "pass": false,
+ "context": [
+  {
+   "t0": 5.9,
+   "t1": 8.25,
+   "text": "Every robot here has a *human* pilot with a controller",
+   "src": "Ultimate Bots campaign guidelines: human pilots control real humanoid robots live"
+  },
+  {
+   "t0": 8.37,
+   "t1": 11.72,
+   "text": "Filmed live at TwitchCon San Diego, *November* 2026",
+   "src": "Ultimate Bots campaign guidelines: TwitchCon San Diego, Nov 13-15"
+  },
+  {
+   "t0": 19.1,
+   "t1": 23.2,
+   "text": "Each robot: a Unitree G1, around $16,000",
+   "src": "robosportsglobal.com/ufb-ultimate-fighting-bots (13 Jul 2026)"
+  }
+ ]
+}

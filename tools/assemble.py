@@ -39,6 +39,22 @@ for i, p in enumerate(plan["pieces"]):
                     "-map", "0:v", "-map", "1:a", "-vf", vf, "-af", "aresample=44100,aformat=channel_layouts=stereo",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-c:a", "pcm_s16le",
                     "-frames:v", str(round(d * 30)), "-t", f"{round(d * 30) / 30:.4f}", f], check=True)
+# 2026-12-18 (M128): a piece that starts / ends 1-4 frames on the wrong side of a camera cut in the source shows a flash of the other shot (empty curtain,
+# half a face). Find such cuts in the first / last 4 frames and hold the first / last good frame instead (sound untouched, so lip-sync stays).
+import numpy as np
+for i, f in enumerate(parts):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-vf", "scale=36:64,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+    g = np.frombuffer(raw, np.uint8).reshape(-1, 64 * 36).astype(np.float32); n = len(g)
+    if n < 14: continue
+    dd = np.abs(np.diff(g, axis=0)).mean(1); lim = max(16.0, 4 * (np.median(dd) + 1)); a0 = b0 = 0
+    for k in range(0, 4):
+        if dd[k] > lim: a0 = k + 1
+        if dd[n - 2 - k] > lim: b0 = k + 1
+    if a0 or b0:
+        t = f[:-4] + "_x.mov"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f, "-vf", f"trim=start_frame={a0}:end_frame={n - b0},setpts=PTS-STARTPTS,tpad=start={a0}:stop={b0}:start_mode=clone:stop_mode=clone",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-c:a", "copy", "-frames:v", str(n), t], check=True); parts[i] = t
+        print(f"FLASH FRAMES fixed: piece {i} ({a0} at the start, {b0} at the end)", file=sys.stderr)
 # 2026-12-03 (LESSONS M39): touring_elon 181.3 began on 4 black fade frames -> reel opened on black for 0.13 s and
 # precheck still passed (hook text lifts YAVG, face check looks at the whole 0-1 s). Refuse any piece whose first
 # frame is near-black; print where the picture really starts.

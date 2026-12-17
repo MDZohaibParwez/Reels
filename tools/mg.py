@@ -180,6 +180,7 @@ def k_checklist(S, t, img, W, H, acc):
         if ok: d.line([(x - r, y), (x - r * .25, y + r * .8), (x + r, y - r * .8)], fill=ink + (255,), width=13, joint="curve")
         else: d.line((x - r, y - r, x + r, y + r), fill=(255, 64, 56, 255), width=13); d.line((x - r, y + r, x + r, y - r), fill=(255, 64, 56, 255), width=13)
         put(img, c, W / 2, y0 + i * rh + rh / 2, back((t - t0) / .3), eo((t - t0) / .12))
+    if S.get("foot"): put(img, label(S["foot"], fit(S["foot"], "s", 42, W - 120), (225, 228, 236)), W / 2, y0 + n * rh + 34, 1, eo((t - .3) / .2))   # one sourced fact under the rows
 
 
 KIND = {k[2:]: v for k, v in globals().items() if k.startswith("k_")}

@@ -3021,6 +3021,144 @@
    "precheck": "PASS 2026-12-17",
    "approved_by": "Zohaib 2026-12-17 (owner release)",
    "not_before": "2026-12-18 09:00 IST"
+  },
+  {
+   "id": "2026-12-18_ufb_stretcher",
+   "campaign": "Ultimate Fighting Bots x TwitchCon (ClippedIn, $2/1K IG + TikTok, min payout $2 at 1,000 views, $3,080 of $5K left on 18 Dec, joined 18 Dec) - https://contentrewards.com/c/campaigns/16e8fdb7-d383-4f28-af8d-5ac9f3aa75bb",
+   "pays_on": [
+    "instagram"
+   ],
+   "pays_note": "Pays Instagram + TikTok only - Facebook post is unpaid. Brief: exact line 'Follow @ufbots on Instagram #UltimateBots' in the caption, say robot boxing (never fight / battle / combat / UFC / MMA), own edit, hook text in the first 2 s. After 2,000 views the owner sends an analytics screen recording to their form.",
+   "hook": "He won after his robot needed a [stretcher]",
+   "slot": "2026-12-18 13:00 IST",
+   "caption": "He won after his robot needed a stretcher 🤖 Follow @ufbots on Instagram #UltimateBots\nTwitch boss Dan \"DJ\" Clancy trained his thumbs for six months, lost one robot, sent in a green-haired backup and took the match 4-3 at TwitchCon.\nSkill or pure mayhem?\n#robotboxing #TwitchCon #robots",
+   "trend_note": "Scan 18 Dec (New Engen trends 11 Dec, OpusClip aesthetics 10 Dec, mean.ceo Dec 2026): relatable underdog story, hook text on frame 0, a visual change every 1-2 s. Applied: frame 0 = the payoff object, 21 cuts in 28 s, live scoreboard and 'training plan' gags on full-bleed footage.",
+   "plan": {
+    "moment": "Twitch CEO Dan Clancy's whole robot boxing match cut into one story: 6 months of thumb training -> robot 1 on a stretcher -> green-haired backup -> backup down -> gets up -> wins 4-3 -> 'my strategy was mayhem'",
+    "frame_0": "robot on the stretcher, LED smile",
+    "graphics": "training checklist, backup stamps, final scoreboard (all on full-bleed footage)",
+    "music_calm_at": "11.7 s (backup down)",
+    "predicted": {
+     "hook": 17,
+     "retention": 18,
+     "edit": 17,
+     "story": 13,
+     "caption": 9,
+     "profile": 4,
+     "total": 78
+    }
+   },
+   "file": "clips/2026-12-18_ufb_stretcher.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-18_ufb_stretcher.mp4",
+   "edit": "premium.py",
+   "approved": false,
+   "posted": false,
+   "submitted": false,
+   "score_by": "blind reviewer 2026-12-18",
+   "spectacle": "a boxing robot lies on a stretcher with its LED face smiling, then the pilot celebrates from 0.9 s"
+  },
+  {
+   "id": "2026-12-19_jw_yacht_sleep",
+   "campaign": "Jordan Welch Clipping (ClipHaus, $0.50/1K IG + TikTok, min payout $0.50 at 1,000 views, $5,989 of $6K left on 18 Dec, joined 18 Dec) - https://contentrewards.com/c/campaigns/8b871c87-7a03-44be-9bcd-382f73ed34a7",
+   "pays_on": [
+    "instagram"
+   ],
+   "pays_note": "Pays Instagram + TikTok only - Facebook post is unpaid. Brief: tag @jordanwelchyt + @jordanwelch, only supplied footage, keep Jordan visible, no unrelated music (so NO music bed, RULE 29 off), 30 % US audience.",
+   "hook": "His $3.2M yacht advice is [three] words",
+   "slot": "2026-12-19 09:00 IST",
+   "caption": "His $3.2M yacht advice is three words 🛥️\nNightclub owner turned yacht owner, asked by @jordanwelch what he'd tell his younger self. He didn't say \"hustle\". More of these on YouTube @jordanwelchyt\nHow many hours did you sleep last night?\n#yachtlife #entrepreneur #miami #jordanwelch",
+   "trend_note": "Scan 18 Dec (New Engen trends 11 Dec, OpusClip aesthetics 10 Dec, mean.ceo Dec 2026): 15-30 s story, payoff held to the last line. Applied: open loop ('three words'), cost graphic, the three words only at 21 s.",
+   "plan": {
+    "moment": "Yacht owner Eric: nightclubs -> guests wanted yachts -> bought them -> $3.2M -> 'Get more sleep'",
+    "frame_0": "the yacht on the dock",
+    "graphics": "how-he-got-there checklist, $3.2M vs yearly cost, 7+ hours card",
+    "music_calm_at": "none: campaign forbids unrelated music",
+    "predicted": {
+     "hook": 17,
+     "retention": 17,
+     "edit": 17,
+     "story": 13,
+     "caption": 10,
+     "profile": 4,
+     "total": 78
+    }
+   },
+   "file": "clips/2026-12-19_jw_yacht_sleep.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-19_jw_yacht_sleep.mp4",
+   "edit": "premium.py",
+   "approved": false,
+   "posted": false,
+   "submitted": false,
+   "score_by": "blind reviewer 2026-12-18",
+   "spectacle": "walking up to the yacht on the dock on frame 0, the owner speaks from 1.0 s"
+  },
+  {
+   "id": "2026-12-19_ufb_commentator",
+   "campaign": "Ultimate Fighting Bots x TwitchCon (ClippedIn, $2/1K IG + TikTok, min payout $2 at 1,000 views, $3,080 of $5K left on 18 Dec, joined 18 Dec) - https://contentrewards.com/c/campaigns/16e8fdb7-d383-4f28-af8d-5ac9f3aa75bb",
+   "pays_on": [
+    "instagram"
+   ],
+   "pays_note": "Pays Instagram + TikTok only - Facebook post is unpaid. Brief: exact line 'Follow @ufbots on Instagram #UltimateBots' in the caption, say robot boxing (never fight / battle / combat / UFC / MMA), own edit, hook text in the first 2 s. After 2,000 views the owner sends an analytics screen recording to their form.",
+   "hook": "This commentator gave robots [family] trauma",
+   "slot": "2026-12-19 13:00 IST",
+   "caption": "This commentator gave robots family trauma 💀 Follow @ufbots on Instagram #UltimateBots\nFive lines from robot boxing at TwitchCon, where humans drive the robots and one man with a moustache does the talking.\nWhich line got you, the oxygen or the dad?\n#robotboxing #TwitchCon #robots",
+   "trend_note": "Scan 18 Dec (New Engen trends 11 Dec, OpusClip aesthetics 10 Dec, mean.ceo Dec 2026): list format with a visible counter and relatable lines. Applied: ROAST 1-5 counter, last roast is the longest and the hook line, loops back to frame 0.",
+   "plan": {
+    "moment": "The 5 funniest commentary lines of the TwitchCon robot boxing weekend, ending on 'Robot. Family. Trauma.'",
+    "frame_0": "commentator with the mic",
+    "graphics": "who-got-hit checklist, who-gets-dad's-love checklist, roast counter",
+    "music_calm_at": "15.5 s (the brothers story)",
+    "predicted": {
+     "hook": 17,
+     "retention": 18,
+     "edit": 17,
+     "story": 13,
+     "caption": 9,
+     "profile": 4,
+     "total": 78
+    }
+   },
+   "file": "clips/2026-12-19_ufb_commentator.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-19_ufb_commentator.mp4",
+   "edit": "premium.py",
+   "approved": false,
+   "posted": false,
+   "submitted": false,
+   "score_by": "blind reviewer 2026-12-18"
+  },
+  {
+   "id": "2026-12-20_jw_doors",
+   "campaign": "Jordan Welch Clipping (ClipHaus, $0.50/1K IG + TikTok, min payout $0.50 at 1,000 views, $5,989 of $6K left on 18 Dec, joined 18 Dec) - https://contentrewards.com/c/campaigns/8b871c87-7a03-44be-9bcd-382f73ed34a7",
+   "pays_on": [
+    "instagram"
+   ],
+   "pays_note": "Pays Instagram + TikTok only - Facebook post is unpaid. Brief: tag @jordanwelchyt + @jordanwelch, only supplied footage, keep Jordan visible, no unrelated music (so NO music bed, RULE 29 off), 30 % US audience.",
+   "hook": "He knocked on [millionaires'] doors. Bad idea",
+   "slot": "2026-12-20 09:00 IST",
+   "caption": "He knocked on millionaires' doors. Bad idea 🐕\n@jordanwelch got a dog, 10+ failed tries and one \"private equity, see ya\". Then a man in a red shirt knew his face. Full video on YouTube @jordanwelchyt\nWould you have knocked on one more door?\n#miami #entrepreneur #dropshipping #jordanwelch",
+   "trend_note": "Scan 18 Dec (New Engen trends 11 Dec, OpusClip aesthetics 10 Dec, mean.ceo Dec 2026): open mid-action on an emotional face. Applied: frame 0 = laughing 'they sent a dog on me', running tally of his day, turn at 12.4 s.",
+   "plan": {
+    "moment": "Jordan Welch knocks on Miami mansions: a dog, 10+ failed houses, 'private equity', then a man who knows him from YouTube invites him in",
+    "frame_0": "his laughing face in the car",
+    "graphics": "10 houses counter, 'his day of knocking' tally",
+    "music_calm_at": "none: campaign forbids unrelated music",
+    "predicted": {
+     "hook": 17,
+     "retention": 18,
+     "edit": 16,
+     "story": 14,
+     "caption": 9,
+     "profile": 4,
+     "total": 78
+    }
+   },
+   "file": "clips/2026-12-20_jw_doors.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-20_jw_doors.mp4",
+   "edit": "premium.py",
+   "approved": false,
+   "posted": false,
+   "submitted": false,
+   "score_by": "blind reviewer 2026-12-18"
   }
  ],
  "auto_submit": true,

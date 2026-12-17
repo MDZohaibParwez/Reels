@@ -1,0 +1,40 @@
+{
+ "frames": 15,
+ "clipped_pct": 0.0,
+ "crushed_pct": 0.0,
+ "sat_mean": 0.072,
+ "sat_p95": 0.241,
+ "look": "podcast",
+ "skin_hue_err_deg": 9.8,
+ "checks": {
+  "highlights not clipped (< 2 % pure white)": true,
+  "blacks not crushed (< 3 % pure black)": true,
+  "not oversaturated (chroma mean <= 0.085)": true,
+  "skin on the skin-tone line (< 12 deg)": true,
+  "colour boost vs source mean <= 1.35x": true,
+  "colour boost vs source p95 <= 1.25x": true
+ },
+ "chroma_boost_mean": 1.13,
+ "chroma_boost_p95": 1.04,
+ "pass": true,
+ "context": [
+  {
+   "t0": 5.2,
+   "t1": 7.23,
+   "text": "Each robot is a Unitree G1, around *$16,000*",
+   "src": "robosportsglobal.com/ufb-ultimate-fighting-bots (13 Jul 2026): G1 is UFB's standard hardware, approximately $16,000"
+  },
+  {
+   "t0": 13.5,
+   "t1": 16.2,
+   "text": "A *human* drives it live with a game controller",
+   "src": "Ultimate Bots campaign guidelines (human pilots control real humanoid robots live) + robosportsglobal.com"
+  },
+  {
+   "t0": 21.53,
+   "t1": 24.22,
+   "text": "Dan Clancy has run Twitch since *2023*",
+   "src": "Dexerto 2 Dec 2026: took over as CEO in March 2023; runs it until his successor takes over"
+  }
+ ]
+}

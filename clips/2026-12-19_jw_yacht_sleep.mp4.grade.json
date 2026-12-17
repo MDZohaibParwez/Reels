@@ -1,0 +1,40 @@
+{
+ "frames": 7,
+ "clipped_pct": 0.0,
+ "crushed_pct": 0.0,
+ "sat_mean": 0.05,
+ "sat_p95": 0.167,
+ "look": "podcast",
+ "skin_hue_err_deg": 6.3,
+ "checks": {
+  "highlights not clipped (< 2 % pure white)": true,
+  "blacks not crushed (< 3 % pure black)": true,
+  "not oversaturated (chroma mean <= 0.085)": true,
+  "skin on the skin-tone line (< 12 deg)": true,
+  "colour boost vs source mean <= 1.35x": true,
+  "colour boost vs source p95 <= 1.25x": true
+ },
+ "chroma_boost_mean": 1.24,
+ "chroma_boost_p95": 1.16,
+ "pass": true,
+ "context": [
+  {
+   "t0": 2.27,
+   "t1": 4.85,
+   "text": "Asked by Jordan Welch, *2M* YouTube subscribers",
+   "src": "creatordb.app/creatorstats/jordanwelch, 2,030,000 on 1 Dec 2026"
+  },
+  {
+   "t0": 8.5,
+   "t1": 11.63,
+   "text": "Running a yacht costs 10-15% of its price every year",
+   "src": "fraseryachts.com hidden costs in yacht ownership"
+  },
+  {
+   "t0": 13.7,
+   "t1": 16.133333,
+   "text": "CDC minimum for adults: 7+ hours a night",
+   "src": "cdc.gov FastStats Sleep in Adults"
+  }
+ ]
+}
