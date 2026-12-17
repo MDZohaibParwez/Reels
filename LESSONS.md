@@ -1603,3 +1603,10 @@ reel (YT Speedrun style "Right BGM" short, 36s): motion-graphic edit, big keywor
   size, etc.), fix the cause in the edit or in the tools (code first), re-render, and log it in the MISTAKE LOG so the same
   cause cannot repeat. Known cause from 17 Dec batch: video shown in only the middle third with big black bars -> fill
   the 9:16 frame (crop/zoom the source to full height, captions over the lower part) unless the source is too low-res.
+
+### 2026-12-17 18:40 IST gaming run (Spyro 5 moves, 74, not approved)
+- NEW TOOL tools/game_full.py = full-bleed 9:16 game reels from 4K/1080p (render2.py leaves a 470 px blurred band on top, the letterbox from RULE 32). Spec example in tools/game_full_example/.
+  It must stay at 30 fps: grade.py always returns 30 fps (a 60 fps spec put every label at the wrong time).
+- A "wait for #5" list needs a last item that is visibly bigger than the one before it. Put the small line BELOW the big label (now the default). Ask the closing question once.
+- Find GTA/gaming campaigns with YouTube or Facebook pay by scanning the sitemap (792 live on 17 Dec). Four "GTA VI ... Music Campaign" ones (Music Promo Clippers) pay IG+FB but need their song -> against our own-music rule.
+- Login code: take the FIRST Gmail result, do not sort the date text.

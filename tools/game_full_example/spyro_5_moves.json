@@ -1,0 +1,211 @@
+{
+ "speed": 1.15,
+ "fps": 30,
+ "hook": [
+  "WAIT FOR SPYRO'S",
+  "[5TH MOVE]"
+ ],
+ "hook_size": 146,
+ "hook_end": 1.38,
+ "pieces": [
+  {
+   "s": 74.57,
+   "e": 75.0,
+   "cx": 0.49,
+   "src": "spyro4k.mp4"
+  },
+  {
+   "s": 42.85,
+   "e": 43.95,
+   "cx": 0.52,
+   "src": "spyro4k.mp4"
+  },
+  {
+   "s": 44.0,
+   "e": 46.27,
+   "cx": 0.5,
+   "src": "spyro4k.mp4"
+  },
+  {
+   "s": 46.27,
+   "e": 47.09,
+   "cx": 0.4,
+   "src": "spyro4k.mp4"
+  },
+  {
+   "s": 47.12,
+   "e": 48.62,
+   "cx": 0.48,
+   "src": "spyro4k.mp4"
+  },
+  {
+   "s": 50.62,
+   "e": 52.95,
+   "cx": 0.5,
+   "src": "spyro4k.mp4"
+  },
+  {
+   "s": 62.7,
+   "e": 64.36,
+   "cx": 0.5,
+   "src": "spyro4k.mp4"
+  },
+  {
+   "s": 69.05,
+   "e": 69.98,
+   "cx": 0.56,
+   "src": "spyro4k.mp4"
+  },
+  {
+   "s": 69.98,
+   "e": 70.36,
+   "cx": 0.5,
+   "src": "spyro4k.mp4"
+  },
+  {
+   "s": 71.02,
+   "e": 72.88,
+   "cx": 0.49,
+   "src": "spyro4k.mp4"
+  },
+  {
+   "s": 72.92,
+   "e": 73.71,
+   "cx": 0.56,
+   "src": "spyro4k.mp4"
+  },
+  {
+   "s": 74.44,
+   "e": 75.0,
+   "cx": 0.49,
+   "src": "spyro4k.mp4"
+  },
+  {
+   "s": 82.02,
+   "e": 82.95,
+   "vs": 75.95,
+   "cx": 0.69,
+   "src": "spyro4k.mp4"
+  },
+  {
+   "s": 82.95,
+   "e": 85.5,
+   "vs": 77.9,
+   "cx": 0.42,
+   "src": "spyro4k.mp4"
+  }
+ ],
+ "label_y": 1480,
+ "moves": [
+  {
+   "p": 2,
+   "name": "GLIDE",
+   "sub": "ACROSS THE CITY"
+  },
+  {
+   "p": 3,
+   "name": "DIVE",
+   "sub": "STRAIGHT DOWN"
+  },
+  {
+   "p": 5,
+   "name": "SMASH",
+   "sub": "CRYSTALS INTO GEMS",
+   "wait": 0.5
+  },
+  {
+   "p": 6,
+   "name": "FLAME",
+   "sub": "THE LOOT CHEST",
+   "wait": 0.1
+  },
+  {
+   "p": 7,
+   "name": "[BLAST]",
+   "sub": "EVERYTHING AROUND HIM",
+   "size": 290,
+   "wait": 1.31,
+   "wait_text": "HERE IT [COMES]",
+   "until_p": 12,
+   "shake": 1
+  }
+ ],
+ "caps": [
+  {
+   "p": 12,
+   "t": 82.06,
+   "e": 82.95,
+   "text": "YOUR [PICK?]",
+   "size": 200
+  },
+  {
+   "p": 13,
+   "t": 83.5,
+   "e": 85.5,
+   "text": "OUT APRIL 2, 2027",
+   "size": 96
+  }
+ ],
+ "end_list": {
+  "p": 13,
+  "size": 118,
+  "title": "WHICH [MOVE] FIRST?",
+  "w": 440,
+  "x": 290
+ },
+ "sfx": [
+  {
+   "p": 1,
+   "f": "sfx_pack/whoosh/fast_woosh_2.mp3",
+   "db": -9,
+   "lead": 0.1
+  },
+  {
+   "p": 2,
+   "f": "sfx_pack/whoosh/fast_woosh_1.mp3",
+   "db": -8,
+   "lead": 0.1
+  },
+  {
+   "p": 3,
+   "f": "sfx_pack/whoosh/ES_Whip_Whoosh_1_-_SFX_Producer.mp3",
+   "db": -9,
+   "lead": 0.1
+  },
+  {
+   "p": 5,
+   "f": "sfx_pack/whoosh/fast_woosh_2.mp3",
+   "db": -8,
+   "lead": 0.1
+  },
+  {
+   "p": 6,
+   "f": "sfx_pack/whoosh/fast_woosh_1.mp3",
+   "db": -8,
+   "lead": 0.1
+  },
+  {
+   "p": 7,
+   "f": "sfx_pack/whoosh/ES_Whip_Whoosh_1_-_SFX_Producer.mp3",
+   "db": -8,
+   "lead": 0.1
+  },
+  {
+   "p": 9,
+   "f": "sfx_pack/explosions/BlastShockwave_BWU.442.mp3",
+   "db": -11,
+   "len": 2
+  },
+  {
+   "p": 12,
+   "f": "sfx_pack/whoosh/fast_woosh_2.mp3",
+   "db": -12,
+   "lead": 0.1
+  },
+  {
+   "p": 13,
+   "f": "sfx_pack/positive/PositiveSingle_AP1.959.mp3",
+   "db": -14
+  }
+ ]
+}

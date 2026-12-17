@@ -21,7 +21,8 @@
   "status_2026-12-13": "PAUSED (still out of budget)",
   "status_2026-12-14": "PAUSED (still out of budget)",
   "status_2026-12-15": "PAUSED (still out of budget)",
-  "status_2026-12-16": "PAUSED (still out of budget)"
+  "status_2026-12-16": "PAUSED (still out of budget)",
+  "status_2026-12-17": "PAUSED"
  },
  {
   "name": "GTA 6 x Foltyn",
@@ -57,7 +58,8 @@
   "status_2026-12-12": "Accepting, $4,309 left (IG only) - still needs dedicated Lauren Hamden IG",
   "status_2026-12-13": "Accepting (IG only) - still needs dedicated Lauren Hamden IG",
   "status_2026-12-14": "Accepting (IG only) - still needs dedicated Lauren Hamden IG",
-  "status_2026-12-15": "Accepting, $4,305 left (IG only) - still needs dedicated Lauren Hamden IG"
+  "status_2026-12-15": "Accepting, $4,305 left (IG only) - still needs dedicated Lauren Hamden IG",
+  "status_2026-12-17": "Accepting, $4,259 left (IG only) - still needs dedicated Lauren Hamden IG"
  },
  {
   "name": "Turning GTA Characters Into Cash (Bounty)",
@@ -77,7 +79,8 @@
   "status_2026-12-12": "Accepting, $12,041 left (IG/TT) - still skipped (shady AI-girl promo)",
   "status_2026-12-13": "Accepting (IG/TT) - still skipped (shady AI-girl promo)",
   "status_2026-12-14": "Accepting (IG/TT) - still skipped (shady AI-girl promo)",
-  "status_2026-12-15": "Accepting, $12,022 left (IG/TT) - still skipped (shady AI-girl promo)"
+  "status_2026-12-15": "Accepting, $12,022 left (IG/TT) - still skipped (shady AI-girl promo)",
+  "status_2026-12-17": "Accepting, $11,959 left (IG/TT) - still skipped (shady AI-girl promo)"
  },
  {
   "name": "DJ Tunez - GTA 6 Clipping (The Clip Ship)",
@@ -95,7 +98,8 @@
   "status_2026-12-12": "Accepting, $2,072 left - IG only + album sound, not usable",
   "status_2026-12-13": "Accepting (IG only) - album sound + no gaming IG in Zapier, not usable",
   "status_2026-12-14": "Accepting (IG only) - album sound + no gaming IG in Zapier, not usable",
-  "status_2026-12-15": "Accepting, $1,811 left - IG only + album sound, not usable"
+  "status_2026-12-15": "Accepting, $1,811 left - IG only + album sound, not usable",
+  "status_2026-12-17": "Accepting, $1,258 left - IG only + album sound, not usable"
  },
  {
   "name": "Star Wars: Knights of the Old Republic - Remake (Reach)",
@@ -141,7 +145,8 @@
   "budget_2026-12-15": "$12,928 of $19,409 left",
   "rules": "https://reachclipping.com/COREGAMING - Adapt/Silky/Jasontheween Fortnite Chapter 8 streams of 6 Dec only; #Fortnite + #creator; no logos; no AI-generated content; 50%+ English-speaking audience",
   "footage": "twitch.tv/videos/2951606311, 2951558522, 2951636176",
-  "usable": "Backup - 10K view minimum is high for this channel"
+  "usable": "Backup - 10K view minimum is high for this channel",
+  "status_2026-12-17": "Accepting, $9,912 left"
  },
  {
   "name": "Tyr Gameplay Clipping (ClipLaunch)",
@@ -156,7 +161,8 @@
   "budget_2026-12-16": "$1,964 of $2,100 left, 35 clippers",
   "rules": "https://app.notion.com/p/Tyr-Gameplay-Clipping-Full-Rules-Brief-4288e33583238155a1d2f4c5e5c2fbe7 - supplied Tyr footage only; official Tyr logo visible start to end; end CTA 'Check out Tyr on Steam'; Steam link in bio / YT description; 0.8% engagement, likes visible; 40%+ Tier 1 (US/UK/CA/AU); disclose promotion (#ad); no invented claims; say Early Access. Also asks for a staged Q&A comment from a second account - we do not do that.",
   "footage": "Drive kit https://drive.google.com/drive/folders/1ZxKrPaA7lV32xBk7HqQU7DvMfVhIDC5H (quota-blocked 16 Dec); same official trailers on Steam (yt-dlp on hls_h264 from store.steampowered.com/api/appdetails?appids=2445260, 1080p60)",
-  "usable": "YES"
+  "usable": "YES",
+  "status_2026-12-17": "Accepting, $1,894 of $2,100 left"
  },
  {
   "name": "MujAlj",
@@ -172,6 +178,22 @@
   ],
   "budget_2026-12-16": "$864 of $1,000 left",
   "footage": "twitch.tv/mujalj",
-  "usable": "Not now - both Twitch VODs are Just Chatting, no gameplay"
+  "usable": "Not now - both Twitch VODs are Just Chatting, no gameplay",
+  "status_2026-12-17": "Accepting, $658 of $1,000 left - still only 2 Just-Chatting VODs"
+ },
+ {
+  "name": "Spyro A Realm Beyond - Reveal Clipping (Clipping Culture)",
+  "link": "https://contentrewards.com/c/campaigns/c984f91a-b831-4be3-a2f6-fb50def82e1c",
+  "joined": "2026-12-17",
+  "cpm": "Up to $2.00/1K YT + TikTok, up to $1.50 IG; min $2, max $1,000; Tier 3 (incl. India) views not paid",
+  "platforms": [
+   "tiktok",
+   "instagram",
+   "youtube"
+  ],
+  "budget_2026-12-17": "$30,530 of $41,000 left, 224 clippers",
+  "rules": "Brief https://docs.google.com/document/d/1mFLiEkXr_NZhf1FZTUirhSRumD24FRoNk9QpAKEeN7o - new-game footage only; caption @SpyroTheDragon (YT) / @spyro (IG, TT); #Ad on its own line as first hashtag + max 3 more; original audio clearly audible; no added logos, no AI voice; do not call the trailer 'gameplay'; no made-up facts; live 30 days; likes visible; 0.5% engagement; 30%+ Tier 3 audience may be removed",
+  "footage": "https://f.io/XkzdFnhf - one 4K60 trailer, 95 s, 630 MB (local Playwright: 'Download Asset' -> download event; the TinyFish session dies on it)",
+  "usable": "YES"
  }
 ]

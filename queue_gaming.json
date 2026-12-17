@@ -130,5 +130,32 @@
   "submitted": false,
   "note": "Post: use yt_description on YouTube (brief wants the Steam link there). Facebook is not paid by this campaign. Submit within 30 min. The brief's 'comment from a second account' step is NOT done: staged comments = fake engagement.",
   "hold_note": "auto-CEO 2026-12-17: below 78 (RULE 28), old black-outline render"
+ },
+ {
+  "id": "gta_spyro_5_moves",
+  "made_on": "2026-12-17",
+  "file": "clips/gaming/2026-12-17_spyro-5-moves.mp4",
+  "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/gaming/2026-12-17_spyro-5-moves.mp4",
+  "source": "Official campaign file SpyroARB_Reveal_LF_SPY_Channel_ESRB_4K.mp4 (https://f.io/XkzdFnhf): 74.57-75.0, 42.85-48.62, 50.62-52.95, 62.70-64.36, 69.05-70.36, 71.02-73.71, 74.44-75.0, picture 75.95-80; 14 cuts, 1.15x",
+  "moment": "Spyro's 5 moves from the reveal trailer (glide, dive, smash, flame, blast), then a pick-one list",
+  "campaign": "Spyro A Realm Beyond - Reveal Clipping (Clipping Culture)",
+  "campaign_link": "https://contentrewards.com/c/campaigns/c984f91a-b831-4be3-a2f6-fb50def82e1c",
+  "cpm": "Up to $2.00/1K YouTube + TikTok, up to $1.50/1K Instagram; India and other Tier 3 views not paid; min $2, max $1,000",
+  "hook": "Wait for Spyro's [5TH MOVE]",
+  "spectacle": "Spyro spreads fire wings and bursts into flames",
+  "caption": "Wait for the 5th one 🔥 Spyro: A Realm Beyond looks beautiful @SpyroTheDragon\nOfficial reveal trailer, out April 2, 2027. Which move are you trying first?\n#Ad\n#Spyro #SpyroARealmBeyond #gaming",
+  "ig_caption": "Wait for the 5th one 🔥 Spyro: A Realm Beyond looks beautiful @spyro\nOfficial reveal trailer, out April 2, 2027. Which move are you trying first?\n#Ad\n#Spyro #SpyroARealmBeyond #gaming",
+  "yt_title": "Wait for Spyro's 5th move 🔥 @SpyroTheDragon #Ad #Spyro #Shorts",
+  "x_text": "Wait for Spyro's 5th move 🔥 Spyro: A Realm Beyond is out April 2, 2027. Which move are you trying first? #Ad #Spyro #gaming",
+  "trend_note": "17 Dec web scan: GTA 6 clips around now = funny physics/NPC/glitch moments and leaked driving footage, but no GTA 6 campaign was usable today. Applied here: payoff on frame 0, numbered countdown + progress bar, comment-bait-free pick-one list.",
+  "score": 74,
+  "score_by": "independent reviewer agent (first cut 72, after one re-render 74)",
+  "precheck": "PASS (15.8s, --spectacle)",
+  "fail_check": "Hook 16/20, pacing 18/20, edit 17/20, story 11/15, caption 8/10, page 4/15. Lost points: the 5th move does not feel bigger than the 4th and glare hides Spyro; frame 0 reuses the blast; small label line sat above the big word (fixed in tools/game_full.py for next time); same question asked twice at the end.",
+  "approved": false,
+  "approval_reason": "74 is below 78 (RULE 28). Zohaib can release it himself.",
+  "posted": false,
+  "submitted": false,
+  "note": "Keep post live 30 days, likes visible. Facebook is not paid by this campaign. Trailer's own score is the music (brief: original audio must stay clearly audible), so no beat was added."
  }
 ]
