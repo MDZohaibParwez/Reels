@@ -10,6 +10,8 @@ spec: {"kind": "versus" | "height" | "counter" | "board" | "equation" | "questio
   board    {"title": "THEIR GUESSES", "rows": [["Joe", "30 miles", 0.0, false], ["Real", "186 miles", 1.2, true]]}
   equation {"title": "...", "parts": [["$100K", "cash"], ["5%", "of the company"], ["$2M", "valuation"]], "ops": ["for", "="], "ts": [0, .7, 1.5]}
   question {"text": "Would you survive a cougar?"}
+  over     {"video": {"src", "ss", "crop", "snaps"}, "graphic": {any spec}, "gy": [y0, y1] = band the graphic lives in, "shade": .62} = full-bleed footage + graphic (RULE 32)
+  score    {"title", "a": ["RED", 4, "#FF3B30", t], "b": [...]}   checklist {"title", "rows": [["Legs", false, t], ["Thumbs", true, t]]}   (both made for "over")
   split    {"top": {"src", "ss", "crop": "w:h:x:y", "snaps": [..]}, "top_h": 820, "band": 230 (dark strip for the live captions: card "cap_y" = top_h + band - 30), "panel": {"src", "ss", "crop"}, "marks": [[x0, y0, x1, y1, t0]], "strip": "..."}
            = speaker on top (graded) + the REAL on-screen answer, uncropped and enlarged (marks = highlighter, px at 1080 wide);
            or "bottom": {any spec above} instead of "panel" = speaker + explaining graphic
@@ -155,6 +157,31 @@ def k_question(S, t, img, W, H, acc):
     for i, l in enumerate(lines): put(img, label(l, f, acc if i == len(lines) - 1 else (255, 255, 255), acc if i == len(lines) - 1 else None), W / 2, y + i * 124, back((t - i * .12) / .3))
 
 
+def k_score(S, t, img, W, H, acc):
+    """scoreboard for the "over" kind: {"title": "FINAL SCORE", "a": ["RED", 4, "#FF3B30", 1.4], "b": ["BLUE", 3, "#3D8BFF", 0.2]} (last value = second it pops)"""
+    cy = H / 2; title(img, S, t, W, cy - 170)
+    for i, key in enumerate(("a", "b")):
+        nm, v, col, t0 = S[key]; c = Image.new("RGBA", (440, 250), (0, 0, 0, 0)); d = ImageDraw.Draw(c)
+        d.rounded_rectangle((3, 3, 436, 246), 40, fill=hexrgb(col) + (238,)); d.text((34, 125), nm, font=fit(nm, "k", 64, 220), fill=(255, 255, 255, 255), anchor="lm")
+        if t >= t0: d.text((400, 130), str(v), font=F("k", 190), fill=(255, 255, 255, 255), anchor="rm")
+        else: d.text((400, 130), "?", font=F("k", 150), fill=(255, 255, 255, 120), anchor="rm")   # an empty box looked unfinished
+        sc = 1 + (.22 * math.exp(-(t - t0) * 7) if t >= t0 else 0)
+        put(img, c, W / 2 + (-1 if i == 0 else 1) * 228, cy + 20, sc, eo(t / .18))
+
+
+def k_checklist(S, t, img, W, H, acc):
+    """{"title": "HIS TRAINING", "rows": [["Legs", false, .2], ["Thumbs", true, .9]]} = cross / tick rows"""
+    n = len(S["rows"]); rh = S.get("rh", 130); y0 = H / 2 - n * rh / 2; title(img, S, t, W, y0 - 50)
+    for i, (nm, ok, t0) in enumerate(S["rows"]):
+        if t < t0: continue
+        w = S.get("rw", 620); c = Image.new("RGBA", (w, rh - 18), (0, 0, 0, 0)); d = ImageDraw.Draw(c); h = c.height
+        d.rounded_rectangle((3, 3, w - 4, h - 4), 30, fill=(acc + (245,)) if ok else (14, 15, 20, 205)); ink = (15, 16, 22) if ok and sum(acc) > 380 else (255, 255, 255)
+        d.text((36, h / 2), nm, font=fit(nm, "k", 62, w - 190), fill=ink + (255,), anchor="lm"); x, y, r = w - 70, h / 2, 26
+        if ok: d.line([(x - r, y), (x - r * .25, y + r * .8), (x + r, y - r * .8)], fill=ink + (255,), width=13, joint="curve")
+        else: d.line((x - r, y - r, x + r, y + r), fill=(255, 64, 56, 255), width=13); d.line((x - r, y + r, x + r, y - r), fill=(255, 64, 56, 255), width=13)
+        put(img, c, W / 2, y0 + i * rh + rh / 2, back((t - t0) / .3), eo((t - t0) / .12))
+
+
 KIND = {k[2:]: v for k, v in globals().items() if k.startswith("k_")}
 
 
@@ -182,7 +209,10 @@ def top_frames(T, W, th, dur):
 def render(S, out):
     """kind "split" = {"top": {...}, "top_h": 820, "band": 230 (dark strip for the live captions: card "cap_y" = top_h + band - 30), "panel": {...real answer...} | "bottom": {<any spec above>}}"""
     W, H = S.get("size", [1080, 1920]); acc = hexrgb(S.get("accent", "#FF4030")); n = int(round(S["dur"] * FPS)); B = bg(W, H, acc)
-    split = S["kind"] == "split"
+    split = S["kind"] == "split"; over = S["kind"] == "over"   # RULE 32 (18 Dec): "over" = full-bleed graded footage + the graphic on top, no dark panel
+    if over:
+        T = top_frames(S["video"], W, H, S["dur"]); gy0, gy1 = S.get("gy", [1180, 1640]); G_ = S["graphic"]
+        sh = np.zeros((H, 1), np.float32); ys = np.arange(H); sh[:, 0] = np.clip((ys - (gy0 - 240)) / 240, 0, 1) * np.clip((gy1 + 240 - ys) / 240, 0, 1) * S.get("shade", .62)
     if split:
         th = S.get("top_h", 820); lo = th + S.get("band", 230); T = top_frames(S["top"], W, th, S["dur"])
         if S.get("panel"):
@@ -191,8 +221,11 @@ def render(S, out):
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
                             "-crf", "14", "-g", "15", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
     for i in range(n):
-        t = i / FPS; img = B.copy()
-        if split:
+        t = i / FPS; img = B.copy() if not over else None
+        if over:
+            a = T[min(i, len(T) - 1)].astype(np.float32) * (1 - sh[:, :, None] * (1 if S.get("hold") else eo(t / .2))); img = Image.fromarray(a.astype(np.uint8)).convert("RGBA")
+            g = Image.new("RGBA", (W, gy1 - gy0), (0, 0, 0, 0)); KIND[G_["kind"]](G_, t, g, W, gy1 - gy0, acc); img.alpha_composite(g, (0, gy0))
+        elif split:
             img.paste(Image.fromarray(T[min(i, len(T) - 1)]), (0, 0)); e = 1 if S.get("hold") else eo(t / .28)
             if S.get("panel"):
                 a = P[min(i, len(P) - 1)].astype(np.float32); m = np.zeros((ph, W, 1), bool)

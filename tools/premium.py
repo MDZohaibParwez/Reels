@@ -29,6 +29,8 @@ scenes.json:
 }
 gfx card (RULE 30, 2026-12-17): {"t0", "t1", "style": "gfx", "src": "card.mp4"} = a finished motion graphic (tools/mg.py) shown full frame
 (or inside the box); live captions keep running on top ("caps": false = none, "cap_y": own caption height for this card).
+"cut": true on a gfx card = hard cut in and out, no slide / push (M124, 18 Dec): needed when the card shows the SAME shot as the a-roll (mg.py kind "over"),
+else the face slides over itself and the frame looks double-exposed.
 Style fundamentals (from the references): 2 fonts only (thin sans Inter Light + special serif Lora Bold Italic),
 one accent colour from the footage (+ dark version, cream, near-black), textures (paper / halftone / film grain),
 A-roll for talking & resting, full-screen cards for value lines, pip card (text top + video inset), SFX on every card.
@@ -768,7 +770,7 @@ def main():
         ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-maxrate", f"{vkbps}k", "-bufsize", f"{2 * vkbps}k",
          "-g", "30", "-pix_fmt", "yuv420p", vid], stdin=subprocess.PIPE)
-    nfr = int(round(dur * FPS)); fi = 0; prev_card_end = -9
+    nfr = int(round(dur * FPS)); fi = 0; prev_card_end = -9; last_cut = False
     if a.remix: vid = a.remix; nfr = 0
     while fi < nfr:
         buf = dec.stdout.read(W * H * 3)
@@ -784,8 +786,8 @@ def main():
         since = t - prev_card_end
         if V2:
             z *= motion_zoom(t)
-            if 0 <= since < 0.23: z *= 1 + 0.18 * (1 - ease_out(since / 0.23))        # zoom-through out of a card
-            if card is not None and t - card["t0"] < 0.23 and card["_prev"] is None:
+            if 0 <= since < 0.23 and not last_cut: z *= 1 + 0.18 * (1 - ease_out(since / 0.23))        # zoom-through out of a card
+            if card is not None and t - card["t0"] < 0.23 and card["_prev"] is None and not card.get("cut"):
                 z *= 1 + 0.15 * ease_out((t - card["t0"]) / 0.23)                    # a-roll pushes away as card slides in
             ctr = (W / 2, H * 0.38)
             if track and fi < len(track) and track[fi]:
@@ -844,7 +846,7 @@ def main():
                 vis = {j for j, w in enumerate(ch) if w["s"] <= t + 0.04}
                 ages = {j: int((t - w["s"]) * FPS) for j, w in enumerate(ch)}
                 draw_tokens(cv, placed, 100, oy, vis, shadow=st == "ink", ages=ages, box=box)
-            if V2 and t - card["t0"] < 0.23:
+            if V2 and t - card["t0"] < 0.23 and not card.get("cut"):
                 e = ease_out((t - card["t0"]) / 0.23); mb = int(70 * (1 - e))
                 prevc = card["_prev"].get("_img") if card["_prev"] is not None else None
                 if prevc is not None:   # card -> card: whip pan (old out left, new in from right), never a cross-blend
@@ -862,7 +864,7 @@ def main():
             else:
                 img = cv
             card["_img"] = cv
-            if t + 1 / FPS >= card["t1"]: prev_card_end = card["t1"]
+            if t + 1 / FPS >= card["t1"]: prev_card_end = card["t1"]; last_cut = bool(card.get("cut"))
         if BOX:   # boxed campaign layout: black outside the box (after zoom / shake / card slide, so the frame never moves)
             blk = Image.new("RGBA", (W, H), (0, 0, 0, 255)); blk.paste(img.crop((0, BOX[0], W, BOX[1])), (0, BOX[0])); img = blk
         if card is None or (card.get("style") == "gfx" and card.get("caps", True)):
