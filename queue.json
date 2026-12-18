@@ -3014,13 +3014,16 @@
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-17_mypip_art_student.mp4",
    "edit": "premium.py",
    "approved": true,
-   "posted": false,
+   "posted": true,
    "submitted": false,
    "score_by": "blind reviewer 2026-12-17",
    "hold_note": "Do NOT post on 17 Dec: 2 IG reels already posted that day (cougar 13:00, rac_got_cut 18:00) and RULE 28 = max 2/day. Post at the 18 Dec 09:00 IST run.",
    "precheck": "PASS 2026-12-17",
    "approved_by": "Zohaib 2026-12-17 (owner release)",
-   "not_before": "2026-12-18 09:00 IST"
+   "not_before": "2026-12-18 09:00 IST",
+   "post_url": "https://www.instagram.com/reel/DhEyprqKm1X/",
+   "ig_media_id": "17921195973563854",
+   "posted_at": "2026-12-18T03:31:14Z"
   },
   {
    "id": "2026-12-18_ufb_stretcher",
