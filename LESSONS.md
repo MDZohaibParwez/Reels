@@ -1654,3 +1654,8 @@ reel (YT Speedrun style "Right BGM" short, 36s): motion-graphic edit, big keywor
 - A "wait for #5" list needs a last item that is visibly bigger than the one before it. Put the small line BELOW the big label (now the default). Ask the closing question once.
 - Find GTA/gaming campaigns with YouTube or Facebook pay by scanning the sitemap (792 live on 17 Dec). Four "GTA VI ... Music Campaign" ones (Music Promo Clippers) pay IG+FB but need their song -> against our own-music rule.
 - Login code: take the FIRST Gmail result, do not sort the date text.
+
+## RULE 34 — ORIGINALITY + 3 REELS A DAY (owner, 18 Dec 2026, CEO chat follow-up)
+- From the 12 Dec Instagram originality warnings: every reel needs its own hook, own captions, 9:16 crop/zoom AND RULE 26 originality layer (own commentary/context notes or a combined story). No footage with another page's watermark or handle. No clip that another page has already posted (search the moment first; if it is already circulating as a short, pick another moment).
+- Batch size: make 3 reels a day (not 4-6). Only 2 can be approved per day, extra renders only burn usage.
+- Campaign-only extended to 2026-12-25 (queue.json "campaign_only_until"); Raj Shamani reach reels wait for the owner's Drive link.
