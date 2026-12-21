@@ -1670,4 +1670,6 @@ reel (YT Speedrun style "Right BGM" short, 36s): motion-graphic edit, big keywor
 ## RULE 36 - 18-day 1M-views push (owner 21 Dec 2026 -> 8 Jan 2027)
 - Topic filter for every non-campaign reel: a middle-class viewer must think "ye main bhi kar sakta hoon" or "aaj kuch kaam ka seekha" (money, saving, side income, skills, jobs, real zero-se-start stories, cheap life upgrades). Pure entertainment with no takeaway = skip.
 - Source order: 1) campaign sources (paid + allowed) 2) VPS finder downloads in Google Drive `ReelsRaw/<date>/` (candidates.json has views/day ranking). Credit the channel in the caption; transform (own hook, captions, context card, RULE 35 sound) - never a plain re-upload.
-- Volume: 4 reels a day, each posted on IG + FB + YT Shorts (12 posts/day). Target 1M total views = ~56k a day = ~4.6k per post.
+- TARGET = 1M views on the FACEBOOK page only (owner 21 Dec). IG + YT Shorts keep running alongside (owner will monetize them one by one later) but FB decides priority: best slot, best reel, FB-native caption first.
+- Volume: 4 reels a day on FB (+ the same on IG/YT). 1M FB views in 18 days = ~56k a day = ~14k per FB reel.
+- Plus 1 daily long-form/explainer video (owner spec coming) - heavy, non-basic knowledge, researched with search, sources checked.
