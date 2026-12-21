@@ -1666,3 +1666,8 @@ reel (YT Speedrun style "Right BGM" short, 36s): motion-graphic edit, big keywor
 - BGM fades in 0.5 s and out 1.2 s; room tone (pink noise, voice-mean -40 dB) under everything so no dead digital silence.
 - Kept: whoosh ~0.1 s before every cut/card, riser ending ON the payoff, impact on the payoff frame, pop on special words, bed cut (silence) 0.8 s before the payoff, BGM arc energetic -> calm.
 - Every render writes `<out>.cues.txt` (time | visual | BGM state | SFX dB). Read it before approving: each cut has a whoosh, the payoff has silence + impact, no SFX louder than the voice.
+
+## RULE 36 - 18-day 1M-views push (owner 21 Dec 2026 -> 8 Jan 2027)
+- Topic filter for every non-campaign reel: a middle-class viewer must think "ye main bhi kar sakta hoon" or "aaj kuch kaam ka seekha" (money, saving, side income, skills, jobs, real zero-se-start stories, cheap life upgrades). Pure entertainment with no takeaway = skip.
+- Source order: 1) campaign sources (paid + allowed) 2) VPS finder downloads in Google Drive `ReelsRaw/<date>/` (candidates.json has views/day ranking). Credit the channel in the caption; transform (own hook, captions, context card, RULE 35 sound) - never a plain re-upload.
+- Volume: 4 reels a day, each posted on IG + FB + YT Shorts (12 posts/day). Target 1M total views = ~56k a day = ~4.6k per post.
