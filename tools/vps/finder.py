@@ -1,0 +1,87 @@
+"""Middle-class value finder (owner 21 Dec 2026, target 1M views in 18 days).
+Searches YouTube for long Hindi/Hinglish videos where a real person shows HOW they earn, save, learn or fix
+something ("ye banda kar raha hai toh main bhi kar sakta hoon"), ranks by views per day, downloads the top ones
+(<=1080p) and pushes them to Google Drive (rclone remote 'gdrive:ReelsRaw') for the reels machine.
+Order of trust: 1) campaign sources (sources.txt, one URL per line, paid/allowed) 2) search results.
+Run: python finder.py [--dry] [--top 6]"""
+import argparse, json, os, subprocess, sys, time, glob
+
+BASE = "/opt/clipper"
+YTDLP = [os.path.join(BASE, "venv/bin/yt-dlp"), "--no-warnings", "--ignore-errors"]
+QUERIES = [
+    # money that a middle-class viewer can actually copy
+    "salary 30000 me saving kaise kare", "middle class side income ideas hindi", "small business ideas low investment hindi podcast",
+    "sip mutual fund beginners hindi", "credit card loan trap middle class", "ghar se kamai real story hindi",
+    # skills + jobs
+    "skill seekh ke job kaise mili hindi podcast", "freelancing first client story hindi", "govt job vs private job reality podcast",
+    "english speaking self improvement hindi", "ai tools se paise kaise kamaye hindi",
+    # life upgrades / relatable stories
+    "chai wala to crorepati story", "zero se business shuru kiya podcast hindi", "middle class family money mistakes",
+    "rent vs buy house india hindi", "health habits cheap india doctor podcast",
+]
+MIN_VIEWS, MIN_DUR, MAX_DUR, MAX_AGE_DAYS = 100_000, 6 * 60, 3 * 3600, 365
+
+
+def run(cmd):
+    if os.path.exists(os.path.join(BASE, "cookies.txt")): cmd = cmd[:1] + ["--cookies", os.path.join(BASE, "cookies.txt")] + cmd[1:]
+    return subprocess.run(cmd, capture_output=True, text=True)
+
+
+def search(q, n=25):
+    r = run(YTDLP + ["--dump-json", "--skip-download", f"ytsearch{n}:{q}"])
+    out = []
+    for line in r.stdout.splitlines():
+        try: v = json.loads(line)
+        except ValueError: continue
+        out.append(v)
+    if r.returncode and not out: print("search fail:", q, r.stderr[-300:])
+    return out
+
+
+def score(v):
+    views, dur = v.get("view_count") or 0, v.get("duration") or 0
+    up = v.get("upload_date") or "20000101"
+    age = max((time.time() - time.mktime(time.strptime(up, "%Y%m%d"))) / 86400, 1)
+    if views < MIN_VIEWS or not (MIN_DUR <= dur <= MAX_DUR) or age > MAX_AGE_DAYS: return 0
+    if v.get("is_live") or v.get("was_live"): return 0
+    return views / age
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--dry", action="store_true"); ap.add_argument("--top", type=int, default=6)
+    a = ap.parse_args()
+    seen_f = os.path.join(BASE, "seen.json"); seen = set(json.load(open(seen_f))) if os.path.exists(seen_f) else set()
+    pool = {}
+    src_f = os.path.join(BASE, "sources.txt")
+    for u in (open(src_f).read().split() if os.path.exists(src_f) else []):
+        pool[u] = {"url": u, "title": "campaign source", "score": 1e12, "channel": "campaign"}
+    for q in QUERIES:
+        for v in search(q):
+            s = score(v); vid = v.get("id")
+            if s and vid not in seen:
+                pool.setdefault(vid, {"url": f"https://www.youtube.com/watch?v={vid}", "title": v.get("title"), "score": s,
+                                      "channel": v.get("channel"), "views": v.get("view_count"), "dur": v.get("duration"), "q": q})
+    best, per_ch = [], {}
+    for x in sorted(pool.values(), key=lambda x: -x["score"]):
+        if per_ch.get(x["channel"], 0) >= 2: continue          # variety: max 2 per channel a day
+        per_ch[x["channel"]] = per_ch.get(x["channel"], 0) + 1; best.append(x)
+        if len(best) >= a.top: break
+    day = time.strftime("%Y-%m-%d"); json.dump(best, open(os.path.join(BASE, f"candidates_{day}.json"), "w"), indent=1, ensure_ascii=False)
+    for x in best: print(f"{x['score']:>10.0f}/day  {x.get('views')}  {x['channel']}  {x['title']}")
+    if a.dry: return
+    outdir = os.path.join(BASE, "raw", day); os.makedirs(outdir, exist_ok=True)
+    for x in best:
+        r = run(YTDLP + ["-f", "bv*[height<=1080]+ba/b[height<=1080]", "--merge-output-format", "mp4", "--write-info-json",
+                         "--write-auto-subs", "--sub-langs", "hi,en", "-o", os.path.join(outdir, "%(id)s.%(ext)s"), x["url"]])
+        print("downloaded" if r.returncode == 0 else "FAIL " + r.stderr[-200:], x["url"])
+        seen.add(x["url"].split("=")[-1])
+    json.dump(sorted(seen), open(seen_f, "w"))
+    json.dump(best, open(os.path.join(outdir, "candidates.json"), "w"), indent=1, ensure_ascii=False)
+    if subprocess.run(["rclone", "listremotes"], capture_output=True, text=True).stdout.find("gdrive:") >= 0:
+        subprocess.run(["rclone", "copy", outdir, f"gdrive:ReelsRaw/{day}", "--transfers", "2"])
+    for old in glob.glob(os.path.join(BASE, "raw", "*")):         # keep disk free: 4 days only
+        if time.time() - os.path.getmtime(old) > 4 * 86400: subprocess.run(["rm", "-rf", old])
+
+
+if __name__ == "__main__":
+    main()
