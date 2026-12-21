@@ -69,6 +69,16 @@
    ],
    "reason": "Out of budget: CR campaign page 15 Dec 02:55 IST shows $8,000 / $8,000 spent, 'Paused - Out of budget since Dec 14'. Views keep counting but new earnings settle only if the brand adds budget. Un-pause when the CR page shows budget left again (held: samham_lebron_cried, samham_time_capsule). | 16 Dec 01:20 IST: page shows $7,572 / $8,000 ($428 left) but still 'Paused - Out of budget since Dec 14' -> stays paused until it says accepting.",
    "pause_kind": "budget"
+  },
+  "perplexity_jre": {
+   "status": "paused",
+   "since": "2026-12-22",
+   "match": [
+    "cad69b79",
+    "#perplexity"
+   ],
+   "reason": "Out of budget: public CR page 22 Dec 04:30 IST shows 'Status: Paused', $15,763 / $15,763 spent, $0 remaining. Un-pause only when the page shows budget left again (held: 2026-12-22_jre_raptor_name).",
+   "pause_kind": "budget"
   }
  },
  "account": {
@@ -176,11 +186,11 @@
     "cad69b79",
     "#perplexity"
    ],
-   "left": 15763,
+   "left": 0,
    "total": 15763,
    "burn_per_day": 1000,
-   "checked": "2026-12-17",
-   "note": "launched 17 Dec, $0 spent; burn = guess",
+   "checked": "2026-12-22",
+   "note": "22 Dec: Paused, $15,763 of $15,763 spent",
    "views_to_min": 1500
   },
   "mypip": {
@@ -213,11 +223,11 @@
     "@jordanwelch",
     "8b871c87"
    ],
-   "left": 5989,
+   "left": 5974,
    "total": 6000,
    "burn_per_day": 20,
-   "checked": "2026-12-18",
-   "note": "ClipHaus 8b871c87, $0.50/1K IG+TikTok, 30 % US audience, caption must mention @jordanwelchyt @jordanwelch, no unrelated music -> no music bed",
+   "checked": "2026-12-22",
+   "note": "ClipHaus 8b871c87, $0.50/1K IG+TikTok, 30 % US audience, caption must mention @jordanwelchyt @jordanwelch, no unrelated music -> no music bed | 22 Dec: $26 spent, $5,974 left",
    "views_to_min": 1000
   }
  },

@@ -1021,6 +1021,9 @@ def main():
         gaps, segs, gexpr = duck_plan(words, dur, S) if auto_duck else ([], [], "1")
         bed_db = S["music_db"] if "music_db" in S and not S.get("level_voice", True) else \
             vm - (S.get("swell_db", 12.0) if auto_duck else S.get("bed_under", 13)) - mm
+        if S.get("bed") is False:
+            # 2026-12-22: campaigns that forbid unrelated music (Jordan Welch) still get SFX + room tone, but NO music bed.
+            bed_db = -120.0
         print(f"levels: voice mean {vm:.1f} dB, bed gain {bed_db:.1f} dB, auto-duck {auto_duck} ({len(gaps)} swells)")
         inputs = ["-i", voice, "-stream_loop", "-1", "-i", mus]
         for f, _, _ in ev: inputs += ["-i", f]

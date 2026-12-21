@@ -3203,6 +3203,133 @@
    "score_by": "blind reviewer 2026-12-22 (daily review)",
    "score": 70,
    "hold_note": "daily review 2026-12-22: blind reviewer 70 (15/15/15/13/8/4). Below 78. Hook says 'Bad idea' but 0-3 s is a car selfie (no door / dog); 12.5-15.1 s no speech over a back shot; crypto card repeats 15.5-18 s. precheck PASS."
+  },
+  {
+   "id": "2026-12-22_jw_snap_600k",
+   "campaign": "Jordan Welch Clipping (ClipHaus, $0.50/1K IG + TikTok, min payout $0.50 at 1,000 views, $5,974 of $6K left on 22 Dec, joined 18 Dec) - https://contentrewards.com/c/campaigns/8b871c87-7a03-44be-9bcd-382f73ed34a7",
+   "pays_on": [
+    "instagram"
+   ],
+   "pays_note": "Pays Instagram + TikTok only - Facebook post is unpaid. Brief (Notion rules): only supplied footage (Dropbox vault), keep Jordan visible somewhere, voice clear, accurate captions, no unrelated music/footage/claims, point to his channels, caption tags @jordanwelchyt @jordanwelch, 30 % US audience.",
+   "hook": "His parents thought his [$600K] was fake",
+   "slot": null,
+   "caption": "His parents thought his $600K was fake 📱\nHe hit $600K in one month at 15 with Snapchat shows, and his real dashboard shows $40,704 in 8 days on one show. @jordanwelch asked how. Full interview on YouTube @jordanwelchyt\nWould your parents believe a screenshot like that?\n#snapchat #contentcreator #sidehustle #jordanwelch",
+   "trend_note": "Scan 22 Dec (CapCut 'micro-storytelling' + first-3-second hook patterns, Opus Pro 2026 editing aesthetics): result-first payoff on frame 0, proof shot early, clean kinetic keyword type. Applied: payoff line on frame 0, real proof (dashboard / report card) inside the first 4-6 s, 1-3 word keyword captions.",
+   "source": "downloads/jw/teen.mp4 = Dropbox 'Jordan Welch Vault/Main Channel/Asking Teen Millionaires How They Got Rich [mInBOo7Jrvk].mp4' (4K)",
+   "plan": {
+    "moment": "16-year-old Snapchat-show creator: $600K best month at 15, parents thought the dashboard was faked, $40,704 in 8 days on screen, <$1K/month 8 months earlier (teen.mp4 42-137 s)",
+    "frame_0": "the kid, frontal, saying 'I made over $600,000'",
+    "hook": "His parents thought his [$600K] was fake",
+    "graphics": "split: kid + his REAL Snapchat dashboard ($40,704.04, 8 days); versus card <$1K 8 months ago vs $600K first month it worked",
+    "reaction": "Jordan Welch '$600,000 at 15 years old?'",
+    "music_calm_at": "none: campaign forbids unrelated music (SFX + room tone only, new scenes 'bed': false)",
+    "predicted": {
+     "hook": 17,
+     "retention": 17,
+     "edit": 16,
+     "story": 13,
+     "caption": 9,
+     "profile": 4,
+     "total": 76
+    },
+    "predicted_note": "plan predicted 76 (< 78). Built anyway: best moment found in the only paying, allowed campaign with need <= 1,000 views; profile is capped at 4/15, so 78 needs 74/85 on content."
+   },
+   "file": "clips/2026-12-22_jw_snap_600k.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-22_jw_snap_600k.mp4",
+   "edit": "premium.py",
+   "seated": "standing balcony interview: payoff number spoken on frame 0, phone proof by 3 s; static camera so the 0-3 s motion metric reads 14",
+   "approved": false,
+   "posted": false,
+   "submitted": false,
+   "score": 70,
+   "score_by": "blind reviewers 2026-12-22 (fresh agent each round, anchors 401k 74 / goat 73): v1 72, v2 73 (adj.), v3 70 (adj.)",
+   "precheck": "PASS 2026-12-22 (with --seated)",
+   "fail_check": "v1 72: ending cut before the payoff, $600K card label not said in the audio, cut to the INTERVIEWER at 1.3-3.8 s under the hook (viewers took him for the kid), notes + captions stacked. Fixed: ending now says 'I made over $600,000', card label = 'first month it worked', proof moved to 1.3-5.6 s, interviewer moved to the end, new precheck gate M125. v3 70: the end reaction (interviewer) + '$600K at 15' vs '16' confuses; 3 text layers 6-12 s (keyword caption + CONTEXT note); split top crop rough. Cause = format: RULE 26 notes (>= 3, >= 6 s) on a 19 s talking clip always share the frame with captions.",
+   "hold_note": "auto-CEO 2026-12-22: below 78 (blind 70-73). precheck PASS. Owner can release with 'post 2026-12-22_jw_snap_600k'.",
+   "approved_by": null
+  },
+  {
+   "id": "2026-12-22_jw_sneaker_gpa",
+   "campaign": "Jordan Welch Clipping (ClipHaus, $0.50/1K IG + TikTok, min payout $0.50 at 1,000 views, $5,974 of $6K left on 22 Dec, joined 18 Dec) - https://contentrewards.com/c/campaigns/8b871c87-7a03-44be-9bcd-382f73ed34a7",
+   "pays_on": [
+    "instagram"
+   ],
+   "pays_note": "Pays Instagram + TikTok only - Facebook post is unpaid. Brief (Notion rules): only supplied footage (Dropbox vault), keep Jordan visible somewhere, voice clear, accurate captions, no unrelated music/footage/claims, point to his channels, caption tags @jordanwelchyt @jordanwelch, 30 % US audience.",
+   "hook": "He failed math, now sells [$100K+] monthly",
+   "slot": null,
+   "caption": "He failed math, now sells $100K+ in sneakers a month 👟\nHe had a 1.4 GPA. His first flip made $50 at 14, then $1,200 a pair on Off-White UNCs. Now his sneaker business brings in $100K-$150K a month in revenue. Asked by @jordanwelch, full video on YouTube @jordanwelchyt\nWhat was the first thing you ever flipped?\n#sneakers #reselling #sidehustle #jordanwelch",
+   "trend_note": "Scan 22 Dec (CapCut 'micro-storytelling' + first-3-second hook patterns, Opus Pro 2026 editing aesthetics): result-first payoff on frame 0, proof shot early, clean kinetic keyword type. Applied: payoff line on frame 0, real proof (dashboard / report card) inside the first 4-6 s, 1-3 word keyword captions.",
+   "source": "downloads/jw/teen.mp4 = Dropbox 'Jordan Welch Vault/Main Channel/Asking Teen Millionaires How They Got Rich [mInBOo7Jrvk].mp4' (4K)",
+   "plan": {
+    "moment": "Miami sneaker reseller: 1.4 GPA, failed math/French/Spanish -> $50 flips at 14 -> $1,200 a pair -> $100-150K a month revenue (teen.mp4 163-269 s)",
+    "frame_0": "the kid saying 'I had a 1.4 GPA'",
+    "hook": "He failed math, now sells [$100K+] monthly",
+    "graphics": "report-card checklist (Math/French/Spanish X, Sneakers tick, GPA 1.4); 'His flips' ladder $50 -> $1,200/pair -> $100-150K/mo",
+    "reaction": "Jordan asks 'how much do you bring in per month now?'",
+    "music_calm_at": "none: campaign forbids unrelated music",
+    "predicted": {
+     "hook": 16,
+     "retention": 17,
+     "edit": 16,
+     "story": 13,
+     "caption": 9,
+     "profile": 4,
+     "total": 75
+    }
+   },
+   "file": "clips/2026-12-22_jw_sneaker_gpa.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-22_jw_sneaker_gpa.mp4",
+   "edit": "premium.py",
+   "approved": false,
+   "posted": false,
+   "submitted": false,
+   "score": 71,
+   "score_by": "blind reviewers 2026-12-22: v1 71, v2 69 (adj.), v3 71 (adj.)",
+   "precheck": "FAIL 2026-12-22: 0-3 s action 11.8 < 16 (not declared --seated: only 1 JW reel may be approved per day)",
+   "fail_check": "v1 71: B-roll showed the Chicago Jordan 1 while he says 'UNCs' (wrong shoe), red keywords unreadable on his black shirt, revenue given away at 6 s then the story went backwards, '$150K' = top of a range. Fixed: stockroom B-roll, yellow accent, hook '$100K+', story re-ordered (GPA -> $50 -> $1,200 -> $100-150K). v3 71: CONTEXT notes collide with subtitles (6, 9, 13.5 s), opening words mumbled in the source + profile face, no end question card.",
+   "hold_note": "auto-CEO 2026-12-22: below 78 (blind 69-71) and precheck FAIL (action gate). Same campaign as jw_snap_600k (max 1 per campaign per day).",
+   "approved_by": null
+  },
+  {
+   "id": "2026-12-22_jre_raptor_name",
+   "campaign": "Perplexity Rohith x Joe Rogan (Clip Farm, $2/1K IG, min payout $3 at 1,500 views) - PAUSED / OUT OF BUDGET on 22 Dec ($15,763 of $15,763 spent) - https://contentrewards.com/c/campaigns/cad69b79-88cc-40b8-a23d-d8d5aa7165e7",
+   "pays_on": [
+    "instagram"
+   ],
+   "pays_note": "Pays TikTok/IG/YouTube only. Brief: question + Perplexity answer fully visible, caption says 'Perplexity' + 'gotta try this' CTA, #ad, 40 %+ US.",
+   "hook": "Joe Rogan caught Jurassic Park's [wrong] dinosaur name",
+   "slot": null,
+   "caption": "Joe Rogan caught Jurassic Park's wrong dinosaur name 🦖\nJoe asked Perplexity on air: the movie's raptors were modelled on the bigger Deinonychus, but \"Velociraptor\" was the easier name to say. Gotta try this next time a movie fact sounds off. Perplexity is a sponsor of the JRE. #ad\nWhich name sounds scarier: Velociraptor or Deinonychus?\n#perplexity #joerogan #jurassicpark #dinosaurs",
+   "trend_note": "Scan 22 Dec (CapCut 'micro-storytelling' + first-3-second hook patterns, Opus Pro 2026 editing aesthetics): result-first payoff on frame 0, proof shot early, clean kinetic keyword type. Applied: payoff line on frame 0, real proof (dashboard / report card) inside the first 4-6 s, 1-3 word keyword captions.",
+   "source": "downloads/jre/jre5.mp4 = brief clip #5 Kenneth Lacovara (Dropbox)",
+   "payout_exception": "views_to_min 1,500 > 1,000: one per day allowed; picked because it was the only other joined campaign with a fresh family-friendly moment - void now, campaign out of budget",
+   "plan": {
+    "moment": "JRE #2580: Perplexity says Jurassic Park's raptor was really Deinonychus, 'velociraptor' was easier to say; 'were people too stupid to understand Deinonychus?'",
+    "frame_0": "Joe: 'velociraptor is easier to say, so they used that word'",
+    "graphics": "split screens with the real Perplexity panels (image result + text answer, highlighter)",
+    "music_calm_at": 12.64,
+    "predicted": {
+     "hook": 15,
+     "retention": 16,
+     "edit": 15,
+     "story": 12,
+     "caption": 9,
+     "profile": 4,
+     "total": 71
+    }
+   },
+   "file": "clips/2026-12-22_jre_raptor_name.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-22_jre_raptor_name.mp4",
+   "edit": "premium.py",
+   "approved": false,
+   "posted": false,
+   "submitted": false,
+   "score": 64,
+   "score_by": "blind reviewers 2026-12-22: v1 66, v2 64 (adj.)",
+   "precheck": "FAIL 2026-12-22: 0-3 s action 12.9 < 16; campaign paused (budget)",
+   "fail_check": "v1 66 / v2 64: 1080p 16:9 source cropped to 9:16 = back of Joe's head + mic over his mouth, soft upscale; the campaign's Perplexity panel is small (must stay uncropped) so half the reel is a cramped split; answer given before the setup. Cause = source/brief combination (16:9 profile camera + 'answer uncropped' rule) - this campaign's clips cannot fill 9:16 well.",
+   "hold_note": "auto-CEO 2026-12-22: campaign OUT OF BUDGET (Paused, $0 left) + below 78. Do not post.",
+   "approved_by": null
   }
  ],
  "auto_submit": true,

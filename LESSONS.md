@@ -292,6 +292,8 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
     `hold_note` per reel before it ends - a reel without a score can never be approved. The daily review blind-scores any UNSCORED reel the same day and
     tells the owner which reel he can release ('post <id>').
 
+## RULE 37 (CODE, M125) — the hook person owns 0-3 s: precheck FAILS a different person on screen >= 0.5 s inside 0-3 s (`--cutaway` to declare). Reactions after 3 s.
+
 ## METRICS (Instagram via Metricool + Content Rewards, read 2026-12-22 01:20 IST. CR: 77 submissions - 74 "tracking" (= below the minimum views), 0 approved, 0 paid, **3 REJECTED** (the known 2nd Opinion ones, M79; no new ones). **No post since 18 Dec 09:00 (M123).**)
 CR view counts == Instagram views (re-checked 4 Dec). **Main number = SKIP RATE** (% who swipe away in the first 3 s):
 r = -0.84 vs views (Measured, 27 reels). Reach is ~100-130 for almost every reel (IG's first test batch); a high skip
@@ -1709,3 +1711,26 @@ No new CR rejections (77 submissions: 74 tracking, 3 known rejected, 0 paid). Pr
 - Data note: Metricool IGEV06 page reach says 0 for 18 Dec although mypip reached 111 that day → single-day page reach is unreliable; judge per-reel reach / CR views first.
 - Process: no approved reels → no posting or submission misses. No failed renders. 18 Dec reels' fixes from the blind review are in their hold_note (for a re-edit).
 - Experiments: RULE 26 KEEP (above). Length test (<= 22 s vs 28-30 s on watch-through, n=3 each) stays the next one-variable test - it cannot start until posting resumes.
+
+### 2026-12-22 — daily batch run (3 reels, 0 approved; blind scores 70 / 71 / 64; 2 campaigns: 2x Jordan Welch "Teen Millionaires", 1x Perplexity x JRE)
+- Campaigns (cr_scan.py --max-need 1000, 03:00 IST: 647 live, 192 accept + pay IG). Read + joined to see the rules: **Lighthouse app** (Milkneck d45013ea, IG+FB $1, need 1000, $9.97K) -
+  NOT used: brief needs the brand's tracked link in OUR bio + caption, #ad on screen, no music over dialogue, "no speed changes, flips, face crops or filters" (= our crop + grade) -> owner decision.
+  **Cloud Girl movie** (Eclipse 97fc912b, $3.50, need 714, $20K) - NOT used: 70 %+ US views, no music / SFX / AI edits. **DumbMoneyHunter** (forex trading streams) skipped (trading = near-gambling for
+  our audience). **Perplexity x JRE is OUT OF BUDGET** (public page 22 Dec: Paused, $15,763 / $15,763 spent) -> paused in campaign_status.json; the raptor reel made before this check is held.
+  Only paying + allowed fit left: **Jordan Welch** ($0.50/1K, need 1,000, $5,974 left). Vault = Dropbox 66 GB, list via the browser, download one file with `&dl=1` (4K, 2 GB in ~1 min);
+  "00 START HERE" sheet = 1RAo-HA89W79ksh7pwX9EKeCZtgx-iFLTKAZJXqjtnSo (export csv). Used: teen.mp4 (Asking Teen Millionaires) 42-73 + 126-132 (Snapchat kid), 141-175 + 234-254 (sneaker kid).
+  Free in teen.mp4: AI-voice software kid 328-443 (plays a copyrighted song - skip the demo), crypto kid 455-690 (crypto = skip). ytm.mp4 (YouTube Millionaires, 1 GB) downloaded, not scanned.
+- **M125 High (new, CODE) — the hook person was not the person on screen at 1.3-3.8 s.** jw_snap_600k v1 cut from the kid (hook "His parents thought HIS $600K...") to the interviewer's reaction;
+  2 of 2 blind reviewers: "viewers take the wrong person as the 16-year-old". Rule 19 only blocked SILENT listeners, so no gate caught it (cougar 17 Dec did the same).
+  -> precheck.py `same_person_checks`: YuNet + SFace (tools/models/face_recognition_sface_2021dec.onnx, added) compare every 0.25 s face in 0-3 s with frame 0; a different person >= 0.5 s = FAIL
+  unless `--cutaway "<why>"` / queue "cutaway". Tested: snap v1 FAIL (1.5-2.75 s), cougar FAIL, snap v2 / sneaker / raptor PASS. Reaction beats (RULE 30) go AFTER 3 s, ideally on the payoff.
+- **M126 Medium (new, Observed 3/3 blind reviews, no code yet) — text clutter: RULE 26 notes + keyword captions + hook/cards stack (6-12 s on a 19 s reel).** Each review took edit to 14-16
+  for it. Not fixed in code today (RULE 26 is the owner's and needs >= 3 notes / >= 6 s). Next stronger fix to test: premium.py hides the live caption while a note is up and the note carries the
+  sentence (note = caption), or notes only on caption-free beats (cards / reaction / b-roll). Also: grey/faint white non-keyword words over busy shirts/sky (RULE 27 forbids outline) -> test dark_glow.
+- **M127 Medium (new, CODE) — music forbidden but SFX allowed had no switch.** `original_audio` kills SFX + room tone too. -> scenes `"bed": false` = no music bed, SFX + room tone stay (premium.py).
+- **M121 confirmed again:** my plan predictions 75-76, blind reviewers 64-73 (3 fresh agents, each calibrated on 401k / goat within 2-3 points). Two fix rounds moved the JW reels 72 -> 73 -> 70 and
+  71 -> 69 -> 71: every fix traded one fault for another. 0 of 14 blind-scored reels since 17 Dec reached 78 (best 76). With profile fixed at 4/15 the bar needs 74/85 on content: the bar, not
+  the edit loop, decides that nothing posts (M123). Owner decision is still open (asked 22 Dec 01:20).
+- Fix rounds that DID help (keep): payoff spoken again at the end (loop), proof shot (real dashboard) inside 0-5 s, card label = words actually spoken, B-roll must show the exact item named,
+  accent yellow (#FFC233) instead of red on black shirts, hook number = the low end of a range ("$100K+" not "$150K").
+- Process: TinyFish browser session closed itself after ~45 min again (M66) - read all campaign pages right after login; budgets later via the public page (curl).

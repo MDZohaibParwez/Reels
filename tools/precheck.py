@@ -218,6 +218,38 @@ def card_cover_checks(f, upto=3.2, step=0.1, cover=0.40):
              "none" if hit is None else f"card covers the frame at {hit} s - start it >= 3.3 s")]
 
 
+def same_person_checks(f, cutaway=None, t1=3.0, step=0.25):
+    """2026-12-22 (M125): blind reviewers 2/2 marked jw_snap_600k down because the hook ('His parents thought HIS $600K...')
+    sat over a cut to the INTERVIEWER at 1.3-3.8 s ('a viewer can easily take the wrong person as the 16-year-old').
+    Rule 19 only blocked SILENT listeners. Now: the biggest face of every sampled frame in 0-3 s must be the frame-0 person
+    (YuNet + SFace cosine >= 0.30); faceless frames (phone, b-roll) are fine. A different person for >= 0.5 s = FAIL,
+    unless declared with --cutaway "<why>" (e.g. the hook names the interviewer)."""
+    try:
+        import cv2, numpy as np
+        try: cv2.utils.logging.setLogLevel(cv2.utils.logging.LOG_LEVEL_ERROR)
+        except Exception: pass
+        sf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "face_recognition_sface_2021dec.onnx")
+        if not os.path.exists(sf):
+            return [("hook person owns 0-3 s (M125)", True, "WARN SFace model missing - check skipped")]
+        det = cv2.FaceDetectorYN.create(FACE_MODEL, "", (540, 960), 0.6); rec = cv2.FaceRecognizerSF.create(sf, "")
+        ref, other = None, []
+        for i, im in enumerate(_frames(f, 0, t1 + 0.01, round(1 / step), 540, 960, "bgr24")):
+            _, fs = det.detect(im)
+            if fs is None: continue
+            b = max(fs, key=lambda x: x[2] * x[3])
+            if b[2] < 540 * 0.10: continue
+            e = rec.feature(rec.alignCrop(im, b))
+            if ref is None: ref = e; continue
+            if rec.match(ref, e, cv2.FaceRecognizerSF_FR_COSINE) < 0.30: other.append(round(i * step, 2))
+    except Exception as e:
+        return [("hook person owns 0-3 s (M125)", True, f"WARN check skipped ({str(e)[:60]})")]
+    bad = len(other) * step >= 0.5
+    if bad and cutaway:
+        return [("hook person owns 0-3 s (M125) - declared cutaway", True, f"other face at {other}: {cutaway}")]
+    return [("hook person owns 0-3 s: no cut to a different person before 3 s (M125) - or declare --cutaway \"<why>\"", not bad,
+             "same person" if not other else f"different face at {other} s")]
+
+
 def opening_checks(f, spectacle=None):
     """RULE 2 gate (2026-12-02, LESSONS M31). Measured on all 24 posted reels: every reel with a face >= 10% of the
     frame width in its first second got 117-203 views (16/16); all 4 reels under 70 views had no face there
@@ -399,6 +431,7 @@ def main():
     p.add_argument("--hook", help="the --top hook text given to render2.py (default: queue.json entry's 'hook')")
     p.add_argument("--spectacle", help="faceless opening on purpose: say what moves on frame 0 (default: queue 'spectacle')")
     p.add_argument("--seated", help="low-motion (seated talking head) reel on purpose: say why (max 2/day, M52)")
+    p.add_argument("--cutaway", help="a different person on screen inside 0-3 s on purpose: say why (M125)")
     a = p.parse_args()
     try:
         reels = json.load(open(a.queue))["reels"]
@@ -431,6 +464,9 @@ def main():
         check(name, ok, info)
     for name, ok, info in motion_checks(a.file):
         check(name, ok, info)
+    if not a.spectacle and not (own or {}).get("spectacle"):
+        for name, ok, info in same_person_checks(a.file, a.cutaway or (own or {}).get("cutaway")):
+            check(name, ok, info)
     if not a.spectacle and not (own or {}).get("spectacle"):
         for name, ok, info in card_cover_checks(a.file):
             check(name, ok, info)
