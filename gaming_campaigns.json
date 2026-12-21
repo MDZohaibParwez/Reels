@@ -59,7 +59,8 @@
   "status_2026-12-13": "Accepting (IG only) - still needs dedicated Lauren Hamden IG",
   "status_2026-12-14": "Accepting (IG only) - still needs dedicated Lauren Hamden IG",
   "status_2026-12-15": "Accepting, $4,305 left (IG only) - still needs dedicated Lauren Hamden IG",
-  "status_2026-12-17": "Accepting, $4,259 left (IG only) - still needs dedicated Lauren Hamden IG"
+  "status_2026-12-17": "Accepting, $4,259 left (IG only) - still needs dedicated Lauren Hamden IG",
+  "status_2026-12-21": "PAUSED, $4,254 left"
  },
  {
   "name": "Turning GTA Characters Into Cash (Bounty)",
@@ -80,7 +81,8 @@
   "status_2026-12-13": "Accepting (IG/TT) - still skipped (shady AI-girl promo)",
   "status_2026-12-14": "Accepting (IG/TT) - still skipped (shady AI-girl promo)",
   "status_2026-12-15": "Accepting, $12,022 left (IG/TT) - still skipped (shady AI-girl promo)",
-  "status_2026-12-17": "Accepting, $11,959 left (IG/TT) - still skipped (shady AI-girl promo)"
+  "status_2026-12-17": "Accepting, $11,959 left (IG/TT) - still skipped (shady AI-girl promo)",
+  "status_2026-12-21": "Accepting, $11,730 left (IG/TT) - still skipped (AI-influencer promo)"
  },
  {
   "name": "DJ Tunez - GTA 6 Clipping (The Clip Ship)",
@@ -99,7 +101,8 @@
   "status_2026-12-13": "Accepting (IG only) - album sound + no gaming IG in Zapier, not usable",
   "status_2026-12-14": "Accepting (IG only) - album sound + no gaming IG in Zapier, not usable",
   "status_2026-12-15": "Accepting, $1,811 left - IG only + album sound, not usable",
-  "status_2026-12-17": "Accepting, $1,258 left - IG only + album sound, not usable"
+  "status_2026-12-17": "Accepting, $1,258 left - IG only + album sound, not usable",
+  "status_2026-12-21": "Accepting, $1,074 left (26%) - IG only + album sound, not usable"
  },
  {
   "name": "Star Wars: Knights of the Old Republic - Remake (Reach)",
@@ -115,7 +118,8 @@
   "budget_2026-12-15": "$5,987 of $6,000 left, 1 clipper",
   "rules": "https://reachclipping.whop.site/brief/s7GxaMb4bv5mWxK83jSvX3g1 - approved streamers reacting to the KotOR Remake trailer, positive only; #Kotor #whoisrevan; stream + game audio clear; no logos; NO AI-generated content or AI edits; no other games/IPs named; no HasanAbi/Asmongold/xQc/MoistCr1tikal/TheBurntPeanut/CaseOh; 50%+ US/CA/AU/UK audience; 0.2% engagement; submit within 30 min; one strike = out of all Reach campaigns",
   "footage": "Approved list with Twitch VOD timestamps: https://docs.google.com/spreadsheets/d/1VNv2KWPf8KmjyYKoIg_fF4V7nO5S0hKMPdbpSDlGwJE (yt-dlp 1080p60 works)",
-  "usable": "YES if Zohaib is OK with the 'no AI edits' line"
+  "usable": "YES if Zohaib is OK with the 'no AI edits' line",
+  "status_2026-12-21": "PAUSED, $1,942 left"
  },
  {
   "name": "PC GAMING CLIPS / GAIMIN Launcher (ClipHaus)",
@@ -162,7 +166,8 @@
   "rules": "https://app.notion.com/p/Tyr-Gameplay-Clipping-Full-Rules-Brief-4288e33583238155a1d2f4c5e5c2fbe7 - supplied Tyr footage only; official Tyr logo visible start to end; end CTA 'Check out Tyr on Steam'; Steam link in bio / YT description; 0.8% engagement, likes visible; 40%+ Tier 1 (US/UK/CA/AU); disclose promotion (#ad); no invented claims; say Early Access. Also asks for a staged Q&A comment from a second account - we do not do that.",
   "footage": "Drive kit https://drive.google.com/drive/folders/1ZxKrPaA7lV32xBk7HqQU7DvMfVhIDC5H (quota-blocked 16 Dec); same official trailers on Steam (yt-dlp on hls_h264 from store.steampowered.com/api/appdetails?appids=2445260, 1080p60)",
   "usable": "YES",
-  "status_2026-12-17": "Accepting, $1,894 of $2,100 left"
+  "status_2026-12-17": "Accepting, $1,894 of $2,100 left",
+  "status_2026-12-21": "Accepting, $1,836 of $2,100 left, $2/1K min $4 - USED (Ignite Update reel)"
  },
  {
   "name": "MujAlj",
@@ -194,6 +199,7 @@
   "budget_2026-12-17": "$30,530 of $41,000 left, 224 clippers",
   "rules": "Brief https://docs.google.com/document/d/1mFLiEkXr_NZhf1FZTUirhSRumD24FRoNk9QpAKEeN7o - new-game footage only; caption @SpyroTheDragon (YT) / @spyro (IG, TT); #Ad on its own line as first hashtag + max 3 more; original audio clearly audible; no added logos, no AI voice; do not call the trailer 'gameplay'; no made-up facts; live 30 days; likes visible; 0.5% engagement; 30%+ Tier 3 audience may be removed",
   "footage": "https://f.io/XkzdFnhf - one 4K60 trailer, 95 s, 630 MB (local Playwright: 'Download Asset' -> download event; the TinyFish session dies on it)",
-  "usable": "YES"
+  "usable": "YES",
+  "status_2026-12-21": "PAUSED"
  }
 ]

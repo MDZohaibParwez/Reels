@@ -157,5 +157,37 @@
   "posted": false,
   "submitted": false,
   "note": "Keep post live 30 days, likes visible. Facebook is not paid by this campaign. Trailer's own score is the music (brief: original audio must stay clearly audible), so no beat was added."
+ },
+ {
+  "id": "gta_tyr_ignite",
+  "made_on": "2026-12-21",
+  "file": "clips/gaming/2026-12-21_tyr-ignite.mp4",
+  "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/gaming/2026-12-21_tyr-ignite.mp4",
+  "source": "Official 'The Ignite Update' video from Tyr's Steam page (store.steampowered.com/app/2445260, movie 257563821, 1080p60); 12 pieces, 1.25x, spec tools/game_full_example/tyr_ignite.json. Trailer audio dropped; own music arc (energy_pro -> calm_pro at 11.8s) + SFX.",
+  "moment": "Ignite Update in 3: Expanse map, Pyre flame mortar, Fuse globs chain-exploding (facts from the video's own subtitles: 'each explosion ignores armor and deals 150 damage')",
+  "campaign": "Tyr Gameplay Clipping (ClipLaunch)",
+  "campaign_link": "https://contentrewards.com/c/campaigns/206c3009-e2eb-4e9f-bfc8-9270efdd382c",
+  "cpm": "$2.00/1K YT/IG/TikTok, min $4 (= 2,000 views), max $300; $1,836 of $2,100 left on 21 Dec",
+  "platforms": [
+   "youtube",
+   "facebook"
+  ],
+  "hook": "TYR'S NEW UPDATE: #3 [IGNORES ARMOR]",
+  "spectacle": "fireball chain explosion on frame 0",
+  "plan": "frame 0 = Fuse blast + hook; 3-step progress bar (map -> Pyre -> Fuse, biggest last); fact caps from subtitles; pick-one list; end card + 'Check out Tyr on Steam'; Tyr logo top-right start to end; music energetic -> calm at middle (RULE 29). Predicted: hook 16, pacing 18, edit 17, story 11, caption 8, page 4 = 74.",
+  "caption": "Tyr's new update just dropped 🔥 #3 ignores armor\nIgnite Update: new map Expanse, Pyre lobs a flame mortar, Fuse globs chain-explode for 150 dmg each. Tyr is in Early Access on Steam, check it out: search \"Tyr\" on Steam\nWhich one are you trying first?\n#ad #Tyr #TankGame #gaming #pcgaming",
+  "yt_description": "Tyr's new update just dropped 🔥 #3 ignores armor\nIgnite Update: new map Expanse, Pyre lobs a flame mortar, Fuse globs chain-explode for 150 dmg each. Tyr is in Early Access on Steam, check it out: search \"Tyr\" on Steam\nWhich one are you trying first?\n#ad #Tyr #TankGame #gaming #pcgaming\nhttps://store.steampowered.com/app/2445260/Tyr/",
+  "yt_title": "Tyr's new update: #3 ignores armor 🔥 #ad #Tyr #Shorts",
+  "x_text": "Tyr's Ignite Update: new map Expanse, Pyre lobs a flame mortar, Fuse globs chain-explode for 150 dmg each 🔥 Which one first? Early Access on Steam #ad #Tyr #gaming",
+  "trend_note": "21 Dec web scan: GTA 6 talk right now = AI-made fake GTA 6 leak videos getting millions of views + Take-Two takedowns / trailer 3 waiting; real-footage shorts stand out. No usable GTA 6 campaign today (Lauren Hamden paused, DJ Tunez IG-only + album sound, 'GTA Characters Into Cash' = AI-influencer promo). Applied: 100% real official footage, payoff on frame 0, numbered 3-step list with progress bar.",
+  "approved": false,
+  "posted": false,
+  "submitted": false,
+  "score": 74,
+  "score_by": "editor self-score, strict (credits low, no blind reviewer this run)",
+  "precheck": "PASS (23.0s, --spectacle)",
+  "fail_check": "Hook 16/20 (thing-led text hook, frame 0 is a washed-out orange blast), pacing 18/20, edit 17/20 (one fix render: fact caption sat on the FUSE label, end list covered the end card), story 11/15 (feature list, no reaction/human beat), caption 8/10, page 4/15. Ceiling problem = page score + no person on screen in trailer footage.",
+  "approval_reason": "74 is below 78 (RULE 28). Zohaib can release it himself (reply 'approve tyr').",
+  "note": "Post: use yt_description on YouTube (Steam link). Facebook is not paid by this campaign. Submit within 30 min. Clip needs 2,000 views to reach the $4 minimum. No staged second-account comment."
  }
 ]

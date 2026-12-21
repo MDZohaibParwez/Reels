@@ -82,7 +82,13 @@ def bar(fr, tm):
         if fl > 0: cv2.rectangle(ov, a, (int(a[0] + w * fl), 24), ACC, -1, cv2.LINE_AA)
     fr[y0 - 8:y0 + 26] = cv2.addWeighted(ov, 0.92, fr[y0 - 8:y0 + 26], 0.08, 0)
 cuts = [p["t0"] for p in P]
-dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", gsrc, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+LG = S.get("logo")  # {"f": png, "w": px, "x": centre, "y": centre, "op": 0.9, "hide_from_p": piece} - brand logo visible start to end (campaign rule)
+if LG:
+    _l = Image.open(os.path.join(ROOT, LG["f"])).convert("RGBA"); _l = _l.resize((LG.get("w", 170), round(_l.height * LG.get("w", 170) / _l.width)), Image.LANCZOS)
+    _sh = Image.new("RGBA", (_l.width + 40, _l.height + 40)); _sh.paste(_l, (20, 20), _l); _a = _sh.split()[3].filter(ImageFilter.GaussianBlur(8)).point(lambda v: min(v * 0.8, 170))
+    _b = Image.new("RGBA", _sh.size, (5, 5, 12, 0)); _b.putalpha(_a); LGI = np.array(Image.alpha_composite(_b, _sh))
+    LG_HIDE = P[LG["hide_from_p"]]["t0"] if "hide_from_p" in LG else 1e9
+dec =subprocess.Popen(["ffmpeg", "-v", "error", "-i", gsrc, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
 silent = f"{tmp}/v.mp4"; vk = int(min(9000, 26e6 * 8 / TOT / 1000 - 250))
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
                         "-maxrate", f"{vk}k", "-bufsize", f"{2*vk}k", "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
@@ -97,7 +103,7 @@ while True:
         if m.get("shake") and 0 <= u < 0.35: dx, dy = 16 * np.sin(u * 90) * (1 - u / .35), 12 * np.cos(u * 75) * (1 - u / .35); z += 0.03
     if z > 1.0005: fr = cv2.warpAffine(fr, np.float32([[z, 0, W / 2 * (1 - z) + dx], [0, z, H / 2 * (1 - z) + dy]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     if tm < HE: paste(fr, hook, 540, 420, 1.0 if tm < .02 else 1.0 + 0.02 * tm, min(1, (HE - tm) / 0.12))
-    inlist = EL and tm >= EL["t"]
+    inlist = EL and tm >= EL["t"] and ("until_p" not in EL or tm < P[EL["until_p"]]["t0"])
     if not inlist:
         bar(fr, tm)
         for m in M:
@@ -114,12 +120,22 @@ while True:
         for k, r in enumerate(rows):
             v = min(max((u - 0.06 - 0.07 * k) / 0.14, 0), 1)
             if v > 0: paste(fr, r, LX - 260 * (1 - v) ** 2, 640 + 146 * k, 1.0, v)
+    if LG and tm < LG_HIDE: paste(fr, LGI, LG.get("x", 930), LG.get("y", 150), 1.0, LG.get("op", 0.92))
     enc.stdin.write(fr.tobytes()); i += 1
 enc.stdin.close(); enc.wait(); dec.wait()
 inp = ["-i", silent, "-i", clean]; af = ["[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[b]"]; mix = ["[b]"]
+MU = S.get("music")  # RULE 29 arc, own music only: {"energy": mp3, "calm": mp3, "calm_at": out seconds, "orig_db": None = drop trailer audio}
+if MU:
+    ca = MU.get("calm_at", TOT / 2); xf = MU.get("xfade", 1.2); inp = ["-i", silent, "-i", clean, "-i", os.path.join(ROOT, MU["energy"]), "-i", os.path.join(ROOT, MU["calm"])]
+    af = [f"[2:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{ca + xf:.3f},afade=t=out:st={ca:.3f}:d={xf}[e]",
+          f"[3:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{TOT:.3f},afade=t=in:d={xf},adelay={int(ca*1000)}|{int(ca*1000)}[c]",
+          f"[e][c]amix=inputs=2:duration=longest:normalize=0,loudnorm=I={MU.get('lufs', -15)}:TP=-1.5:LRA=11,aresample=48000[b]"]
+    if MU.get("orig_db") is not None: af.append(f"[1:a]aresample=48000,volume={MU['orig_db']}dB[o]"); mix.append("[o]")
+    inp_off = 2
+else: inp_off = 0
 for k, x in enumerate(S.get("sfx", [])):
     ms = int(max(P[x["p"]]["t0"] + x.get("at", 0) / SP - x.get("lead", 0), 0) * 1000); inp += ["-i", os.path.join(ROOT, x["f"])]
-    af.append(f"[{k+2}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{x.get('len',1.6)},volume={x['db']}dB,adelay={ms}|{ms}[x{k}]"); mix.append(f"[x{k}]")
+    af.append(f"[{k+2+inp_off}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{x.get('len',1.6)},volume={x['db']}dB,adelay={ms}|{ms}[x{k}]"); mix.append(f"[x{k}]")
 af.append("".join(mix) + f"amix=inputs={len(mix)}:duration=first:normalize=0,afade=t=out:st={TOT-0.25:.3f}:d=0.25,alimiter=limit=0.95[a]")
 run(["ffmpeg", "-v", "error", "-y"] + inp + ["-filter_complex", ";".join(af), "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-t", f"{TOT:.3f}", "-movflags", "+faststart", OUT])
 json.dump(rep, open(OUT + ".grade.json", "w"), indent=1); grade.embed(OUT, rep)

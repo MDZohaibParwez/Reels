@@ -1,0 +1,235 @@
+{
+ "speed": 1.25,
+ "fps": 30,
+ "hook": [
+  "TYR'S NEW UPDATE:",
+  "#3 [IGNORES ARMOR]"
+ ],
+ "hook_size": 132,
+ "hook_end": 1.2,
+ "accent": [
+  255,
+  120,
+  30
+ ],
+ "pieces": [
+  {
+   "s": 43.0,
+   "e": 44.4,
+   "cx": 0.47,
+   "src": "/home/claude/reels/work_tyr/ignite.mp4"
+  },
+  {
+   "s": 4.0,
+   "e": 5.8,
+   "cx": 0.5,
+   "src": "/home/claude/reels/work_tyr/ignite.mp4"
+  },
+  {
+   "s": 11.4,
+   "e": 13.8,
+   "cx": 0.55,
+   "src": "/home/claude/reels/work_tyr/ignite.mp4"
+  },
+  {
+   "s": 18.3,
+   "e": 20.6,
+   "cx": 0.42,
+   "src": "/home/claude/reels/work_tyr/ignite.mp4"
+  },
+  {
+   "s": 156.6,
+   "e": 159.0,
+   "cx": 0.5,
+   "src": "/home/claude/reels/work_tyr/ignite.mp4"
+  },
+  {
+   "s": 159.8,
+   "e": 162.4,
+   "cx": 0.6,
+   "src": "/home/claude/reels/work_tyr/ignite.mp4"
+  },
+  {
+   "s": 164.3,
+   "e": 167.1,
+   "cx": 0.5,
+   "src": "/home/claude/reels/work_tyr/ignite.mp4"
+  },
+  {
+   "s": 27.4,
+   "e": 30.4,
+   "cx": 0.5,
+   "src": "/home/claude/reels/work_tyr/ignite.mp4"
+  },
+  {
+   "s": 40.8,
+   "e": 43.0,
+   "cx": 0.5,
+   "src": "/home/claude/reels/work_tyr/ignite.mp4"
+  },
+  {
+   "s": 44.4,
+   "e": 46.9,
+   "cx": 0.45,
+   "src": "/home/claude/reels/work_tyr/ignite.mp4"
+  },
+  {
+   "s": 52.0,
+   "e": 54.6,
+   "cx": 0.5,
+   "src": "/home/claude/reels/work_tyr/ignite.mp4"
+  },
+  {
+   "s": 333.0,
+   "e": 335.8,
+   "cx": 0.5,
+   "src": "/home/claude/reels/work_tyr/ignite.mp4"
+  }
+ ],
+ "label_y": 1480,
+ "moves": [
+  {
+   "p": 1,
+   "name": "EXPANSE",
+   "sub": "THE NEW MAP"
+  },
+  {
+   "p": 4,
+   "name": "PYRE",
+   "sub": "LOBS A FLAME MORTAR"
+  },
+  {
+   "p": 7,
+   "name": "[FUSE]",
+   "sub": "GLOBS CHAIN-EXPLODE",
+   "size": 270,
+   "until_p": 10,
+   "shake": 1
+  }
+ ],
+ "caps": [
+  {
+   "p": 9,
+   "t": 44.5,
+   "e": 45.7,
+   "text": "IGNORES [ARMOR]",
+   "size": 150,
+   "y": 1170
+  },
+  {
+   "p": 9,
+   "t": 45.7,
+   "e": 46.9,
+   "text": "[150 DMG] EACH",
+   "size": 150,
+   "y": 1170
+  },
+  {
+   "p": 11,
+   "t": 333.0,
+   "e": 335.8,
+   "text": "CHECK OUT [TYR] ON STEAM",
+   "size": 104,
+   "y": 1520
+  }
+ ],
+ "end_list": {
+  "p": 10,
+  "size": 118,
+  "title": "WHICH [ONE] FIRST?",
+  "w": 460,
+  "x": 290,
+  "until_p": 11
+ },
+ "logo": {
+  "f": "tools/game_full_example/tyr_logo.png",
+  "w": 150,
+  "x": 960,
+  "y": 150,
+  "op": 0.92,
+  "hide_from_p": 11
+ },
+ "music": {
+  "energy": "tools/music/energy_pro.mp3",
+  "calm": "tools/music/calm_pro.mp3",
+  "calm_at": 11.8,
+  "orig_db": null,
+  "lufs": -15
+ },
+ "sfx": [
+  {
+   "p": 0,
+   "f": "sfx_pack/explosions/ExplosionHeavy_SEU04.50.mp3",
+   "db": -10,
+   "len": 1.5
+  },
+  {
+   "p": 1,
+   "f": "sfx_pack/whoosh/27_whoosh_sfx.mp3",
+   "db": -9,
+   "lead": 0.1
+  },
+  {
+   "p": 2,
+   "f": "sfx_pack/explosions/ExplosionBlast_S08WA.107.mp3",
+   "db": -13,
+   "len": 1.2
+  },
+  {
+   "p": 3,
+   "f": "sfx_pack/explosions/CannonFire_S08WA.101.mp3",
+   "db": -12,
+   "at": 0.6,
+   "len": 1.0
+  },
+  {
+   "p": 4,
+   "f": "sfx_pack/whoosh/Aggresive_Woosh.mp3",
+   "db": -9,
+   "lead": 0.1
+  },
+  {
+   "p": 5,
+   "f": "sfx_pack/explosions/ExplosionMortar_S011WA.53.mp3",
+   "db": -11,
+   "at": 0.2,
+   "len": 1.4
+  },
+  {
+   "p": 6,
+   "f": "sfx_pack/explosions/ExplosionBlastCrunchy_S011WA.30.mp3",
+   "db": -12,
+   "at": 0.6,
+   "len": 1.5
+  },
+  {
+   "p": 7,
+   "f": "sfx_pack/whoosh/27_whoosh_sfx.mp3",
+   "db": -8,
+   "lead": 0.1
+  },
+  {
+   "p": 8,
+   "f": "sfx_pack/risers/Sharp_Riser.mp3",
+   "db": -13,
+   "len": 2.0
+  },
+  {
+   "p": 9,
+   "f": "sfx_pack/explosions/BlastShockwave_BWU.442.mp3",
+   "db": -9,
+   "len": 2.0
+  },
+  {
+   "p": 10,
+   "f": "sfx_pack/whoosh/27_whoosh_sfx.mp3",
+   "db": -13,
+   "lead": 0.1
+  },
+  {
+   "p": 11,
+   "f": "sfx_pack/positive/PositiveSingle_AP1.959.mp3",
+   "db": -14
+  }
+ ]
+}
