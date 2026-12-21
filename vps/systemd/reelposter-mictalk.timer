@@ -1,0 +1,9 @@
+[Unit]
+Description=Post next mictalkclips reel (09:00 13:00 18:00 21:00 IST, max 2 a day)
+
+[Timer]
+OnCalendar=*-*-* 09,13,18,21:00:00 Asia/Kolkata
+Unit=reelposter@post-mictalk.service
+
+[Install]
+WantedBy=timers.target

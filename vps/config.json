@@ -1,0 +1,40 @@
+{
+  "note": "VPS reel poster settings (no secrets here). paused=true stops ALL posting from the VPS on its next run (Content Dept Head or owner can flip it). Secrets live only on the VPS in /opt/reelposter/secrets/secrets.env.",
+  "paused": false,
+  "tz": "Asia/Kolkata",
+  "graph_version": "v23.0",
+  "git_branch": "main",
+  "queues": {
+    "mictalk": {
+      "file": "queue.json",
+      "platforms": ["instagram", "facebook"],
+      "ig_user_id": "17841472551282075",
+      "fb_page_id": "1373322172540123",
+      "max_per_day": 2,
+      "respect_min_score": true,
+      "default_pays_on": ["instagram"]
+    },
+    "gaming": {
+      "file": "queue_gaming.json",
+      "platforms_field": "platforms",
+      "platforms": ["youtube", "facebook"],
+      "fb_page_id": "1426903957175105",
+      "youtube_feed": "vps/feeds/gaming_youtube.xml",
+      "max_per_day": 1,
+      "respect_min_score": true,
+      "default_pays_on": ["youtube"]
+    }
+  },
+  "min_score_default": 78,
+  "owner_release_words": ["zohaib", "owner"],
+  "content_rewards": {
+    "login_url": "https://contentrewards.com/login?role=creator",
+    "code_sender": "noreply@contentrewards.com",
+    "submit_timeout_s": 60
+  },
+  "youtube": {
+    "backend": "zapier_rss",
+    "watch_minutes": 240,
+    "alert_after_minutes": 60
+  }
+}

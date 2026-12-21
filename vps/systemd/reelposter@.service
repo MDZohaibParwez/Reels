@@ -1,0 +1,9 @@
+[Unit]
+Description=Reel poster job %i
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/reelposter %i
+TimeoutStartSec=45min
