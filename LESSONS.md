@@ -1659,3 +1659,10 @@ reel (YT Speedrun style "Right BGM" short, 36s): motion-graphic edit, big keywor
 - From the 12 Dec Instagram originality warnings: every reel needs its own hook, own captions, 9:16 crop/zoom AND RULE 26 originality layer (own commentary/context notes or a combined story). No footage with another page's watermark or handle. No clip that another page has already posted (search the moment first; if it is already circulating as a short, pick another moment).
 - Batch size: make 3 reels a day (not 4-6). Only 2 can be approved per day, extra renders only burn usage.
 - Campaign-only extended to 2026-12-25 (queue.json "campaign_only_until"); Raj Shamani reach reels wait for the owner's Drive link.
+
+## RULE 35 - Sound design = 50% of the reel (owner 21 Dec 2026, skill `pro-video-sound-design`)
+- Plan Visual + BGM + SFX together, never audio as an afterthought.
+- BGM ducks to voice-mean -22 dB (band -20..-24) WHILE someone talks, swells to voice-mean -12 dB in every pause >= 0.6 s (0.25 s ramps). premium.py does this from word timings (`duck_plan`); scenes `duck_db` / `swell_db` / `auto_duck:false` to change.
+- BGM fades in 0.5 s and out 1.2 s; room tone (pink noise, voice-mean -40 dB) under everything so no dead digital silence.
+- Kept: whoosh ~0.1 s before every cut/card, riser ending ON the payoff, impact on the payoff frame, pop on special words, bed cut (silence) 0.8 s before the payoff, BGM arc energetic -> calm.
+- Every render writes `<out>.cues.txt` (time | visual | BGM state | SFX dB). Read it before approving: each cut has a whoosh, the payoff has silence + impact, no SFX louder than the voice.

@@ -496,6 +496,39 @@ def _peak_db(f, t=None):
     return (float(m.group(1)) if m else -3.0), (float(mm.group(1)) if mm else -20.0)
 
 
+def duck_plan(words, dur, S):
+    """RULE 35 (owner 21 Dec 2026, skill pro-video-sound-design): BGM ducks to voice-mean - duck_db (default 22 dB,
+    the -20..-24 dB band) WHILE someone talks and swells back to voice-mean - swell_db (default 12) in every pause
+    >= 0.6 s (B-roll / silent beats), with 0.25 s ramps. Returns (gaps, gain expression relative to the swell level)."""
+    duck, swell, ramp = S.get("duck_db", 22.0), S.get("swell_db", 12.0), 0.25
+    segs = []
+    for w in words:
+        if segs and w["s"] - segs[-1][1] < 0.6: segs[-1][1] = max(segs[-1][1], w["e"])
+        else: segs.append([w["s"], w["e"]])
+    edges = [0.0] + [x for s in segs for x in s] + [dur]
+    gaps = [(edges[i], edges[i + 1]) for i in range(0, len(edges), 2) if edges[i + 1] - edges[i] >= 0.6]
+    D = 10 ** (-(duck - swell) / 20)
+    terms = "+".join(f"clip(min((t-{g0:.2f})/{ramp},({g1:.2f}-t)/{ramp}),0,1)" for g0, g1 in gaps) or "0"
+    return gaps, segs, f"{D:.4f}+{1 - D:.4f}*clip({terms},0,1)"
+
+
+def write_cues(path, dur, cards, card_exits, cuts, spec_times, ev, segs, gaps, reveal, mid, arc, S):
+    """Skill output format: one line per cue -> time | visual | BGM state | SFX (dB)."""
+    rows = [(0.0, "hook frame 0", "", "")]
+    rows += [(c["t0"], "card in", "", "") for c in cards] + [(t, "card out", "", "") for t in card_exits]
+    rows += [(t, "cut", "", "") for t in cuts] + [(t, "text pop", "", "") for t in spec_times]
+    rows += [(t, "", "", f"{os.path.basename(f)[:22]} {db:+.0f}dB") for f, t, db in ev]
+    rows += [(s, "", f"DUCK -{S.get('duck_db', 22):.0f}dB under voice", "") for s, _ in segs]
+    rows += [(g0, "", f"SWELL -{S.get('swell_db', 12):.0f}dB (pause)", "") for g0, _ in gaps]
+    if reveal and reveal > 2.0: rows.append((reveal - 0.8, "", "SILENCE (bed cut before payoff)", ""))
+    if arc: rows.append((mid, "", "BGM arc -> calm bed", ""))
+    rows.append((max(dur - 1.2, 0), "", "BGM fade out 1.2s", ""))
+    with open(path, "w") as fh:
+        fh.write("time   | visual        | BGM                                | SFX\n")
+        for t, v, b, s in sorted(rows, key=lambda r: r[0]):
+            fh.write(f"{t:6.2f} | {v:13s} | {b:34s} | {s}\n")
+
+
 def pack_events(aroll, dur, cards, card_exits, spec_times, reveal, S):
     """RULE 19b cheat sheet: hook = impact + whoosh on frame 0; whoosh starting ~0.1 s BEFORE every cut / card in-out;
     pop on the exact frame a special word appears (max every 1.5 s); riser ending ON the payoff + one impact; money ding on
@@ -982,8 +1015,13 @@ def main():
             S["_talk0"] = bool(words) and words[0]["s"] < 0.6
             ev, mute = pack_events(voice, dur, cards, card_exits, spec_times, reveal, S)
         mus = music_path(a.assets, S.get("music", "energy_pro.mp3")); vm, mm = _peak_db(voice)[1], _peak_db(mus, 30)[1]
-        bed_db = S["music_db"] if "music_db" in S and not S.get("level_voice", True) else vm - S.get("bed_under", 13) - mm
-        print(f"levels: voice mean {vm:.1f} dB, bed gain {bed_db:.1f} dB")
+        # RULE 35: with word timings the bed sits at voice-mean - swell_db in pauses and is ducked by volume automation
+        # to voice-mean - duck_db under speech (exact, not a guessing compressor). Without words: old sidechain path.
+        auto_duck = S.get("auto_duck", True) and bool(words)
+        gaps, segs, gexpr = duck_plan(words, dur, S) if auto_duck else ([], [], "1")
+        bed_db = S["music_db"] if "music_db" in S and not S.get("level_voice", True) else \
+            vm - (S.get("swell_db", 12.0) if auto_duck else S.get("bed_under", 13)) - mm
+        print(f"levels: voice mean {vm:.1f} dB, bed gain {bed_db:.1f} dB, auto-duck {auto_duck} ({len(gaps)} swells)")
         inputs = ["-i", voice, "-stream_loop", "-1", "-i", mus]
         for f, _, _ in ev: inputs += ["-i", f]
         # RULE 29 (owner ref 17 Dec 2026): BGM ARC - energetic bed from the start to the middle, then cross-fade to a
@@ -1000,18 +1038,28 @@ def main():
                    f"[en][ca]amix=inputs=2:normalize=0:duration=longest,atrim=0:{dur}")
         else:
             bed = f"[2:a]atrim=0:{dur},aformat=channel_layouts=stereo,aresample=44100"
-        fl = [f"[1:a]aformat=channel_layouts=stereo,aresample=44100,asplit=2[v][vsc]",
+        # room tone (skill layer 4): soft pink noise ~voice-mean - 40 dB so cuts never fall into dead digital silence
+        room = os.path.join(tmp, "room.wav"); ri = 3 + len(ev) + (1 if arc else 0)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"anoisesrc=color=pink:amplitude=0.5:sample_rate=44100:duration={dur:.2f}",
+                        "-af", "highpass=f=90,lowpass=f=1200", "-ac", "2", room], check=True)
+        room_db = vm - S.get("room_under", 40) - _peak_db(room)[1]
+        inputs += ["-i", room]
+        fl = ["[1:a]aformat=channel_layouts=stereo,aresample=44100" + ("[v]" if auto_duck else ",asplit=2[v][vsc]"),
               f"{bed},volume={bed_db:.1f}dB{mute},"
-              f"afade=t=out:st={max(dur - 1.2, 0)}:d=1.2[m0]",
-              "[m0][vsc]sidechaincompress=threshold=0.03:ratio=6:attack=10:release=280[m]"]
-        mix = "[v][m]"
+              + (f"volume='{gexpr}':eval=frame," if auto_duck else "")
+              + f"afade=t=in:d=0.5,afade=t=out:st={max(dur - 1.2, 0)}:d=1.2[m0]",
+              "[m0][vsc]sidechaincompress=threshold=0.03:ratio=6:attack=10:release=280[m]" if not auto_duck else "[m0]anull[m]",
+              f"[{ri}:a]volume={room_db:.1f}dB,afade=t=in:d=0.3,afade=t=out:st={max(dur - 0.8, 0)}:d=0.8[rt]"]
+        mix = "[v][m][rt]"
         for k, (f, t0, db) in enumerate(ev):
             ms = int(t0 * 1000); fl.append(f"[{k + 3}:a]aformat=channel_layouts=stereo,aresample=44100,volume={db:.1f}dB,"
                                            + ("atrim=0:1.15,afade=t=out:st=0.75:d=0.4," if "explosions" in f else "")
                                            + f"afade=t=in:d=0.04,adelay={ms}|{ms}[e{k}]")
             mix += f"[e{k}]"
-        fl.append(f"{mix}amix=inputs={len(ev) + 2}:normalize=0:duration=first[a]")
+        fl.append(f"{mix}amix=inputs={len(ev) + 3}:normalize=0:duration=first[a]")
         print("sound events:", len(ev), "reveal", reveal)
+        write_cues(a.out + ".cues.txt", dur, cards, card_exits, S.get("cuts", []), spec_times, ev, segs, gaps,
+                   reveal, mid, arc, S)
     else:
         hits = [max(c["t0"] - 0.18, 0) for c in cards] + [hook_end - 0.1]
         inputs = ["-i", a.aroll, "-stream_loop", "-1", "-i", os.path.join(a.assets, "pad.wav")]
@@ -1024,7 +1072,7 @@ def main():
             fl.append(f"[{k + 3}:a]volume=-9dB,adelay={int(h0 * 1000)}|{int(h0 * 1000)}[w{k}]"); mix += f"[w{k}]"
         fl.append(f"{mix}amix=inputs={len(hits) + 2}:normalize=0:duration=first[a]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vid] + inputs + ["-filter_complex", ";".join(fl), "-map", "0:v",
-                    "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur}", mixed], check=True)
+                    "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur}", mixed], check=True, stderr=None)
     subprocess.run(["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "loudfix.py"), mixed, a.out], check=True)
     if GR is not None and gr_samples:
         rep = _grade.check_frames(gr_samples, S.get("look", "podcast"), src_samples)
