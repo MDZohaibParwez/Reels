@@ -303,6 +303,55 @@ def process_misses(q, now):
         if (now - made).total_seconds() > 12 * 3600:
             out.append(f"DRAFT NOT SUBMITTED: {d['id']} - submit {d.get('file')} as a Content Rewards draft for brand "
                        f"pre-approval (CR > Drafts), then set \"draft_submitted\": <UTC time> in drafts_preapproval.json")
+    out += starvation(q, now)
+    return out
+
+
+def starvation(q, now, max_gap_h=36, unscored_h=12):
+    """M123 (2026-12-22, repeat of M33 "machine starved"): 0 posts 19-21 Dec. The 18 Dec batch stopped after rendering
+    (4 reels queued with score_by "blind reviewer" but no score), so the CEO run could never approve them, and the
+    19-21 Dec batch runs died on the usage limit. Nothing flagged it for 3 days. This prints, every review:
+      STARVATION  - no Instagram post for > 36 h, with every waiting reel and WHY it is not approved;
+      UNSCORED    - a queued reel > 12 h old with no score (nobody can approve it: run the blind review, RULE M121);
+      BAR BLOCKS  - every waiting reel is below queue min_score -> only an owner release or a new batch fills the slots."""
+    out, min_score = [], q.get("min_score") or 0
+    posted = [r for r in q["reels"] if r.get("posted") and r.get("posted_at")]
+    last = max(posted, key=lambda r: r["posted_at"]) if posted else None
+    waiting = []
+    for r in q["reels"]:
+        if r.get("posted") or r.get("dropped") or r.get("parked"):
+            continue
+        m = re.match(r"(\d{4}-\d{2}-\d{2})", r["id"])
+        if not m:
+            continue
+        made = datetime.strptime(m.group(1), "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        age_d = (now - made).total_seconds() / 86400
+        if age_d > 7:
+            continue                        # old holds (look gate, budget) are decided already
+        if r.get("precheck") == "FAIL":
+            why = "precheck FAIL"
+        elif r.get("score") is None:
+            why = "NO SCORE"
+            if age_d * 24 > unscored_h:
+                out.append(f"UNSCORED: {r['id']} queued {age_d:.1f} d ago without a score - nobody can approve it. "
+                           f"Run the blind review (M121) and write score + hold_note")
+        elif r.get("approved"):
+            why = f"approved, waiting for a slot"
+        elif r["score"] < min_score:
+            why = f"score {r['score']} < {min_score}"
+        else:
+            why = f"score {r['score']} but not approved ({(r.get('hold_note') or 'no hold_note')[:60]})"
+        waiting.append((r["id"], why, r.get("score")))
+    if last:
+        pa = datetime.strptime(last["posted_at"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
+        gap = (now - pa).total_seconds() / 3600
+        if gap > max_gap_h:
+            w = "; ".join(f"{i} ({why})" for i, why, _ in waiting) or "queue EMPTY - the batch run made nothing"
+            out.append(f"STARVATION: no post for {gap:.0f} h (last {last['id']} {last['posted_at'][:16]}Z). Waiting: {w}")
+    scored = [s for _, _, s in waiting if s is not None]
+    if waiting and scored and all(s < min_score for s in scored) and not any(why.startswith("approved") for _, why, _ in waiting):
+        out.append(f"BAR BLOCKS ALL: {len(scored)} waiting reel(s) score {sorted(scored, reverse=True)} - all below min_score "
+                   f"{min_score}. Slots stay empty until the owner releases one ('post <id>') or a batch makes a >= {min_score} reel")
     return out
 
 

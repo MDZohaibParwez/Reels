@@ -287,7 +287,12 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
        **Alan Frei podcast** 854169a9 ($2, need 500, $1.1K, 60 % Tier-1 / Europe views) · **DumbMoneyHunter** ed901480 ($1.20, need 333, $1.4K, tag hunter / maven; trading talk = check claims).
        Skip: Streetbike Tommy x Joey (c78dfc62: logo needs a warning label), Fanaxo, GMGN, Humboldt.
 
-## METRICS (Instagram via Metricool + Content Rewards, read 2026-12-18 01:20 IST. CR: 76 submissions - 73 "tracking" (= below the minimum views, not waiting for a person), 0 approved, 0 paid, **3 REJECTED** (the known 2nd Opinion ones, M79; no new ones))
+23. **NO SILENT STARVATION (2026-12-22, M123, CODE).** `metrics.py` prints STARVATION (no post > 36 h, with every waiting reel and why), UNSCORED (queued > 12 h,
+    no score) and BAR BLOCKS ALL (every waiting reel < min_score). A batch run that stops after rendering must still write a score (blind reviewer) or a
+    `hold_note` per reel before it ends - a reel without a score can never be approved. The daily review blind-scores any UNSCORED reel the same day and
+    tells the owner which reel he can release ('post <id>').
+
+## METRICS (Instagram via Metricool + Content Rewards, read 2026-12-22 01:20 IST. CR: 77 submissions - 74 "tracking" (= below the minimum views), 0 approved, 0 paid, **3 REJECTED** (the known 2nd Opinion ones, M79; no new ones). **No post since 18 Dec 09:00 (M123).**)
 CR view counts == Instagram views (re-checked 4 Dec). **Main number = SKIP RATE** (% who swipe away in the first 3 s):
 r = -0.84 vs views (Measured, 27 reels). Reach is ~100-130 for almost every reel (IG's first test batch); a high skip
 rate cuts that batch short (< 70 reach), a low one fills it - but nothing has earned a 2nd batch yet (best 203).
@@ -295,6 +300,10 @@ Refresh: Metricool calls in `tools/metrics.py` docstring + `tools/cr_read.py` �
 (updates queue.json, auto-pauses non-distributed campaigns). **Always pass --cr: Metricool lists a reel up to a day late (M122).**
 | group | n | median views | median skip |
 |---|---|---|---|
+| **22 Dec: NEW FORMAT + 3 context notes (cougar, got_cut, mypip, 17-18 Dec), all mature** | 3 | **128** (140 / 120 / 128) | **31.6 %** (31.6 / 35.9 / 28.8) vs all-mature median 41.9 % (n=56) · watch-through 32.5 % vs 34.3 % · reach 104-114 = first batch only |
+| **22 Dec: posted 12 Dec+ (current rules)** | 17 | ALL posts: **0** (10 of 17 zero reach); distributed only: **134** (n=7), skip 34.8 % | baseline 21-24 Nov 131 |
+| **BLIND SCORES since 17 Dec (M121)** | 7 main + 4 gaming | main 75 / 74 / 72 / 70 / 69 / 68 / 66 (+1 precheck FAIL), gaming 76 / 74 / 74 / 72 → **0 of 11 reach min_score 78** | the 3 posted 72-75 reels have the 3 best skip rates since 25 Nov except pack_of_gum → **score does not predict skip; the 78 bar = 0 posts (M123)** |
+| **PAGE REACH (Metricool IGEV06, 22 Dec)** | | 15 Dec 1 · 16 Dec 76 · 17 Dec 254 · 18 Dec 0 (but mypip reached 111 that day → IGEV06 is unreliable for single days) · 19 Dec 0 · 20 Dec 0 (no posts) | |
 | **18 Dec: posted 12 Dec+ (current rules) vs baseline 21-24 Nov** | 16 vs 13 | ALL posts: **0** (10 of 16 zero) vs 131; only distributed posts: **137** (n=6) vs 136 (n=11) | skip of the 17 Dec reels not in Metricool yet |
 | **RULE 26 test: posted after 14 Dec 09:00 IST** | 7 | **WITH our context notes 2/2 distributed (140 @13h, 119 @8h)** · without 0/5 | Fisher p = 0.048, n tiny, mixed up with the new format |
 | **PAYOUT PROGRESS (M122, CR)** | 76 | total 7,764 views; median clip 122; best 408 of 1,667 needed = 24 % | **0 clips ever reached a minimum → $0** |
@@ -391,8 +400,9 @@ Refresh: Metricool calls in `tools/metrics.py` docstring + `tools/cr_read.py` �
 | cal_mum_cofounder (16h, seated, 09:00) | 109 | 100 | 37.0 | 6.7 | 11.6 |
 | samham_pump_jacket (36h, vlog walk, 13:00) | 144 | 116 | **34.8** | 9.8 | 24.7 |
 | **vulcan_401k_loan (40h, founder podcast, seated, 09:00) - 1st reel ever with a 2nd batch; stopped at 408 (same @16h and @40h)** | **408** | **326** | 40.2 | **15.4 (69 %)** | 8.8 |
-| **jre_cougar (13h, new format + 3 notes, seated podcast, 13:00; CR views)** | **140** | - | - | - | 18.8 |
-| **rac_got_cut (8h, new format + 3 notes, action, 18:00; CR views)** | **119** | - | - | - | 24.1 |
+| **jre_cougar (108h, new format + 3 notes, seated podcast, 13:00)** | **140** | 114 | **31.6** | 11.9 (40 %) | 18.8 |
+| **rac_got_cut (103h, new format + 3 notes, action, 18:00)** | **120** | 104 | 35.9 | 6.9 (32 %) | 24.1 |
+| **mypip_art_student (88h, new format + 3 notes, campaign black-frame layout, seated, 09:00)** | **128** | 111 | **28.8** | 7.6 (26 %) | 11.3 |
 | jake_goat_fight (16h, NEW look 0.35, motion 23.7, celebrity, 09:00) | **0** | **0** | – | – | 23.7 |
 | rac_backflip_catch (12h, NEW look 0.32, action, 13:00) | **0** | **0** | – | – | 30.1 |
 | vulcan_fifty_mice (16h, same podcast shot, 09:00, look 0.86) | **0** | **0** | – | – | 11.1 |
@@ -1673,3 +1683,29 @@ reel (YT Speedrun style "Right BGM" short, 36s): motion-graphic edit, big keywor
 - TARGET = 1M views on the FACEBOOK page only (owner 21 Dec). IG + YT Shorts keep running alongside (owner will monetize them one by one later) but FB decides priority: best slot, best reel, FB-native caption first.
 - Volume: 4 reels a day on FB (+ the same on IG/YT). 1M FB views in 18 days = ~56k a day = ~14k per FB reel.
 - Plus 1 daily long-form/explainer video (owner spec coming) - heavy, non-basic knowledge, researched with search, sources checked.
+
+### 2026-12-22 — daily self-review (01:20 IST). No post in the last 48 h (last: mypip_art_student 18 Dec 09:00 IST, 88 h ago) → audited the 3 newest posts, all mature:
+best skip = mypip_art_student (128 views, reach 111, skip **28.8 %**, watch 26 %), best views = jre_cougar (140, skip 31.6 %, watch 40 %), worst = rac_got_cut (120, skip 35.9 %, watch 32 %).
+No new CR rejections (77 submissions: 74 tracking, 3 known rejected, 0 paid). Precheck: mypip PASS, got_cut FAIL only on the 18:00 slot gate (owner release, known). Scores (content; profile 4/15): mypip 65, got_cut 70, cougar 72 (18 Dec).
+- Observed (frames 0/1/3/mid/last): mypip = the campaign's fixed black-frame layout (video ~47 % of the height), frame 0 = a Dragon, not the art student the hook names; notes on his chest;
+  question at the end. got_cut = full-bleed swing on frame 0, CUT stamp + timeline note mid-reel. cougar = full-bleed faces, then dark panels.
+- **Measured:** the 3 new-format + 3-notes reels: skip median **31.6 %** vs 41.9 % for all mature reels (n=56) = the best first-3-s hold of any group since v3/Editer (30.5 %).
+  Watch-through 32.5 % vs 34.3 % → no gain after 3 s; reach 104-114 = IG's first test batch, none got a 2nd batch.
+  Hypothesis (Low, n=1): the strongest stakes hook ("beat PhDs and got $100K") held the swipe best even with the worst layout; the letterbox + 29 s length then lost them (26 % watched).
+- **RULE 26 test:** distributed WITH notes 3/3 vs WITHOUT 0/5 since 14 Dec (one-sided Fisher p ≈ 0.02, n tiny) → **KEEP**. Its page-reach success line cannot be judged while nothing is posted.
+- **M123 Critical (new, CODE; repeat of M33 "machine starved" 30 Nov-2 Dec, whose fix was only a note + an owner schedule choice; M60 detected submit misses only) — 0 posts on 19, 20 and 21 Dec**
+  (6 IG slots + Facebook, in the first days of RULE 36's FB push). Evidence:
+  (a) the 18 Dec batch stopped after rendering ("WIP ... 4 reels queued (unapproved)", 05:16 IST): `score_by` "blind reviewer" written, the score never → the CEO run can never approve a reel without a score;
+  (b) the reel-maker scheduled task's last run (21 Dec 02:45 IST) FAILED with "usage limit reached" (the morning analytics brief too); no batch commits 19-21 Dec;
+  (c) blind review today (fresh agent, same rubric, re-scored the anchors 401k = 74 and goat = 73 exactly): ufb_stretcher **69**, jw_yacht_sleep **68**, jw_doors **70**; ufb_commentator precheck FAIL (0-3 s action 14.9 < 16, skin 13.7° > 12);
+  (d) **0 of 11 blind-scored reels since 17 Dec reached min_score 78** (main 75 / 74 / 72 / 70 / 69 / 68 / 66, gaming 76 / 74 / 74 / 72), while the 3 reels released at 72-75 have the best skip rates since 25 Nov.
+  So even without the usage limit, the 78 bar alone keeps every slot empty, and nothing told anyone for 3 days.
+  → **FIX 1 (code):** `metrics.py starvation()` prints STARVATION / UNSCORED / BAR BLOCKS ALL every review (RULE 23). Tested on today's queue: before scoring = 4 UNSCORED + STARVATION 88 h; after = STARVATION + BAR BLOCKS ALL [70, 69, 68, 66].
+  → **FIX 2 (data):** scores + hold notes written into the 4 stuck entries (no limbo). None approved: all below 78 (RULE 28 is the owner's).
+  → **Owner decision (asked):** the bar and the usage limit are his. Options sent: release one reel ("post 2026-12-20_jw_doors", 70, best of the stuck ones) or lower the bar for campaign reels to 72 + precheck PASS + 3 notes (the band that got 28.8-35.9 % skip).
+  How we'll know: no STARVATION line in the next reviews; >= 1 IG post per day from 23 Dec.
+- **Watch (Observed, no code yet):** the blind reviewer's top fault in 4 of 6 reels = frame 0 does not show what the hook promises (goat: smile not fight; yacht: interviewer's back; doors: car selfie, no door/dog; mypip: a judge, not the student).
+  Existing gates check face / motion on frame 0, not hook-to-frame match. Next batch: write in the plan which frame-0 shot proves the hook; if it repeats, a precheck field `frame0_shows` becomes mandatory.
+- Data note: Metricool IGEV06 page reach says 0 for 18 Dec although mypip reached 111 that day → single-day page reach is unreliable; judge per-reel reach / CR views first.
+- Process: no approved reels → no posting or submission misses. No failed renders. 18 Dec reels' fixes from the blind review are in their hold_note (for a re-edit).
+- Experiments: RULE 26 KEEP (above). Length test (<= 22 s vs 28-30 s on watch-through, n=3 each) stays the next one-variable test - it cannot start until posting resumes.
