@@ -47,7 +47,7 @@ def text_img(lines, size, gap=8, spread=26):
             d.text((x, pad + k * lh + lh / 2), a, font=f, fill=(ACC if acc else (255, 255, 255)) + (255,), anchor="lm"); x += f.getlength(a)
     al = im.split()[3]; sh = Image.new("L", im.size)
     for rad, g in ((spread, 1.5), (9, 1.3)): sh = Image.fromarray(np.maximum(np.array(sh), np.clip(np.array(al.filter(ImageFilter.GaussianBlur(rad))) * g, 0, 205).astype("uint8")))
-    base = Image.new("RGBA", im.size, (6, 4, 14, 0)); base.putalpha(sh); return np.array(Image.alpha_composite(base, im))
+    sh = sh.point(lambda v: int(v * 0.55)); base = Image.new("RGBA", im.size, ACC + (0,)); base.putalpha(sh)   # RULE 39: own-colour bloom, never a black shadow; return np.array(Image.alpha_composite(base, im))
 def paste(fr, im, cx, cy, sc=1.0, op=1.0):
     if sc != 1.0: im = cv2.resize(im, None, fx=sc, fy=sc, interpolation=cv2.INTER_LINEAR)
     h, w = im.shape[:2]; x, y = int(cx - w / 2), int(cy - h / 2); x0, y0, x1, y1 = max(x, 0), max(y, 0), min(x + w, W), min(y + h, H)
@@ -86,7 +86,7 @@ LG = S.get("logo")  # {"f": png, "w": px, "x": centre, "y": centre, "op": 0.9, "
 if LG:
     _l = Image.open(os.path.join(ROOT, LG["f"])).convert("RGBA"); _l = _l.resize((LG.get("w", 170), round(_l.height * LG.get("w", 170) / _l.width)), Image.LANCZOS)
     _sh = Image.new("RGBA", (_l.width + 40, _l.height + 40)); _sh.paste(_l, (20, 20), _l); _a = _sh.split()[3].filter(ImageFilter.GaussianBlur(8)).point(lambda v: min(v * 0.8, 170))
-    _b = Image.new("RGBA", _sh.size, (5, 5, 12, 0)); _b.putalpha(_a); LGI = np.array(Image.alpha_composite(_b, _sh))
+    LGI = np.array(_sh)   # RULE 39: logo without the black drop shadow
     LG_HIDE = P[LG["hide_from_p"]]["t0"] if "hide_from_p" in LG else 1e9
 dec =subprocess.Popen(["ffmpeg", "-v", "error", "-i", gsrc, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
 silent = f"{tmp}/v.mp4"; vk = int(min(9000, 26e6 * 8 / TOT / 1000 - 250))

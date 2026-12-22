@@ -1746,3 +1746,9 @@ No new CR rejections (77 submissions: 74 tracking, 3 known rejected, 0 paid). Pr
 8. **Split screen:** divider kept LOW so the speaking person's face is always clearly visible even if the top gets cropped.
 9. **Word captions sit LOW,** off the face, around the height of the like/comment buttons (~y 1380-1500 on 1920).
 10. 1M-views target (RULE 36) is for mictalkclips Facebook.
+
+## RULE 39 - NO BLACK SHADOW / GLOW / HALO behind ANY text, ever (owner 22 Dec 2026, said many times; Perplexity reel photo)
+- Cause found: RULE 27 removed the stroke, but 3 black sources stayed: (1) blurred black drop shadow on captions/hooks (premium.py draw_tokens shadow=True default, render2.py ASS Shadow 4/5 + black Glow layer), (2) a black "tight glow" on coloured words (17 Dec cougar fix) = the black edge in the owner's photo, (3) black card / logo / game-text shadows (premium cards, game_full.py text + logo).
+- Also a hidden bug: blurring an RGBA layer that starts as (0,0,0,0) leaks a GREY halo. Glows are now per-colour alpha masks.
+- Now: only a soft glow in the word's OWN colour. `shadow` / `dark_glow` args are ignored. Readability on bright footage = move captions to a darker band (precheck flag `cap_low_contrast`), never add black.
+- CODE GATE: tools/no_black_gate.py runs at the start of every premium.py render and stops it if any black/grey appears around text (verified: old code FAILS the gate, new code passes).

@@ -126,10 +126,13 @@ def music_path(assets, name):
     return os.path.join(assets, name)
 
 
-def draw_tokens(img, placed, ox, oy, visible, shadow=True, ages=None, box=None, stroke=0, glow=0, dark_glow=False):
-    """Draw revealed tokens. ages[i] = frames since the word appeared -> 3-frame rise + fade."""
+def draw_tokens(img, placed, ox, oy, visible, shadow=False, ages=None, box=None, stroke=0, glow=0, dark_glow=False):
+    """Draw revealed tokens. ages[i] = frames since the word appeared -> 3-frame rise + fade.
+    RULE 39 (owner 22 Dec, said many times): NO black shadow, NO black glow, NO black outline behind ANY text. `shadow`
+    and `dark_glow` are ignored; the only glow is a soft one in the word's OWN colour."""
+    shadow = False; dark_glow = False
     lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    gl = Image.new("RGBA", img.size, (0, 0, 0, 0)) if glow else None; dg = ImageDraw.Draw(gl) if glow else None
+    masks = {}   # RULE 39: glow = per-colour alpha mask blurred separately (blurring an RGBA layer on (0,0,0,0) leaks a GREY/BLACK halo)
     sh = Image.new("RGBA", img.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
     for x, y, t, f, c, i in placed:
         if i not in visible: continue
@@ -141,19 +144,20 @@ def draw_tokens(img, placed, ox, oy, visible, shadow=True, ages=None, box=None, 
             d.rounded_rectangle((l - 14, tp - 6, r + 14, b + 12), 10, fill=box[i] + (al,))
         if shadow: ds.text((X, Y + 4), t, font=f, fill=(0, 0, 0, int(al * 0.85)), anchor="ls", stroke_width=stroke + 4)
         if glow:  # 2026-12-03 owner: captions "thoda glowing" - soft outer glow in the word's own colour
-            gc = (0, 0, 0) if dark_glow and c == (255, 255, 255) else c  # 2026-12-03: white glow vanished on a cream hoodie
-            # 2026-12-17: without the black stroke (RULE 27) a same-colour glow at 0.95 + stroke ate the coloured word (cougar preview:
-            # "Perplexity" unreadable). Coloured words now get a tight dark glow, so the letters keep their edges.
-            if c != (255, 255, 255): gc, ga, gw = (0, 0, 0), 0.60, 2
-            else: ga, gw = (0.95, stroke + 5) if dark_glow else (0.0, 0)
-            if ga: dg.text((X, Y), t, font=f, fill=gc + (int(al * ga),), anchor="ls", stroke_width=gw)
+            # RULE 39: same-colour soft bloom only (the 17 Dec black glow on coloured words was the "black shadow" the owner banned).
+            gc = c; ga, gw = (0.45, 1) if c != (255, 255, 255) else (0.35, 2)
+            if ga:
+                m = masks.setdefault(gc, Image.new("L", img.size, 0))
+                ImageDraw.Draw(m).text((X, Y), t, font=f, fill=int(al * ga), anchor="ls", stroke_width=gw)
         # RULE 27 (owner 17 Dec 2026): NO black outline on any caption/text. Readability comes from the soft blurred
         # shadow (and dark glow on bright footage) only - never from a hard stroke around the letters.
         d.text((X, Y), t, font=f, fill=c + (al,), anchor="ls")
     if shadow:
         sh = sh.filter(ImageFilter.GaussianBlur(9)); img.alpha_composite(sh)
     if glow:
-        g1 = gl.filter(ImageFilter.GaussianBlur(glow)); img.alpha_composite(g1); img.alpha_composite(g1)
+        for gc, m in masks.items():
+            g1 = Image.new("RGBA", img.size, gc + (0,)); g1.putalpha(m.filter(ImageFilter.GaussianBlur(glow)))
+            img.alpha_composite(g1); img.alpha_composite(g1)
     img.alpha_composite(lay)
 
 
@@ -624,7 +628,7 @@ def main():
                 g = np.frombuffer(raw[:1080 * 1920], np.uint8).reshape(1920, 1080)
                 lo = int(S.get("cap_y", S.get("cap_low", 1330))); lums.append(g[max(lo - 380, 0):lo, 160:920].mean())
         if lums and float(np.mean(lums)) > 165:
-            S["cap_dark_glow"] = True; S.setdefault("cap_stroke", 6)
+            S["cap_low_contrast"] = True   # RULE 39: no dark glow any more; maker must move captions to a darker band
             print(f"bright caption band (luma {np.mean(lums):.0f}) -> dark glow captions")
     acc = no_orange(hexrgb(S["accent"])) if S.get("accent", "auto") != "auto" else auto_accent(a.aroll, dur)
     print("accent", "#%02X%02X%02X" % acc)
@@ -867,14 +871,12 @@ def main():
                 pb = card["_dec"].stdout.read(940 * 530 * 3)
                 if len(pb) == 940 * 530 * 3: card["_last"] = Image.fromarray(np.frombuffer(pb, np.uint8).reshape(530, 940, 3))
                 shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-                ImageDraw.Draw(shadow).rounded_rectangle((76, 996, 1016, 1526), 34, fill=(0, 0, 0, 95))
-                cv.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(18)))
+                ImageDraw.Draw(shadow).rounded_rectangle((76, 996, 1016, 1526), 34, fill=(0, 0, 0, 0))   # RULE 39: no black card shadow
                 if card.get("_last") is not None: cv.paste(card["_last"], (70, 980), mask_wide)
             elif st == "pip":
                 src = Image.fromarray(fr[260:1460, :, :]).resize((900, 1000)).convert("RGBA")
                 shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-                ImageDraw.Draw(shadow).rounded_rectangle((96, 846, 996, 1846), 40, fill=(0, 0, 0, 90))
-                cv.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(18)))
+                ImageDraw.Draw(shadow).rounded_rectangle((96, 846, 996, 1846), 40, fill=(0, 0, 0, 0))   # RULE 39: no black card shadow
                 cv.paste(src, (90, 820), mask_pip)
             g = [x for x in card["_groups"] if x[0][0]["s"] - 0.04 <= t] or card["_groups"][:1]
             if g:   # 2026-12-11 (M84): a pip card over a pause has no words -> IndexError crashed the render; show video only
@@ -884,7 +886,7 @@ def main():
                 else: oy = 900 - hgt / 2
                 vis = {j for j, w in enumerate(ch) if w["s"] <= t + 0.04}
                 ages = {j: int((t - w["s"]) * FPS) for j, w in enumerate(ch)}
-                draw_tokens(cv, placed, 100, oy, vis, shadow=st == "ink", ages=ages, box=box)
+                draw_tokens(cv, placed, 100, oy, vis, shadow=False, ages=ages, box=box)
             if V2 and t - card["t0"] < 0.23 and not card.get("cut"):
                 e = ease_out((t - card["t0"]) / 0.23); mb = int(70 * (1 - e))
                 prevc = card["_prev"].get("_img") if card["_prev"] is not None else None
