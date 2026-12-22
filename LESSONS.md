@@ -1752,3 +1752,9 @@ No new CR rejections (77 submissions: 74 tracking, 3 known rejected, 0 paid). Pr
 - Also a hidden bug: blurring an RGBA layer that starts as (0,0,0,0) leaks a GREY halo. Glows are now per-colour alpha masks.
 - Now: only a soft glow in the word's OWN colour. `shadow` / `dark_glow` args are ignored. Readability on bright footage = move captions to a darker band (precheck flag `cap_low_contrast`), never add black.
 - CODE GATE: tools/no_black_gate.py runs at the start of every premium.py render and stops it if any black/grey appears around text (verified: old code FAILS the gate, new code passes).
+
+## RULE 40 - Source pipeline VPS -> Drive -> reels machine (owner 22 Dec 2026)
+- The cloud reels machine cannot reach the VPS (connection refused), so Google Drive `ReelsRaw/` is the bridge.
+- VPS finder (01:30 IST): picks middle-class value videos on YouTube, downloads with yt-dlp (no third-party downloader site needed; if YouTube asks "not a bot", use cookies from the VPS browser's own YouTube login), copies to `ReelsRaw/<date>/`.
+- Reels machine (02:45): reads the day's ReelsRaw folder (drive_ls.py + gdown once the owner OKs link-sharing on ReelsRaw only) -> edit as usual.
+- Drive storage is CLAUDE's job: the VPS moves ReelsRaw/<date> folders older than 3 days to Drive trash and logs used/total GB each run. It never touches anything outside ReelsRaw and never empties the owner's trash.

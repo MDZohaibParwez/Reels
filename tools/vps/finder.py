@@ -47,6 +47,22 @@ def score(v):
     return views / age
 
 
+def drive_cleanup(keep_days=3):
+    """Owner 22 Dec: Drive storage is Claude's job. Only touches folders INSIDE ReelsRaw that this finder made
+    (names YYYY-MM-DD): moves ones older than keep_days to Drive trash (recoverable 30 days). Logs Drive usage."""
+    dirs = subprocess.run(["rclone", "lsf", "gdrive:ReelsRaw", "--dirs-only"], capture_output=True, text=True).stdout.split()
+    for d in dirs:
+        d = d.rstrip("/")
+        try: age = (time.time() - time.mktime(time.strptime(d, "%Y-%m-%d"))) / 86400
+        except ValueError: continue
+        if age > keep_days:
+            subprocess.run(["rclone", "delete", f"gdrive:ReelsRaw/{d}", "--rmdirs"]); print("drive cleanup: trashed ReelsRaw/" + d)
+    about = subprocess.run(["rclone", "about", "gdrive:", "--json"], capture_output=True, text=True).stdout
+    try:
+        a = json.loads(about); print(f"drive used {a.get('used', 0) / 1e9:.1f} GB of {a.get('total', 0) / 1e9:.1f} GB")
+    except ValueError: pass
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--dry", action="store_true"); ap.add_argument("--top", type=int, default=6)
     a = ap.parse_args()
@@ -79,6 +95,7 @@ def main():
     json.dump(best, open(os.path.join(outdir, "candidates.json"), "w"), indent=1, ensure_ascii=False)
     if subprocess.run(["rclone", "listremotes"], capture_output=True, text=True).stdout.find("gdrive:") >= 0:
         subprocess.run(["rclone", "copy", outdir, f"gdrive:ReelsRaw/{day}", "--transfers", "2"])
+        drive_cleanup()
     for old in glob.glob(os.path.join(BASE, "raw", "*")):         # keep disk free: 4 days only
         if time.time() - os.path.getmtime(old) > 4 * 86400: subprocess.run(["rm", "-rf", old])
 
