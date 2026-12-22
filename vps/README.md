@@ -5,12 +5,13 @@ Approved reels ab tumhare Hostinger VPS se post hote hain. Claude ki usage khata
 ## Kya karta hai
 | Kaam | Kab (IST) | Kaise |
 |---|---|---|
-| mictalkclips reel: Instagram -> turant Content Rewards submit -> Facebook | 09:00, 13:00, 18:00, 21:00 (din mein max 2) | Meta Graph API, apne Page token se |
+| mictalkclips reel: Instagram -> turant Content Rewards submit -> Facebook | 09:00, 13:00, 18:00, 21:00 (Instagram din mein max 2) | Meta Graph API, apne Page token se |
+| Facebook-only quality reel (`"platforms": ["facebook"]`, campaign nahi) | inhi slots mein, din mein max 4, taaki Facebook kabhi na ruke | Meta Graph API |
 | Gaming reel: YouTube Short + Facebook (scoped moments.14) | 18:30 (din mein max 1) | YouTube: Zapier Zap (RSS -> YouTube), Facebook: Graph API |
 | YouTube pe video aaya? link save + Content Rewards submit | har 5 min | YouTube ka public feed |
 | Health check + Instagram views queue.json mein | 07:15 | `vps/status/health.json` (Content Dept Head yahi padhta hai) |
 
-Rules jo poster khud follow karta hai: sirf `approved: true`, `posted: false`; `hold` / `parked` / `not_before` maante hai; paused campaign (campaign_status.json) skip; score < min_score tabhi chalega jab owner ne release kiya ho; ek reel 3 baar fail ho to ruk jaata hai aur email aata hai; Instagram pe same caption pehle se ho to dobara post nahi karta.
+Rules jo poster khud follow karta hai: sirf `approved: true`, `posted: false`; `hold` / `parked` / `not_before` maante hai; paused campaign (campaign_status.json) skip; score < queue.json ka "min_score" (abhi 72) tabhi chalega jab owner ne release kiya ho; ek reel 3 baar fail ho to ruk jaata hai aur email aata hai; Instagram pe same caption pehle se ho to dobara post nahi karta.
 
 ## Kyun YouTube Zapier se?
 Google naye (unverified) Cloud project se API upload hone wali har video ko **private** rakhta hai jab tak project ka audit pass na ho. Zapier ka YouTube app verified hai, isliye upload public hota hai. VPS sirf feed file likhta hai, Zap upload karta hai (1 Zapier task per video). Audit pass ho jaye to `config.json` mein `"youtube": {"backend": "api"}` karke direct upload chalu ho sakta hai.

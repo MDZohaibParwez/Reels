@@ -7,26 +7,47 @@
   "queues": {
     "mictalk": {
       "file": "queue.json",
-      "platforms": ["instagram", "facebook"],
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "ig_user_id": "17841472551282075",
       "fb_page_id": "1373322172540123",
-      "max_per_day": 2,
       "respect_min_score": true,
-      "default_pays_on": ["instagram"]
+      "default_pays_on": [
+        "instagram"
+      ],
+      "platforms_field": "platforms",
+      "caps": {
+        "instagram": 2,
+        "facebook": 4
+      },
+      "caps_note": "IG max 2 a day (RULE 28). Facebook never stops (RULE 38.2): FB-only quality reels (\"platforms\": [\"facebook\"]) up to 4 a day, one per slot."
     },
     "gaming": {
       "file": "queue_gaming.json",
       "platforms_field": "platforms",
-      "platforms": ["youtube", "facebook"],
+      "platforms": [
+        "youtube",
+        "facebook"
+      ],
       "fb_page_id": "1426903957175105",
       "youtube_feed": "vps/feeds/gaming_youtube.xml",
-      "max_per_day": 1,
       "respect_min_score": true,
-      "default_pays_on": ["youtube"]
+      "default_pays_on": [
+        "youtube"
+      ],
+      "caps": {
+        "youtube": 1,
+        "facebook": 1
+      }
     }
   },
-  "min_score_default": 78,
-  "owner_release_words": ["zohaib", "owner"],
+  "min_score_default": 72,
+  "owner_release_words": [
+    "zohaib",
+    "owner"
+  ],
   "content_rewards": {
     "login_url": "https://contentrewards.com/login?role=creator",
     "code_sender": "noreply@contentrewards.com",
@@ -36,5 +57,6 @@
     "backend": "zapier_rss",
     "watch_minutes": 240,
     "alert_after_minutes": 60
-  }
+  },
+  "min_score_note": "The live bar is queue.json \"min_score\" (72 since 22 Dec, RULE 38.1); this is only the fallback."
 }

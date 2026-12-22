@@ -54,28 +54,38 @@ def block_reason(e, qcfg, cfg, paused, now, zone):
     return None
 
 
-def posted_today(entries, now, zone):
+def posted_today(entries, now, zone, platform=None, qcfg=None):
     today = now.astimezone(zone).date()
     n = 0
     for e in entries:
         t = parse_time(e.get("posted_at"), zone)
         if e.get("posted") is True and t and t.astimezone(zone).date() == today:
-            n += 1
+            if platform is None or platform in platforms(e, qcfg or {}):
+                n += 1
     return n
 
 
+def caps(qcfg):
+    """Per-platform daily caps. Old configs with one max_per_day apply it to every platform."""
+    c = dict(qcfg.get("caps") or {})
+    for p in qcfg.get("platforms", []):
+        c.setdefault(p, qcfg.get("max_per_day", 2))
+    return c
+
+
 def choose(entries, qcfg, cfg, campaign_status, now, zone):
-    """Return (entry or None, why). Oldest eligible entry first (list order)."""
-    cap = qcfg.get("max_per_day", 2)
-    done = posted_today(entries, now, zone)
-    if done >= cap:
-        return None, f"daily cap reached ({done}/{cap})"
+    """Return (entry or None, why). Oldest eligible entry first (list order).
+    A reel is skipped while ANY of its platforms has hit today's cap (IG max 2 = RULE 28; FB-only reels have
+    their own cap so Facebook never stops, RULE 38.2)."""
+    cap = caps(qcfg)
+    full = {p for p, n in cap.items() if posted_today(entries, now, zone, p, qcfg) >= n}
     paused = paused_matches(campaign_status)
     skipped = []
     for e in entries:
         if e.get("approved") is not True or e.get("posted") is True:
             continue
-        r = block_reason(e, qcfg, cfg, paused, now, zone)
+        hit = [p for p in platforms(e, qcfg) if p in full]
+        r = f"daily cap reached ({', '.join(hit)})" if hit else block_reason(e, qcfg, cfg, paused, now, zone)
         if r is None:
             return e, "ok"
         skipped.append(f"{e.get('id')}: {r}")
@@ -83,11 +93,12 @@ def choose(entries, qcfg, cfg, campaign_status, now, zone):
 
 
 def platforms(e, qcfg):
-    f = qcfg.get("platforms_field")
-    p = e.get(f) if f else None
-    return list(p) if p else list(qcfg.get("platforms", []))
+    f = qcfg.get("platforms_field", "platforms")
+    p = e.get(f) if (f and e) else None
+    return [x.lower() for x in p] if p else list(qcfg.get("platforms", []))
 
 
 def pays_on(e, qcfg):
-    p = e.get("pays_on")
-    return [x.lower() for x in p] if p else list(qcfg.get("default_pays_on", []))
+    if "pays_on" in e:  # [] = pays nowhere (e.g. FB quality post, RULE 38.2) - never fall back to the default
+        return [x.lower() for x in (e.get("pays_on") or [])]
+    return list(qcfg.get("default_pays_on", []))

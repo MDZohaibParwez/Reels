@@ -41,7 +41,7 @@ def repo(tmp_path, monkeypatch):
     sh("git", "clone", "--quiet", str(origin), str(work))
     os.makedirs(work / "vps")
     shutil.copy(os.path.join(VPS, "config.json"), work / "vps" / "config.json")
-    q = {"note": "x", "reels": [reel(1, approved=False), reel(2), reel(3)], "auto_submit": True, "min_score": 78}
+    q = {"note": "x", "reels": [reel(1, approved=False), reel(2), reel(3)], "auto_submit": True, "min_score": 72}
     (work / "queue.json").write_text(json.dumps(q, indent=1))
     g = [{"id": "g1", "url": "https://raw.githubusercontent.com/x/y/main/clips/g1.mp4", "caption": "Gaming cap",
           "yt_title": "Tyr update #3 ignores armor #Shorts", "approved": True, "posted": False, "score": 80,
@@ -196,3 +196,31 @@ def test_code_parser():
     assert code_from_text("Your Content Rewards code is 482913. It expires") == "482913"
     assert code_from_text("hello 2026 world 123456 end") == "123456"
     assert code_from_text("nothing") is None
+
+
+def test_fb_only_quality_reel_after_ig_cap(repo):
+    """RULE 38.2: a Facebook-only quality reel (no campaign, pays nowhere) still goes out after IG hit 2/day."""
+    import subprocess as sp
+    q = json.loads((repo / "queue.json").read_text())
+    q["reels"].append(reel(9, platforms=["facebook"], pays_on=[], campaign="none - Facebook quality post", score=72))
+    (repo / "queue.json").write_text(json.dumps(q, indent=1))
+    sp.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qam", "fb"], cwd=str(repo), check=True)
+    sp.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=str(repo), check=True)
+    m, cr = FakeMeta(), FakeCR()
+    for _ in range(3):
+        runner(m, cr).post("mictalk")
+    out = origin_queue(repo)["reels"]
+    assert [e["id"] for e in out if e["posted"]] == ["r2", "r3", "r9"]
+    assert [c[0] for c in m.calls] == ["ig", "fb", "ig", "fb", "fb"]  # r9 = Facebook only
+    assert len(cr.subs) == 2  # only the two IG campaign posts were submitted
+    # a 4th run: IG full, nothing else approved -> nothing posted
+    assert runner(m, cr).post("mictalk").startswith("nothing ready")
+
+
+def test_min_score_from_queue(repo):
+    from reelposter import pick
+    cfg = json.load(open(os.path.join(VPS, "config.json")))
+    q = cfg["queues"]["mictalk"]
+    cfg["_min_score"] = 72
+    assert pick.block_reason(reel(5, score=72), q, cfg, [], NOW, IST) is None
+    assert "score 71" in pick.block_reason(reel(5, score=71), q, cfg, [], NOW, IST)
