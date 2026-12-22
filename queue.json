@@ -3330,6 +3330,27 @@
    "fail_check": "v1 66 / v2 64: 1080p 16:9 source cropped to 9:16 = back of Joe's head + mic over his mouth, soft upscale; the campaign's Perplexity panel is small (must stay uncropped) so half the reel is a cramped split; answer given before the setup. Cause = source/brief combination (16:9 profile camera + 'answer uncropped' rule) - this campaign's clips cannot fill 9:16 well.",
    "hold_note": "auto-CEO 2026-12-22: campaign OUT OF BUDGET (Paused, $0 left) + below 78. Do not post.",
    "approved_by": null
+  },
+  {
+   "hook": "His parents thought his [$600K] was fake",
+   "source": "downloads/jw/teen.mp4 = Dropbox 'Jordan Welch Vault/Main Channel/Asking Teen Millionaires How They Got Rich [mInBOo7Jrvk].mp4' (4K)",
+   "seated": "standing balcony interview: payoff number spoken on frame 0, phone proof by 3 s; static camera so the 0-3 s motion metric reads 14",
+   "caption": "His parents thought his $600K was fake 📱\nHe hit $600K in one month at 15 with Snapchat shows, and his real dashboard shows $40,704 in 8 days on one show. @jordanwelch asked how. Full interview on YouTube @jordanwelchyt\nWould your parents believe a screenshot like that?\n#snapchat #contentcreator #sidehustle #jordanwelch",
+   "id": "2026-12-22_jw_snap_600k_fb",
+   "file": "clips/2026-12-22_jw_snap_600k_fb.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-22_jw_snap_600k_fb.mp4",
+   "campaign": "none - Facebook quality post (owner 22 Dec: Facebook goes by quality, not campaign)",
+   "approved": false,
+   "posted": false,
+   "submitted": false,
+   "slot": null,
+   "score": 72,
+   "score_by": "blind reviewer 2026-12-22 12:10 IST (fresh agent, anchors 401k 74 / goat 73 matched)",
+   "edit": "re-edit of jw_snap_600k v3 render: BGM bed energy_pro ~-24 dB under voice + swell on end card, riser/whoosh/hit SFX, interviewer ending cut (M125), own end card \"Would YOUR parents believe this?\" @mictalkclips, crf 16 / ~10.7 Mbps. Source teen.mp4 is 4K.",
+   "precheck": "PASS 2026-12-22 except IG slot gate (FB only, no IG slot)",
+   "fb_note": "FACEBOOK ONLY (mictalkclips page). Not for Instagram, no Content Rewards submit.",
+   "hold_note": "below 78 (blind 72). Faults baked into the v3 render: 2.0-3.6 s face cropped above eyes + blurry phone sweep under the hook, text clutter 6-11.5 s (context card + captions), voice track compressed (LRA ~1). Needs a re-cut from the 4K source (downloads/jw/teen.mp4, not in repo) to reach 78.",
+   "pays_on": []
   }
  ],
  "auto_submit": true,
