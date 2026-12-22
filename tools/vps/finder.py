@@ -9,15 +9,13 @@ import argparse, json, os, subprocess, sys, time, glob
 BASE = "/opt/clipper"
 YTDLP = [os.path.join(BASE, "venv/bin/yt-dlp"), "--no-warnings", "--ignore-errors"]
 QUERIES = [
-    # money that a middle-class viewer can actually copy
-    "salary 30000 me saving kaise kare", "middle class side income ideas hindi", "small business ideas low investment hindi podcast",
-    "sip mutual fund beginners hindi", "credit card loan trap middle class", "ghar se kamai real story hindi",
-    # skills + jobs
-    "skill seekh ke job kaise mili hindi podcast", "freelancing first client story hindi", "govt job vs private job reality podcast",
-    "english speaking self improvement hindi", "ai tools se paise kaise kamaye hindi",
-    # life upgrades / relatable stories
-    "chai wala to crorepati story", "zero se business shuru kiya podcast hindi", "middle class family money mistakes",
-    "rent vs buy house india hindi", "health habits cheap india doctor podcast",
+    # owner 22 Dec: ENGLISH reels - FB audience is USA 41 %, South Africa 17 %, India 10 %, Nigeria 7 %, UK 6 %.
+    # Middle-class value: "he did it, so can I" / "I learned something real".
+    "how I paid off debt on a normal salary podcast", "side hustle that actually worked interview", "how I built a business from zero podcast",
+    "money mistakes middle class families make", "how to save money on a low income interview", "first million story podcast interview",
+    "skills that pay without a degree interview", "how I got my first client freelancing podcast", "real estate on a small budget podcast",
+    "investing for beginners interview podcast", "AI tools to make money real story", "career change at 30 story podcast",
+    "frugal habits millionaires interview", "teen entrepreneur how he got rich interview", "job vs business honest podcast",
 ]
 MIN_VIEWS, MIN_DUR, MAX_DUR, MAX_AGE_DAYS = 100_000, 6 * 60, 3 * 3600, 365
 
@@ -106,6 +104,9 @@ def main():
     json.dump(best, open(os.path.join(outdir, "candidates.json"), "w"), indent=1, ensure_ascii=False)
     if subprocess.run(["rclone", "listremotes"], capture_output=True, text=True).stdout.find("gdrive:") >= 0:
         subprocess.run(["rclone", "copy", outdir, f"gdrive:ReelsRaw/{day}", "--transfers", "2"])
+        # owner OK 22 Dec ("haan kar"): ONLY the ReelsRaw folder is shared "anyone with link" so the cloud reels machine can read it
+        link = subprocess.run(["rclone", "link", "gdrive:ReelsRaw"], capture_output=True, text=True).stdout.strip()
+        if link: open(os.path.join(BASE, "drive_link.txt"), "w").write(link + "\n"); print("ReelsRaw link:", link)
         drive_cleanup()
     for old in glob.glob(os.path.join(BASE, "raw", "*")):         # keep disk free: 4 days only
         if time.time() - os.path.getmtime(old) > 4 * 86400: subprocess.run(["rm", "-rf", old])

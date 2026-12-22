@@ -1758,3 +1758,8 @@ No new CR rejections (77 submissions: 74 tracking, 3 known rejected, 0 paid). Pr
 - VPS finder (01:30 IST): picks middle-class value videos on YouTube, downloads with yt-dlp (no third-party downloader site needed; if YouTube asks "not a bot", use cookies from the VPS browser's own YouTube login), copies to `ReelsRaw/<date>/`.
 - Reels machine (02:45): reads the day's ReelsRaw folder (drive_ls.py + gdown once the owner OKs link-sharing on ReelsRaw only) -> edit as usual.
 - Drive storage is CLAUDE's job: the VPS moves ReelsRaw/<date> folders older than 3 days to Drive trash and logs used/total GB each run. It never touches anything outside ReelsRaw and never empties the owner's trash.
+
+## RULE 41 - ENGLISH reels for the FB 1M push (owner 22 Dec 2026, FB lifetime audience: USA 41.1 %, South Africa 16.8 %, India 9.6 %, Nigeria 7.1 %, UK 6.1 %)
+- Every reel in English (hooks, captions, end cards, post captions). RULE 36 topic filter stays (middle-class "I can do this too" value), in English.
+- VPS finder queries are English now. Owner OK'd sharing ONLY the ReelsRaw Drive folder "anyone with link" (finder writes the link to /opt/clipper/drive_link.txt).
+- YouTube blocks the VPS ("Sign in to confirm you're not a bot") - we do NOT use bot-check bypass tools. Legit paths only: creator vaults / campaign files (e.g. Jordan Welch Dropbox vault) FIRST, and YouTube via the owner's own signed-in session if he sets it up.
