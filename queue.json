@@ -3446,7 +3446,11 @@
    "posted": false,
    "submitted": false,
    "approved_by": null,
-   "fail_check": "v1 blind 66 (14/15/13/11/9/4): opening splice '$1.4M for Feeding America' -> 'wow, that's 15 bucks' sounded like $1.4M = $15; hook + caption both '$1.4M' at frame 0; blue accent + white words on his white shirt unreadable; split top showed only hair; $1.38M vs $1.4M mismatch. FIXED v2: story re-ordered ($15 first, $1.4M = payoff with VS card at the end), hook 'Ryan Trahan freaked out over his first [$15]' at the top on the darker lobby, accent deep pink #D81B60, t2 crop lower, VS title 'Tubefilter counted $1.38M raised', punch-in on Jordan's question."
+   "fail_check": "v1 blind 66 (14/15/13/11/9/4): opening splice '$1.4M for Feeding America' -> 'wow, that's 15 bucks' sounded like $1.4M = $15; hook + caption both '$1.4M' at frame 0; blue accent + white words on his white shirt unreadable; split top showed only hair; $1.38M vs $1.4M mismatch. FIXED v2: story re-ordered ($15 first, $1.4M = payoff with VS card at the end), hook 'Ryan Trahan freaked out over his first [$15]' at the top on the darker lobby, accent deep pink #D81B60, t2 crop lower, VS title 'Tubefilter counted $1.38M raised', punch-in on Jordan's question. | v2/v3 70: (a) ending still reads as cut (Jordan's next word / lobby noise in the last 0.25 s), (b) accent captions over the white shirt + sky, (c) top panel over his own vlog b-roll (hair close-up, half map). Cause (b)+(c): RULE 39 leaves placement as the only readability fix and the split panel shows whatever the a-roll shows (b-roll included).",
+   "score": 70,
+   "score_by": "blind reviewers 2026-12-23 (fresh agents, anchors reproduced): v1 66, v2 70 (16/16/13/12/9/4), v3 70",
+   "precheck": "PASS 2026-12-23",
+   "hold_note": "auto-CEO 2026-12-23: below 72 after 2 fix rounds -> not approvable. Next re-edit: end on 'super rewarding' (source 328.2) - reviewer still hears speech in the last 0.25 s; captions in white/dark on his white shirt (pink accent unreadable at 0.5-3 s, 15-16.5 s); split top panel at 10.4-12.5 s shows hair / half map -> use a face shot from the interview instead of his vlog b-roll."
   }
  ],
  "auto_submit": true,
