@@ -81,8 +81,14 @@ def auto_accent(src, dur):
     # 2026-11-25 test: accent = footage colour made text vanish on it (orange word on orange vest). Use the
     # complementary hue of the dominant colour -> the special word always pops off the A-roll.
     h = (h + 0.5) % 1.0
-    if 0.08 < h < 0.17: h = 0.10  # muddy yellows/browns read badly as text -> warm orange
-    return tuple(int(c * 255) for c in colorsys.hsv_to_rgb(h, 0.70, 1.0))
+    return no_orange(tuple(int(c * 255) for c in colorsys.hsv_to_rgb(h, 0.70, 1.0)))
+
+
+def no_orange(rgb):
+    """RULE 38 (owner 22 Dec): NO orange anywhere. Orange / brown hues (8-46 deg) -> sunny lemon yellow (happy colour)."""
+    h, s_, v = colorsys.rgb_to_hsv(*[c / 255 for c in rgb])
+    if 0.02 < h < 0.13 and s_ > 0.25: h, s_, v = 0.155, 0.72, 1.0
+    return tuple(int(c * 255) for c in colorsys.hsv_to_rgb(h, s_, v))
 
 
 def darker(c, k=0.28):
@@ -620,7 +626,7 @@ def main():
         if lums and float(np.mean(lums)) > 165:
             S["cap_dark_glow"] = True; S.setdefault("cap_stroke", 6)
             print(f"bright caption band (luma {np.mean(lums):.0f}) -> dark glow captions")
-    acc = hexrgb(S["accent"]) if S.get("accent", "auto") != "auto" else auto_accent(a.aroll, dur)
+    acc = no_orange(hexrgb(S["accent"])) if S.get("accent", "auto") != "auto" else auto_accent(a.aroll, dur)
     print("accent", "#%02X%02X%02X" % acc)
     forced = [clean(x) for x in S.get("special", [])]
     cards = sorted(S.get("cards", []), key=lambda c: c["t0"])

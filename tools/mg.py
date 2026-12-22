@@ -209,7 +209,7 @@ def top_frames(T, W, th, dur):
 
 def render(S, out):
     """kind "split" = {"top": {...}, "top_h": 820, "band": 230 (dark strip for the live captions: card "cap_y" = top_h + band - 30), "panel": {...real answer...} | "bottom": {<any spec above>}}"""
-    W, H = S.get("size", [1080, 1920]); acc = hexrgb(S.get("accent", "#FF4030")); n = int(round(S["dur"] * FPS)); B = bg(W, H, acc)
+    W, H = S.get("size", [1080, 1920]); acc = hexrgb(S.get("accent", "#2FD27A")); import colorsys as _cs; _h = _cs.rgb_to_hsv(*[c / 255 for c in acc]); acc = tuple(int(c * 255) for c in _cs.hsv_to_rgb(0.155, 0.72, 1.0)) if 0.02 < _h[0] < 0.13 and _h[1] > 0.25 else acc   # RULE 38 no orange; n = int(round(S["dur"] * FPS)); B = bg(W, H, acc)
     split = S["kind"] == "split"; over = S["kind"] == "over"   # RULE 32 (18 Dec): "over" = full-bleed graded footage + the graphic on top, no dark panel
     if over:
         T = top_frames(S["video"], W, H, S["dur"]); gy0, gy1 = S.get("gy", [1180, 1640]); G_ = S["graphic"]

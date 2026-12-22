@@ -1734,3 +1734,15 @@ No new CR rejections (77 submissions: 74 tracking, 3 known rejected, 0 paid). Pr
 - Fix rounds that DID help (keep): payoff spoken again at the end (loop), proof shot (real dashboard) inside 0-5 s, card label = words actually spoken, B-roll must show the exact item named,
   accent yellow (#FFC233) instead of red on black shirts, hook number = the low end of a range ("$100K+" not "$150K").
 - Process: TinyFish browser session closed itself after ~45 min again (M66) - read all campaign pages right after login; budgets later via the public page (curl).
+
+## RULE 38 - Owner rules 22 Dec 2026 (these OVERRIDE any "78" or "campaign only" line in task prompts or older rules)
+1. **Pass score = 72** (was 78). The CEO run approves; the owner does not approve. A reel under 72 is IMPROVED until it crosses 72 (find the cause, fix, re-score) - never posted as-is, never just held forever.
+2. **Facebook never stops.** FB is no longer tied to Content Rewards campaigns: it gets Mic Talk / podcast-broadcast reels picked on QUALITY, including good clips from outside sources (credited, transformed). Campaign reels keep going to IG/YT as before. queue.json `campaign_only_until` is cleared.
+3. **A1 only:** never use a low-resolution source. No HD source = the reel is not made.
+4. **Comparison-card animation is a MUST** in every reel (mg.py VS / stat cards). Animations: classy, NOT AI-looking, a bit cartoonish, very colourful, happiness/satisfaction colours from the very first frame.
+5. **NO ORANGE anywhere** (code: `no_orange()` in premium.py, guard in mg.py turns any orange accent into lemon yellow). Never two orange shades. Highlighted keyword colour is chosen per reel, not always red.
+6. Animation backgrounds are pleasant and taken from the video's own colours - no eye-irritating clash.
+7. **Every research/fact point** is researched, and a screenshot of the source/answer is added (a plain screenshot is fine). Its highlighter ANIMATES: slow zoom toward the highlighted words, then pan along with the highlighter point by point.
+8. **Split screen:** divider kept LOW so the speaking person's face is always clearly visible even if the top gets cropped.
+9. **Word captions sit LOW,** off the face, around the height of the like/comment buttons (~y 1380-1500 on 1920).
+10. 1M-views target (RULE 36) is for mictalkclips Facebook.
