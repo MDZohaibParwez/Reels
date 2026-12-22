@@ -23,8 +23,19 @@ MIN_VIEWS, MIN_DUR, MAX_DUR, MAX_AGE_DAYS = 100_000, 6 * 60, 3 * 3600, 365
 
 
 def run(cmd):
-    if os.path.exists(os.path.join(BASE, "cookies.txt")): cmd = cmd[:1] + ["--cookies", os.path.join(BASE, "cookies.txt")] + cmd[1:]
-    return subprocess.run(cmd, capture_output=True, text=True)
+    """Owner 22 Dec: videos must never stop. Fallback chain: 1) plain 2) cookies.txt 3) cookies straight from the VPS
+    browser's own YouTube login (chromium profile). First one that works is used."""
+    tries = [[]]
+    if os.path.exists(os.path.join(BASE, "cookies.txt")): tries.append(["--cookies", os.path.join(BASE, "cookies.txt")])
+    for prof in ("/home/zbot/.config/chromium", "/home/zbot/.config/google-chrome"):
+        if os.path.isdir(prof): tries.append(["--cookies-from-browser", "chromium:" + prof if "chromium" in prof else "chrome:" + prof])
+    r = None
+    for extra in tries:
+        r = subprocess.run(cmd[:1] + extra + cmd[1:], capture_output=True, text=True)
+        if r.returncode == 0 or "not a bot" not in r.stderr and "Sign in to confirm" not in r.stderr: return r
+        print("YouTube bot-check -> next fallback")
+    open(os.path.join(BASE, "logs", "BOTCHECK_ALERT"), "w").write(time.ctime() + "\n")   # seen by the daily review -> owner told
+    return r
 
 
 def search(q, n=25):
