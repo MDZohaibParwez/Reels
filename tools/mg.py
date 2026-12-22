@@ -59,7 +59,7 @@ def put(img, sub, cx, cy, scale=1.0, alpha=1.0):
 def label(t, f, fill, glow=None):
     l, tp, r, b = f.getbbox(t); P = 40; im = Image.new("RGBA", (r - l + 2 * P, b - tp + 2 * P), (0, 0, 0, 0))
     if glow:
-        g = im.copy(); ImageDraw.Draw(g).text((P - l, P - tp), t, font=f, fill=glow + (190,)); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(16)))
+        mk = Image.new("L", im.size, 0); ImageDraw.Draw(mk).text((P - l, P - tp), t, font=f, fill=190); g = Image.new("RGBA", im.size, glow + (0,)); g.putalpha(mk.filter(ImageFilter.GaussianBlur(16))); im.alpha_composite(g)   # RULE 39: no grey halo
     ImageDraw.Draw(im).text((P - l, P - tp), t, font=f, fill=fill + (255,)); return im
 
 
@@ -101,7 +101,7 @@ def k_height(S, t, img, W, H, acc):
         cx = W * (.40 + .36 * i); h = v * px * k; col = acc if hot else (120, 126, 142)
         if h > 8:
             lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle((cx - bw / 2, base - h, cx + bw / 2, base), 26, fill=col + (235,))
-            if hot: img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(22)))
+            if hot: g = Image.new("RGBA", (W, H), col + (0,)); g.putalpha(lay.split()[3].filter(ImageFilter.GaussianBlur(22))); img.alpha_composite(g)   # RULE 39: no grey halo
             img.alpha_composite(lay)
         d = ImageDraw.Draw(img); d.text((cx, base + 62), nm, font=fit(nm, "s", 46, 330), fill=(225, 228, 236, 255), anchor="ms")
         if hot and S.get("emoji"): put(img, emoji(S["emoji"], 190), cx, base - h - 88)
@@ -209,7 +209,7 @@ def top_frames(T, W, th, dur):
 
 def render(S, out):
     """kind "split" = {"top": {...}, "top_h": 820, "band": 230 (dark strip for the live captions: card "cap_y" = top_h + band - 30), "panel": {...real answer...} | "bottom": {<any spec above>}}"""
-    W, H = S.get("size", [1080, 1920]); acc = hexrgb(S.get("accent", "#FF4030")); n = int(round(S["dur"] * FPS)); B = bg(W, H, acc)
+    W, H = S.get("size", [1080, 1920]); acc = hexrgb(S.get("accent", "#2FD27A")); import colorsys as _cs; _h = _cs.rgb_to_hsv(*[c / 255 for c in acc]); acc = tuple(int(c * 255) for c in _cs.hsv_to_rgb(0.155, 0.72, 1.0)) if 0.02 < _h[0] < 0.13 and _h[1] > 0.25 else acc   # RULE 38 no orange; n = int(round(S["dur"] * FPS)); B = bg(W, H, acc)
     split = S["kind"] == "split"; over = S["kind"] == "over"   # RULE 32 (18 Dec): "over" = full-bleed graded footage + the graphic on top, no dark panel
     if over:
         T = top_frames(S["video"], W, H, S["dur"]); gy0, gy1 = S.get("gy", [1180, 1640]); G_ = S["graphic"]

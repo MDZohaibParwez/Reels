@@ -91,13 +91,13 @@ def build_ass(words, top, dur, end_text, path):
     L = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 0", "",
          "[V4+ Styles]",
          "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-         "Style: Hook,Montserrat ExtraBold,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,1,0,0,0,100,100,0,0,1,0,5,5,40,40,0,1",  # RULE 27: no black outline
+         "Style: Hook,Montserrat ExtraBold,104,&H00FFFFFF,&H00FFFFFF,&HFF000000,&HFF000000,1,0,0,0,100,100,0,0,1,0,0,5,40,40,0,1",  # RULE 39 no shadow  # RULE 27: no black outline
          "Style: Top,Montserrat,44,&H00F2F2F2,&H00FFFFFF,&H00000000,&H00000000,0,1,0,0,100,100,0.5,0,1,0,0,8,40,40,0,1",
          # 2026-11-26 audit (M25): captions had Outline 0 + a WHITE glow -> white text vanished on bright footage
          # (fold_race 1s "BOXABL RIGHT" on a white wall, house_per_minute 0s "DUDE" on pale ground). Now: thick black
          # outline + dark soft halo behind every caption, readable on any background.
-         "Style: Cap,Montserrat ExtraBold,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,0,4,5,50,50,0,1",  # RULE 27: no black outline, soft shadow + blurred Glow layer only
-         "Style: Glow,Montserrat ExtraBold,92,&H00000000,&H00000000,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,14,0,5,50,50,0,1",
+         "Style: Cap,Montserrat ExtraBold,92,&H00FFFFFF,&H00FFFFFF,&HFF000000,&HFF000000,1,0,0,0,100,100,0,0,1,0,0,5,50,50,0,1",  # RULE 39 no shadow  # RULE 27: no black outline, soft shadow + blurred Glow layer only
+         "Style: Glow,Montserrat ExtraBold,92,&HFF000000,&HFF000000,&HFF000000,&HFF000000,1,0,0,0,100,100,0,0,1,0,0,5,50,50,0,1",  # RULE 39: black glow layer fully transparent
          "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
     if HOOK_STYLE == "classic":  # old thin elegant top bar (pre-v3)
         L.append(f"Dialogue: 0,{ts(0)},{ts(dur)},Top,,0,0,0,,{{\\pos(540,215)\\fad(300,0)}}{top.replace('[', '').replace(']', '')}")

@@ -11,3 +11,7 @@ __pycache__/
 /downloads/src/
 /work/
 /downloads/rawlaw/
+
+# 2026-12-22: campaign source downloads (Jordan Welch vault 4K files, JRE clips) - multi-GB, never commit
+/downloads/jw/
+/downloads/jre/

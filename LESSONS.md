@@ -287,7 +287,14 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
        **Alan Frei podcast** 854169a9 ($2, need 500, $1.1K, 60 % Tier-1 / Europe views) · **DumbMoneyHunter** ed901480 ($1.20, need 333, $1.4K, tag hunter / maven; trading talk = check claims).
        Skip: Streetbike Tommy x Joey (c78dfc62: logo needs a warning label), Fanaxo, GMGN, Humboldt.
 
-## METRICS (Instagram via Metricool + Content Rewards, read 2026-12-18 01:20 IST. CR: 76 submissions - 73 "tracking" (= below the minimum views, not waiting for a person), 0 approved, 0 paid, **3 REJECTED** (the known 2nd Opinion ones, M79; no new ones))
+23. **NO SILENT STARVATION (2026-12-22, M123, CODE).** `metrics.py` prints STARVATION (no post > 36 h, with every waiting reel and why), UNSCORED (queued > 12 h,
+    no score) and BAR BLOCKS ALL (every waiting reel < min_score). A batch run that stops after rendering must still write a score (blind reviewer) or a
+    `hold_note` per reel before it ends - a reel without a score can never be approved. The daily review blind-scores any UNSCORED reel the same day and
+    tells the owner which reel he can release ('post <id>').
+
+## RULE 37 (CODE, M125) — the hook person owns 0-3 s: precheck FAILS a different person on screen >= 0.5 s inside 0-3 s (`--cutaway` to declare). Reactions after 3 s.
+
+## METRICS (Instagram via Metricool + Content Rewards, read 2026-12-23 01:25 IST. CR: 77 submissions - 74 "tracking" (= below the minimum views), 0 approved, 0 paid, **3 REJECTED** (the known 2nd Opinion ones, M79; no new ones). **No Instagram post since 18 Dec 09:00 = 112 h (M123 -> M128).** Only post since: jw_snap_600k_fb on Facebook 22 Dec 17:58 IST (FB insights not available through Zapier: "insightsAvailable": false).)
 CR view counts == Instagram views (re-checked 4 Dec). **Main number = SKIP RATE** (% who swipe away in the first 3 s):
 r = -0.84 vs views (Measured, 27 reels). Reach is ~100-130 for almost every reel (IG's first test batch); a high skip
 rate cuts that batch short (< 70 reach), a low one fills it - but nothing has earned a 2nd batch yet (best 203).
@@ -295,6 +302,11 @@ Refresh: Metricool calls in `tools/metrics.py` docstring + `tools/cr_read.py` �
 (updates queue.json, auto-pauses non-distributed campaigns). **Always pass --cr: Metricool lists a reel up to a day late (M122).**
 | group | n | median views | median skip |
 |---|---|---|---|
+| **23 Dec: current rules (RULE 38 bar 72)** | 0 IG posts since 18 Dec | – | waiting reels blind 71 / 70 / 70 / 69 / 68 / 66 / 64 → **BAR BLOCKS ALL at 72 too**; best held = jw_sneaker_gpa 71 (precheck FAIL action 11.8) · all-mature median unchanged: 129 views, skip 41.9 % (n=56) |
+| **22 Dec: NEW FORMAT + 3 context notes (cougar, got_cut, mypip, 17-18 Dec), all mature** | 3 | **128** (140 / 120 / 128) | **31.6 %** (31.6 / 35.9 / 28.8) vs all-mature median 41.9 % (n=56) · watch-through 32.5 % vs 34.3 % · reach 104-114 = first batch only |
+| **22 Dec: posted 12 Dec+ (current rules)** | 17 | ALL posts: **0** (10 of 17 zero reach); distributed only: **134** (n=7), skip 34.8 % | baseline 21-24 Nov 131 |
+| **BLIND SCORES since 17 Dec (M121)** | 7 main + 4 gaming | main 75 / 74 / 72 / 70 / 69 / 68 / 66 (+1 precheck FAIL), gaming 76 / 74 / 74 / 72 → **0 of 11 reach min_score 78** | the 3 posted 72-75 reels have the 3 best skip rates since 25 Nov except pack_of_gum → **score does not predict skip; the 78 bar = 0 posts (M123)** |
+| **PAGE REACH (Metricool IGEV06, 22 Dec)** | | 15 Dec 1 · 16 Dec 76 · 17 Dec 254 · 18 Dec 0 (but mypip reached 111 that day → IGEV06 is unreliable for single days) · 19 Dec 0 · 20 Dec 0 (no posts) | |
 | **18 Dec: posted 12 Dec+ (current rules) vs baseline 21-24 Nov** | 16 vs 13 | ALL posts: **0** (10 of 16 zero) vs 131; only distributed posts: **137** (n=6) vs 136 (n=11) | skip of the 17 Dec reels not in Metricool yet |
 | **RULE 26 test: posted after 14 Dec 09:00 IST** | 7 | **WITH our context notes 2/2 distributed (140 @13h, 119 @8h)** · without 0/5 | Fisher p = 0.048, n tiny, mixed up with the new format |
 | **PAYOUT PROGRESS (M122, CR)** | 76 | total 7,764 views; median clip 122; best 408 of 1,667 needed = 24 % | **0 clips ever reached a minimum → $0** |
@@ -391,8 +403,9 @@ Refresh: Metricool calls in `tools/metrics.py` docstring + `tools/cr_read.py` �
 | cal_mum_cofounder (16h, seated, 09:00) | 109 | 100 | 37.0 | 6.7 | 11.6 |
 | samham_pump_jacket (36h, vlog walk, 13:00) | 144 | 116 | **34.8** | 9.8 | 24.7 |
 | **vulcan_401k_loan (40h, founder podcast, seated, 09:00) - 1st reel ever with a 2nd batch; stopped at 408 (same @16h and @40h)** | **408** | **326** | 40.2 | **15.4 (69 %)** | 8.8 |
-| **jre_cougar (13h, new format + 3 notes, seated podcast, 13:00; CR views)** | **140** | - | - | - | 18.8 |
-| **rac_got_cut (8h, new format + 3 notes, action, 18:00; CR views)** | **119** | - | - | - | 24.1 |
+| **jre_cougar (108h, new format + 3 notes, seated podcast, 13:00)** | **140** | 114 | **31.6** | 11.9 (40 %) | 18.8 |
+| **rac_got_cut (103h, new format + 3 notes, action, 18:00)** | **120** | 104 | 35.9 | 6.9 (32 %) | 24.1 |
+| **mypip_art_student (88h, new format + 3 notes, campaign black-frame layout, seated, 09:00)** | **128** | 111 | **28.8** | 7.6 (26 %) | 11.3 |
 | jake_goat_fight (16h, NEW look 0.35, motion 23.7, celebrity, 09:00) | **0** | **0** | – | – | 23.7 |
 | rac_backflip_catch (12h, NEW look 0.32, action, 13:00) | **0** | **0** | – | – | 30.1 |
 | vulcan_fifty_mice (16h, same podcast shot, 09:00, look 0.86) | **0** | **0** | – | – | 11.1 |
@@ -1659,3 +1672,110 @@ reel (YT Speedrun style "Right BGM" short, 36s): motion-graphic edit, big keywor
 - From the 12 Dec Instagram originality warnings: every reel needs its own hook, own captions, 9:16 crop/zoom AND RULE 26 originality layer (own commentary/context notes or a combined story). No footage with another page's watermark or handle. No clip that another page has already posted (search the moment first; if it is already circulating as a short, pick another moment).
 - Batch size: make 3 reels a day (not 4-6). Only 2 can be approved per day, extra renders only burn usage.
 - Campaign-only extended to 2026-12-25 (queue.json "campaign_only_until"); Raj Shamani reach reels wait for the owner's Drive link.
+
+## RULE 35 - Sound design = 50% of the reel (owner 21 Dec 2026, skill `pro-video-sound-design`)
+- Plan Visual + BGM + SFX together, never audio as an afterthought.
+- BGM ducks to voice-mean -22 dB (band -20..-24) WHILE someone talks, swells to voice-mean -12 dB in every pause >= 0.6 s (0.25 s ramps). premium.py does this from word timings (`duck_plan`); scenes `duck_db` / `swell_db` / `auto_duck:false` to change.
+- BGM fades in 0.5 s and out 1.2 s; room tone (pink noise, voice-mean -40 dB) under everything so no dead digital silence.
+- Kept: whoosh ~0.1 s before every cut/card, riser ending ON the payoff, impact on the payoff frame, pop on special words, bed cut (silence) 0.8 s before the payoff, BGM arc energetic -> calm.
+- Every render writes `<out>.cues.txt` (time | visual | BGM state | SFX dB). Read it before approving: each cut has a whoosh, the payoff has silence + impact, no SFX louder than the voice.
+
+## RULE 36 - 18-day 1M-views push (owner 21 Dec 2026 -> 8 Jan 2027)
+- Topic filter for every non-campaign reel: a middle-class viewer must think "ye main bhi kar sakta hoon" or "aaj kuch kaam ka seekha" (money, saving, side income, skills, jobs, real zero-se-start stories, cheap life upgrades). Pure entertainment with no takeaway = skip.
+- Source order: 1) campaign sources (paid + allowed) 2) VPS finder downloads in Google Drive `ReelsRaw/<date>/` (candidates.json has views/day ranking). Credit the channel in the caption; transform (own hook, captions, context card, RULE 35 sound) - never a plain re-upload.
+- TARGET = 1M views on the FACEBOOK page only (owner 21 Dec). IG + YT Shorts keep running alongside (owner will monetize them one by one later) but FB decides priority: best slot, best reel, FB-native caption first.
+- Volume: 4 reels a day on FB (+ the same on IG/YT). 1M FB views in 18 days = ~56k a day = ~14k per FB reel.
+- Plus 1 daily long-form/explainer video (owner spec coming) - heavy, non-basic knowledge, researched with search, sources checked.
+
+### 2026-12-22 — daily self-review (01:20 IST). No post in the last 48 h (last: mypip_art_student 18 Dec 09:00 IST, 88 h ago) → audited the 3 newest posts, all mature:
+best skip = mypip_art_student (128 views, reach 111, skip **28.8 %**, watch 26 %), best views = jre_cougar (140, skip 31.6 %, watch 40 %), worst = rac_got_cut (120, skip 35.9 %, watch 32 %).
+No new CR rejections (77 submissions: 74 tracking, 3 known rejected, 0 paid). Precheck: mypip PASS, got_cut FAIL only on the 18:00 slot gate (owner release, known). Scores (content; profile 4/15): mypip 65, got_cut 70, cougar 72 (18 Dec).
+- Observed (frames 0/1/3/mid/last): mypip = the campaign's fixed black-frame layout (video ~47 % of the height), frame 0 = a Dragon, not the art student the hook names; notes on his chest;
+  question at the end. got_cut = full-bleed swing on frame 0, CUT stamp + timeline note mid-reel. cougar = full-bleed faces, then dark panels.
+- **Measured:** the 3 new-format + 3-notes reels: skip median **31.6 %** vs 41.9 % for all mature reels (n=56) = the best first-3-s hold of any group since v3/Editer (30.5 %).
+  Watch-through 32.5 % vs 34.3 % → no gain after 3 s; reach 104-114 = IG's first test batch, none got a 2nd batch.
+  Hypothesis (Low, n=1): the strongest stakes hook ("beat PhDs and got $100K") held the swipe best even with the worst layout; the letterbox + 29 s length then lost them (26 % watched).
+- **RULE 26 test:** distributed WITH notes 3/3 vs WITHOUT 0/5 since 14 Dec (one-sided Fisher p ≈ 0.02, n tiny) → **KEEP**. Its page-reach success line cannot be judged while nothing is posted.
+- **M123 Critical (new, CODE; repeat of M33 "machine starved" 30 Nov-2 Dec, whose fix was only a note + an owner schedule choice; M60 detected submit misses only) — 0 posts on 19, 20 and 21 Dec**
+  (6 IG slots + Facebook, in the first days of RULE 36's FB push). Evidence:
+  (a) the 18 Dec batch stopped after rendering ("WIP ... 4 reels queued (unapproved)", 05:16 IST): `score_by` "blind reviewer" written, the score never → the CEO run can never approve a reel without a score;
+  (b) the reel-maker scheduled task's last run (21 Dec 02:45 IST) FAILED with "usage limit reached" (the morning analytics brief too); no batch commits 19-21 Dec;
+  (c) blind review today (fresh agent, same rubric, re-scored the anchors 401k = 74 and goat = 73 exactly): ufb_stretcher **69**, jw_yacht_sleep **68**, jw_doors **70**; ufb_commentator precheck FAIL (0-3 s action 14.9 < 16, skin 13.7° > 12);
+  (d) **0 of 11 blind-scored reels since 17 Dec reached min_score 78** (main 75 / 74 / 72 / 70 / 69 / 68 / 66, gaming 76 / 74 / 74 / 72), while the 3 reels released at 72-75 have the best skip rates since 25 Nov.
+  So even without the usage limit, the 78 bar alone keeps every slot empty, and nothing told anyone for 3 days.
+  → **FIX 1 (code):** `metrics.py starvation()` prints STARVATION / UNSCORED / BAR BLOCKS ALL every review (RULE 23). Tested on today's queue: before scoring = 4 UNSCORED + STARVATION 88 h; after = STARVATION + BAR BLOCKS ALL [70, 69, 68, 66].
+  → **FIX 2 (data):** scores + hold notes written into the 4 stuck entries (no limbo). None approved: all below 78 (RULE 28 is the owner's).
+  → **Owner decision (asked):** the bar and the usage limit are his. Options sent: release one reel ("post 2026-12-20_jw_doors", 70, best of the stuck ones) or lower the bar for campaign reels to 72 + precheck PASS + 3 notes (the band that got 28.8-35.9 % skip).
+  How we'll know: no STARVATION line in the next reviews; >= 1 IG post per day from 23 Dec.
+- **Watch (Observed, no code yet):** the blind reviewer's top fault in 4 of 6 reels = frame 0 does not show what the hook promises (goat: smile not fight; yacht: interviewer's back; doors: car selfie, no door/dog; mypip: a judge, not the student).
+  Existing gates check face / motion on frame 0, not hook-to-frame match. Next batch: write in the plan which frame-0 shot proves the hook; if it repeats, a precheck field `frame0_shows` becomes mandatory.
+- Data note: Metricool IGEV06 page reach says 0 for 18 Dec although mypip reached 111 that day → single-day page reach is unreliable; judge per-reel reach / CR views first.
+- Process: no approved reels → no posting or submission misses. No failed renders. 18 Dec reels' fixes from the blind review are in their hold_note (for a re-edit).
+- Experiments: RULE 26 KEEP (above). Length test (<= 22 s vs 28-30 s on watch-through, n=3 each) stays the next one-variable test - it cannot start until posting resumes.
+
+### 2026-12-22 — daily batch run (3 reels, 0 approved; blind scores 70 / 71 / 64; 2 campaigns: 2x Jordan Welch "Teen Millionaires", 1x Perplexity x JRE)
+- Campaigns (cr_scan.py --max-need 1000, 03:00 IST: 647 live, 192 accept + pay IG). Read + joined to see the rules: **Lighthouse app** (Milkneck d45013ea, IG+FB $1, need 1000, $9.97K) -
+  NOT used: brief needs the brand's tracked link in OUR bio + caption, #ad on screen, no music over dialogue, "no speed changes, flips, face crops or filters" (= our crop + grade) -> owner decision.
+  **Cloud Girl movie** (Eclipse 97fc912b, $3.50, need 714, $20K) - NOT used: 70 %+ US views, no music / SFX / AI edits. **DumbMoneyHunter** (forex trading streams) skipped (trading = near-gambling for
+  our audience). **Perplexity x JRE is OUT OF BUDGET** (public page 22 Dec: Paused, $15,763 / $15,763 spent) -> paused in campaign_status.json; the raptor reel made before this check is held.
+  Only paying + allowed fit left: **Jordan Welch** ($0.50/1K, need 1,000, $5,974 left). Vault = Dropbox 66 GB, list via the browser, download one file with `&dl=1` (4K, 2 GB in ~1 min);
+  "00 START HERE" sheet = 1RAo-HA89W79ksh7pwX9EKeCZtgx-iFLTKAZJXqjtnSo (export csv). Used: teen.mp4 (Asking Teen Millionaires) 42-73 + 126-132 (Snapchat kid), 141-175 + 234-254 (sneaker kid).
+  Free in teen.mp4: AI-voice software kid 328-443 (plays a copyrighted song - skip the demo), crypto kid 455-690 (crypto = skip). ytm.mp4 (YouTube Millionaires, 1 GB) downloaded, not scanned.
+- **M125 High (new, CODE) — the hook person was not the person on screen at 1.3-3.8 s.** jw_snap_600k v1 cut from the kid (hook "His parents thought HIS $600K...") to the interviewer's reaction;
+  2 of 2 blind reviewers: "viewers take the wrong person as the 16-year-old". Rule 19 only blocked SILENT listeners, so no gate caught it (cougar 17 Dec did the same).
+  -> precheck.py `same_person_checks`: YuNet + SFace (tools/models/face_recognition_sface_2021dec.onnx, added) compare every 0.25 s face in 0-3 s with frame 0; a different person >= 0.5 s = FAIL
+  unless `--cutaway "<why>"` / queue "cutaway". Tested: snap v1 FAIL (1.5-2.75 s), cougar FAIL, snap v2 / sneaker / raptor PASS. Reaction beats (RULE 30) go AFTER 3 s, ideally on the payoff.
+- **M126 Medium (new, Observed 3/3 blind reviews, no code yet) — text clutter: RULE 26 notes + keyword captions + hook/cards stack (6-12 s on a 19 s reel).** Each review took edit to 14-16
+  for it. Not fixed in code today (RULE 26 is the owner's and needs >= 3 notes / >= 6 s). Next stronger fix to test: premium.py hides the live caption while a note is up and the note carries the
+  sentence (note = caption), or notes only on caption-free beats (cards / reaction / b-roll). Also: grey/faint white non-keyword words over busy shirts/sky (RULE 27 forbids outline) -> test dark_glow.
+- **M127 Medium (new, CODE) — music forbidden but SFX allowed had no switch.** `original_audio` kills SFX + room tone too. -> scenes `"bed": false` = no music bed, SFX + room tone stay (premium.py).
+- **M121 confirmed again:** my plan predictions 75-76, blind reviewers 64-73 (3 fresh agents, each calibrated on 401k / goat within 2-3 points). Two fix rounds moved the JW reels 72 -> 73 -> 70 and
+  71 -> 69 -> 71: every fix traded one fault for another. 0 of 14 blind-scored reels since 17 Dec reached 78 (best 76). With profile fixed at 4/15 the bar needs 74/85 on content: the bar, not
+  the edit loop, decides that nothing posts (M123). Owner decision is still open (asked 22 Dec 01:20).
+- Fix rounds that DID help (keep): payoff spoken again at the end (loop), proof shot (real dashboard) inside 0-5 s, card label = words actually spoken, B-roll must show the exact item named,
+  accent yellow (#FFC233) instead of red on black shirts, hook number = the low end of a range ("$100K+" not "$150K").
+- Process: TinyFish browser session closed itself after ~45 min again (M66) - read all campaign pages right after login; budgets later via the public page (curl).
+
+### 2026-12-23 — daily self-review (01:20 IST). Nothing posted on Instagram in the last 48 h (last IG post mypip 18 Dec, 112 h ago); the only post = jw_snap_600k_fb on Facebook 22 Dec 17:58 IST (no views readable: FB insights unavailable via Zapier). No new CR rejections (77: 74 tracking, 3 known, 0 paid). Metricool page reach 0 on 18-22 Dec (= nothing posted, not a new signal).
+Audited the FB post + the best held IG reel. Frames 0/1/3/mid/last + precheck.
+- jw_snap_600k_fb (blind 72, my score 70: hook 16, retention 14, edit 13, story 12, caption 8, profile 4 + 3 sound): frame 0 = the teen's face + "$600K" hook, strong. 3 s = blurry phone sweep, face gone, caption "of my" over the phone; mid = CONTEXT note right under the live caption ("So they"); last = end question + a leftover "$600K" caption. precheck FAIL only on IG gates (slot, question reuse) -> it was never an IG reel, but the entry had no `"platforms"`, so every IG gate judged it (fixed: `["facebook"]`).
+- jw_sneaker_gpa (blind 71, my 70; held): hook checked against the clip - TRUE (he failed math, French AND Spanish; report-card graphic shows all 3). Faults: CONTEXT note at 9-11 s stacked right under the caption "I got like" (blind review: notes collide with subtitles at 6 / 9 / 13.5 s); grey non-keyword words ("failed") over the black shirt; at ~4 s "I failed SPANISH" runs over a different person's shirt. precheck FAIL: 0-3 s action 11.8 < 16.
+- What separates them (Observed): both = same campaign, same teen-millionaire story shape, face + number on frame 0. Neither has a payoff visual inside 0-3 s that stays on the face; both lose points on text stacking. Measured: nothing new (0 IG posts) - no best-vs-worst numbers possible today.
+- **M128 High (new, CODE) — the daily metrics run crashed and the FB post hid the Instagram drought.** (a) The poster wrote `posted_at: "2026-12-22 17:58 IST"` (not ISO) on the FB post; `metrics.py` crashed on it after the table -> queue.json got NO views and NONE of the alarms printed (STARVATION, SUBMIT MISSED, page alarm). (b) `starvation()` took the newest post of ANY platform, so from tonight the FB post would have reset the IG clock while IG sat at 0 posts for 4.7 days. (c) A "SUBMIT MISSED" alarm fired for a no-campaign FB post (nothing to submit) = noise.
+  -> FIX (code): `queue_io.parse_ts()` reads every time format writers use (ISO / +05:30 / "IST" / 14-digit), `queue_io.normalize()` rewrites them to canonical UTC on every `save()` and at the start of metrics.py (prints TIMESTAMP FIXED), `python3 tools/queue_io.py --fix`; metrics.py + lookalike.py use it (no raw strptime on posted_at left). STARVATION is now per platform (INSTAGRAM / FACEBOOK). SUBMIT MISSED skips `campaign: none...` posts.
+  Tested on today's real queue: crash gone, the IST time became 2026-12-22T12:28:00Z, "STARVATION INSTAGRAM: 112 h" prints, the FB SUBMIT MISSED is gone; parse_ts on 7 formats incl. garbage (-> None, no crash).
+- **M123 repeat -> stronger fix (CODE).** M123's fix was an alarm; the alarm fired and still 0 IG posts for 4 more days, and the 22 Dec batch made 3 NEW reels (70 / 71 / 64) instead of lifting a 70-71 reel over the bar (RULE 38.1 says improve, never hold). -> metrics.py now prints "FIRST JOB OF THE NEXT BATCH: re-edit <best held reel> until a blind score >= min_score BEFORE making new reels" whenever IG starves and nothing is approved. Today: **re-edit 2026-12-22_jw_sneaker_gpa (71)** - fixes: notes off the captions (below), action gate (open on the stockroom walk / report-card beat or declare `--seated`), keep Spanish caption on his own face.
+- **M126 repeat (4th blind review with the same fault) -> CODE GATE.** premium.py `context_notes()` now refuses (before render) a note that shares > 0.5 s with live captions: put it on a caption-free beat (B-roll / reaction / pause) or make the fact a gfx card `"fact"` (counts for RULE 26 as before). Tested: note over speech -> "CONTEXT NOTE FAIL ... on screen together with live captions for 2.3 s"; the same note in a 2.6 s speech gap -> preview + full render OK (2m33s, grade PASS, frames 0/1/3/5/7/9.5 checked: note alone in its beat, no caption under it).
+  How we'll know: the next blind reviews stop listing "notes collide with captions"; >= 1 reel at >= 72 from the next batch; IG posts resume (no STARVATION INSTAGRAM line by 24 Dec).
+- Process: no IG posts -> no posting / submit misses. FB post has nothing to submit (no FB-paying campaign). No failed renders. Old hold_notes still say "below 78" - the live bar is queue `min_score` 72 (metrics uses that).
+- Experiments: RULE 26 KEEP stands (3/3 vs 0/5), cannot advance with 0 posts. Length test (<= 22 s vs 28-30 s) still waits for posting to resume. No verdict possible today.
+
+## RULE 38 - Owner rules 22 Dec 2026 (these OVERRIDE any "78" or "campaign only" line in task prompts or older rules)
+1. **Pass score = 72** (was 78). The CEO run approves; the owner does not approve. A reel under 72 is IMPROVED until it crosses 72 (find the cause, fix, re-score) - never posted as-is, never just held forever.
+2. **Facebook never stops.** FB is no longer tied to Content Rewards campaigns: it gets Mic Talk / podcast-broadcast reels picked on QUALITY, including good clips from outside sources (credited, transformed). Campaign reels keep going to IG/YT as before. queue.json `campaign_only_until` is cleared.
+3. **A1 only:** never use a low-resolution source. No HD source = the reel is not made.
+4. **Comparison-card animation is a MUST** in every reel (mg.py VS / stat cards). Animations: classy, NOT AI-looking, a bit cartoonish, very colourful, happiness/satisfaction colours from the very first frame.
+5. **NO ORANGE anywhere** (code: `no_orange()` in premium.py, guard in mg.py turns any orange accent into lemon yellow). Never two orange shades. Highlighted keyword colour is chosen per reel, not always red.
+6. Animation backgrounds are pleasant and taken from the video's own colours - no eye-irritating clash.
+7. **Every research/fact point** is researched, and a screenshot of the source/answer is added (a plain screenshot is fine). Its highlighter ANIMATES: slow zoom toward the highlighted words, then pan along with the highlighter point by point.
+8. **Split screen:** divider kept LOW so the speaking person's face is always clearly visible even if the top gets cropped.
+9. **Word captions sit LOW,** off the face, around the height of the like/comment buttons (~y 1380-1500 on 1920).
+10. 1M-views target (RULE 36) is for mictalkclips Facebook.
+
+## RULE 39 - NO BLACK SHADOW / GLOW / HALO behind ANY text, ever (owner 22 Dec 2026, said many times; Perplexity reel photo)
+- Cause found: RULE 27 removed the stroke, but 3 black sources stayed: (1) blurred black drop shadow on captions/hooks (premium.py draw_tokens shadow=True default, render2.py ASS Shadow 4/5 + black Glow layer), (2) a black "tight glow" on coloured words (17 Dec cougar fix) = the black edge in the owner's photo, (3) black card / logo / game-text shadows (premium cards, game_full.py text + logo).
+- Also a hidden bug: blurring an RGBA layer that starts as (0,0,0,0) leaks a GREY halo. Glows are now per-colour alpha masks.
+- Now: only a soft glow in the word's OWN colour. `shadow` / `dark_glow` args are ignored. Readability on bright footage = move captions to a darker band (precheck flag `cap_low_contrast`), never add black.
+- CODE GATE: tools/no_black_gate.py runs at the start of every premium.py render and stops it if any black/grey appears around text (verified: old code FAILS the gate, new code passes).
+
+## RULE 40 - Source pipeline VPS -> Drive -> reels machine (owner 22 Dec 2026)
+- The cloud reels machine cannot reach the VPS (connection refused), so Google Drive `ReelsRaw/` is the bridge.
+- VPS finder (01:30 IST): picks middle-class value videos on YouTube, downloads with yt-dlp (no third-party downloader site needed; if YouTube asks "not a bot", use cookies from the VPS browser's own YouTube login), copies to `ReelsRaw/<date>/`.
+- Reels machine (02:45): reads the day's ReelsRaw folder (drive_ls.py + gdown once the owner OKs link-sharing on ReelsRaw only) -> edit as usual.
+- Drive storage is CLAUDE's job: the VPS moves ReelsRaw/<date> folders older than 3 days to Drive trash and logs used/total GB each run. It never touches anything outside ReelsRaw and never empties the owner's trash.
+
+## RULE 41 - ENGLISH reels for the FB 1M push (owner 22 Dec 2026, FB lifetime audience: USA 41.1 %, South Africa 16.8 %, India 9.6 %, Nigeria 7.1 %, UK 6.1 %)
+- Every reel in English (hooks, captions, end cards, post captions). RULE 36 topic filter stays (middle-class "I can do this too" value), in English.
+- VPS finder queries are English now. Owner OK'd sharing ONLY the ReelsRaw Drive folder "anyone with link" (finder writes the link to /opt/clipper/drive_link.txt).
+- YouTube blocks the VPS ("Sign in to confirm you're not a bot") - we do NOT use bot-check bypass tools. Legit paths only: creator vaults / campaign files (e.g. Jordan Welch Dropbox vault) FIRST, and YouTube via the owner's own signed-in session if he sets it up.
+- RULE 41 addendum (owner 22 Dec 18:06): YouTube fallback = an always-on Chrome on the VPS (tools/vps/browser_setup.sh, systemd zchrome) with one YouTube tab logged in with a NEW Google account (never the owner's main). Used ONLY when plain yt-dlp is blocked; finder reads its session via --cookies-from-browser. The remote view (noVNC, `zview on/off`) stays closed except for the one-time login.

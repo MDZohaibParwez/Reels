@@ -48,7 +48,10 @@ def similarity(a, b):
 def ist(r):
     """When the reel is/was on IG, in IST: real post time, else its slot, else None."""
     if r.get("posted_at"):
-        return datetime.strptime(r["posted_at"][:19], "%Y-%m-%dT%H:%M:%S") + timedelta(minutes=330)
+        from queue_io import parse_ts      # M128: tolerant of "2026-12-22 17:58 IST"
+        d = parse_ts(r["posted_at"])
+        if d:
+            return d.replace(tzinfo=None) + timedelta(minutes=330)
     m = re.match(r"(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})", r.get("slot") or "")
     return datetime.strptime(" ".join(m.groups()), "%Y-%m-%d %H:%M") if m else None
 

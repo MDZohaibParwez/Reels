@@ -8,6 +8,7 @@ save() keeps whatever indent the file on disk already uses, so a diff only shows
     q = load(); ...; save(q)
 """
 import json, os, re
+from datetime import datetime, timedelta, timezone
 
 QUEUE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "queue.json")
 
@@ -21,11 +22,55 @@ def _indent(path):
         return 2
 
 
+def parse_ts(s):
+    """Any time string a writer has put into queue.json -> aware UTC datetime (None if unreadable).
+    M128 (2026-12-23): the poster wrote posted_at "2026-12-22 17:58 IST" (FB post) and metrics.py crashed on it, so the daily
+    review wrote NO views into queue.json and printed none of its alarms (STARVATION, SUBMIT MISSED...). Accepts:
+    2026-12-22T12:28:00Z / +05:30 / .123Z, "2026-12-22 17:58 IST", "2026-12-22 17:58[:SS] [UTC|Z]", 20261222122800."""
+    if not s or not isinstance(s, str):
+        return None
+    t = s.strip()
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?\s*(IST|UTC|GMT|Z|[+-]\d{2}:?\d{2})?", t)
+    if m:
+        d = datetime.strptime(f"{m.group(1)} {m.group(2)}:{m.group(3)}:{m.group(4) or '00'}", "%Y-%m-%d %H:%M:%S")
+        tz = m.group(5) or "Z"
+        if tz == "IST":
+            return (d - timedelta(hours=5, minutes=30)).replace(tzinfo=timezone.utc)
+        if tz in ("UTC", "GMT", "Z"):
+            return d.replace(tzinfo=timezone.utc)
+        sign = 1 if tz[0] == "+" else -1
+        hh, mm = int(tz[1:3]), int(tz[-2:])
+        return (d - sign * timedelta(hours=hh, minutes=mm)).replace(tzinfo=timezone.utc)
+    m = re.match(r"^(\d{14})$", t)
+    if m:
+        return datetime.strptime(t, "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
+    return None
+
+
+TS_FIELDS = ("posted_at", "submitted_at", "fb_submitted_at", "draft_submitted_at")
+
+
+def normalize(q):
+    """Rewrite every TS_FIELDS value to canonical UTC 'YYYY-MM-DDTHH:MM:SSZ' (M128). Returns a list of fixes made."""
+    fixes = []
+    for r in q.get("reels", []):
+        for k in TS_FIELDS:
+            v = r.get(k)
+            if not v or not isinstance(v, str) or re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$", v):
+                continue
+            d = parse_ts(v)
+            if d:
+                r[k] = d.strftime("%Y-%m-%dT%H:%M:%SZ")
+                fixes.append(f"{r.get('id')}.{k}: {v!r} -> {r[k]}")
+    return fixes
+
+
 def load(path=QUEUE):
     return json.load(open(path))
 
 
 def save(q, path=QUEUE):
+    normalize(q)
     ind = _indent(path)
     with open(path, "w") as f:
         json.dump(q, f, indent=ind, ensure_ascii=False)
@@ -33,4 +78,11 @@ def save(q, path=QUEUE):
 
 
 if __name__ == "__main__":
-    print("queue.json indent:", _indent(QUEUE))
+    import sys
+    if "--fix" in sys.argv:          # python3 tools/queue_io.py --fix  = normalize every timestamp in queue.json
+        q = load(); f = normalize(q)
+        if f:
+            save(q)
+        print("\n".join(f) or "all timestamps canonical")
+    else:
+        print("queue.json indent:", _indent(QUEUE))

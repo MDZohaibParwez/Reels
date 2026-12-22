@@ -81,8 +81,14 @@ def auto_accent(src, dur):
     # 2026-11-25 test: accent = footage colour made text vanish on it (orange word on orange vest). Use the
     # complementary hue of the dominant colour -> the special word always pops off the A-roll.
     h = (h + 0.5) % 1.0
-    if 0.08 < h < 0.17: h = 0.10  # muddy yellows/browns read badly as text -> warm orange
-    return tuple(int(c * 255) for c in colorsys.hsv_to_rgb(h, 0.70, 1.0))
+    return no_orange(tuple(int(c * 255) for c in colorsys.hsv_to_rgb(h, 0.70, 1.0)))
+
+
+def no_orange(rgb):
+    """RULE 38 (owner 22 Dec): NO orange anywhere. Orange / brown hues (8-46 deg) -> sunny lemon yellow (happy colour)."""
+    h, s_, v = colorsys.rgb_to_hsv(*[c / 255 for c in rgb])
+    if 0.02 < h < 0.13 and s_ > 0.25: h, s_, v = 0.155, 0.72, 1.0
+    return tuple(int(c * 255) for c in colorsys.hsv_to_rgb(h, s_, v))
 
 
 def darker(c, k=0.28):
@@ -120,10 +126,13 @@ def music_path(assets, name):
     return os.path.join(assets, name)
 
 
-def draw_tokens(img, placed, ox, oy, visible, shadow=True, ages=None, box=None, stroke=0, glow=0, dark_glow=False):
-    """Draw revealed tokens. ages[i] = frames since the word appeared -> 3-frame rise + fade."""
+def draw_tokens(img, placed, ox, oy, visible, shadow=False, ages=None, box=None, stroke=0, glow=0, dark_glow=False):
+    """Draw revealed tokens. ages[i] = frames since the word appeared -> 3-frame rise + fade.
+    RULE 39 (owner 22 Dec, said many times): NO black shadow, NO black glow, NO black outline behind ANY text. `shadow`
+    and `dark_glow` are ignored; the only glow is a soft one in the word's OWN colour."""
+    shadow = False; dark_glow = False
     lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    gl = Image.new("RGBA", img.size, (0, 0, 0, 0)) if glow else None; dg = ImageDraw.Draw(gl) if glow else None
+    masks = {}   # RULE 39: glow = per-colour alpha mask blurred separately (blurring an RGBA layer on (0,0,0,0) leaks a GREY/BLACK halo)
     sh = Image.new("RGBA", img.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
     for x, y, t, f, c, i in placed:
         if i not in visible: continue
@@ -135,19 +144,20 @@ def draw_tokens(img, placed, ox, oy, visible, shadow=True, ages=None, box=None, 
             d.rounded_rectangle((l - 14, tp - 6, r + 14, b + 12), 10, fill=box[i] + (al,))
         if shadow: ds.text((X, Y + 4), t, font=f, fill=(0, 0, 0, int(al * 0.85)), anchor="ls", stroke_width=stroke + 4)
         if glow:  # 2026-12-03 owner: captions "thoda glowing" - soft outer glow in the word's own colour
-            gc = (0, 0, 0) if dark_glow and c == (255, 255, 255) else c  # 2026-12-03: white glow vanished on a cream hoodie
-            # 2026-12-17: without the black stroke (RULE 27) a same-colour glow at 0.95 + stroke ate the coloured word (cougar preview:
-            # "Perplexity" unreadable). Coloured words now get a tight dark glow, so the letters keep their edges.
-            if c != (255, 255, 255): gc, ga, gw = (0, 0, 0), 0.60, 2
-            else: ga, gw = (0.95, stroke + 5) if dark_glow else (0.0, 0)
-            if ga: dg.text((X, Y), t, font=f, fill=gc + (int(al * ga),), anchor="ls", stroke_width=gw)
+            # RULE 39: same-colour soft bloom only (the 17 Dec black glow on coloured words was the "black shadow" the owner banned).
+            gc = c; ga, gw = (0.45, 1) if c != (255, 255, 255) else (0.35, 2)
+            if ga:
+                m = masks.setdefault(gc, Image.new("L", img.size, 0))
+                ImageDraw.Draw(m).text((X, Y), t, font=f, fill=int(al * ga), anchor="ls", stroke_width=gw)
         # RULE 27 (owner 17 Dec 2026): NO black outline on any caption/text. Readability comes from the soft blurred
         # shadow (and dark glow on bright footage) only - never from a hard stroke around the letters.
         d.text((X, Y), t, font=f, fill=c + (al,), anchor="ls")
     if shadow:
         sh = sh.filter(ImageFilter.GaussianBlur(9)); img.alpha_composite(sh)
     if glow:
-        g1 = gl.filter(ImageFilter.GaussianBlur(glow)); img.alpha_composite(g1); img.alpha_composite(g1)
+        for gc, m in masks.items():
+            g1 = Image.new("RGBA", img.size, gc + (0,)); g1.putalpha(m.filter(ImageFilter.GaussianBlur(glow)))
+            img.alpha_composite(g1); img.alpha_composite(g1)
     img.alpha_composite(lay)
 
 
@@ -466,6 +476,14 @@ def context_notes(aroll, S, words, cards, caps, hook_end, end_t, acc):
         for c, _, hgt in caps:
             if c[0]["s"] < t1 and c[-1]["_end"] > t0 and y + bh + 16 > S.get("cap_y", 1330) - hgt and y < S.get("cap_y", 1330) + 30:
                 bad.append(f"{nm}: panel y {y}-{y + bh} runs into the captions - change context_y"); break
+        # M126 -> M128 (2026-12-23, CODE): a note on screen WITH live captions = two text blocks at once. 4 of 4 blind reviews
+        # since 22 Dec took edit points for it (snap_600k, sneaker_gpa x2, raptor) and those reels missed the 72 bar by 1-2.
+        # A note may share at most 0.5 s with spoken captions -> put it on a caption-free beat (B-roll / reaction / pause),
+        # or make the fact a gfx card "fact" (counts for RULE 26 too).
+        shared = sum(max(0.0, min(t1, c[-1]["_end"]) - max(t0, c[0]["s"])) for c, _, _ in caps)
+        if shared > 0.5:
+            bad.append(f"{nm}: on screen together with live captions for {shared:.1f} s (max 0.5, M128 text clutter) - move it to a "
+                       f"caption-free beat or turn it into a gfx card \"fact\"")
         bad += [x.replace("end_y", "context_y") for x in text_over_face(aroll, [(nm, t0, t1, y, bh + 40)])]   # +40: the zoom snaps move the face up under the panel
         out.append((t0, t1, placed, h, bh, y))
     if bad: raise SystemExit("CONTEXT NOTE FAIL before render: " + "; ".join(bad))
@@ -494,6 +512,39 @@ def _peak_db(f, t=None):
     r = subprocess.run(cmd, capture_output=True, text=True).stderr
     m = re.search(r"max_volume: ([-\d.]+) dB", r); mm = re.search(r"mean_volume: ([-\d.]+) dB", r)
     return (float(m.group(1)) if m else -3.0), (float(mm.group(1)) if mm else -20.0)
+
+
+def duck_plan(words, dur, S):
+    """RULE 35 (owner 21 Dec 2026, skill pro-video-sound-design): BGM ducks to voice-mean - duck_db (default 22 dB,
+    the -20..-24 dB band) WHILE someone talks and swells back to voice-mean - swell_db (default 12) in every pause
+    >= 0.6 s (B-roll / silent beats), with 0.25 s ramps. Returns (gaps, gain expression relative to the swell level)."""
+    duck, swell, ramp = S.get("duck_db", 22.0), S.get("swell_db", 12.0), 0.25
+    segs = []
+    for w in words:
+        if segs and w["s"] - segs[-1][1] < 0.6: segs[-1][1] = max(segs[-1][1], w["e"])
+        else: segs.append([w["s"], w["e"]])
+    edges = [0.0] + [x for s in segs for x in s] + [dur]
+    gaps = [(edges[i], edges[i + 1]) for i in range(0, len(edges), 2) if edges[i + 1] - edges[i] >= 0.6]
+    D = 10 ** (-(duck - swell) / 20)
+    terms = "+".join(f"clip(min((t-{g0:.2f})/{ramp},({g1:.2f}-t)/{ramp}),0,1)" for g0, g1 in gaps) or "0"
+    return gaps, segs, f"{D:.4f}+{1 - D:.4f}*clip({terms},0,1)"
+
+
+def write_cues(path, dur, cards, card_exits, cuts, spec_times, ev, segs, gaps, reveal, mid, arc, S):
+    """Skill output format: one line per cue -> time | visual | BGM state | SFX (dB)."""
+    rows = [(0.0, "hook frame 0", "", "")]
+    rows += [(c["t0"], "card in", "", "") for c in cards] + [(t, "card out", "", "") for t in card_exits]
+    rows += [(t, "cut", "", "") for t in cuts] + [(t, "text pop", "", "") for t in spec_times]
+    rows += [(t, "", "", f"{os.path.basename(f)[:22]} {db:+.0f}dB") for f, t, db in ev]
+    rows += [(s, "", f"DUCK -{S.get('duck_db', 22):.0f}dB under voice", "") for s, _ in segs]
+    rows += [(g0, "", f"SWELL -{S.get('swell_db', 12):.0f}dB (pause)", "") for g0, _ in gaps]
+    if reveal and reveal > 2.0: rows.append((reveal - 0.8, "", "SILENCE (bed cut before payoff)", ""))
+    if arc: rows.append((mid, "", "BGM arc -> calm bed", ""))
+    rows.append((max(dur - 1.2, 0), "", "BGM fade out 1.2s", ""))
+    with open(path, "w") as fh:
+        fh.write("time   | visual        | BGM                                | SFX\n")
+        for t, v, b, s in sorted(rows, key=lambda r: r[0]):
+            fh.write(f"{t:6.2f} | {v:13s} | {b:34s} | {s}\n")
 
 
 def pack_events(aroll, dur, cards, card_exits, spec_times, reveal, S):
@@ -585,9 +636,9 @@ def main():
                 g = np.frombuffer(raw[:1080 * 1920], np.uint8).reshape(1920, 1080)
                 lo = int(S.get("cap_y", S.get("cap_low", 1330))); lums.append(g[max(lo - 380, 0):lo, 160:920].mean())
         if lums and float(np.mean(lums)) > 165:
-            S["cap_dark_glow"] = True; S.setdefault("cap_stroke", 6)
+            S["cap_low_contrast"] = True   # RULE 39: no dark glow any more; maker must move captions to a darker band
             print(f"bright caption band (luma {np.mean(lums):.0f}) -> dark glow captions")
-    acc = hexrgb(S["accent"]) if S.get("accent", "auto") != "auto" else auto_accent(a.aroll, dur)
+    acc = no_orange(hexrgb(S["accent"])) if S.get("accent", "auto") != "auto" else auto_accent(a.aroll, dur)
     print("accent", "#%02X%02X%02X" % acc)
     forced = [clean(x) for x in S.get("special", [])]
     cards = sorted(S.get("cards", []), key=lambda c: c["t0"])
@@ -828,14 +879,12 @@ def main():
                 pb = card["_dec"].stdout.read(940 * 530 * 3)
                 if len(pb) == 940 * 530 * 3: card["_last"] = Image.fromarray(np.frombuffer(pb, np.uint8).reshape(530, 940, 3))
                 shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-                ImageDraw.Draw(shadow).rounded_rectangle((76, 996, 1016, 1526), 34, fill=(0, 0, 0, 95))
-                cv.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(18)))
+                ImageDraw.Draw(shadow).rounded_rectangle((76, 996, 1016, 1526), 34, fill=(0, 0, 0, 0))   # RULE 39: no black card shadow
                 if card.get("_last") is not None: cv.paste(card["_last"], (70, 980), mask_wide)
             elif st == "pip":
                 src = Image.fromarray(fr[260:1460, :, :]).resize((900, 1000)).convert("RGBA")
                 shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-                ImageDraw.Draw(shadow).rounded_rectangle((96, 846, 996, 1846), 40, fill=(0, 0, 0, 90))
-                cv.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(18)))
+                ImageDraw.Draw(shadow).rounded_rectangle((96, 846, 996, 1846), 40, fill=(0, 0, 0, 0))   # RULE 39: no black card shadow
                 cv.paste(src, (90, 820), mask_pip)
             g = [x for x in card["_groups"] if x[0][0]["s"] - 0.04 <= t] or card["_groups"][:1]
             if g:   # 2026-12-11 (M84): a pip card over a pause has no words -> IndexError crashed the render; show video only
@@ -845,7 +894,7 @@ def main():
                 else: oy = 900 - hgt / 2
                 vis = {j for j, w in enumerate(ch) if w["s"] <= t + 0.04}
                 ages = {j: int((t - w["s"]) * FPS) for j, w in enumerate(ch)}
-                draw_tokens(cv, placed, 100, oy, vis, shadow=st == "ink", ages=ages, box=box)
+                draw_tokens(cv, placed, 100, oy, vis, shadow=False, ages=ages, box=box)
             if V2 and t - card["t0"] < 0.23 and not card.get("cut"):
                 e = ease_out((t - card["t0"]) / 0.23); mb = int(70 * (1 - e))
                 prevc = card["_prev"].get("_img") if card["_prev"] is not None else None
@@ -982,8 +1031,16 @@ def main():
             S["_talk0"] = bool(words) and words[0]["s"] < 0.6
             ev, mute = pack_events(voice, dur, cards, card_exits, spec_times, reveal, S)
         mus = music_path(a.assets, S.get("music", "energy_pro.mp3")); vm, mm = _peak_db(voice)[1], _peak_db(mus, 30)[1]
-        bed_db = S["music_db"] if "music_db" in S and not S.get("level_voice", True) else vm - S.get("bed_under", 13) - mm
-        print(f"levels: voice mean {vm:.1f} dB, bed gain {bed_db:.1f} dB")
+        # RULE 35: with word timings the bed sits at voice-mean - swell_db in pauses and is ducked by volume automation
+        # to voice-mean - duck_db under speech (exact, not a guessing compressor). Without words: old sidechain path.
+        auto_duck = S.get("auto_duck", True) and bool(words)
+        gaps, segs, gexpr = duck_plan(words, dur, S) if auto_duck else ([], [], "1")
+        bed_db = S["music_db"] if "music_db" in S and not S.get("level_voice", True) else \
+            vm - (S.get("swell_db", 12.0) if auto_duck else S.get("bed_under", 13)) - mm
+        if S.get("bed") is False:
+            # 2026-12-22: campaigns that forbid unrelated music (Jordan Welch) still get SFX + room tone, but NO music bed.
+            bed_db = -120.0
+        print(f"levels: voice mean {vm:.1f} dB, bed gain {bed_db:.1f} dB, auto-duck {auto_duck} ({len(gaps)} swells)")
         inputs = ["-i", voice, "-stream_loop", "-1", "-i", mus]
         for f, _, _ in ev: inputs += ["-i", f]
         # RULE 29 (owner ref 17 Dec 2026): BGM ARC - energetic bed from the start to the middle, then cross-fade to a
@@ -1000,18 +1057,28 @@ def main():
                    f"[en][ca]amix=inputs=2:normalize=0:duration=longest,atrim=0:{dur}")
         else:
             bed = f"[2:a]atrim=0:{dur},aformat=channel_layouts=stereo,aresample=44100"
-        fl = [f"[1:a]aformat=channel_layouts=stereo,aresample=44100,asplit=2[v][vsc]",
+        # room tone (skill layer 4): soft pink noise ~voice-mean - 40 dB so cuts never fall into dead digital silence
+        room = os.path.join(tmp, "room.wav"); ri = 3 + len(ev) + (1 if arc else 0)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"anoisesrc=color=pink:amplitude=0.5:sample_rate=44100:duration={dur:.2f}",
+                        "-af", "highpass=f=90,lowpass=f=1200", "-ac", "2", room], check=True)
+        room_db = vm - S.get("room_under", 40) - _peak_db(room)[1]
+        inputs += ["-i", room]
+        fl = ["[1:a]aformat=channel_layouts=stereo,aresample=44100" + ("[v]" if auto_duck else ",asplit=2[v][vsc]"),
               f"{bed},volume={bed_db:.1f}dB{mute},"
-              f"afade=t=out:st={max(dur - 1.2, 0)}:d=1.2[m0]",
-              "[m0][vsc]sidechaincompress=threshold=0.03:ratio=6:attack=10:release=280[m]"]
-        mix = "[v][m]"
+              + (f"volume='{gexpr}':eval=frame," if auto_duck else "")
+              + f"afade=t=in:d=0.5,afade=t=out:st={max(dur - 1.2, 0)}:d=1.2[m0]",
+              "[m0][vsc]sidechaincompress=threshold=0.03:ratio=6:attack=10:release=280[m]" if not auto_duck else "[m0]anull[m]",
+              f"[{ri}:a]volume={room_db:.1f}dB,afade=t=in:d=0.3,afade=t=out:st={max(dur - 0.8, 0)}:d=0.8[rt]"]
+        mix = "[v][m][rt]"
         for k, (f, t0, db) in enumerate(ev):
             ms = int(t0 * 1000); fl.append(f"[{k + 3}:a]aformat=channel_layouts=stereo,aresample=44100,volume={db:.1f}dB,"
                                            + ("atrim=0:1.15,afade=t=out:st=0.75:d=0.4," if "explosions" in f else "")
                                            + f"afade=t=in:d=0.04,adelay={ms}|{ms}[e{k}]")
             mix += f"[e{k}]"
-        fl.append(f"{mix}amix=inputs={len(ev) + 2}:normalize=0:duration=first[a]")
+        fl.append(f"{mix}amix=inputs={len(ev) + 3}:normalize=0:duration=first[a]")
         print("sound events:", len(ev), "reveal", reveal)
+        write_cues(a.out + ".cues.txt", dur, cards, card_exits, S.get("cuts", []), spec_times, ev, segs, gaps,
+                   reveal, mid, arc, S)
     else:
         hits = [max(c["t0"] - 0.18, 0) for c in cards] + [hook_end - 0.1]
         inputs = ["-i", a.aroll, "-stream_loop", "-1", "-i", os.path.join(a.assets, "pad.wav")]
@@ -1024,7 +1091,7 @@ def main():
             fl.append(f"[{k + 3}:a]volume=-9dB,adelay={int(h0 * 1000)}|{int(h0 * 1000)}[w{k}]"); mix += f"[w{k}]"
         fl.append(f"{mix}amix=inputs={len(hits) + 2}:normalize=0:duration=first[a]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vid] + inputs + ["-filter_complex", ";".join(fl), "-map", "0:v",
-                    "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur}", mixed], check=True)
+                    "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur}", mixed], check=True, stderr=None)
     subprocess.run(["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "loudfix.py"), mixed, a.out], check=True)
     if GR is not None and gr_samples:
         rep = _grade.check_frames(gr_samples, S.get("look", "podcast"), src_samples)
