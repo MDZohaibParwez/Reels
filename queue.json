@@ -3249,46 +3249,54 @@
    "approved_by": null
   },
   {
-   "id": "2026-12-22_jw_sneaker_gpa",
+   "id": "2026-12-23_jw_sneaker_gpa",
    "campaign": "Jordan Welch Clipping (ClipHaus, $0.50/1K IG + TikTok, min payout $0.50 at 1,000 views, $5,974 of $6K left on 22 Dec, joined 18 Dec) - https://contentrewards.com/c/campaigns/8b871c87-7a03-44be-9bcd-382f73ed34a7",
    "pays_on": [
     "instagram"
    ],
    "pays_note": "Pays Instagram + TikTok only - Facebook post is unpaid. Brief (Notion rules): only supplied footage (Dropbox vault), keep Jordan visible somewhere, voice clear, accurate captions, no unrelated music/footage/claims, point to his channels, caption tags @jordanwelchyt @jordanwelch, 30 % US audience.",
    "hook": "He failed math, now sells [$100K+] monthly",
-   "slot": null,
+   "slot": "2026-12-23 09:00",
    "caption": "He failed math, now sells $100K+ in sneakers a month 👟\nHe had a 1.4 GPA. His first flip made $50 at 14, then $1,200 a pair on Off-White UNCs. Now his sneaker business brings in $100K-$150K a month in revenue. Asked by @jordanwelch, full video on YouTube @jordanwelchyt\nWhat was the first thing you ever flipped?\n#sneakers #reselling #sidehustle #jordanwelch",
-   "trend_note": "Scan 22 Dec (CapCut 'micro-storytelling' + first-3-second hook patterns, Opus Pro 2026 editing aesthetics): result-first payoff on frame 0, proof shot early, clean kinetic keyword type. Applied: payoff line on frame 0, real proof (dashboard / report card) inside the first 4-6 s, 1-3 word keyword captions.",
+   "trend_note": "Scan 23 Dec (Opus Pro 'editing aesthetics 2026', updated 10 Dec: 'information-density edit' = lower-thirds/graphics that explain, calm voice; CapCut first-3-second patterns): applied = a new explaining graphic every 2-4 s (report card, UNC price board, SCHOOL vs SNEAKERS versus, buyers board), payoff number in the hook on frame 0.",
    "source": "downloads/jw/teen.mp4 = Dropbox 'Jordan Welch Vault/Main Channel/Asking Teen Millionaires How They Got Rich [mInBOo7Jrvk].mp4' (4K)",
    "plan": {
-    "moment": "Miami sneaker reseller: 1.4 GPA, failed math/French/Spanish -> $50 flips at 14 -> $1,200 a pair -> $100-150K a month revenue (teen.mp4 163-269 s)",
-    "frame_0": "the kid saying 'I had a 1.4 GPA'",
+    "version": "v4 re-edit 23 Dec (M128 first job)",
+    "moment": "teen.mp4: 1.4 GPA / failed math-French-Spanish (250.5-254.5) -> $50 flips at 14 (164.1) -> first big flip Off-White UNCs, $1,200 each (168.7-175.9) -> Jordan: how much per month now? (234.0) -> '$100K to $150K in revenue' (238.2-241.2) -> 'I want to show kids ... failing school ... you have potential' (262.5-265.2 + 268.4-269.3)",
+    "frame_0": "the kid saying '1.4 GPA' (no mumbled 'I had a'), hook with $100K+ on his black shirt",
     "hook": "He failed math, now sells [$100K+] monthly",
-    "graphics": "report-card checklist (Math/French/Spanish X, Sneakers tick, GPA 1.4); 'His flips' ladder $50 -> $1,200/pair -> $100-150K/mo",
-    "reaction": "Jordan asks 'how much do you bring in per month now?'",
-    "music_calm_at": "none: campaign forbids unrelated music",
+    "graphics": "k1 report card Math/French/Spanish X + Sneakers tick (3.3-5.4, fact: 20+ US stores send him stock); k2 'Off-White Jordan 1 UNC' board: store price $190 (2018) / his profit $1,200 / 5-6 pairs (fact, hypebeast); k3 VERSUS 1.4 GPA SCHOOL vs $100K+/MO SNEAKERS on the payoff (RULE 38.4); k4 buyers board Jamie Foxx / DJ Khaled (fact). All facts on gfx cards = no note/caption collision (M126 gate).",
+    "music_calm_at": "none: campaign forbids unrelated music (bed off, SFX + room tone only)",
+    "fixes_vs_v3": "notes moved onto gfx cards (M126), no name lower-third stacking under the hook, ending = full sentence 'you have potential' (no cut mid-line), yellow accent #FFD43B (no orange), captions low (cap 1440-1678), 4K source assembled at 3840x2160 (v3 window was 486 px upscaled 2.2x)",
     "predicted": {
-     "hook": 16,
+     "hook": 15,
      "retention": 17,
      "edit": 16,
-     "story": 13,
+     "story": 12,
      "caption": 9,
      "profile": 4,
-     "total": 75
+     "total": 73
     }
    },
-   "file": "clips/2026-12-22_jw_sneaker_gpa.mp4",
-   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-22_jw_sneaker_gpa.mp4",
+   "file": "clips/2026-12-23_jw_sneaker_gpa.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-23_jw_sneaker_gpa.mp4",
    "edit": "premium.py",
    "approved": false,
    "posted": false,
    "submitted": false,
-   "score": 71,
-   "score_by": "blind reviewers 2026-12-22: v1 71, v2 69 (adj.), v3 71 (adj.)",
-   "precheck": "FAIL 2026-12-22: 0-3 s action 11.8 < 16 (not declared --seated: only 1 JW reel may be approved per day)",
-   "fail_check": "v1 71: B-roll showed the Chicago Jordan 1 while he says 'UNCs' (wrong shoe), red keywords unreadable on his black shirt, revenue given away at 6 s then the story went backwards, '$150K' = top of a range. Fixed: stockroom B-roll, yellow accent, hook '$100K+', story re-ordered (GPA -> $50 -> $1,200 -> $100-150K). v3 71: CONTEXT notes collide with subtitles (6, 9, 13.5 s), opening words mumbled in the source + profile face, no end question card.",
-   "hold_note": "auto-CEO 2026-12-22: below 78 (blind 69-71) and precheck FAIL (action gate). Same campaign as jw_snap_600k (max 1 per campaign per day).",
-   "approved_by": null
+   "score": 73,
+   "score_by": "blind reviewer 2026-12-23 (fresh agent, anchors 401k 74 / goat 73 reproduced): v4 67, v5 73 (16/17/14/13/9/4)",
+   "fail_check": "v4 blind 67 (14/16/13/11/9/4): (1) hook 'now sells' white over the bright window + 3 text layers at 0-2 s (hook + name label + captions); (2) ended mid-sentence 'don't have the best grade-' and the CTA sat on the window; (3) split top panel cut his head at 9-11 s, faint words on the Jordan shot. CAUSES: frame-0 pose puts the window right of his shirt; tail piece cut inside a sentence. FIXED in v5: name label removed, hook 84 px on the shirt (y 1120), tail spliced to a full sentence '...failing school, you have potential', CTA moved onto the shirt (end_y 1150), split crop y 30. | v3 (22 Dec, 71): v1 71: B-roll showed the Chicago Jordan 1 while he says 'UNCs' (wrong shoe), red keywords unreadable on his black shirt, revenue given away at 6 s then the story went backwards, '$150K' = top of a range. Fixed: stockroom B-roll, yellow accent, hook '$100K+', story re-ordered (GPA -> $50 -> $1,200 -> $100-150K). v3 71: CONTEXT notes collide with subtitles (6, 9, 13.5 s), opening words mumbled in the source + profile face, no end question card.",
+   "hold_note": "NOT auto-approved 23 Dec: blind 73 + precheck PASS = passes RULE 38 (72), but the scheduled task's prompt still says 78 and auto mode stopped the approval write. Owner release: 'post 2026-12-23_jw_sneaker_gpa'.",
+   "approved_by": null,
+   "date": "2026-12-23",
+   "seated": "standing interview in his stockroom; payoff number in the hook on frame 0; report-card graphic at 3.3 s (only seated slot used on 23 Dec)",
+   "platforms": [
+    "instagram",
+    "facebook"
+   ],
+   "precheck": "PASS 2026-12-23 (seated declared, slot 09:00)",
+   "review_notes": "v5 remaining faults (blind): 0-1.9 s 'now' still on the bright window; 1.75-2.3 s caption stacks under the 3-line hook; Jordan cutaway captions over the bright window; split panels crop his face to forehead strip."
   },
   {
    "id": "2026-12-22_jre_raptor_name",
@@ -3357,6 +3365,88 @@
    "platforms": [
     "facebook"
    ]
+  },
+  {
+   "id": "2026-12-23_airrack_7_cents",
+   "date": "2026-12-23",
+   "campaign": "none - Facebook quality post (RULE 38.2; footage = Jordan Welch vault 'I Asked YouTube Millionaires How Much They Make', JW campaign pays IG + TikTok only)",
+   "pays_on": [],
+   "platforms": [
+    "facebook"
+   ],
+   "slot": "2026-12-23 13:00",
+   "hook": "Airrack: 7 cents, then a [$480K] month",
+   "caption": "Airrack posted 200-300 videos before he made his first dollar 🎥\nHis first YouTube payout was 7 cents on Jan 1, 2020. His best month since: about $480K from AdSense, and he says he burned it all on the next videos. Asked by @jordanwelch, full video on YouTube @jordanwelchyt\nHow many videos would you post before quitting?\n#youtube #contentcreator #airrack #jordanwelch",
+   "source": "downloads/jw/ytm.mp4 = Dropbox Jordan Welch Vault 'I Asked YouTube Millionaires How Much They Make [JZ7GHzkBvzs]' (4K)",
+   "trend_note": "Scan 23 Dec (Opus Pro 'editing aesthetics 2026' info-density edit; CapCut result-first hooks): payoff '$480K best month' on frame 0, explaining graphics every 3-5 s (counter, timeline board, VS card), twist ending 'burned it all'.",
+   "plan": {
+    "moment": "ytm.mp4: Airrack '$480K best month off AdSense' (431-436) -> Jordan: how many videos before first $? (364) -> '200, 300 videos' (368-373) -> '7 cents on Jan 1 2020 when I monetized' (378-382.6) -> Jordan 'just two years ago, first 7 cents' (437.5) -> 'not to brag, I burned all that money on the next videos' (444.8-448)",
+    "frame_0": "Airrack (red cap) saying 'my best month was ... $480K'",
+    "hook": "Airrack: 7 cents, then a [$480K] month",
+    "graphics": "c1 counter '200-300 videos before his first $1' + fact channel launched July 2019 (Wikipedia); c2 board Eric Decker: first payout $0.07 / 1M subs Dec 2020 / 18.7M today (tubefilter + Wikipedia); c3 VERSUS $0.07 vs $480K '6.8 million times more' (math, RULE 38.4) - also covers the source's burned '$480,000/MO' banner",
+    "music_calm_at": "none (bed off: Jordan Welch footage, brief forbids unrelated music)",
+    "predicted": {
+     "hook": 15,
+     "retention": 17,
+     "edit": 15,
+     "story": 13,
+     "caption": 8,
+     "profile": 4,
+     "total": 72
+    }
+   },
+   "fail_check": "v1 blind 69 (15/16/13/13/8/4): source's own lower third 'Airrack 10 Million Subscribers' at 4.5-5.5 s + green '$480,000/MONTH' banner (cause: burned source graphics inside the 9:16 window); counter said 300 as fact while he said '200, 300'; hook '$480K/month' read as recurring + white on a light wall. FIXED v2: pieces 1-2 cropped above the banners (3840:1740 / 3840:1840), counter title 'He says 200-300 videos', hook 'Airrack: 7 cents, then a [$480K] month' lower on the shirt, CTA lower.",
+   "file": "clips/2026-12-23_airrack_7_cents.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-23_airrack_7_cents.mp4",
+   "edit": "premium.py",
+   "approved": false,
+   "posted": false,
+   "submitted": false,
+   "approved_by": null,
+   "seated": "standing hallway interview; frame 0 = the $480K payoff line with hand-on-chin reaction; first graphic at 8.2 s",
+   "score": 73,
+   "score_by": "blind reviewers 2026-12-23 (fresh agents, anchors 401k 74 / goat 73 reproduced): v1 69, v2 73 (16/16/15/13/9/4)",
+   "precheck": "PASS 2026-12-23 (seated declared)",
+   "review_notes": "v2 remaining faults (blind): 0-2 s hook partly over his hand/beige shirt, frame 0 low-energy (hand on chin); 8-17 s some captions sit on the split divider; 12.5-13.4 s soft selfie b-roll + wipe tear across the '300'; CTA + captions stack 21-23 s.",
+   "hold_note": "NOT auto-approved 23 Dec: blind 73 + precheck PASS = passes RULE 38 (72), but the scheduled task's prompt still says 78 and auto mode stopped the approval write. Owner release: 'post 2026-12-23_airrack_7_cents'."
+  },
+  {
+   "id": "2026-12-23_trahan_penny",
+   "date": "2026-12-23",
+   "campaign": "none - Facebook quality post (RULE 38.2; footage = Jordan Welch vault 'I Asked YouTube Millionaires How Much They Make', JW campaign pays IG + TikTok only)",
+   "pays_on": [],
+   "platforms": [
+    "facebook"
+   ],
+   "slot": "2026-12-23 21:00",
+   "hook": "Ryan Trahan freaked out over his first [$15]",
+   "caption": "Ryan Trahan freaked out over his first $15 from YouTube 🪙\nIt felt like 2 hours of Texas minimum wage. Years later his 30-day penny series was his best month ever and raised about $1.4M for Feeding America. Asked by @jordanwelch, full video on YouTube @jordanwelchyt\nCould you upload every day for 30 days straight?\n#youtube #ryantrahan #contentcreator #jordanwelch",
+   "source": "downloads/jw/ytm.mp4 = Dropbox Jordan Welch Vault 'I Asked YouTube Millionaires How Much They Make [JZ7GHzkBvzs]' (4K)",
+   "trend_note": "Scan 23 Dec (Opus Pro 'editing aesthetics 2026' info-density edit; CapCut result-first hooks): payoff '$1.4M for Feeding America' on frame 0 AND repeated at the end (loop), math card, data board, VS card.",
+   "plan": {
+    "moment": "ytm.mp4: 'wow that's 15 bucks, 2 hours in Texas of minimum wage, this is going to be insane' (273.0-278.7) -> Jordan: best month? (305.1-309.3, punch-in) -> 'penny series, uploaded 30 times, left our families for 30 days' (312.8-319.5) -> payoff '$1.4M for Feeding America' + 'super rewarding, super special' (324.5-329.0)",
+    "frame_0": "Ryan Trahan: 'wow, that's 15 bucks' (hook on the darker lobby at the top)",
+    "hook": "Ryan Trahan freaked out over his first [$15]",
+    "graphics": "t1 equation 2 HRS x $7.25 = $14.50 (TWC Texas min wage fact); t2 board Penny series 2022: 30 vlogs / 192M+ views / +2M subs (tubefilter); t3 VERSUS $15 first YouTube $ vs $1.38M Feeding America (RULE 38.4)",
+    "music_calm_at": "none (bed off: Jordan Welch footage)",
+    "predicted": {
+     "hook": 15,
+     "retention": 17,
+     "edit": 15,
+     "story": 13,
+     "caption": 9,
+     "profile": 4,
+     "total": 73
+    }
+   },
+   "file": "clips/2026-12-23_trahan_penny.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-23_trahan_penny.mp4",
+   "edit": "premium.py",
+   "approved": false,
+   "posted": false,
+   "submitted": false,
+   "approved_by": null,
+   "fail_check": "v1 blind 66 (14/15/13/11/9/4): opening splice '$1.4M for Feeding America' -> 'wow, that's 15 bucks' sounded like $1.4M = $15; hook + caption both '$1.4M' at frame 0; blue accent + white words on his white shirt unreadable; split top showed only hair; $1.38M vs $1.4M mismatch. FIXED v2: story re-ordered ($15 first, $1.4M = payoff with VS card at the end), hook 'Ryan Trahan freaked out over his first [$15]' at the top on the darker lobby, accent deep pink #D81B60, t2 crop lower, VS title 'Tubefilter counted $1.38M raised', punch-in on Jordan's question."
   }
  ],
  "auto_submit": true,
