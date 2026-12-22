@@ -476,6 +476,14 @@ def context_notes(aroll, S, words, cards, caps, hook_end, end_t, acc):
         for c, _, hgt in caps:
             if c[0]["s"] < t1 and c[-1]["_end"] > t0 and y + bh + 16 > S.get("cap_y", 1330) - hgt and y < S.get("cap_y", 1330) + 30:
                 bad.append(f"{nm}: panel y {y}-{y + bh} runs into the captions - change context_y"); break
+        # M126 -> M128 (2026-12-23, CODE): a note on screen WITH live captions = two text blocks at once. 4 of 4 blind reviews
+        # since 22 Dec took edit points for it (snap_600k, sneaker_gpa x2, raptor) and those reels missed the 72 bar by 1-2.
+        # A note may share at most 0.5 s with spoken captions -> put it on a caption-free beat (B-roll / reaction / pause),
+        # or make the fact a gfx card "fact" (counts for RULE 26 too).
+        shared = sum(max(0.0, min(t1, c[-1]["_end"]) - max(t0, c[0]["s"])) for c, _, _ in caps)
+        if shared > 0.5:
+            bad.append(f"{nm}: on screen together with live captions for {shared:.1f} s (max 0.5, M128 text clutter) - move it to a "
+                       f"caption-free beat or turn it into a gfx card \"fact\"")
         bad += [x.replace("end_y", "context_y") for x in text_over_face(aroll, [(nm, t0, t1, y, bh + 40)])]   # +40: the zoom snaps move the face up under the panel
         out.append((t0, t1, placed, h, bh, y))
     if bad: raise SystemExit("CONTEXT NOTE FAIL before render: " + "; ".join(bad))

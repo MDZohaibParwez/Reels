@@ -17,6 +17,13 @@ rate, which explains views (r = -0.84 over 27 reels). Judge every reel and every
 """
 import argparse, json, os, re, statistics, subprocess, sys
 from datetime import datetime, timedelta, timezone
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from queue_io import parse_ts, normalize   # M128: one tolerant parser for every queue timestamp
+
+
+def pat(r):
+    """posted_at of a queue reel as aware UTC datetime; never raises (M128)."""
+    return parse_ts(r.get("posted_at")) or datetime(1970, 1, 1, tzinfo=timezone.utc)
 
 COLS = ["ts", "url", "views", "reach", "avg_watch_s", "skip_rate"]
 LOW_AGE = 48   # h: M67 (2026-12-09) - IG's first batch can arrive 1-2 days late; never call a reel "not distributed" before 48 h
@@ -193,7 +200,7 @@ def ingest_cr(path, q, seen, now):
         r.update(status=status, cr_status=status, cr_views=views, cr_checked_at=now.strftime("%Y-%m-%dT%H:%M:%SZ"))
         if need:
             r["cr_views_to_min"] = int(need)
-        pa = datetime.strptime(post["postedAt"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
+        pa = datetime.strptime(post["postedAt"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc) if re.match(r"\d{4}-\d\d-\d\dT", post["postedAt"] or "") else (parse_ts(post["postedAt"]) or now)
         if r["id"] not in seen and (now - pa).total_seconds() < 72 * 3600:      # older = outside the Metricool date range asked for
             r.update(views=views, views_checked_at=r["cr_checked_at"], views_source="content rewards (Metricool not listed yet)")
             fresh.append((r["id"], views, (now - pa).total_seconds() / 3600, camp_key(r.get("campaign", ""))))
@@ -220,7 +227,7 @@ def context_table(q, root, since="2026-12-14T04:00"):
         v = r.get("reach") if r.get("reach") is not None else r.get("views")
         if not r.get("posted_at") or r["posted_at"] < since or v is None:
             continue
-        pa = datetime.strptime(r["posted_at"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
+        pa = pat(r)
         if v < 50 and (now - pa).total_seconds() / 3600 < ZERO_AGE:
             continue
         try:
@@ -240,7 +247,7 @@ def slot_table(q, now, days=7):
     for r in q["reels"]:
         if not r.get("posted_at") or r.get("reach") is None:
             continue
-        pa = datetime.strptime(r["posted_at"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
+        pa = pat(r)
         age = (now - pa).total_seconds() / 3600
         if age < ZERO_AGE or age > days * 24 + 12:
             continue
@@ -279,8 +286,9 @@ def process_misses(q, now):
     for r in q["reels"]:
         if not r.get("posted") or not r.get("posted_at"):
             continue
-        pa = datetime.strptime(r["posted_at"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
-        if not r.get("submitted") and (now - pa).total_seconds() > 1800 and (now - pa).days < 10:
+        pa = pat(r)
+        no_campaign = str(r.get("campaign") or "none").lower().startswith("none")   # M128: FB quality posts have nothing to submit
+        if not no_campaign and not r.get("submitted") and (now - pa).total_seconds() > 1800 and (now - pa).days < 10:
             out.append(f"SUBMIT MISSED: {r['id']} posted {r['posted_at']} - not submitted within 30 min (payout lost)")
         m = re.match(r"(\d{4}-\d{2}-\d{2}) (\d{2}):(\d{2}) IST", r.get("slot") or "")
         if m:
@@ -316,7 +324,16 @@ def starvation(q, now, max_gap_h=36, unscored_h=12):
       BAR BLOCKS  - every waiting reel is below queue min_score -> only an owner release or a new batch fills the slots."""
     out, min_score = [], q.get("min_score") or 0
     posted = [r for r in q["reels"] if r.get("posted") and r.get("posted_at")]
-    last = max(posted, key=lambda r: r["posted_at"]) if posted else None
+    # M128 (2026-12-23): ONE "last post" for all platforms let a Facebook-only post (22 Dec) hide 4+ days without any
+    # Instagram post (last IG 18 Dec). Judge each platform on its own.
+    def is_ig(r):
+        return "instagram.com" in (r.get("post_url") or "") or bool(r.get("ig_media_id") or r.get("media_id"))
+    def is_fb(r):
+        return bool(r.get("fb_video_id") or r.get("fb_post_url") or r.get("fb_post_id"))
+    last_by = {}
+    for name, test in (("Instagram", is_ig), ("Facebook", is_fb)):
+        ps = [r for r in posted if test(r)]
+        last_by[name] = max(ps, key=pat) if ps else None
     waiting = []
     for r in q["reels"]:
         if r.get("posted") or r.get("dropped") or r.get("parked"):
@@ -342,12 +359,18 @@ def starvation(q, now, max_gap_h=36, unscored_h=12):
         else:
             why = f"score {r['score']} but not approved ({(r.get('hold_note') or 'no hold_note')[:60]})"
         waiting.append((r["id"], why, r.get("score")))
-    if last:
-        pa = datetime.strptime(last["posted_at"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
-        gap = (now - pa).total_seconds() / 3600
+    for name, last in last_by.items():
+        if not last:
+            continue
+        gap = (now - pat(last)).total_seconds() / 3600
         if gap > max_gap_h:
             w = "; ".join(f"{i} ({why})" for i, why, _ in waiting) or "queue EMPTY - the batch run made nothing"
-            out.append(f"STARVATION: no post for {gap:.0f} h (last {last['id']} {last['posted_at'][:16]}Z). Waiting: {w}")
+            out.append(f"STARVATION {name.upper()}: no {name} post for {gap:.0f} h (last {last['id']} {last['posted_at'][:16]}Z). Waiting: {w}")
+            # M128: an alarm alone did not refill the slots (M123 -> still 0 IG posts 4 days later). Name the one job that does.
+            near = sorted([x for x in waiting if x[2] is not None and x[2] < min_score], key=lambda x: -x[2])
+            if near and not any(why.startswith("approved") for _, why, _ in waiting):
+                out.append(f"FIRST JOB OF THE NEXT BATCH (RULE 38.1 + M128): re-edit {near[0][0]} (score {near[0][2]}, {near[0][1]}) "
+                           f"until a blind score >= {min_score} BEFORE making new reels; its hold_note / fail_check lists the faults")
     scored = [s for _, _, s in waiting if s is not None]
     if waiting and scored and all(s < min_score for s in scored) and not any(why.startswith("approved") for _, why, _ in waiting):
         out.append(f"BAR BLOCKS ALL: {len(scored)} waiting reel(s) score {sorted(scored, reverse=True)} - all below min_score "
@@ -365,9 +388,11 @@ def main():
     data = json.load(open(a.rows))
     rows = data["rows"] if isinstance(data, dict) else data
     q = json.load(open(a.queue))
+    ts_fixes = normalize(q)          # M128: "2026-12-22 17:58 IST" etc. -> canonical UTC before anything reads it
     by = {r.get("post_url", "").rstrip("/"): r for r in q["reels"] if r.get("post_url")}
     now = datetime.now(timezone.utc)
     out, alerts, low_reach, all_rows, seen = [], [], {}, [], set()
+    alerts += [f"TIMESTAMP FIXED (M128, writer used a non-ISO time): {f}" for f in ts_fixes]
     for row in rows:
         d = dict(zip(COLS, row))
         r = by.get(str(d["url"]).rstrip("/"))
