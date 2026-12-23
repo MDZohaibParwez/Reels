@@ -83,7 +83,6 @@
  },
  "account": {
   "daily_reach": {
-   "20261213": 334,
    "20261214": 127,
    "20261215": 1,
    "20261216": 76,
@@ -92,11 +91,12 @@
    "20261219": 0,
    "20261220": 0,
    "20261221": 0,
-   "20261222": 0
+   "20261222": 0,
+   "20261223": 0
   },
   "status": "check",
   "since": "2026-12-12",
-  "checked": "2026-12-22T20:00Z",
+  "checked": "2026-12-23T19:50Z",
   "reason": "5 of the last 8 mature reels have reach < 50: 2026-12-16_rac_backflip_catch 0, 2026-12-16_jake_goat_fight 0, 2026-12-15_vulcan_audition 0, 2026-12-15_vulcan_fifty_mice 0, 2026-12-14_samham_huarache 0"
  },
  "ig_slots": {

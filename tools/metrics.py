@@ -334,7 +334,7 @@ def starvation(q, now, max_gap_h=36, unscored_h=12):
     for name, test in (("Instagram", is_ig), ("Facebook", is_fb)):
         ps = [r for r in posted if test(r)]
         last_by[name] = max(ps, key=pat) if ps else None
-    waiting = []
+    waiting, passing = [], []
     for r in q["reels"]:
         if r.get("posted") or r.get("dropped") or r.get("parked"):
             continue
@@ -357,7 +357,9 @@ def starvation(q, now, max_gap_h=36, unscored_h=12):
         elif r["score"] < min_score:
             why = f"score {r['score']} < {min_score}"
         else:
-            why = f"score {r['score']} but not approved ({(r.get('hold_note') or 'no hold_note')[:60]})"
+            why = f"PASSES THE BAR (score {r['score']} >= {min_score}) but not approved"
+            if str(r.get("precheck") or "").upper().startswith("PASS") and age_d * 24 > 6:
+                passing.append((r["id"], r["score"], ",".join(r.get("platforms") or ["instagram", "facebook"])))
         waiting.append((r["id"], why, r.get("score")))
     for name, last in last_by.items():
         if not last:
@@ -367,10 +369,22 @@ def starvation(q, now, max_gap_h=36, unscored_h=12):
             w = "; ".join(f"{i} ({why})" for i, why, _ in waiting) or "queue EMPTY - the batch run made nothing"
             out.append(f"STARVATION {name.upper()}: no {name} post for {gap:.0f} h (last {last['id']} {last['posted_at'][:16]}Z). Waiting: {w}")
             # M128: an alarm alone did not refill the slots (M123 -> still 0 IG posts 4 days later). Name the one job that does.
+            # M133 (2026-12-24): with 2 reels ALREADY over the bar (73 / 73) this still sent the batch to re-edit a 70 reel -
+            # the block was the approval step, not the edit. Re-edit only when nothing passing is waiting.
             near = sorted([x for x in waiting if x[2] is not None and x[2] < min_score], key=lambda x: -x[2])
-            if near and not any(why.startswith("approved") for _, why, _ in waiting):
+            if near and not passing and not any(why.startswith("approved") for _, why, _ in waiting):
                 out.append(f"FIRST JOB OF THE NEXT BATCH (RULE 38.1 + M128): re-edit {near[0][0]} (score {near[0][2]}, {near[0][1]}) "
                            f"until a blind score >= {min_score} BEFORE making new reels; its hold_note / fail_check lists the faults")
+    # M133 (2026-12-24, 3rd starvation in a row: M123 -> M128 -> M133): reels that pass queue min_score + precheck sat
+    # unapproved for 20+ h because the STORED task prompts ("CEO - 4-hourly run", "Clip machine - roz ki reels") still say
+    # ">= 78" / "only campaign reels" while RULE 38 (owner, 22 Dec) = 72 + Facebook quality posts. Auto mode refuses an
+    # approval the task prompt forbids, so no agent can fix it - only the owner (release or edit those 2 prompts).
+    if passing:
+        ids = ", ".join(f"{i} ({s}, {p})" for i, s, p in passing)
+        out.append(f"APPROVAL BLOCKED (M133): {len(passing)} reel(s) pass min_score {min_score} + precheck but are NOT approved: {ids}. "
+                   f"No batch re-edit needed. OWNER ACTION: reply 'post <id>' for each, OR change '78' -> '{min_score}' and drop "
+                   f"'only campaign reels' in the stored prompts of 'CEO - 4-hourly run' + 'Clip machine - roz ki reels' (RULE 38). "
+                   f"Daily review must message him the same day.")
     scored = [s for _, _, s in waiting if s is not None]
     if waiting and scored and all(s < min_score for s in scored) and not any(why.startswith("approved") for _, why, _ in waiting):
         out.append(f"BAR BLOCKS ALL: {len(scored)} waiting reel(s) score {sorted(scored, reverse=True)} - all below min_score "
