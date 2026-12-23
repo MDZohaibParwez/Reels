@@ -3256,7 +3256,7 @@
    ],
    "pays_note": "Pays Instagram + TikTok only - Facebook post is unpaid. Brief (Notion rules): only supplied footage (Dropbox vault), keep Jordan visible somewhere, voice clear, accurate captions, no unrelated music/footage/claims, point to his channels, caption tags @jordanwelchyt @jordanwelch, 30 % US audience.",
    "hook": "He failed math, now sells [$100K+] monthly",
-   "slot": "2026-12-23 09:00",
+   "slot": "2026-12-24 09:00 IST",
    "caption": "He failed math, now sells $100K+ in sneakers a month 👟\nHe had a 1.4 GPA. His first flip made $50 at 14, then $1,200 a pair on Off-White UNCs. Now his sneaker business brings in $100K-$150K a month in revenue. Asked by @jordanwelch, full video on YouTube @jordanwelchyt\nWhat was the first thing you ever flipped?\n#sneakers #reselling #sidehustle #jordanwelch",
    "trend_note": "Scan 23 Dec (Opus Pro 'editing aesthetics 2026', updated 10 Dec: 'information-density edit' = lower-thirds/graphics that explain, calm voice; CapCut first-3-second patterns): applied = a new explaining graphic every 2-4 s (report card, UNC price board, SCHOOL vs SNEAKERS versus, buyers board), payoff number in the hook on frame 0.",
    "source": "downloads/jw/teen.mp4 = Dropbox 'Jordan Welch Vault/Main Channel/Asking Teen Millionaires How They Got Rich [mInBOo7Jrvk].mp4' (4K)",
@@ -3281,14 +3281,14 @@
    "file": "clips/2026-12-23_jw_sneaker_gpa.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-23_jw_sneaker_gpa.mp4",
    "edit": "premium.py",
-   "approved": false,
+   "approved": true,
    "posted": false,
    "submitted": false,
    "score": 73,
    "score_by": "blind reviewer 2026-12-23 (fresh agent, anchors 401k 74 / goat 73 reproduced): v4 67, v5 73 (16/17/14/13/9/4)",
    "fail_check": "v4 blind 67 (14/16/13/11/9/4): (1) hook 'now sells' white over the bright window + 3 text layers at 0-2 s (hook + name label + captions); (2) ended mid-sentence 'don't have the best grade-' and the CTA sat on the window; (3) split top panel cut his head at 9-11 s, faint words on the Jordan shot. CAUSES: frame-0 pose puts the window right of his shirt; tail piece cut inside a sentence. FIXED in v5: name label removed, hook 84 px on the shirt (y 1120), tail spliced to a full sentence '...failing school, you have potential', CTA moved onto the shirt (end_y 1150), split crop y 30. | v3 (22 Dec, 71): v1 71: B-roll showed the Chicago Jordan 1 while he says 'UNCs' (wrong shoe), red keywords unreadable on his black shirt, revenue given away at 6 s then the story went backwards, '$150K' = top of a range. Fixed: stockroom B-roll, yellow accent, hook '$100K+', story re-ordered (GPA -> $50 -> $1,200 -> $100-150K). v3 71: CONTEXT notes collide with subtitles (6, 9, 13.5 s), opening words mumbled in the source + profile face, no end question card.",
-   "hold_note": "NOT auto-approved 23 Dec: blind 73 + precheck PASS = passes RULE 38 (72), but the scheduled task's prompt still says 78 and auto mode stopped the approval write. Owner release: 'post 2026-12-23_jw_sneaker_gpa'.",
-   "approved_by": null,
+   "hold_note": "NOT auto-approved 23 Dec: blind 73 + precheck PASS = passes RULE 38 (72), but the scheduled task's prompt still says 78 and auto mode stopped the approval write. Owner release: 'post 2026-12-23_jw_sneaker_gpa'. | RELEASED by owner 24 Dec (below bar, his call).",
+   "approved_by": "Zohaib 2026-12-24 (owner release in chat: 'Koi nhi upload karo' -> all 4)",
    "date": "2026-12-23",
    "seated": "standing interview in his stockroom; payoff number in the hook on frame 0; report-card graphic at 3.3 s (only seated slot used on 23 Dec)",
    "platforms": [
@@ -3374,7 +3374,7 @@
    "platforms": [
     "facebook"
    ],
-   "slot": "2026-12-23 13:00",
+   "slot": "2026-12-24 18:00 IST",
    "hook": "Airrack: 7 cents, then a [$480K] month",
    "caption": "Airrack posted 200-300 videos before he made his first dollar 🎥\nHis first YouTube payout was 7 cents on Jan 1, 2020. His best month since: about $480K from AdSense, and he says he burned it all on the next videos. Asked by @jordanwelch, full video on YouTube @jordanwelchyt\nHow many videos would you post before quitting?\n#youtube #contentcreator #airrack #jordanwelch",
    "source": "downloads/jw/ytm.mp4 = Dropbox Jordan Welch Vault 'I Asked YouTube Millionaires How Much They Make [JZ7GHzkBvzs]' (4K)",
@@ -3399,16 +3399,16 @@
    "file": "clips/2026-12-23_airrack_7_cents.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-23_airrack_7_cents.mp4",
    "edit": "premium.py",
-   "approved": false,
+   "approved": true,
    "posted": false,
    "submitted": false,
-   "approved_by": null,
+   "approved_by": "Zohaib 2026-12-24 (owner release in chat: 'Koi nhi upload karo' -> all 4)",
    "seated": "standing hallway interview; frame 0 = the $480K payoff line with hand-on-chin reaction; first graphic at 8.2 s",
    "score": 73,
    "score_by": "blind reviewers 2026-12-23 (fresh agents, anchors 401k 74 / goat 73 reproduced): v1 69, v2 73 (16/16/15/13/9/4)",
    "precheck": "PASS 2026-12-23 (seated declared)",
    "review_notes": "v2 remaining faults (blind): 0-2 s hook partly over his hand/beige shirt, frame 0 low-energy (hand on chin); 8-17 s some captions sit on the split divider; 12.5-13.4 s soft selfie b-roll + wipe tear across the '300'; CTA + captions stack 21-23 s.",
-   "hold_note": "NOT auto-approved 23 Dec: blind 73 + precheck PASS = passes RULE 38 (72), but the scheduled task's prompt still says 78 and auto mode stopped the approval write. Owner release: 'post 2026-12-23_airrack_7_cents'."
+   "hold_note": "NOT auto-approved 23 Dec: blind 73 + precheck PASS = passes RULE 38 (72), but the scheduled task's prompt still says 78 and auto mode stopped the approval write. Owner release: 'post 2026-12-23_airrack_7_cents'. | RELEASED by owner 24 Dec (below bar, his call)."
   },
   {
    "id": "2026-12-23_trahan_penny",
@@ -3484,7 +3484,7 @@
    "file": "clips/2026-12-24_iman_service_5k.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-24_iman_service_5k.mp4",
    "edit": "premium.py",
-   "approved": false,
+   "approved": true,
    "posted": false,
    "submitted": false,
    "platforms": [
@@ -3494,7 +3494,9 @@
    "score": 64,
    "score_by": "blind reviewers 2026-12-24 (3 fresh agents, each calibrated on the 401k / goat anchors within 3 pts): v1 65, v2 69, v3 64 (15/14/13/10/8/4). Final = latest version's blind score.",
    "fail_check": "v1 65 (15/13/14/11/8/4): speaker shrunk into split-card top panels ~80 % of the reel (3.5-21.5 s) + faceless VS card 3 s; 'median' vs 'average' mismatch; kicker 'agency since 16' read as unsourced; 3 text layers at 0-2 s ('$5K' twice). CAUSE: split cards used as long stretches. FIXED v2: full-bleed 'over' pop-ins 2.1 s (caps off), VS 2.1 s, 'MEDIAN', J-cut on Iman while Jordan talks (his light jacket killed white captions), CTA split only for the last 3.7 s. v2 69: '$7K' not heard (reviewer) -> CAUSE (M134, code): the suspense riser (3.6 s file, gain set from its quiet first 1.5 s) masked 'personal trainer, $7,000' on the final mix (medium.en lost the words). FIXED v3: premium.py measures a riser's peak over the whole file + uses the shortest riser at voice-peak -18 dB; 'personal trainer, 7,000' audible again; kicker titles 60 px white (mg.py title_size/title_color). v3 64 (different reviewer, stricter): 7-line equation stack at 8.5 s, hook edge-to-edge over the beige sweater + captions under it, full-screen BLS card hides him 2 s, CTA panel slices his face at 21 s, value = claim without a how-to, last 4 s = host chat.",
-   "hold_note": "auto-CEO 2026-12-24: NOT approved - blind 64 < 78 (task bar) and < 72 (RULE 38) after 2 fix rounds. Next re-edit if any: headline = his own words 'It's SO easy to make $5K/month' inside safe margins, captions hidden while the headline is up, 2-line equation, add 347-350 s ('a little coaching and guidance') as the how-to, end on Iman's laugh instead of the CTA panel."
+   "hold_note": "auto-CEO 2026-12-24: NOT approved - blind 64 < 78 (task bar) and < 72 (RULE 38) after 2 fix rounds. Next re-edit if any: headline = his own words 'It's SO easy to make $5K/month' inside safe margins, captions hidden while the headline is up, 2-line equation, add 347-350 s ('a little coaching and guidance') as the how-to, end on Iman's laugh instead of the CTA panel. | RELEASED by owner 24 Dec (below bar, his call).",
+   "approved_by": "Zohaib 2026-12-24 (owner release in chat: 'Koi nhi upload karo' -> all 4)",
+   "slot": "2026-12-24 13:00 IST"
   },
   {
    "id": "2026-12-24_iman_money_happy",
@@ -3529,7 +3531,7 @@
    "file": "clips/2026-12-24_iman_money_happy.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-24_iman_money_happy.mp4",
    "edit": "premium.py",
-   "approved": false,
+   "approved": true,
    "posted": false,
    "submitted": false,
    "platforms": [
@@ -3539,7 +3541,10 @@
    "score": 62,
    "score_by": "blind reviewers 2026-12-24 (3 fresh agents, anchors within 3 pts): v1 59, v2 63, v3 62 (14/14/12/11/7/4)",
    "fail_check": "v1 59: hook white on his white T-shirt, '$20K+ a day' overclaimed (company revenue, not spoken), pink hook + pink captions stacked, faceless 4.0-8.5 s (VS card + tennis B-roll), Jordan's Rolex line over a different shoot, unsourced '$1.6M watches'. CAUSES: source = white shirt on a pale couch (no dark band for text; RULE 39 forbids backing), the source cuts to B-roll on the 'travel' line. FIXED v2/v3: hook = his own spoken words, VS 2.1 s, 'HE SAYS' on uncut-source facts, 0.4 s tail, riser fix (M134: '30K' audible again), bigger white kicker titles, 'I don't crack a smile' caption. v3 62: hook still barely legible on the white shirt, frame 0 eyes down/soft, speaker gone 4.0-8.75 s and shrunk in split cards ~8 s, unspoken numbers backed only by 'he says'.",
-   "hold_note": "auto-CEO 2026-12-24: NOT approved - blind 62 < 78 / < 72 after 2 fix rounds. Layout cannot carry white text (white tee); a re-edit needs the M132 code fix (luma check / placement) or a different frame-0 shot."
+   "hold_note": "auto-CEO 2026-12-24: NOT approved - blind 62 < 78 / < 72 after 2 fix rounds. Layout cannot carry white text (white tee); a re-edit needs the M132 code fix (luma check / placement) or a different frame-0 shot. | RELEASED by owner 24 Dec (below bar, his call).",
+   "approved_by": "Zohaib 2026-12-24 (owner release in chat: 'Koi nhi upload karo' -> all 4)",
+   "slot": "2026-12-25 09:00 IST",
+   "approve_from": "2026-12-25 09:00 IST"
   }
  ],
  "auto_submit": true,
