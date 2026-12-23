@@ -69,7 +69,8 @@ def fit(t, k, size, maxw):
 
 
 def title(img, S, t, W, y):
-    if S.get("title"): put(img, label(S["title"], fit(S["title"], "s", 52, W - 120), (205, 208, 218)), W / 2, y - 24 * (1 - eo(t / .25)), 1, eo(t / .2))
+    # M134 (24 Dec): 52 px grey kicker titles over light footage ("over" cards) were unreadable for 2/2 blind reviewers -> "title_size" / "title_color"
+    if S.get("title"): put(img, label(S["title"], fit(S["title"], "s", S.get("title_size", 52), W - 120), hexrgb(S["title_color"]) if S.get("title_color") else (205, 208, 218)), W / 2, y - 24 * (1 - eo(t / .25)), 1, eo(t / .2))
 
 
 def k_versus(S, t, img, W, H, acc):

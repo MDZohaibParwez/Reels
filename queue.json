@@ -3451,6 +3451,95 @@
    "score_by": "blind reviewers 2026-12-23 (fresh agents, anchors reproduced): v1 66, v2 70 (16/16/13/12/9/4), v3 70",
    "precheck": "PASS 2026-12-23",
    "hold_note": "auto-CEO 2026-12-23: below 72 after 2 fix rounds -> not approvable. Next re-edit: end on 'super rewarding' (source 328.2) - reviewer still hears speech in the last 0.25 s; captions in white/dark on his white shirt (pink accent unreadable at 0.5-3 s, 15-16.5 s); split top panel at 10.4-12.5 s shows hair / half map -> use a face shot from the interview instead of his vlog b-roll."
+  },
+  {
+   "id": "2026-12-24_iman_service_5k",
+   "date": "2026-12-24",
+   "campaign": "Jordan Welch Clipping (ClipHaus, $1.00/1K IG + TikTok per public page 24 Dec, min payout = 1,000 views, $5,885 of $6K left on 24 Dec) - https://contentrewards.com/c/campaigns/8b871c87-7a03-44be-9bcd-382f73ed34a7",
+   "pays_on": [
+    "instagram"
+   ],
+   "pays_note": "Pays Instagram + TikTok only - Facebook post is unpaid. Brief: only supplied footage (Dropbox vault), keep Jordan visible somewhere, voice clear, accurate captions, no unrelated music/footage/claims, point to his channels, caption tags @jordanwelchyt @jordanwelch, 30 % US audience.",
+   "hook": "Iman Gadzhi: trainers can make [$5K] a month",
+   "caption": "Iman Gadzhi: trainers can make $5K a month 💪\nHis point: it's not the skill, it's who you sell to and how you position the offer. For scale, the US median fitness trainer earns $47,160 a year (BLS, May 2025). Asked by @jordanwelch on a walk in Hyde Park, full video on YouTube @jordanwelchyt\nWhich skill could you sell for $5K a month?\n#sidehustle #servicebusiness #imangadzhi #jordanwelch",
+   "trend_note": "Scan 24 Dec (CapCut 'micro-storytelling reels' + Opus 'editing aesthetics 2026'): 'show the result first', hook in under 2 s, 'every frame one job', assume muted playback; Opus: graphics every 4-6 s for explain edits. Applied: payoff line spoken on frame 0, a graphic every ~3-4 s, keyword captions.",
+   "source": "downloads/jw/iman.mp4 = Dropbox 'Jordan Welch Vault' I-Spent-A-Day-With-Iman-Gadzhi-ljSKppe4GEs.mp4 (4K 3840x2160, 10:34)",
+   "plan": {
+    "moment": "iman.mp4 Hyde Park walk 335.4-353.5 (Iman: '$5,000 a month as a personal trainer, $7,000 as a piano coach ... it's about who you're selling to and the way you position the offer ... doesn't matter what service-based industry') + 357.1-366.7 (Jordan: 'service-based businesses are the lowest barrier of entry ... best margins', Iman laughs 'completely agreed' = reaction beat)",
+    "frame_0": "Iman walking + talking, says '$5,000 a month' at 0.7 s (payoff first, walking = action gate)",
+    "hook": "Iman Gadzhi: trainers can make [$5K] a month (named person on screen, spoken number)",
+    "graphics": "o1 board trainer $5K / piano $7K (spoken) + fact 'agency since 16' (uncut 76-81 s); o2 equation BUYER + OFFER = $5K+; k3b VERSUS BLS median $3.9K/mo vs $5K (RULE 38.4, fact bls.gov); o4 'LOWEST barrier' + fact host teaches e-com (uncut 354-357 s); k5 split question CTA with both laughing",
+    "music_calm_at": "none: campaign forbids unrelated music (bed off, SFX + room tone only)",
+    "predicted": {
+     "hook": 18,
+     "retention": 17,
+     "edit": 17,
+     "story": 13,
+     "caption": 9,
+     "profile": 4,
+     "total": 78,
+     "note": "best-case plan target; blind reviews have landed 3-10 below plan since 17 Dec (M121)"
+    }
+   },
+   "file": "clips/2026-12-24_iman_service_5k.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-24_iman_service_5k.mp4",
+   "edit": "premium.py",
+   "approved": false,
+   "posted": false,
+   "submitted": false,
+   "platforms": [
+    "instagram",
+    "facebook"
+   ],
+   "score": 64,
+   "score_by": "blind reviewers 2026-12-24 (3 fresh agents, each calibrated on the 401k / goat anchors within 3 pts): v1 65, v2 69, v3 64 (15/14/13/10/8/4). Final = latest version's blind score.",
+   "fail_check": "v1 65 (15/13/14/11/8/4): speaker shrunk into split-card top panels ~80 % of the reel (3.5-21.5 s) + faceless VS card 3 s; 'median' vs 'average' mismatch; kicker 'agency since 16' read as unsourced; 3 text layers at 0-2 s ('$5K' twice). CAUSE: split cards used as long stretches. FIXED v2: full-bleed 'over' pop-ins 2.1 s (caps off), VS 2.1 s, 'MEDIAN', J-cut on Iman while Jordan talks (his light jacket killed white captions), CTA split only for the last 3.7 s. v2 69: '$7K' not heard (reviewer) -> CAUSE (M134, code): the suspense riser (3.6 s file, gain set from its quiet first 1.5 s) masked 'personal trainer, $7,000' on the final mix (medium.en lost the words). FIXED v3: premium.py measures a riser's peak over the whole file + uses the shortest riser at voice-peak -18 dB; 'personal trainer, 7,000' audible again; kicker titles 60 px white (mg.py title_size/title_color). v3 64 (different reviewer, stricter): 7-line equation stack at 8.5 s, hook edge-to-edge over the beige sweater + captions under it, full-screen BLS card hides him 2 s, CTA panel slices his face at 21 s, value = claim without a how-to, last 4 s = host chat.",
+   "hold_note": "auto-CEO 2026-12-24: NOT approved - blind 64 < 78 (task bar) and < 72 (RULE 38) after 2 fix rounds. Next re-edit if any: headline = his own words 'It's SO easy to make $5K/month' inside safe margins, captions hidden while the headline is up, 2-line equation, add 347-350 s ('a little coaching and guidance') as the how-to, end on Iman's laugh instead of the CTA panel."
+  },
+  {
+   "id": "2026-12-24_iman_money_happy",
+   "date": "2026-12-24",
+   "campaign": "Jordan Welch Clipping (ClipHaus, $1.00/1K IG + TikTok per public page 24 Dec, min payout = 1,000 views, $5,885 of $6K left on 24 Dec) - https://contentrewards.com/c/campaigns/8b871c87-7a03-44be-9bcd-382f73ed34a7",
+   "pays_on": [
+    "instagram"
+   ],
+   "pays_note": "Pays Instagram + TikTok only - Facebook post is unpaid. Brief: only supplied footage (Dropbox vault), keep Jordan visible somewhere, voice clear, accurate captions, no unrelated music/footage/claims, point to his channels, caption tags @jordanwelchyt @jordanwelch, 30 % US audience.",
+   "hook": "Iman Gadzhi: money will not make you [happy]",
+   "caption": "Iman Gadzhi: money will not make you happy 💸\nHe told @jordanwelch his happiest stage was $10K-$30K a month. Past that \"you get used to stuff\", and a $150K watch goes straight to the vault. A 2023 PNAS study found most people do get happier with more income; an unhappy group levels off around $100K a year. Full video on YouTube @jordanwelchyt\nWould $10K a month be enough for you?\n#moneymindset #happiness #imangadzhi #jordanwelch",
+   "trend_note": "Scan 24 Dec (CapCut 'micro-storytelling reels' + Opus 'editing aesthetics 2026'): 'show the result first', hook in under 2 s, 'every frame one job', assume muted playback; Opus: graphics every 4-6 s for explain edits. Applied: payoff line spoken on frame 0, a graphic every ~3-4 s, keyword captions.",
+   "source": "downloads/jw/iman.mp4 = Dropbox 'Jordan Welch Vault' I-Spent-A-Day-With-Iman-Gadzhi-ljSKppe4GEs.mp4 (4K 3840x2160, 10:34)",
+   "seated": "couch interview; frame 0 = the payoff line spoken by the hook person; travel B-roll at 6 s, Rolex-store B-roll at 11 s (only seated slot used 24 Dec)",
+   "plan": {
+    "moment": "iman.mp4 couch 498.95-500.1 ('money will not make you happy', frame 0) -> 469-480.6 (happiest stage $10-30K a month, travel, 99 % of things, past that you get used to stuff) -> 486-490 (Jordan: two Rolexes, barely crack a smile / 'I don't crack a smile') -> 492.8-496 ($150K watch -> assistant -> vault) -> 500.9-504.3 ('you're not allowed to say that until you've actually made money')",
+    "frame_0": "Iman on the couch saying 'money will not make you happy' (eyes gate 0.29 PASS, but looking down)",
+    "hook": "Iman Gadzhi: money will not make you [happy] (his own words on frame 0)",
+    "graphics": "k1 VERSUS $10-30K a month vs $20K+ a day + fact (uncut 161-167 s); k2 PNAS 2023 board (eurekalert.org/news-releases/981848); k3 $150K watch -> assistant -> vault + fact $1.6M in / $3M now (uncut 425-432 s); k4 split CTA question",
+    "music_calm_at": "none: campaign forbids unrelated music",
+    "predicted": {
+     "hook": 16,
+     "retention": 16,
+     "edit": 16,
+     "story": 14,
+     "caption": 9,
+     "profile": 4,
+     "total": 75,
+     "note": "under 78 at plan time; built anyway as the 2nd campaign reel of the day - logged as a plan miss"
+    }
+   },
+   "file": "clips/2026-12-24_iman_money_happy.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-24_iman_money_happy.mp4",
+   "edit": "premium.py",
+   "approved": false,
+   "posted": false,
+   "submitted": false,
+   "platforms": [
+    "instagram",
+    "facebook"
+   ],
+   "score": 62,
+   "score_by": "blind reviewers 2026-12-24 (3 fresh agents, anchors within 3 pts): v1 59, v2 63, v3 62 (14/14/12/11/7/4)",
+   "fail_check": "v1 59: hook white on his white T-shirt, '$20K+ a day' overclaimed (company revenue, not spoken), pink hook + pink captions stacked, faceless 4.0-8.5 s (VS card + tennis B-roll), Jordan's Rolex line over a different shoot, unsourced '$1.6M watches'. CAUSES: source = white shirt on a pale couch (no dark band for text; RULE 39 forbids backing), the source cuts to B-roll on the 'travel' line. FIXED v2/v3: hook = his own spoken words, VS 2.1 s, 'HE SAYS' on uncut-source facts, 0.4 s tail, riser fix (M134: '30K' audible again), bigger white kicker titles, 'I don't crack a smile' caption. v3 62: hook still barely legible on the white shirt, frame 0 eyes down/soft, speaker gone 4.0-8.75 s and shrunk in split cards ~8 s, unspoken numbers backed only by 'he says'.",
+   "hold_note": "auto-CEO 2026-12-24: NOT approved - blind 62 < 78 / < 72 after 2 fix rounds. Layout cannot carry white text (white tee); a re-edit needs the M132 code fix (luma check / placement) or a different frame-0 shot."
   }
  ],
  "auto_submit": true,

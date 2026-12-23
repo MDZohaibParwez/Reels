@@ -576,13 +576,17 @@ def pack_events(aroll, dur, cards, card_exits, spec_times, reveal, S):
     prio = {"impact": 0, "riser": 0, "whoosh": 1, "ding": 2, "pop": 3}
     for cat, t, off, kind in sorted(want, key=lambda w: prio[w[3] if isinstance(w[3], str) else "riser"]):
         if isinstance(kind, tuple):  # riser: ends exactly on the payoff
-            f = pick(cat); d = next(x["dur"] for x in idx[cat] if os.path.join(PACK_ROOT, x["file"]) == f); t = max(kind[1] - d, 0.2)
+            # M134 (24 Dec): a 3.6 s riser at voice-peak - 11 dB sat under continuous speech and masked "personal trainer, $7,000"
+            # (medium.en lost the words on the FINAL mix; blind reviewer: riser +6 dB over the voice mean). A riser is SUSTAINED energy,
+            # so peak-matching makes it far louder than a whoosh: use the SHORTEST riser and 18 dB under the voice peak.
+            f = os.path.join(PACK_ROOT, min(idx[cat], key=lambda x: x["dur"])["file"]); used.add(os.path.relpath(f, PACK_ROOT))
+            d = next(x["dur"] for x in idx[cat] if os.path.join(PACK_ROOT, x["file"]) == f); t = max(kind[1] - d, 0.2); off = 18.0
             kind = "riser"
         else:
             f = pick(cat, 1.2 if cat in ("whoosh", "button", "digital", "money", "positive") else None)
         if kind in ("pop", "ding", "whoosh") and any(abs(t - x) < 0.3 for x in taken) and not (kind == "whoosh" and t < 0.05):
             continue
-        pk, _ = _peak_db(f, 1.5)
+        pk, _ = _peak_db(f, None if kind == "riser" else 1.5)   # M134: a riser builds up - its first 1.5 s are quiet, so a 1.5 s peak over-boosted it
         db = (vpk - off) - pk + rnd.uniform(-0.8, 0.8)   # SFX peak = voice peak - off (8-10 dB under for whooshes)
         ev.append((f, max(t, 0.0), min(db, 18.0))); taken.append(t)
     ev = [e for e in ev if e[1] < dur - 0.1]
