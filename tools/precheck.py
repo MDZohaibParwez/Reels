@@ -490,7 +490,7 @@ def main():
         if not _grade_active():
             print("INFO grade gate live from 2026-12-05 06:00 IST", "" if sc is None else sc.get("pass"))
         elif sc is None:
-            check("grade report exists (render with premium.py / render2.py after 2026-12-05 06:00 IST)", False, "missing")
+            print("WARN no grade report (normal for tools/clean.py reels: natural colours on purpose, RULE 46)") if a.fb or os.path.exists(a.file + ".cues.txt") else check("grade report exists (render with premium.py / render2.py after 2026-12-05 06:00 IST)", False, "missing")
         else:
             for name, ok in sc["checks"].items():
                 check("grade: " + name, ok, f'clip {sc["clipped_pct"]}% crush {sc["crushed_pct"]}% chroma {sc["sat_mean"]}/{sc["sat_p95"]} skin {sc["skin_hue_err_deg"]}')

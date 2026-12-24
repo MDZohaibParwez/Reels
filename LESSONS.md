@@ -1854,3 +1854,27 @@ premium.py judges every text block on the WORST part of the picture under it. Wh
 Neither (white shirt + black microphone, bright window + dark hair) -> a white rounded plate with navy text and a crimson / deep accent word.
 scenes `"plate": true` = that look for the whole reel (use it whenever the speaker wears white or sits before a bright window).
 Reference: clips/2026-12-24_jre_ozempic.mp4. OLD RENDERS (before 24 Dec 07:45) are never posted again: they are in queue.json "archive" or on hold.
+
+## RULE 46 - SIMPLE EDIT, NEW FONT, NOTHING EXTRA (24 Dec 2026, owner: "text font nahi sahi hai ... over edit ekdum nahi karna")
+Talking-head reels are made with `tools/clean.py` and nothing else. premium.py stays only for campaign briefs that ask for cards.
+- Font Poppins Bold, white, ONE accent word in yellow. One text layer at a time in ONE place: hook (0 - 2.6 s) -> captions (2-4 words) -> end question.
+- No cards, no emojis on the picture, no arrows, no zoom shakes, no SFX showers. Sound = voice + quiet music (~20-24 dB under the voice) + one soft swish when the hook leaves.
+- Face large, colours natural and warm, no dark shading, no outline. Source credit small at the top for the first seconds.
+- 18-40 s (a complete short story of 9-15 s is fine). The strongest sentence of the talk comes first, even if it was said later. Cuts only at pauses or sentence ends.
+- A line never ends on "the / I / a". Numbers are written as people read them ($1.3 billion, $105,100).
+- Look at stills at 0.1 s, 3 s, middle and end with `--frames` BEFORE the full render: is the mouth free? is the text readable on a phone? does anything look strange?
+- Example spec: `tools/clean_example/start100.json`.
+### SOURCES (in this order)
+1. **US GOVERNMENT VIDEO = PUBLIC DOMAIN, FREE, HD, FAMOUS FACES** (found 24 Dec 2026, best source so far). Works with plain curl / ffmpeg straight from the web address, no download needed.
+   - White House archive: a page `https://obamawhitehouse.archives.gov/photos-and-video/video/YYYY/MM/DD/<name>` says "Public Domain" and has `/videos/YYYY/Month/<file>_HD.mp4` + `.mp3` + the official transcript.
+     Find pages with a web search limited to obamawhitehouse.archives.gov (town hall, students, interns, commencement, graduates, young leaders, medal of freedom, NBA champions...).
+     Used: `/videos/2014/July/072114_TownHall_HD.mp4` (My Brother's Keeper): father 1050 s, work 2501 s, at-20 goals 726 s, checklist every morning ~780-900 s.
+   - NASA: `https://images-api.nasa.gov/search?q=...&media_type=video`, files at images-assets.nasa.gov. Used: Demo-2 postlaunch news conference (Elon Musk in one clean close shot).
+   - Life advice, money, work, family only. NO politics, no elections, no opinions about parties. Never make it look as if NASA or the White House supports the page. Credit "Video: NASA" / "Video: The White House".
+2. Creator vaults and clip kits that allow clipping: Jordan Welch vault (Iman Gadzhi, Luke Belmar, Airrack, Ryan Trahan, Wall Street / yacht / Miami millionaires), Joe Rogan clip kit.
+3. `/opt/clipper/raw` on the VPS when the owner's own signed-in session works.
+**NEVER: footage with somebody's watermark or timecode burned in (screeners, stock previews). Cropping or blurring a watermark away is not allowed.** (24 Dec: four Warren Buffett reels from a Kunhardt screener were stopped for this, before posting.)
+Shared Speed footage (Frame.io) is dead since Dec: needs a new link from the campaign.
+### HOW TO MAKE ONE (about 10 minutes)
+`python3 tools/talk.py --listen VIDEO NAME 600-780 1000-1180` (text with times) -> write PLAN.json (see the head of tools/talk.py, example in tools/clean_example/) -> `--frames 0.2,3,10,20` and LOOK -> full render -> precheck.py --fb.
+### TWO REELS OF THE SAME PERSON never go out back to back.
