@@ -126,7 +126,57 @@ def music_path(assets, name):
     return os.path.join(assets, name)
 
 
-def draw_tokens(img, placed, ox, oy, visible, shadow=False, ages=None, box=None, stroke=0, glow=0, dark_glow=False):
+NAVY = (20, 40, 122)          # RULE 43: ink for bright backgrounds (blue, never black)
+_INKS = {}
+
+
+def _rel_lum(rgb):
+    v = np.asarray(rgb, float) / 255.0
+    v = np.where(v <= 0.03928, v / 12.92, ((v + 0.055) / 1.055) ** 2.4)
+    return v[..., 0] * 0.2126 + v[..., 1] * 0.7152 + v[..., 2] * 0.0722
+
+
+def _contrast(l1, l2):
+    return (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
+
+
+def deep(rgb):
+    """Same hue, dark and saturated: an accent word that stays readable on a white shirt / window."""
+    h, s_, v = colorsys.rgb_to_hsv(*[c / 255 for c in rgb])
+    for val in (0.72, 0.62, 0.52, 0.42):
+        c = tuple(int(x * 255) for x in colorsys.hsv_to_rgb(h, max(s_, 0.92), val))
+        if _rel_lum(c) < 0.16: return c
+    return NAVY
+
+
+def inks_for(placed, ox, oy, make_bg):
+    """RULE 43 (24 Dec 2026, fixes M132 / M136 = white text vanished on white shirts once RULE 39 removed the black shadow):
+    every word looks at the picture UNDER it once (first time it is drawn) and keeps that ink: white on dark footage, navy on
+    bright footage; an accent word turns into a deep version of its own colour. No plate, no outline, no shadow."""
+    key = (id(placed), ox, oy)
+    if key in _INKS and _INKS[key][0] is placed: return _INKS[key][1]
+    bg = np.asarray(make_bg().convert("RGB")); H_, W_ = bg.shape[:2]; out, want = {}, []
+    for n, (x, y, t, f, c, i) in enumerate(placed):
+        l, tp, r, b = f.getbbox(t, anchor="ls")
+        x0, x1 = int(np.clip(ox + x + l, 0, W_ - 2)), int(np.clip(ox + x + r, 1, W_)); y0, y1 = int(np.clip(oy + y + tp, 0, H_ - 2)), int(np.clip(oy + y + b, 1, H_))
+        L = float(_rel_lum(bg[y0:max(y1, y0 + 1):3, x0:max(x1, x0 + 1):3]).mean()) if t.strip() else 0.0
+        want.append(L)
+        if tuple(c[:3]) == (255, 255, 255):
+            cw, cn = _contrast(1.0, L), _contrast(float(_rel_lum(NAVY)), L)
+            out[n] = (255, 255, 255) if cw >= 3.0 or cw >= cn else NAVY
+        else:
+            d_ = deep(c[:3]); ca, cd = _contrast(float(_rel_lum(c[:3])), L), _contrast(float(_rel_lum(d_)), L)
+            out[n] = tuple(c[:3]) if ca >= 2.6 or ca >= cd else d_
+    # one ink per block when the other words can live with it (>= 3:1): mixed white / navy lines look messy
+    ws = [n for n, p in enumerate(placed) if tuple(p[4][:3]) == (255, 255, 255)]
+    for ink in ((255, 255, 255), NAVY):
+        if ws and sum(out[n] == ink for n in ws) >= 0.6 * len(ws) and all(_contrast(float(_rel_lum(ink)), want[n]) >= 2.6 for n in ws):
+            for n in ws: out[n] = ink
+    _INKS[key] = (placed, out)   # keep the list alive so its id is never reused
+    return out
+
+
+def draw_tokens(img, placed, ox, oy, visible, shadow=False, ages=None, box=None, stroke=0, glow=0, dark_glow=False, inks=None):
     """Draw revealed tokens. ages[i] = frames since the word appeared -> 3-frame rise + fade.
     RULE 39 (owner 22 Dec, said many times): NO black shadow, NO black glow, NO black outline behind ANY text. `shadow`
     and `dark_glow` are ignored; the only glow is a soft one in the word's OWN colour."""
@@ -134,8 +184,9 @@ def draw_tokens(img, placed, ox, oy, visible, shadow=False, ages=None, box=None,
     lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     masks = {}   # RULE 39: glow = per-colour alpha mask blurred separately (blurring an RGBA layer on (0,0,0,0) leaks a GREY/BLACK halo)
     sh = Image.new("RGBA", img.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
-    for x, y, t, f, c, i in placed:
+    for n_, (x, y, t, f, c, i) in enumerate(placed):
         if i not in visible: continue
+        if inks is not None: c = inks.get(n_, c)
         a = ages.get(i, 99) if ages else 99
         k = min(1.0, (a + 1) / 4); dy = int((1 - k) * 22); al = int(255 * k)
         X, Y = ox + x, oy + y + dy
@@ -146,6 +197,7 @@ def draw_tokens(img, placed, ox, oy, visible, shadow=False, ages=None, box=None,
         if glow:  # 2026-12-03 owner: captions "thoda glowing" - soft outer glow in the word's own colour
             # RULE 39: same-colour soft bloom only (the 17 Dec black glow on coloured words was the "black shadow" the owner banned).
             gc = c; ga, gw = (0.45, 1) if c != (255, 255, 255) else (0.35, 2)
+            if _rel_lum(c[:3]) < 0.17: gc, ga, gw = (255, 255, 255), 0.55, 3   # RULE 43: dark ink glows WHITE, never dark (RULE 39)
             if ga:
                 m = masks.setdefault(gc, Image.new("L", img.size, 0))
                 ImageDraw.Draw(m).text((X, Y), t, font=f, fill=int(al * ga), anchor="ls", stroke_width=gw)
@@ -641,7 +693,7 @@ def main():
                 lo = int(S.get("cap_y", S.get("cap_low", 1330))); lums.append(g[max(lo - 380, 0):lo, 160:920].mean())
         if lums and float(np.mean(lums)) > 165:
             S["cap_low_contrast"] = True   # RULE 39: no dark glow any more; maker must move captions to a darker band
-            print(f"bright caption band (luma {np.mean(lums):.0f}) -> dark glow captions")
+            print(f"bright caption band (luma {np.mean(lums):.0f}) -> navy ink picked per word (RULE 43)")
     acc = no_orange(hexrgb(S["accent"])) if S.get("accent", "auto") != "auto" else auto_accent(a.aroll, dur)
     print("accent", "#%02X%02X%02X" % acc)
     forced = [clean(x) for x in S.get("special", [])]
@@ -933,7 +985,7 @@ def main():
                     PLAIN = S.get("plain_caps", False)  # campaigns that forbid glow/outline/animated subtitles (Vulcan Pest)
                     draw_tokens(img, placed, 60, cy0 - hgt, vis, ages=None if PLAIN else ages,
                                 stroke=0 if PLAIN else S.get("cap_stroke", 4 if V2 else 3), glow=0 if PLAIN else (12 if V2 else 0),
-                                dark_glow=S.get("cap_dark_glow", False))
+                                inks=inks_for(placed, 60, cy0 - hgt, lambda: img) if S.get("auto_ink", True) else None)
                     break
         # ---- hook (frame 0, fully visible on frame 0)
         if t < hook_end + 0.2 or S.get("hook_persist"):
@@ -941,7 +993,8 @@ def main():
             ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             if not BOX: ov.alpha_composite(topgrad)
             draw_tokens(ov, hook_placed, 70, S.get("hook_y", 300), set(range(len(htoks))), ages=None, stroke=4,
-                        glow=14 if V2 else 0)  # hook_y: move the hook off a big close-up face (2026-11-26)
+                        glow=14 if V2 else 0,  # hook_y: move the hook off a big close-up face (2026-11-26)
+                        inks=inks_for(hook_placed, 70, S.get("hook_y", 300), lambda: Image.alpha_composite(img, ov)) if S.get("auto_ink", True) else None)
             if V2 and t < 0.27:   # fly-in: hook lands from 112% in 8 frames (readable on frame 0)
                 sc = 1.12 - 0.12 * ease_out(t / 0.27); cyh = S.get("hook_y", 300) + hook_h / 2
                 big = ov.resize((int(W * sc), int(H * sc)))
@@ -978,7 +1031,8 @@ def main():
             ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             if not BOX: ov.alpha_composite(topgrad)
             ages = {i: int((t - end_t) * FPS) for i in range(len(etoks))}
-            draw_tokens(ov, end_placed, 80, S.get("end_y", 360), set(range(len(etoks))), ages=ages, stroke=3)
+            draw_tokens(ov, end_placed, 80, S.get("end_y", 360), set(range(len(etoks))), ages=ages, stroke=3,
+                        inks=inks_for(end_placed, 80, S.get("end_y", 360), lambda: Image.alpha_composite(img, ov)) if S.get("auto_ink", True) else None)
             ImageDraw.Draw(ov).text((W / 2, S.get("end_y", 360) + 20 + end_h + 70), "@mictalkclips", font=font("bold", 40),
                                     fill=acc + (255,), anchor="ms")
             img.alpha_composite(ov)

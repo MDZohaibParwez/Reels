@@ -323,6 +323,7 @@ def starvation(q, now, max_gap_h=36, unscored_h=12):
       UNSCORED    - a queued reel > 12 h old with no score (nobody can approve it: run the blind review, RULE M121);
       BAR BLOCKS  - every waiting reel is below queue min_score -> only an owner release or a new batch fills the slots."""
     out, min_score = [], q.get("min_score") or 0
+    noscore = q.get("min_score") is None   # RULE 42 (24 Dec 2026): score system OFF -> never ask for a score, never block on one
     posted = [r for r in q["reels"] if r.get("posted") and r.get("posted_at")]
     # M128 (2026-12-23): ONE "last post" for all platforms let a Facebook-only post (22 Dec) hide 4+ days without any
     # Instagram post (last IG 18 Dec). Judge each platform on its own.
@@ -345,6 +346,11 @@ def starvation(q, now, max_gap_h=36, unscored_h=12):
         age_d = (now - made).total_seconds() / 86400
         if age_d > 7:
             continue                        # old holds (look gate, budget) are decided already
+        if noscore:
+            why = "approved, waiting for its turn" if r.get("approved") else f"NOT approved ({str(r.get('hold_note') or 'no reason written')[:80]})"
+            if not r.get("approved") and not r.get("hold_note") and age_d * 24 > unscored_h:
+                out.append(f"NOT APPROVED, NO REASON: {r['id']} - RULE 42: a finished reel is approved, or its hold_note names a real blocker (never a score)")
+            waiting.append((r["id"], why, None)); continue
         if r.get("precheck") == "FAIL":
             why = "precheck FAIL"
         elif r.get("score") is None:

@@ -1817,3 +1817,30 @@ No posted reel to audit -> audited the best and the worst of the 23 Dec batch (n
 - **M137 Medium (Observed) — long split-card stretches read as "speaker hidden".** v1 of service_5k used split cards for ~80 % of the reel (65). Short full-bleed "over" pop-ins (2.1 s, captions off) + a J-cut on the listener when the second speaker wears light clothes lifted it to 69. Keep: split only for the last CTA beat.
 - Reviewer spread on the SAME v2/v3 edit: 69 vs 64 (3 calibrated reviewers). One blind score is +-3 noise; the 78 task bar sits ~10 points above anything scored since 17 Dec.
 - **Approval (process, M133 continues):** the stored task prompt still says ">= 78". Nothing approved today (both reels are also under RULE 38's 72). The two 23 Dec reels at 73 (jw_sneaker_gpa IG+FB, airrack_7_cents FB) still wait for the owner's "post <id>" or a prompt change. No IG post since 18 Dec.
+
+## RULE 42 - NO SCORE. "LAYAK HAI YA NAHI" (owner 24 Dec 2026: "score vale system ko khatam karo... video banane se phle dekhna hai ki layak hai ya nahi, hai toh hi banegi varna nahi")
+**This overrides every score, 72 / 78 bar, "campaign only", "held below", blind-review and max-2-per-day line in older rules or task prompts.**
+Why the owner is right (Measured 24 Dec, 23 Facebook reels with view counts): all scores sat between 70 and 76 while views went from 11 to 22,000. Score vs views: Instagram rank
+correlation 0.13 (n=60). What decided Facebook views was WHO is on screen: IShowSpeed 22,000 / 10,000 / 9,800 / 8,900 / 251, Joe Rogan 6,600, Elon Musk (BOXABL) 5,900 / 5,800; every reel
+with an unknown founder / guest 11-820 (median 299). Best single reel = famous face + rules you can use ("Speed's 4 rules for blowing up online", 22,000).
+### LAYAK CHECK - answer the 6 questions in the queue entry field "layak" BEFORE any editing. One NAHI = the video is NOT made, pick another moment.
+1. **Mashhoor chehra** in the first second that people in the USA / South Africa / Nigeria / UK recognise at once (Speed, Joe Rogan, Elon, MrBeast, Jake Paul, Steve Harvey, Kevin Hart, Shaq, Trevor Noah...).
+2. **Kaam ki baat:** a rule, number, lesson or story the viewer can use or retell ("main bhi kar sakta hoon" / "ye mujhe nahi pata tha").
+3. The real line starts within the first 2 seconds (no intro, no question from the host first).
+4. HD source (1080p+) AND clipping is allowed by the campaign / creator, or it is credited and fully transformed (own hook, captions, fact card, sound).
+5. Different from every reel of the last 7 days (person + topic + look).
+6. The text sits where it can be read (RULE 43 picks the ink; still avoid covering the mouth / eyes).
+### After the render: TECHNICAL check only (precheck.py, `--fb` for Facebook-only reels) + look at frames 0 s, 1 s, 3 s, middle, last. Fix a real defect ONCE, then the reel is approved. Nobody writes a score.
+### Queue = two lanes: FACEBOOK (every slot, `order`) and INSTAGRAM (08:52 + 12:52 only, `ig_order`). New famous-face reels get `order` below 10 so they go first.
+### An Instagram number may never stop Facebook. (10 Dec: metrics.py paused the Speed source because of Instagram reach while the same reels had 8,900-22,000 Facebook views = our most expensive mistake. Re-opened 24 Dec, keep_active.)
+
+## RULE 43 - TEXT INK FOLLOWS THE PICTURE (24 Dec 2026, CODE; closes M132 / M136)
+RULE 39 removed the black shadow, and white text then vanished on white shirts and windows (iman_money_happy, sneaker_gpa, trahan). premium.py `inks_for()` now looks at the picture under
+every word when it first appears: white on dark footage, navy (20,40,122) on bright footage, accent words become a deep version of their own colour. Dark ink gets a soft WHITE glow, never a dark one.
+no_black_gate.py still runs before every render. Turn off with scenes "auto_ink": false (never needed so far).
+
+## FACEBOOK FACTS (Meta Business Suite, read 24 Dec 2026 07:00 IST) - use these, not Instagram numbers, for the 1M target
+Last 30 days (23 Nov - 22 Dec): 142,900 views, 98,627 viewers, 99.4 % from non-followers, +291 followers. Best day 5 Dec 30,447 (the Speed reels). 19-22 Dec together only ~7,000 (nothing new was posted).
+Latest posts: Joe Rogan cougar 6,600 - fifty_mice 817 - Coach RAC 640 - mypip 514 - vulcan audition 420 - huarache 256 - jw_snap_600k_fb 57 in 1.5 days.
+Free Speed moments (Aspire with Emma Grede episode, timestamps of the Frame.io file): lonely in hotel 19:11-19:38, kicked out / school 5:32-5:55, 100 countries + stay humble 23:26-23:56,
+3 boxes for brand deals 36:01-36:24, risk taker / own brand 45:15-45:34, wants to act 55:50-56:11.
