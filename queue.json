@@ -2814,7 +2814,9 @@
    "posted_at": "2026-12-24T01:13:00Z",
    "fb_reactions": 0,
    "fb_reactions_checked_at": "2026-12-24T19:58:00Z",
-   "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139"
+   "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139",
+   "fb_views": 473,
+   "fb_views_at": "2026-12-25 02:36"
   },
   {
    "id": "2026-12-17_mypip_art_student",
@@ -2944,7 +2946,9 @@
    "posted_at": "2026-12-22T12:28:00Z",
    "platforms": [
     "facebook"
-   ]
+   ],
+   "fb_views": 20,
+   "fb_views_at": "2026-12-25 02:36"
   },
   {
    "id": "2026-12-23_airrack_7_cents",
@@ -3169,7 +3173,9 @@
    "posted_at": "2026-12-24T02:24:00Z",
    "fb_reactions": 4,
    "fb_reactions_checked_at": "2026-12-24T19:58:00Z",
-   "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139"
+   "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139",
+   "fb_views": 401,
+   "fb_views_at": "2026-12-25 02:36"
   },
   {
    "id": "2026-12-24_elon_18_years",
@@ -3335,7 +3341,9 @@
    "posted_at": "2026-12-24T12:24:00Z",
    "fb_reactions": 0,
    "fb_reactions_checked_at": "2026-12-24T19:58:00Z",
-   "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139"
+   "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139",
+   "fb_views": 1,
+   "fb_views_at": "2026-12-25 02:36"
   },
   {
    "id": "2026-12-24_elon_10_percent",
@@ -3381,7 +3389,9 @@
    "look_like": "2026-12-17_mypip_art_student",
    "fb_reactions": 15,
    "fb_reactions_checked_at": "2026-12-24T19:58:00Z",
-   "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139"
+   "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139",
+   "fb_views": 311,
+   "fb_views_at": "2026-12-25 02:36"
   },
   {
    "id": "2026-12-24_elon_joke",
@@ -3415,7 +3425,7 @@
   {
    "id": "2026-12-25_evy_school_buses",
    "hook": "She hid Obama behind [school buses]",
-   "order": 2,
+   "order": 1,
    "caption": "No garbage trucks, no bulldozers. So she called the schools 🚌\nObama had to speak in an open field next to a highway. Her answer: every yellow school bus in the district. Then the rule she works by: think like the other side first and plan backwards.\nWhat would you have used?\n\nEvy Poumpouras, former US Secret Service agent, on Figuring Out with Raj Shamani (episode 563)\n#obama #secretservice #problemsolving #podcast",
    "source": "Raj Shamani, Figuring Out FO563 with Evy Poumpouras (YouTube WnYgRL456ps), 2412-2606",
    "file": "clips/2026-12-25_evy_school_buses.mp4",
@@ -3455,7 +3465,7 @@
   {
    "id": "2026-12-25_michelle_full_pay",
    "hook": "Michelle took her [baby] to a job interview",
-   "order": 1,
+   "order": 3,
    "caption": "No babysitter, so the baby came to the interview 👶\nMichelle Obama tells Oprah Winfrey what she asked for that day: flexibility and full pay. She had tried part time before and found out you only get paid part time.\nWould you ask for it?\n\nVideo: The White House, June 2016\n#michelleobama #oprah #jobinterview #workingmom #knowyourworth",
    "source": "White House, First Lady and Oprah Winfrey, United State of Women Summit, 14 Jun 2016 (Public Domain), 489.7-584.9",
    "file": "clips/2026-12-25_michelle_full_pay.mp4",
@@ -3474,7 +3484,7 @@
   {
    "id": "2026-12-25_evy_choice",
    "hook": "Obama's bodyguard told criminals [they can leave]",
-   "order": 3,
+   "order": 2,
    "caption": "She told suspects the door was unlocked 🚪\nPush people and they shut down. Give them a real choice and they start to talk. She used it in interviews for years.\nWould it work on you?\n\nEvy Poumpouras, former US Secret Service agent, on Figuring Out with Raj Shamani (episode 563)\n#psychology #communication #negotiation #podcast",
    "source": "Raj Shamani, Figuring Out FO563 with Evy Poumpouras (YouTube WnYgRL456ps), 1600-1742",
    "file": "clips/2026-12-25_evy_choice.mp4",

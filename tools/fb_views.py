@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Views of our own Facebook reels, read from their public page (closes M139: Metricool has no Facebook page, Zapier gives no insights).
+
+    python3 tools/fb_views.py [--write]      prints id, age in hours, views, views an hour. --write saves fb_views + fb_views_at in queue.json (kill/double of RULE 49)
+"""
+import json, subprocess, sys, time
+
+Q = "queue.json"
+
+
+def read(vid):
+    r = subprocess.run(["yt-dlp", "-J", "--no-warnings", f"https://www.facebook.com/reel/{vid}"], capture_output=True, text=True, timeout=90)
+    try: d = json.loads(r.stdout); return d.get("view_count"), d.get("timestamp")
+    except Exception: return None, None
+
+
+def fill(q):
+    """For metrics.py: puts fb_views into the queue that is open in memory. Returns how many were read; never stops the caller."""
+    n = 0
+    for r in q["reels"] + q.get("archive", []):
+        if not r.get("fb_video_id"): continue
+        try: v = read(r["fb_video_id"])[0]
+        except Exception: v = None
+        if v is not None: r["fb_views"], r["fb_views_at"] = v, time.strftime("%Y-%m-%d %H:%M"); n += 1
+    return n
+
+
+if __name__ == "__main__":
+    q = json.load(open(Q)); now = time.time(); rows = []; got = {}
+    for r in q["reels"] + q.get("archive", []):
+        v = r.get("fb_video_id")
+        if not v or v in got: continue
+        n, t = read(v); got[v] = (n, t); rows.append((t or 0, r["id"], v, n, (now - t) / 3600 if t else None)); time.sleep(1.5)
+    for t, i, v, n, h in sorted(rows): print(f"{i[:46]:46} {v:18} {'?' if h is None else round(h):>5} h  {'?' if n is None else n:>7} views")
+    if "--write" in sys.argv:
+        q = json.load(open(Q)); at = time.strftime("%Y-%m-%d %H:%M")
+        for r in q["reels"] + q.get("archive", []):
+            n = got.get(r.get("fb_video_id"), (None, None))[0]
+            if n is not None: r["fb_views"], r["fb_views_at"] = n, at
+        json.dump(q, open(Q, "w"), indent=1, ensure_ascii=False)

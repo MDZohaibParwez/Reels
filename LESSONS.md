@@ -1948,3 +1948,16 @@ CAM scores (profile 4/15): elon_10_percent 62 (hook 15, retention 11, edit 13, s
 7. **Hooks, from 927 real clips inside the same campaigns:** a story in the hook x1.20 views, "she / her" x1.20, a bit longer x1.12, a question x0.80. A known name in the hook lowered the test score most (Michelle 37 -> 28).
 8. **Running A/B, 25 Dec:** `ab_test` in queue.json. Listening face of the host inside 0-3 s (evy_lie, evy_choice, evy_two_words) against own-face punch-in only (evy_thief, evy_voice). The test audience liked the listening cut by 2-7 points; M125 says no other person before 3 s. After 48 h compare views and 3-s holds, then keep ONE rule and write it here. Until then the default stays M125, and a listening cut needs `cutaway` with a true reason.
 9. Not more than 3 reels of the same guest a day once other reels are ready.
+
+### FACEBOOK VIEWS ARE MEASURABLE (25 Dec 2026, closes M139)
+`python3 tools/fb_views.py --write` reads the public view count of every reel in queue.json with an `fb_video_id` (needs `pip install yt-dlp`) and saves `fb_views`, `fb_views_at`. Run it in every daily review and before choosing what to post.
+First reading, 25 Dec about 02:40 IST:
+| Reel | Posted (IST) | Hours | Views |
+|---|---|---|---|
+| jre_catacombs | 24 Dec 06:43 | 20 | 473 |
+| jre_ozempic | 24 Dec 07:54 | 19 | 401 |
+| elon_10_percent | 24 Dec 12:54 | 14 | 311 |
+| michelle_too_high | 24 Dec 17:54 | 9 | 1 |
+| jw_snap_600k | 22 Dec 17:58 | 57 | 20 |
+- Two readings are possible with 5 reels: the 17:52 slot (07:22 in New York) is weak, or those two reels were. **Test 25 Dec:** Michelle goes to 12:52 (a slot that worked), an Evy reel goes to 17:52. Same person low again = the format; the Evy reel low = the slot, then move that slot to 03:52 IST.
+- Joe Rogan brought the most views although both reels were made under old rules: a famous face counts for more than our edit does.

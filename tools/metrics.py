@@ -481,6 +481,9 @@ def main():
     alerts += process_misses(q, now)
     # M139 (2026-12-25): RULE 49's kill/double decision needs Facebook views 24 h after each FB post, but Metricool only has
     # Instagram connected (FBRE rows = 0) and the public reel page shows reactions only. Say it every day until fixed.
+    try:
+        import fb_views; print("Facebook views read for", fb_views.fill(q), "reels")      # 25 Dec: the public reel page gives them (needs: pip install yt-dlp)
+    except Exception as e: print("fb_views:", str(e)[:80])
     for r in q["reels"]:
         fpa = parse_ts(r.get("fb_posted_at"))
         if r.get("fb_done") and fpa and 24 <= (now - fpa).total_seconds() / 3600 < 96 and r.get("fb_views") is None and not r.get("fb_verdict"):
