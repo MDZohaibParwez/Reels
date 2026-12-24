@@ -99,7 +99,8 @@ def main():
             run("ffmpeg", "-v", "error", "-y", "-i", os.path.join(tmp, "a.mov"), "-vf", vf, "-ss", t, "-frames:v", "1", out.rsplit(".", 1)[0] + "_%05.1f.png" % float(t))
         print("frames", round(dur, 2), "s", len(ph), "phrases"); return
     # ---- sound: voice on top, music ducked by the voice, one soft swish when the hook leaves
-    mus = os.path.join(HERE, "assets", S.get("music", "calm_pro") + ".wav"); sw = os.path.join(HERE, "assets", "swish.wav"); db = S.get("music_db", -23)
+    if not os.path.exists(os.path.join(HERE, "assets", "swish.wav")): run(sys.executable, os.path.join(HERE, "sfx.py"), os.path.join(HERE, "assets"))     # fresh clone
+    mus = os.path.join(HERE, "music", S.get("music", "calm_pro") + ".mp3"); mus = mus if os.path.exists(mus) else os.path.join(HERE, "assets", S.get("music", "calm_pro") + ".wav"); sw = os.path.join(HERE, "assets", "swish.wav"); db = S.get("music_db", -23)
     fc = (f"[0:a]highpass=f=70,loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000,asplit=2[v][k];[1:a]aresample=48000,loudnorm=I=-15:TP=-2,aresample=48000,volume={db + 9}dB,afade=t=in:d=0.6,afade=t=out:st={max(dur - 1.2, 0):.2f}:d=1.2[m];"
           f"[m][k]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=450[md];[2:a]aresample=48000,volume=-20dB,adelay={int(he * 1000)}|{int(he * 1000)}[s];[v][md][s]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.84[a]")
     run("ffmpeg", "-v", "error", "-y", "-i", os.path.join(tmp, "a.mov"), "-stream_loop", "-1", "-i", mus, "-i", sw, "-filter_complex", f"[0:v]{vf}[vo];" + fc, "-map", "[vo]", "-map", "[a]", "-t", dur,

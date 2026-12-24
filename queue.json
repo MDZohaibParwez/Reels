@@ -3182,7 +3182,6 @@
    "source": "NASA Demo-2 postlaunch news conference, 30 May 2020 (images.nasa.gov), 293.4-299.7 + 284.7-290.5 + 1143.4-1161.0",
    "file": "clips/2026-12-24_elon_18_years.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-24_elon_18_years.mp4",
-   "campaign": "own page (Facebook views target)",
    "rights": "public domain (US government work), credited",
    "platforms": [
     "facebook",
@@ -3190,7 +3189,8 @@
    ],
    "approved": true,
    "posted": false,
-   "edit": "tools/talk.py + clean.py, RULE 46"
+   "edit": "tools/talk.py + clean.py, RULE 46",
+   "lane": "own page, Facebook views target"
   },
   {
    "id": "2026-12-24_obama_father",
@@ -3208,14 +3208,14 @@
    "source": "White House, My Brother's Keeper Town Hall, 21 Jul 2014 (obamawhitehouse.archives.gov, marked Public Domain), from 1050.6 s",
    "file": "clips/2026-12-24_obama_father.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-24_obama_father.mp4",
-   "campaign": "own page (Facebook views target)",
    "rights": "public domain (US government work), credited",
    "platforms": [
     "facebook"
    ],
    "approved": true,
    "posted": false,
-   "edit": "tools/talk.py + clean.py, RULE 46"
+   "edit": "tools/talk.py + clean.py, RULE 46",
+   "lane": "own page, Facebook views target"
   },
   {
    "id": "2026-12-24_obama_work",
@@ -3234,7 +3234,6 @@
    "source": "same town hall, 2501.0-2508.3 + 2515.3-2521.2 + 2546.2-2562.0 + 2565.9-2568.3",
    "file": "clips/2026-12-24_obama_work.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-24_obama_work.mp4",
-   "campaign": "own page (Facebook views target)",
    "rights": "public domain (US government work), credited",
    "platforms": [
     "facebook",
@@ -3242,7 +3241,8 @@
    ],
    "approved": true,
    "posted": false,
-   "edit": "tools/talk.py + clean.py, RULE 46"
+   "edit": "tools/talk.py + clean.py, RULE 46",
+   "lane": "own page, Facebook views target"
   },
   {
    "id": "2026-12-24_obama_at_20",
@@ -3261,7 +3261,6 @@
    "source": "same town hall, 726.6-746.6 + 749.9-754.4 + 754.5-759.5",
    "file": "clips/2026-12-24_obama_at_20.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-24_obama_at_20.mp4",
-   "campaign": "own page (Facebook views target)",
    "rights": "public domain (US government work), credited",
    "platforms": [
     "facebook",
@@ -3269,7 +3268,8 @@
    ],
    "approved": true,
    "posted": false,
-   "edit": "tools/talk.py + clean.py, RULE 46"
+   "edit": "tools/talk.py + clean.py, RULE 46",
+   "lane": "own page, Facebook views target"
   }
  ],
  "auto_submit": true,

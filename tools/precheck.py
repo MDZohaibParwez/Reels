@@ -325,6 +325,8 @@ def payout_checks(own, others, caption, campaign, status_file):
         st = json.load(open(status_file)); cfg = st.get("payout_gate") or {}
     except Exception:
         st, cfg = {}, {}
+    if (own or {}).get("lane", "").startswith("own page"):
+        return []                          # not a paid campaign clip (owner, 24 Dec 2026: Facebook views target), so there is no minimum to reach
     if not cfg or not own or own.get("posted") or "instagram" not in [p.lower() for p in own.get("platforms", ["instagram"])]:
         return []
     m = re.match(r"\d{4}-\d{2}-\d{2}", own.get("slot") or own.get("approve_from") or own.get("id") or "")
