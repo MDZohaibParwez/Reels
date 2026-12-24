@@ -3290,18 +3290,18 @@
     "readable": "yes: white plate, navy text"
    },
    "source": "White House, First Lady at Bell Multicultural High School, 12 Nov 2013 (Public Domain), 389.5-399.4 + 400.1-403.2 + 471.5-485.9",
-   "file": "clips/2026-12-24_michelle_too_high.mp4",
-   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-24_michelle_too_high.mp4",
+   "file": "clips/2026-12-24_michelle_too_high_v3.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-24_michelle_too_high_v3.mp4",
    "lane": "own page, Facebook views target",
-   "rights": "public domain (US government work), credited",
+   "rights": "public domain (US government), credited; music composed by tools/score.py",
    "platforms": [
     "facebook",
     "instagram"
    ],
-   "approved": false,
+   "approved": true,
    "posted": false,
-   "edit": "tools/talk.py + clean.py, RULE 46",
-   "hold_note": "TECHNICAL DEFECT (owner, 24 Dec 12:07): white plate behind the text and one flat boring music loop. Never post this file. A new version replaces it and sets approved=true again."
+   "edit": "tools/clean.py v3, RULE 46 + 47",
+   "approved_by": "owner's rules of 24 Dec 12:07 (no plate, music follows the story)"
   },
   {
    "id": "2026-12-24_elon_10_percent",
@@ -3345,17 +3345,17 @@
     "readable": "yes: white plate, navy text"
    },
    "source": "same news conference, 2811.0-2829.8",
-   "file": "clips/2026-12-24_elon_joke.mp4",
-   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-24_elon_joke.mp4",
+   "file": "clips/2026-12-24_elon_joke_v3.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-24_elon_joke_v3.mp4",
    "lane": "own page, Facebook views target",
-   "rights": "public domain (US government work), credited",
+   "rights": "public domain (US government), credited; music composed by tools/score.py",
    "platforms": [
     "facebook"
    ],
-   "approved": false,
+   "approved": true,
    "posted": false,
-   "edit": "tools/talk.py + clean.py, RULE 46",
-   "hold_note": "TECHNICAL DEFECT (owner, 24 Dec 12:07): white plate behind the text and one flat boring music loop. Never post this file. A new version replaces it and sets approved=true again."
+   "edit": "tools/clean.py v3, RULE 46 + 47",
+   "approved_by": "owner's rules of 24 Dec 12:07 (no plate, music follows the story)"
   }
  ],
  "auto_submit": true,
