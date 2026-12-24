@@ -3650,6 +3650,118 @@
    "edit": "tools/podcast.py + clean.py",
    "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'",
    "nakli_skip": 39.6
+  },
+  {
+   "id": "2026-12-25_dhar_first_dollar",
+   "hook": "Dhar Mann's first YouTube pay: about [$1]",
+   "order": 13,
+   "ig_order": 7,
+   "caption": "Dhar Mann's first YouTube money was about $1 💵\nHe says he posted for a year or two before he made a single dollar, and he did it for the impact, not the money. In 2022 he told Jordan Welch his company had about 125 employees.\nWould you keep going for $1?\n\nVideo: Jordan Welch, \"I Asked YouTube Millionaires How Much They Make\"\n#dharmann #youtube #contentcreator #keepgoing",
+   "layak": {
+    "1_famous_face": "haan - Dhar Mann (huge Facebook/YouTube audience in USA, Nigeria, South Africa), on screen at 0 s",
+    "2_useful": "haan - first pay about $1, kept going for the impact; 'main bhi kar sakta hoon'",
+    "3_line_in_2s": "haan - 'it was only about a dollar' at 0.4 s",
+    "4_hd_allowed": "haan - 4K vault file, Jordan Welch vault allows clipping, credited",
+    "5_different_7_days": "haan - new person, new topic (never posted before)",
+    "6_text_readable": "haan - white text on the plain grey ceiling above his head; Jordan's burned captions cropped off below"
+   },
+   "source": "Jordan Welch vault, 'I Asked YouTube Millionaires How Much They Make' (Dropbox 4K, youtube JZ7GHzkBvzs), 178.0-184.2, 189.75-197.95, 218.9-220.4, 223.95-229.5; cutaway 217.32-219.9 (his studio, slowed)",
+   "facts": "'it was only about a dollar too' 178.1; 'posting videos for like a year or two years before I made a single dollar' 184.5 (caption only); 'everything I did was more so just for the impact' 189.8; 'keep going regardless of what was coming in' 196.4; 'We've got about 125 employees' 218.8; video date Oct 8 2022 (vault sheet)",
+   "rights": "Jordan Welch creator vault, clipping allowed, credited on screen and in caption",
+   "value": {
+    "takeaway": "Keep posting even when your first pay is about one dollar; do it for the impact",
+    "said_at": 196.4,
+    "on_screen": "keep going"
+   },
+   "file": "clips/2026-12-25_dhar_first_dollar.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-25_dhar_first_dollar.mp4",
+   "lane": "own page, Facebook views target",
+   "platforms": [
+    "facebook"
+   ],
+   "approved": true,
+   "approved_by": "night maker 2026-12-25 (RULE 42)",
+   "posted": false,
+   "edit": "tools/talk.py + clean.py (RULE 46/47)",
+   "ig_blocked": {
+    "at": "2026-12-24T22:18:59Z",
+    "fails": [
+     "action in 0-3s: movement >= 16.0 - or pick a moment where people move / do something, or declare --seated \"<why>\" (max 2/day)  (motion 14.2; premium reels < 16 = median skip 54% vs 33% (M52))",
+     "grade report exists (render with premium.py / render2.py after 2026-12-05 06:00 IST)  (missing)",
+     "adds our own context (>= 3 sourced notes, >= 6 s; IG originality rule, M114)  (0 notes, 0.0 s -> add scenes.json \"context\" facts the clip does not say and re-render (RULE 26))"
+    ],
+    "by": "tools/lane_gate.py (M138)"
+   }
+  },
+  {
+   "id": "2026-12-25_suni_286_days",
+   "hook": "Suni Williams' 8-day mission lasted [286] days",
+   "order": 14,
+   "ig_order": 6,
+   "caption": "Suni Williams' 8-day mission turned into 286 days in space 🚀\nAsked what helps when plans fall apart, she said: ask what the opportunity in front of you is, take the blinders off, and learn as much as you can wherever you are.\nWhat opportunity is in front of you right now?\n\nVideo: NASA (Crew-9 post-flight news conference, 31 Mar 2025)\n#suniwilliams #nasa #mindset #resilience",
+   "layak": {
+    "1_famous_face": "haan - Sunita Williams (world news 2024-25, very big in USA and India), close-up at 0 s",
+    "2_useful": "haan - one question to ask when plans fall apart: what is the opportunity in front of me?",
+    "3_line_in_2s": "haan - 'when something doesn't go your way' at 0.0 s",
+    "4_hd_allowed": "haan - NASA public domain, 720p60 HD (no 1080 file), no watermark or timecode",
+    "5_different_7_days": "haan - new person, new topic, new look",
+    "6_text_readable": "haan - white text on the dark blue curtain"
+   },
+   "source": "NASA, Crew-9 Post-Flight News Conference 31 Mar 2025 (images.nasa.gov iss072m260901829, ~orig.mp4), 2581.55-2590.8, 2605.2-2614.0, 2614.85-2620.95",
+   "facts": "8-day plan and 286 days in space: Scientific American 'After 286 Days in Space' ('the mere eight days that were initially planned'); quotes from the NASA transcript (.srt) and our whisper words at 2583.9 / 2607.2 / 2616.1",
+   "rights": "public domain (US government, NASA), credited 'Video: NASA'; no NASA endorsement implied",
+   "value": {
+    "takeaway": "When your plan falls apart, ask what opportunity is in front of you and learn as much as you can",
+    "said_at": 2584.3,
+    "on_screen": "in front of you"
+   },
+   "file": "clips/2026-12-25_suni_286_days.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-25_suni_286_days.mp4",
+   "lane": "own page, Facebook views target",
+   "platforms": [
+    "facebook"
+   ],
+   "approved": true,
+   "approved_by": "night maker 2026-12-25 (RULE 42)",
+   "posted": false,
+   "edit": "tools/talk.py + clean.py (RULE 46/47)",
+   "ig_blocked": {
+    "at": "2026-12-24T22:18:59Z",
+    "fails": [
+     "movement in 0-3s >= 5.0 (zoom snaps / cuts / fly-in; static = high skip rate)  (motion 3.8)",
+     "action in 0-3s: movement >= 16.0 - or pick a moment where people move / do something, or declare --seated \"<why>\" (max 2/day)  (motion 3.8; premium reels < 16 = median skip 54% vs 33% (M52))",
+     "grade report exists (render with premium.py / render2.py after 2026-12-05 06:00 IST)  (missing)",
+     "adds our own context (>= 3 sourced notes, >= 6 s; IG originality rule, M114)  (0 notes, 0.0 s -> add scenes.json \"context\" facts the clip does not say and re-render (RULE 26))"
+    ],
+    "by": "tools/lane_gate.py (M138)"
+   }
+  },
+  {
+   "id": "2026-12-25_trahan_30_days",
+   "hook": "Ryan Trahan uploaded [30] times in 30 days",
+   "order": 15,
+   "caption": "Ryan Trahan uploaded 30 times in 30 days 🪙\nHe calls the Penny series his best month ever: worth about six months of AdSense, and it raised $1.4 million for Feeding America.\nCould you post every day for 30 days?\n\nVideo: Jordan Welch, \"I Asked YouTube Millionaires How Much They Make\"\n#ryantrahan #youtube #pennychallenge #consistency",
+   "layak": {
+    "1_famous_face": "haan - Ryan Trahan (20M+ YouTube subscribers, US youth), close-up at 0 s",
+    "2_useful": "haan - one all-in month (30 uploads in 30 days) beat six months; 'main bhi kar sakta hoon'",
+    "3_line_in_2s": "haan - 'the best month ever was the Penny series' at 1.3 s",
+    "4_hd_allowed": "haan - 4K vault file, Jordan Welch vault allows clipping, credited",
+    "5_different_7_days": "haan - person never posted; same conference look as dhar_first_dollar, so never next to it in order",
+    "6_text_readable": "haan - white text on the plain wall / sky above his head"
+   },
+   "source": "Jordan Welch vault, 'I Asked YouTube Millionaires How Much They Make' (Dropbox 4K), 311.7-314.15, 314.8-320.4 (his own Penny-series clips with MrBeast inside Jordan's video), 320.5-324.25, 324.5-328.8; cutaway 247.3-249.9 (him listening)",
+   "facts": "'the best month ever was the Penny series' 313.1; 'I uploaded 30 times' 314.9; 'left our families for 30 days' 318.0; 'worth six months of AdSense' 323.1 (whisper heard 'that since', fixed on screen to AdSense); 'we raised 1.4 mil for Feeding America' 324.6 (+ Jordan's own banner '$1,400,000 for charity in 30 days')",
+   "rights": "Jordan Welch creator vault, clipping allowed, credited on screen and in caption",
+   "file": "clips/2026-12-25_trahan_30_days.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-25_trahan_30_days.mp4",
+   "lane": "own page, Facebook views target",
+   "platforms": [
+    "facebook"
+   ],
+   "approved": true,
+   "approved_by": "night maker 2026-12-25 (RULE 42)",
+   "posted": false,
+   "edit": "tools/talk.py + clean.py (RULE 46/47)"
   }
  ],
  "auto_submit": true,

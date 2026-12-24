@@ -1,3895 +1,3986 @@
 [
-{
-"reel": "2026-11-22_boxabl_elon_guesthouse",
-"src": "elon.mp4",
-"s": 9.8,
-"e": 13.4,
-"note": "approx, reconstructed 2026-11-25 from old reel transcripts"
-},
-{
-"reel": "2026-11-22_boxabl_elon_guesthouse",
-"src": "elon.mp4",
-"s": 61.1,
-"e": 69.0,
-"note": "approx, reconstructed 2026-11-25 from old reel transcripts"
-},
-{
-"reel": "2026-11-22_boxabl_elon_guesthouse",
-"src": "elon.mp4",
-"s": 130.9,
-"e": 145.0,
-"note": "approx, reconstructed 2026-11-25 from old reel transcripts"
-},
-{
-"reel": "2026-11-22_boxabl_elon_assembly_line",
-"src": "graham14.mp4",
-"s": 0,
-"e": 19.4,
-"note": "approx, reconstructed 2026-11-25 from old reel transcripts"
-},
-{
-"reel": "2026-11-22_boxabl_hours_not_months",
-"src": "enes8.mp4",
-"s": 0,
-"e": 48,
-"note": "approx, reconstructed 2026-11-25 from old reel transcripts"
-},
-{
-"reel": "2026-11-22_boxabl_phase2_future",
-"src": "boxabl4.mp4",
-"s": 0,
-"e": 30.4,
-"note": "approx, reconstructed 2026-11-25 from old reel transcripts"
-},
-{
-"reel": "2026-11-22_boxabl_postmalone_kitchen",
-"src": "post15.mp4",
-"s": 0,
-"e": 7.4,
-"note": "approx, reconstructed 2026-11-25 from old reel transcripts"
-},
-{
-"reel": "2026-11-22_boxabl_postmalone_kitchen",
-"src": "enes9.mp4",
-"s": 13,
-"e": 34.2,
-"note": "approx, reconstructed 2026-11-25 from old reel transcripts"
-},
-{
-"reel": "2026-11-23_boxabl_airrack_night",
-"src": "air2.mp4",
-"s": 0,
-"e": 10.1,
-"note": "approx, reconstructed 2026-11-25 from old reel transcripts"
-},
-{
-"reel": "2026-11-23_boxabl_airrack_night",
-"src": "air3.mp4",
-"s": 0,
-"e": 29.5,
-"note": "approx, reconstructed 2026-11-25 from old reel transcripts"
-},
-{
-"reel": "2026-11-23_boxabl_airrack_night",
-"src": "airfull.mp4",
-"s": 0,
-"e": 69.1,
-"note": "approx, reconstructed 2026-11-25 from old reel transcripts"
-},
-{
-"reel": "2026-11-23_boxabl_car_drop",
-"src": "faze11.mp4",
-"s": 0,
-"e": 38,
-"note": "approx, reconstructed 2026-11-25 from old reel transcripts"
-},
-{
-"reel": "2026-11-24_boxabl_foam_walls",
-"src": "faze11.mp4",
-"s": 37.8,
-"e": 58,
-"note": "approx, reconstructed 2026-11-25 from old reel transcripts"
-},
-{
-"reel": "2026-11-23_boxabl_elon_nda",
-"src": "ellie5.mp4",
-"s": 9.6,
-"e": 42.8,
-"note": "approx, reconstructed 2026-11-25 from old reel transcripts"
-},
-{
-"reel": "2026-11-23_boxabl_caruso_30000",
-"src": "rogan1.mp4",
-"s": 0,
-"e": 35.1,
-"note": "approx, reconstructed 2026-11-25 from old reel transcripts"
-},
-{
-"reel": "2026-11-24_boxabl_weight_trailer",
-"src": "faze12.mp4",
-"s": 0,
-"e": 9.5,
-"note": "approx, reconstructed 2026-11-25 from old reel transcripts"
-},
-{
-"reel": "2026-11-24_boxabl_elon_all_three",
-"src": "faze12.mp4",
-"s": 14.4,
-"e": 23.6,
-"note": "approx, reconstructed 2026-11-25 from old reel transcripts"
-},
-{
-"reel": "2026-11-24_boxabl_elon_all_three",
-"src": "faze13.mp4",
-"s": 1.7,
-"e": 26.1,
-"note": "approx, reconstructed 2026-11-25 from old reel transcripts"
-},
-{
-"reel": "2026-11-24_boxabl_fifty_k_home",
-"src": "faze10.mp4",
-"s": 0,
-"e": 45.9,
-"note": "approx, reconstructed 2026-11-25 from old reel transcripts"
-},
-{
-"reel": "2026-11-24_boxabl_fifty_k_home",
-"src": "elonvisit.mp4",
-"s": 0,
-"e": 46,
-"note": "approx, reconstructed 2026-11-25 from old reel transcripts"
-},
-{
-"reel": "2026-11-23_boxabl_car_drop",
-"src": "elonvisit.mp4",
-"s": 475,
-"e": 533,
-"note": "approx, reconstructed 2026-11-25 from old reel transcripts"
-},
-{
-"reel": "2026-11-25_boxabl_elon_spacex_delivery",
-"src": "kvue.mp4",
-"s": 11.1,
-"e": 12.75
-},
-{
-"reel": "2026-11-25_boxabl_elon_spacex_delivery",
-"src": "kvue.mp4",
-"s": 12.75,
-"e": 16.2
-},
-{
-"reel": "2026-11-25_boxabl_elon_spacex_delivery",
-"src": "kvue.mp4",
-"s": 25.9,
-"e": 32.9
-},
-{
-"reel": "2026-11-25_boxabl_elon_spacex_delivery",
-"src": "kvue.mp4",
-"s": 32.9,
-"e": 38.1
-},
-{
-"reel": "2026-11-25_boxabl_elon_spacex_delivery",
-"src": "kvue.mp4",
-"s": 38.1,
-"e": 40.2
-},
-{
-"reel": "2026-11-25_boxabl_elon_spacex_delivery",
-"src": "kvue.mp4",
-"s": 40.2,
-"e": 41.72
-},
-{
-"reel": "2026-11-25_boxabl_house_per_minute",
-"src": "elonvisit.mp4",
-"s": 121.72,
-"e": 123.08
-},
-{
-"reel": "2026-11-25_boxabl_house_per_minute",
-"src": "elonvisit.mp4",
-"s": 113.45,
-"e": 120.6
-},
-{
-"reel": "2026-11-25_boxabl_house_per_minute",
-"src": "elonvisit.mp4",
-"s": 123.3,
-"e": 125.4
-},
-{
-"reel": "2026-11-25_boxabl_house_per_minute",
-"src": "elonvisit.mp4",
-"s": 106.1,
-"e": 110.6
-},
-{
-"reel": "2026-11-25_boxabl_house_per_minute",
-"src": "elonvisit.mp4",
-"s": 110.9,
-"e": 112.75
-},
-{
-"reel": "2026-11-25_boxabl_fold_race",
-"src": "elonvisit.mp4",
-"s": 645.1,
-"e": 646.62
-},
-{
-"reel": "2026-11-25_boxabl_fold_race",
-"src": "elonvisit.mp4",
-"s": 652.36,
-"e": 653.75
-},
-{
-"reel": "2026-11-25_boxabl_fold_race",
-"src": "elonvisit.mp4",
-"s": 655.9,
-"e": 658.0
-},
-{
-"reel": "2026-11-25_boxabl_fold_race",
-"src": "elonvisit.mp4",
-"s": 688.8,
-"e": 690.25
-},
-{
-"reel": "2026-11-25_boxabl_fold_race",
-"src": "elonvisit.mp4",
-"s": 720.0,
-"e": 725.05
-},
-{
-"reel": "2026-11-25_boxabl_fold_race",
-"src": "elonvisit.mp4",
-"s": 751.72,
-"e": 757.2
-},
-{
-"reel": "2026-11-25_boxabl_fold_race",
-"src": "elonvisit.mp4",
-"s": 757.6,
-"e": 761.6
-},
-{
-"reel": "2026-11-25_boxabl_fold_race",
-"src": "elonvisit.mp4",
-"s": 773.05,
-"e": 778.65
-},
-{
-"reel": "2026-11-25_boxabl_fold_race",
-"src": "elonvisit.mp4",
-"s": 780.9,
-"e": 783.1
-},
-{
-"reel": "2026-11-25_boxabl_faze_backyard",
-"src": "elonvisit.mp4",
-"s": 369.42,
-"e": 372.2
-},
-{
-"reel": "2026-11-25_boxabl_faze_backyard",
-"src": "elonvisit.mp4",
-"s": 373.25,
-"e": 380.2
-},
-{
-"reel": "2026-11-25_boxabl_faze_backyard",
-"src": "elonvisit.mp4",
-"s": 360.0,
-"e": 362.35
-},
-{
-"reel": "2026-11-25_boxabl_faze_backyard",
-"src": "elonvisit.mp4",
-"s": 399.78,
-"e": 401.3
-},
-{
-"reel": "2026-11-25_boxabl_faze_backyard",
-"src": "elonvisit.mp4",
-"s": 401.95,
-"e": 403.5
-},
-{
-"reel": "2026-11-25_boxabl_faze_backyard",
-"src": "elonvisit.mp4",
-"s": 403.85,
-"e": 407.45
-},
-{
-"reel": "2026-11-25_boxabl_airrack_spacious",
-"src": "airfull.mp4",
-"s": 96.6,
-"e": 100.35
-},
-{
-"reel": "2026-11-25_boxabl_airrack_spacious",
-"src": "airfull.mp4",
-"s": 69.4,
-"e": 74.0
-},
-{
-"reel": "2026-11-25_boxabl_airrack_spacious",
-"src": "airfull.mp4",
-"s": 77.7,
-"e": 79.95
-},
-{
-"reel": "2026-11-25_boxabl_airrack_spacious",
-"src": "airfull.mp4",
-"s": 85.5,
-"e": 89.55
-},
-{
-"reel": "2026-11-25_boxabl_airrack_spacious",
-"src": "airfull.mp4",
-"s": 93.75,
-"e": 95.95
-},
-{
-"reel": "2026-11-25_boxabl_airrack_spacious",
-"src": "airfull.mp4",
-"s": 100.8,
-"e": 103.3
-},
-{
-"reel": "2026-11-25_boxabl_faze_giveaway_premium",
-"src": "elonvisit.mp4",
-"s": 458.6,
-"e": 462.4
-},
-{
-"reel": "2026-11-25_boxabl_faze_giveaway_premium",
-"src": "elonvisit.mp4",
-"s": 462.4,
-"e": 466.4
-},
-{
-"reel": "2026-11-25_boxabl_faze_giveaway_premium",
-"src": "elonvisit.mp4",
-"s": 467.9,
-"e": 471.1
-},
-{
-"reel": "2026-11-25_boxabl_faze_giveaway_premium",
-"src": "elonvisit.mp4",
-"s": 471.1,
-"e": 471.95
-},
-{
-"reel": "2026-11-25_boxabl_faze_giveaway_premium",
-"src": "elonvisit.mp4",
-"s": 541.0,
-"e": 546.3
-},
-{
-"reel": "2026-11-26_boxabl_elon_joke_call",
-"src": "touring_elon.mp4",
-"s": 123.2,
-"e": 128.0
-},
-{
-"reel": "2026-11-26_boxabl_elon_joke_call",
-"src": "touring_elon.mp4",
-"s": 134.5,
-"e": 137.7
-},
-{
-"reel": "2026-11-26_boxabl_elon_joke_call",
-"src": "touring_elon.mp4",
-"s": 143.62,
-"e": 148.4
-},
-{
-"reel": "2026-11-26_boxabl_elon_joke_call",
-"src": "touring_elon.mp4",
-"s": 148.95,
-"e": 149.8
-},
-{
-"reel": "2026-11-26_boxabl_elon_joke_call",
-"src": "touring_elon.mp4",
-"s": 169.45,
-"e": 174.6
-},
-{
-"reel": "2026-11-26_boxabl_elon_joke_call",
-"src": "touring_elon.mp4",
-"s": 174.88,
-"e": 175.5
-},
-{
-"reel": "2026-11-26_boxabl_house_in_a_box",
-"src": "inside_elon.mp4",
-"s": 605.7,
-"e": 611.95
-},
-{
-"reel": "2026-11-26_boxabl_house_in_a_box",
-"src": "inside_elon.mp4",
-"s": 613.3,
-"e": 619.72
-},
-{
-"reel": "2026-11-26_boxabl_house_in_a_box",
-"src": "inside_elon.mp4",
-"s": 619.85,
-"e": 621.7
-},
-{
-"reel": "2026-11-26_boxabl_house_in_a_box",
-"src": "inside_elon.mp4",
-"s": 645.3,
-"e": 647.3
-},
-{
-"reel": "2026-11-26_boxabl_house_in_a_box",
-"src": "inside_elon.mp4",
-"s": 653.35,
-"e": 657.25
-},
-{
-"reel": "2026-11-26_boxabl_house_in_a_box",
-"src": "inside_elon.mp4",
-"s": 630.25,
-"e": 631.3
-},
-{
-"reel": "2026-11-26_boxabl_faze_man_cave",
-"src": "elonvisit.mp4",
-"s": 827.3,
-"e": 828.05
-},
-{
-"reel": "2026-11-26_boxabl_faze_man_cave",
-"src": "elonvisit.mp4",
-"s": 828.05,
-"e": 830.32
-},
-{
-"reel": "2026-11-26_boxabl_faze_man_cave",
-"src": "elonvisit.mp4",
-"s": 816.65,
-"e": 821.45
-},
-{
-"reel": "2026-11-26_boxabl_faze_man_cave",
-"src": "elonvisit.mp4",
-"s": 821.5,
-"e": 826.45
-},
-{
-"reel": "2026-11-26_boxabl_faze_man_cave",
-"src": "elonvisit.mp4",
-"s": 832.2,
-"e": 835.05
-},
-{
-"reel": "2026-11-26_boxabl_faze_man_cave",
-"src": "elonvisit.mp4",
-"s": 837.55,
-"e": 839.22
-},
-{
-"reel": "2026-11-26_boxabl_faze_man_cave",
-"src": "elonvisit.mp4",
-"s": 848.75,
-"e": 852.15
-},
-{
-"reel": "2026-11-26_boxabl_factory_disney_ride",
-"src": "inside_elon.mp4",
-"s": 93.1,
-"e": 98.3
-},
-{
-"reel": "2026-11-26_boxabl_factory_disney_ride",
-"src": "inside_elon.mp4",
-"s": 101.48,
-"e": 104.6
-},
-{
-"reel": "2026-11-26_boxabl_factory_disney_ride",
-"src": "inside_elon.mp4",
-"s": 105.1,
-"e": 109.5
-},
-{
-"reel": "2026-11-26_boxabl_factory_disney_ride",
-"src": "inside_elon.mp4",
-"s": 110.38,
-"e": 111.35
-},
-{
-"reel": "2026-11-26_boxabl_factory_disney_ride",
-"src": "inside_elon.mp4",
-"s": 124.02,
-"e": 126.15
-},
-{
-"reel": "2026-11-26_boxabl_factory_disney_ride",
-"src": "inside_elon.mp4",
-"s": 126.6,
-"e": 131.98
-},
-{
-"reel": "2026-11-26_boxabl_shower_400",
-"src": "touring_elon.mp4",
-"s": 545.42,
-"e": 549.62
-},
-{
-"reel": "2026-11-26_boxabl_shower_400",
-"src": "touring_elon.mp4",
-"s": 549.82,
-"e": 555.2
-},
-{
-"reel": "2026-11-26_boxabl_shower_400",
-"src": "touring_elon.mp4",
-"s": 557.22,
-"e": 559.45
-},
-{
-"reel": "2026-11-26_boxabl_shower_400",
-"src": "touring_elon.mp4",
-"s": 559.45,
-"e": 562.38
-},
-{
-"reel": "2026-11-26_boxabl_shower_400",
-"src": "touring_elon.mp4",
-"s": 562.5,
-"e": 566.55
-},
-{
-"reel": "2026-11-26_boxabl_shower_400",
-"src": "touring_elon.mp4",
-"s": 568.18,
-"e": 570.42
-},
-{
-"reel": "2026-12-02_carvana_three_things",
-"src": "carvana.mp4",
-"s": 59.45,
-"e": 64.0
-},
-{
-"reel": "2026-12-02_carvana_three_things",
-"src": "carvana.mp4",
-"s": 64.0,
-"e": 68.95
-},
-{
-"reel": "2026-12-02_carvana_three_things",
-"src": "carvana.mp4",
-"s": 70.5,
-"e": 79.75
-},
-{
-"reel": "2026-12-02_carvana_three_things",
-"src": "carvana.mp4",
-"s": 80.13,
-"e": 81.95
-},
-{
-"reel": "2026-12-02_carvana_13_years",
-"src": "carvana.mp4",
-"s": 153.74,
-"e": 157.85
-},
-{
-"reel": "2026-12-02_carvana_13_years",
-"src": "carvana.mp4",
-"s": 158.26,
-"e": 162.55
-},
-{
-"reel": "2026-12-02_carvana_13_years",
-"src": "carvana.mp4",
-"s": 96.84,
-"e": 103.8
-},
-{
-"reel": "2026-12-02_carvana_13_years",
-"src": "carvana.mp4",
-"s": 103.82,
-"e": 105.5
-},
-{
-"reel": "2026-12-02_carvana_13_years",
-"src": "carvana.mp4",
-"s": 165.88,
-"e": 170.3
-},
-{
-"reel": "2026-12-02_boxabl_unfold_video_luck",
-"src": "touring_elon.mp4",
-"s": 495.64,
-"e": 501.55
-},
-{
-"reel": "2026-12-02_boxabl_unfold_video_luck",
-"src": "touring_elon.mp4",
-"s": 511.72,
-"e": 520.99
-},
-{
-"reel": "2026-12-02_boxabl_unfold_video_luck",
-"src": "touring_elon.mp4",
-"s": 520.99,
-"e": 527.53
-},
-{
-"reel": "2026-12-02_boxabl_unfold_video_luck",
-"src": "touring_elon.mp4",
-"s": 527.53,
-"e": 530.85
-},
-{
-"reel": "2026-12-02_carvana_mazda_serenade",
-"src": "carvana.mp4",
-"s": 112.42,
-"e": 122.04
-},
-{
-"reel": "2026-12-02_carvana_mazda_serenade",
-"src": "carvana.mp4",
-"s": 122.04,
-"e": 126.08
-},
-{
-"reel": "2026-12-02_carvana_mazda_serenade",
-"src": "carvana.mp4",
-"s": 126.08,
-"e": 132.8
-},
-{
-"reel": "2026-12-02_boxabl_founder_toys",
-"src": "touring_elon.mp4",
-"s": 577.58,
-"e": 584.98
-},
-{
-"reel": "2026-12-02_boxabl_founder_toys",
-"src": "touring_elon.mp4",
-"s": 591.78,
-"e": 595.62
-},
-{
-"reel": "2026-12-02_boxabl_founder_toys",
-"src": "touring_elon.mp4",
-"s": 600.86,
-"e": 603.24
-},
-{
-"reel": "2026-12-02_boxabl_founder_toys",
-"src": "touring_elon.mp4",
-"s": 603.24,
-"e": 605.98
-},
-{
-"reel": "2026-12-03_boxabl_steel_overkill",
-"src": "inside_elon.mp4",
-"s": 307.65,
-"e": 310.7
-},
-{
-"reel": "2026-12-03_boxabl_steel_overkill",
-"src": "inside_elon.mp4",
-"s": 289.45,
-"e": 304.9
-},
-{
-"reel": "2026-12-03_boxabl_steel_overkill",
-"src": "inside_elon.mp4",
-"s": 311.95,
-"e": 314.6
-},
-{
-"reel": "2026-12-03_boxabl_elon_waitlist",
-"src": "touring_elon.mp4",
-"s": 10.12,
-"e": 12.5
-},
-{
-"reel": "2026-12-03_boxabl_elon_waitlist",
-"src": "touring_elon.mp4",
-"s": 71.3,
-"e": 88.38
-},
-{
-"reel": "2026-12-03_boxabl_elon_waitlist",
-"src": "touring_elon.mp4",
-"s": 88.38,
-"e": 90.5
-},
-{
-"reel": "2026-12-03_cal_claude_codex",
-"src": "aisubs.mp4",
-"s": 8.06,
-"e": 20.5
-},
-{
-"reel": "2026-12-03_cal_claude_codex",
-"src": "aisubs.mp4",
-"s": 20.62,
-"e": 28.95
-},
-{
-"reel": "2026-12-03_cal_claude_codex",
-"src": "aisubs.mp4",
-"s": 42.82,
-"e": 52.85
-},
-{
-"reel": "2026-12-03_boxabl_wall_kick",
-"src": "touring_elon.mp4",
-"s": 181.9,
-"e": 192.85
-},
-{
-"reel": "2026-12-03_boxabl_wall_kick",
-"src": "touring_elon.mp4",
-"s": 192.85,
-"e": 197.95
-},
-{
-"reel": "2026-12-03_boxabl_nothing_small",
-"src": "touring_elon.mp4",
-"s": 479.72,
-"e": 484.2
-},
-{
-"reel": "2026-12-03_boxabl_nothing_small",
-"src": "touring_elon.mp4",
-"s": 467.8,
-"e": 469.85
-},
-{
-"reel": "2026-12-03_boxabl_nothing_small",
-"src": "touring_elon.mp4",
-"s": 470.2,
-"e": 475.2
-},
-{
-"reel": "2026-12-03_boxabl_nothing_small",
-"src": "touring_elon.mp4",
-"s": 475.3,
-"e": 477.5
-},
-{
-"reel": "2026-12-03_boxabl_nothing_small",
-"src": "touring_elon.mp4",
-"s": 484.2,
-"e": 486.35
-},
-{
-"reel": "2026-12-03_boxabl_nothing_small",
-"src": "touring_elon.mp4",
-"s": 491.2,
-"e": 495.1
-},
-{
-"reel": "gta_lucia_windshield",
-"src": "lucia.mp4",
-"s": 8.0,
-"e": 10.6
-},
-{
-"reel": "gta_lucia_windshield",
-"src": "lucia.mp4",
-"s": 10.6,
-"e": 11.5
-},
-{
-"reel": "gta_lucia_windshield",
-"src": "lucia.mp4",
-"s": 11.5,
-"e": 13.2
-},
-{
-"reel": "gta_lucia_windshield",
-"src": "lucia.mp4",
-"s": 13.2,
-"e": 14.4
-},
-{
-"reel": "gta_lucia_windshield",
-"src": "lucia.mp4",
-"s": 15.95,
-"e": 17.9
-},
-{
-"reel": "gta_lucia_windshield",
-"src": "lucia.mp4",
-"s": 17.9,
-"e": 19.8
-},
-{
-"reel": "gta_lucia_windshield",
-"src": "lucia.mp4",
-"s": 20.3,
-"e": 22.3
-},
-{
-"reel": "gta_lucia_windshield",
-"src": "lucia.mp4",
-"s": 22.45,
-"e": 24.0
-},
-{
-"reel": "gta_lucia_windshield",
-"src": "lucia.mp4",
-"s": 24.45,
-"e": 25.75
-},
-{
-"reel": "gta_lucia_windshield",
-"src": "lucia.mp4",
-"s": 26.75,
-"e": 27.55
-},
-{
-"reel": "2026-12-04_speed_million_week",
-"src": "speed.mp4",
-"s": 2001.5,
-"e": 2008.5
-},
-{
-"reel": "2026-12-04_speed_million_week",
-"src": "speed.mp4",
-"s": 2010.38,
-"e": 2012.3
-},
-{
-"reel": "2026-12-04_speed_million_week",
-"src": "speed.mp4",
-"s": 2012.3,
-"e": 2019.8
-},
-{
-"reel": "2026-12-04_speed_million_week",
-"src": "speed.mp4",
-"s": 2037.7,
-"e": 2042.95
-},
-{
-"reel": "2026-12-04_speed_pack_of_gum",
-"src": "speed.mp4",
-"s": 1084.36,
-"e": 1087.62
-},
-{
-"reel": "2026-12-04_speed_pack_of_gum",
-"src": "speed.mp4",
-"s": 1092.85,
-"e": 1095.95
-},
-{
-"reel": "2026-12-04_speed_pack_of_gum",
-"src": "speed.mp4",
-"s": 1096.8,
-"e": 1106.25
-},
-{
-"reel": "2026-12-04_speed_pack_of_gum",
-"src": "speed.mp4",
-"s": 1108.2,
-"e": 1111.35
-},
-{
-"reel": "2026-12-04_speed_six_figures",
-"src": "speed.mp4",
-"s": 2300.8,
-"e": 2303.2
-},
-{
-"reel": "2026-12-04_speed_six_figures",
-"src": "speed.mp4",
-"s": 2306.05,
-"e": 2307.45
-},
-{
-"reel": "2026-12-04_speed_six_figures",
-"src": "speed.mp4",
-"s": 2314.5,
-"e": 2317.7
-},
-{
-"reel": "2026-12-04_speed_six_figures",
-"src": "speed.mp4",
-"s": 2326.95,
-"e": 2331.95
-},
-{
-"reel": "2026-12-04_speed_six_figures",
-"src": "speed.mp4",
-"s": 2338.55,
-"e": 2340.95
-},
-{
-"reel": "2026-12-04_speed_six_figures",
-"src": "speed.mp4",
-"s": 2385.75,
-"e": 2391.95
-},
-{
-"reel": "2026-12-04_boxabl_copycats",
-"src": "touring_elon.mp4",
-"s": 324.55,
-"e": 329.64
-},
-{
-"reel": "2026-12-04_boxabl_copycats",
-"src": "touring_elon.mp4",
-"s": 330.14,
-"e": 336.85
-},
-{
-"reel": "2026-12-04_boxabl_copycats",
-"src": "touring_elon.mp4",
-"s": 98.2,
-"e": 103.95
-},
-{
-"reel": "2026-12-04_speed_barking",
-"src": "speed.mp4",
-"s": 817.45,
-"e": 821.5
-},
-{
-"reel": "2026-12-04_speed_barking",
-"src": "speed.mp4",
-"s": 821.6,
-"e": 822.55
-},
-{
-"reel": "2026-12-04_speed_barking",
-"src": "speed.mp4",
-"s": 823.5,
-"e": 825.95
-},
-{
-"reel": "2026-12-04_speed_barking",
-"src": "speed.mp4",
-"s": 826.45,
-"e": 831.1
-},
-{
-"reel": "2026-12-04_speed_barking",
-"src": "speed.mp4",
-"s": 794.3,
-"e": 801.45
-},
-{
-"reel": "2026-12-04_speed_discipline_rules",
-"src": "speed.mp4",
-"s": 2101.55,
-"e": 2105.65
-},
-{
-"reel": "2026-12-04_speed_discipline_rules",
-"src": "speed.mp4",
-"s": 1755.3,
-"e": 1763.2
-},
-{
-"reel": "2026-12-04_speed_discipline_rules",
-"src": "speed.mp4",
-"s": 1764.4,
-"e": 1767.4
-},
-{
-"reel": "2026-12-04_speed_discipline_rules",
-"src": "speed.mp4",
-"s": 1774.5,
-"e": 1776.8
-},
-{
-"reel": "2026-12-04_speed_discipline_rules",
-"src": "speed.mp4",
-"s": 1791.0,
-"e": 1793.55
-},
-{
-"reel": "gta_dog_kill",
-"src": "dog.mp4",
-"s": 7.8,
-"e": 9.8
-},
-{
-"reel": "gta_dog_kill",
-"src": "dog.mp4",
-"s": 10.8,
-"e": 13.4
-},
-{
-"reel": "gta_dog_kill",
-"src": "dog.mp4",
-"s": 14.0,
-"e": 16.0
-},
-{
-"reel": "gta_dog_kill",
-"src": "dog.mp4",
-"s": 18.5,
-"e": 20.3
-},
-{
-"reel": "gta_dog_kill",
-"src": "dog.mp4",
-"s": 22.3,
-"e": 24.1
-},
-{
-"reel": "gta_dog_kill",
-"src": "dog.mp4",
-"s": 24.1,
-"e": 25.1
-},
-{
-"reel": "gta_dog_kill",
-"src": "dog.mp4",
-"s": 25.8,
-"e": 27.0
-},
-{
-"reel": "gta_dog_kill",
-"src": "dog.mp4",
-"s": 27.0,
-"e": 28.7
-},
-{
-"reel": "gta_dog_kill",
-"src": "dog.mp4",
-"s": 28.7,
-"e": 31.0
-},
-{
-"reel": "2026-12-05_boxabl_scooter_lego",
-"src": "inside_elon.mp4",
-"s": 554.6,
-"e": 574.95
-},
-{
-"reel": "2026-12-05_boxabl_hinge_move",
-"src": "inside_elon.mp4",
-"s": 362.45,
-"e": 378.65
-},
-{
-"reel": "2026-12-05_boxabl_ceilings_tall",
-"src": "touring_elon.mp4",
-"s": 392.6,
-"e": 395.6
-},
-{
-"reel": "2026-12-05_boxabl_ceilings_tall",
-"src": "touring_elon.mp4",
-"s": 397.7,
-"e": 405.9
-},
-{
-"reel": "2026-12-05_boxabl_ceilings_tall",
-"src": "touring_elon.mp4",
-"s": 409.8,
-"e": 415.1
-},
-{
-"reel": "2026-12-05_boxabl_ceilings_tall",
-"src": "touring_elon.mp4",
-"s": 415.1,
-"e": 417.05
-},
-{
-"reel": "2026-12-05_boxabl_ceilings_tall",
-"src": "touring_elon.mp4",
-"s": 423.5,
-"e": 427.62
-},
-{
-"reel": "2026-12-05_boxabl_fifteen_min",
-"src": "inside_elon.mp4",
-"s": 472.8,
-"e": 473.84
-},
-{
-"reel": "2026-12-05_boxabl_fifteen_min",
-"src": "inside_elon.mp4",
-"s": 473.84,
-"e": 489.4
-},
-{
-"reel": "gta_van_bridge",
-"src": "van.mp4",
-"s": 8.6,
-"e": 10.9
-},
-{
-"reel": "gta_van_bridge",
-"src": "van.mp4",
-"s": 14.0,
-"e": 16.2
-},
-{
-"reel": "gta_van_bridge",
-"src": "van.mp4",
-"s": 16.2,
-"e": 18.4
-},
-{
-"reel": "gta_van_bridge",
-"src": "van.mp4",
-"s": 20.3,
-"e": 22.6
-},
-{
-"reel": "gta_van_bridge",
-"src": "van.mp4",
-"s": 23.0,
-"e": 25.0
-},
-{
-"reel": "gta_van_bridge",
-"src": "van.mp4",
-"s": 25.0,
-"e": 27.3
-},
-{
-"reel": "gta_van_bridge",
-"src": "van.mp4",
-"s": 27.3,
-"e": 29.95
-},
-{
-"reel": "2026-12-08_vulcan_sales",
-"src": "vulcan_st.mp4",
-"s": 240.4,
-"e": 251.1,
-"fp": "2504237650"
-},
-{
-"reel": "2026-12-08_vulcan_sales",
-"src": "vulcan_st.mp4",
-"s": 255.5,
-"e": 268.55,
-"fp": "2504237650"
-},
-{
-"reel": "2026-12-08_vulcan_deal",
-"src": "vulcan_st.mp4",
-"s": 509.55,
-"e": 519.9,
-"fp": "2504237650"
-},
-{
-"reel": "2026-12-08_vulcan_deal",
-"src": "vulcan_st.mp4",
-"s": 556.6,
-"e": 559.0,
-"fp": "2504237650"
-},
-{
-"reel": "2026-12-08_vulcan_deal",
-"src": "vulcan_st.mp4",
-"s": 565.4,
-"e": 575.3,
-"fp": "2504237650"
-},
-{
-"reel": "2026-12-08_demond_capitalism",
-"src": "dm_capitalism.mp4",
-"s": 36.55,
-"e": 48.35
-},
-{
-"reel": "2026-12-08_demond_capitalism",
-"src": "dm_capitalism.mp4",
-"s": 53.8,
-"e": 58.2
-},
-{
-"reel": "2026-12-08_demond_capitalism",
-"src": "dm_capitalism.mp4",
-"s": 58.75,
-"e": 71.95
-},
-{
-"reel": "2026-12-08_demond_burnout",
-"src": "dm_friends.mp4",
-"s": 19.75,
-"e": 34.62
-},
-{
-"reel": "2026-12-08_demond_burnout",
-"src": "dm_friends.mp4",
-"s": 43.15,
-"e": 54.85
-},
-{
-"reel": "2026-12-09_opinion_stowed_away",
-"src": "stowed.mp4",
-"s": 7.15,
-"e": 35.05
-},
-{
-"reel": "2026-12-09_opinion_father_absence",
-"src": "dad.mp4",
-"s": 3.5,
-"e": 19.45
-},
-{
-"reel": "2026-12-09_vulcan_trap_resets",
-"src": "vulcan_st.mp4",
-"s": 99.8,
-"e": 126.75,
-"fp": "2504237650"
-},
-{
-"reel": "2026-12-09_vulcan_royalty_offer",
-"src": "vulcan_st.mp4",
-"s": 311.9,
-"e": 314.2,
-"fp": "2504237650"
-},
-{
-"reel": "2026-12-09_vulcan_royalty_offer",
-"src": "vulcan_st.mp4",
-"s": 318.6,
-"e": 336.1,
-"fp": "2504237650"
-},
-{
-"reel": "2026-12-09_vulcan_royalty_offer",
-"src": "vulcan_st.mp4",
-"s": 343.25,
-"e": 351.2,
-"fp": "2504237650"
-},
-{
-"reel": "2026-12-10_vulcan_barbara_rats",
-"src": "vulcan_st.mp4",
-"s": 189.1,
-"e": 190.3,
-"fp": "2504237650"
-},
-{
-"reel": "2026-12-10_vulcan_barbara_rats",
-"src": "vulcan_st.mp4",
-"s": 194.25,
-"e": 214.85,
-"fp": "2504237650"
-},
-{
-"reel": "2026-12-11_gurudev_proud_failure",
-"src": "gurudev_finding_mastery.mp4",
-"s": 511.3,
-"e": 535.1,
-"fp": "313316588"
-},
-{
-"reel": "2026-12-10_gurudev_pinch_salt",
-"src": "gurudev_finding_mastery.mp4",
-"s": 1139.55,
-"e": 1153.5,
-"fp": "313316588"
-},
-{
-"reel": "2026-12-10_gurudev_pinch_salt",
-"src": "gurudev_finding_mastery.mp4",
-"s": 1155.0,
-"e": 1159.7,
-"fp": "313316588"
-},
-{
-"reel": "2026-12-10_vulcan_daymond_zoo",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 361.08,
-"e": 362.45
-},
-{
-"reel": "2026-12-10_vulcan_daymond_zoo",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 364.25,
-"e": 374.3
-},
-{
-"reel": "2026-12-10_vulcan_daymond_zoo",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 601.8,
-"e": 605.5
-},
-{
-"reel": "2026-12-10_vulcan_daymond_zoo",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 608.6,
-"e": 617.95
-},
-{
-"reel": "2026-12-10_vulcan_daymond_zoo",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 623.7,
-"e": 624.3
-},
-{
-"reel": "2026-12-11_vulcan_crocodile_dad",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 34.3,
-"e": 36.6
-},
-{
-"reel": "2026-12-11_vulcan_crocodile_dad",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 28.9,
-"e": 34.3
-},
-{
-"reel": "2026-12-11_vulcan_crocodile_dad",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 37.3,
-"e": 40.55
-},
-{
-"reel": "2026-12-11_vulcan_crocodile_dad",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 45.7,
-"e": 55.6
-},
-{
-"reel": "2026-12-11_vulcan_crocodile_dad",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 58.95,
-"e": 60.85
-},
-{
-"reel": "2026-12-11_vulcan_crocodile_dad",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 61.4,
-"e": 70.4
-},
-{
-"reel": "2026-12-11_demond_full_fulfilled",
-"src": "demond_naacp.mp4",
-"fp": "2783052259",
-"s": 904.2,
-"e": 908.3
-},
-{
-"reel": "2026-12-11_demond_full_fulfilled",
-"src": "demond_naacp.mp4",
-"fp": "2783052259",
-"s": 909.45,
-"e": 916.5
-},
-{
-"reel": "2026-12-11_demond_full_fulfilled",
-"src": "demond_naacp.mp4",
-"fp": "2783052259",
-"s": 917.05,
-"e": 928.3
-},
-{
-"reel": "2026-12-11_demond_full_fulfilled",
-"src": "demond_naacp.mp4",
-"fp": "2783052259",
-"s": 931.9,
-"e": 943.1
-},
-{
-"reel": "2026-12-11_vulcan_rat_training",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 159.3,
-"e": 168.1
-},
-{
-"reel": "2026-12-11_vulcan_rat_training",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 153.45,
-"e": 158.15
-},
-{
-"reel": "2026-12-11_vulcan_rat_training",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 172.0,
-"e": 177.25
-},
-{
-"reel": "2026-12-11_vulcan_rat_training",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 177.3,
-"e": 182.45
-},
-{
-"reel": "2026-12-12_demond_kids_mask",
-"src": "demond_naacp.mp4",
-"fp": "2783052259",
-"s": 1418.85,
-"e": 1440.8
-},
-{
-"reel": "2026-12-12_demond_therapist_depression",
-"src": "demond_naacp.mp4",
-"fp": "2783052259",
-"s": 1379.85,
-"e": 1383.72
-},
-{
-"reel": "2026-12-12_demond_therapist_depression",
-"src": "demond_naacp.mp4",
-"fp": "2783052259",
-"s": 1347.45,
-"e": 1348.72
-},
-{
-"reel": "2026-12-12_demond_therapist_depression",
-"src": "demond_naacp.mp4",
-"fp": "2783052259",
-"s": 1350.68,
-"e": 1358.42
-},
-{
-"reel": "2026-12-12_demond_therapist_depression",
-"src": "demond_naacp.mp4",
-"fp": "2783052259",
-"s": 1358.7,
-"e": 1362.6
-},
-{
-"reel": "2026-12-12_demond_therapist_depression",
-"src": "demond_naacp.mp4",
-"fp": "2783052259",
-"s": 1370.6,
-"e": 1374.55
-},
-{
-"reel": "2026-12-12_demond_therapist_depression",
-"src": "demond_naacp.mp4",
-"fp": "2783052259",
-"s": 1384.1,
-"e": 1392.35
-},
-{
-"reel": "2026-12-12_vulcan_lori_out",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 456.55,
-"e": 462.25
-},
-{
-"reel": "2026-12-12_vulcan_lori_out",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 439.1,
-"e": 442.6
-},
-{
-"reel": "2026-12-12_vulcan_lori_out",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 494.1,
-"e": 501.2
-},
-{
-"reel": "2026-12-12_vulcan_lori_out",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 501.55,
-"e": 503.65
-},
-{
-"reel": "2026-12-12_vulcan_lori_out",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 504.5,
-"e": 506.1
-},
-{
-"reel": "2026-12-12_vulcan_barbara_social",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 303.05,
-"e": 309.95
-},
-{
-"reel": "2026-12-12_vulcan_barbara_social",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 310.35,
-"e": 311.6
-},
-{
-"reel": "2026-12-12_vulcan_barbara_social",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 269.55,
-"e": 272.5
-},
-{
-"reel": "2026-12-12_vulcan_barbara_social",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 272.7,
-"e": 276.75
-},
-{
-"reel": "2026-12-12_vulcan_barbara_social",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 278.05,
-"e": 283.5
-},
-{
-"reel": "2026-12-12_vulcan_barbara_social",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 284.05,
-"e": 289.95
-},
-{
-"reel": "2026-12-13_cal_mum_cofounder",
-"src": "ep1.mov",
-"fp": "4486082785",
-"s": 58.45,
-"e": 67.75
-},
-{
-"reel": "2026-12-13_cal_mum_cofounder",
-"src": "ep1.mov",
-"fp": "4486082785",
-"s": 101.2,
-"e": 104.4
-},
-{
-"reel": "2026-12-13_cal_mum_cofounder",
-"src": "ep1.mov",
-"fp": "4486082785",
-"s": 107.38,
-"e": 110.9
-},
-{
-"reel": "2026-12-13_cal_mum_cofounder",
-"src": "ep1.mov",
-"fp": "4486082785",
-"s": 87.05,
-"e": 95.15
-},
-{
-"reel": "2026-12-13_samham_pump_jacket",
-"src": "samham_dbx.mp4",
-"fp": "480002096",
-"s": 504.2,
-"e": 505.05
-},
-{
-"reel": "2026-12-13_samham_pump_jacket",
-"src": "samham_dbx.mp4",
-"fp": "480002096",
-"s": 513.4,
-"e": 514.6
-},
-{
-"reel": "2026-12-13_samham_pump_jacket",
-"src": "samham_dbx.mp4",
-"fp": "480002096",
-"s": 491.3,
-"e": 497.35
-},
-{
-"reel": "2026-12-13_samham_pump_jacket",
-"src": "samham_dbx.mp4",
-"fp": "480002096",
-"s": 476.5,
-"e": 480.85
-},
-{
-"reel": "2026-12-13_samham_pump_jacket",
-"src": "samham_dbx.mp4",
-"fp": "480002096",
-"s": 483.35,
-"e": 485.45
-},
-{
-"reel": "2026-12-13_samham_pump_jacket",
-"src": "samham_dbx.mp4",
-"fp": "480002096",
-"s": 510.5,
-"e": 513.4
-},
-{
-"reel": "2026-12-13_samham_pump_jacket",
-"src": "samham_dbx.mp4",
-"fp": "480002096",
-"s": 517.1,
-"e": 519.85
-},
-{
-"reel": "2026-12-13_vulcan_stop_selling",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 534.3,
-"e": 537.6
-},
-{
-"reel": "2026-12-13_vulcan_stop_selling",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 537.65,
-"e": 541.9
-},
-{
-"reel": "2026-12-13_vulcan_stop_selling",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 542.3,
-"e": 555.0
-},
-{
-"reel": "2026-12-14_samham_huarache",
-"src": "samham_dbx.mp4",
-"fp": "480002096",
-"s": 149.05,
-"e": 150.95
-},
-{
-"reel": "2026-12-14_samham_huarache",
-"src": "samham_dbx.mp4",
-"fp": "480002096",
-"s": 145.6,
-"e": 148.55
-},
-{
-"reel": "2026-12-14_samham_huarache",
-"src": "samham_dbx.mp4",
-"fp": "480002096",
-"s": 153.0,
-"e": 155.15
-},
-{
-"reel": "2026-12-14_samham_huarache",
-"src": "samham_dbx.mp4",
-"fp": "480002096",
-"s": 157.2,
-"e": 162.6
-},
-{
-"reel": "2026-12-14_samham_huarache",
-"src": "samham_dbx.mp4",
-"fp": "480002096",
-"s": 162.7,
-"e": 168.15
-},
-{
-"reel": "2026-12-14_samham_huarache",
-"src": "samham_dbx.mp4",
-"fp": "480002096",
-"s": 168.3,
-"e": 169.75
-},
-{
-"reel": "2026-12-14_cal_lottery_parents",
-"src": "ep1.mov",
-"fp": "4486082785",
-"s": 213.6,
-"e": 219.0
-},
-{
-"reel": "2026-12-14_cal_lottery_parents",
-"src": "ep1.mov",
-"fp": "4486082785",
-"s": 194.3,
-"e": 201.6
-},
-{
-"reel": "2026-12-14_cal_lottery_parents",
-"src": "ep1.mov",
-"fp": "4486082785",
-"s": 223.25,
-"e": 228.75
-},
-{
-"reel": "2026-12-14_cal_lottery_parents",
-"src": "ep1.mov",
-"fp": "4486082785",
-"s": 231.45,
-"e": 239.05
-},
-{
-"reel": "2026-12-13_vulcan_daymond_work",
-"src": "vulcan_st.mp4",
-"fp": "2504237650",
-"s": 398.8,
-"e": 415.6
-},
-{
-"reel": "2026-12-15_samham_lebron_cried",
-"src": "samham_dbx.mp4",
-"fp": "480002096",
-"s": 247.62,
-"e": 256.6
-},
-{
-"reel": "2026-12-15_samham_lebron_cried",
-"src": "samham_dbx.mp4",
-"fp": "480002096",
-"s": 233.0,
-"e": 245.4
-},
-{
-"reel": "2026-12-14_vulcan_401k_loan",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 1019.3,
-"e": 1027.5
-},
-{
-"reel": "2026-12-14_vulcan_401k_loan",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 1028.2,
-"e": 1032.5
-},
-{
-"reel": "2026-12-14_vulcan_401k_loan",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 1039.75,
-"e": 1041.65
-},
-{
-"reel": "2026-12-14_vulcan_401k_loan",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 1309.6,
-"e": 1317.45
-},
-{
-"reel": "2026-12-15_vulcan_audition",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 1457.5,
-"e": 1468.3
-},
-{
-"reel": "2026-12-15_vulcan_audition",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 1468.78,
-"e": 1475.3
-},
-{
-"reel": "2026-12-15_vulcan_audition",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 1509.82,
-"e": 1515.0
-},
-{
-"reel": "2026-12-16_samham_time_capsule",
-"src": "samham_dbx.mp4",
-"fp": "480002096",
-"s": 129.48,
-"e": 129.93
-},
-{
-"reel": "2026-12-16_samham_time_capsule",
-"src": "samham_dbx.mp4",
-"fp": "480002096",
-"s": 129.93,
-"e": 135.78
-},
-{
-"reel": "2026-12-16_samham_time_capsule",
-"src": "samham_dbx.mp4",
-"fp": "480002096",
-"s": 123.5,
-"e": 129.26
-},
-{
-"reel": "2026-12-16_samham_time_capsule",
-"src": "samham_dbx.mp4",
-"fp": "480002096",
-"s": 135.82,
-"e": 142.9
-},
-{
-"reel": "2026-12-15_vulcan_fifty_mice",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 725.05,
-"e": 726.62
-},
-{
-"reel": "2026-12-15_vulcan_fifty_mice",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 728.55,
-"e": 732.05
-},
-{
-"reel": "2026-12-15_vulcan_fifty_mice",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 733.15,
-"e": 736.45
-},
-{
-"reel": "2026-12-15_vulcan_fifty_mice",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 738.35,
-"e": 743.3
-},
-{
-"reel": "2026-12-15_vulcan_fifty_mice",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 755.5,
-"e": 760.95
-},
-{
-"reel": "2026-12-15_vulcan_fifty_mice",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 762.05,
-"e": 763.75
-},
-{
-"reel": "2026-12-16_vulcan_2am_cashflow",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 1350.5,
-"e": 1357.1
-},
-{
-"reel": "2026-12-16_vulcan_2am_cashflow",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 1364.8,
-"e": 1368.6
-},
-{
-"reel": "2026-12-16_vulcan_2am_cashflow",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 1370.95,
-"e": 1374.45
-},
-{
-"reel": "2026-12-16_vulcan_2am_cashflow",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 1375.25,
-"e": 1379.2
-},
-{
-"reel": "2026-12-16_vulcan_shark_doors",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 1575.7,
-"e": 1577.85
-},
-{
-"reel": "2026-12-16_vulcan_shark_doors",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 1569.65,
-"e": 1572.95
-},
-{
-"reel": "2026-12-16_vulcan_shark_doors",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 1573.55,
-"e": 1574.85
-},
-{
-"reel": "2026-12-16_vulcan_shark_doors",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 1578.85,
-"e": 1585.6
-},
-{
-"reel": "2026-12-16_vulcan_shark_doors",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 1586.25,
-"e": 1587.95
-},
-{
-"reel": "2026-12-16_vulcan_shark_doors",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 1588.75,
-"e": 1590.75
-},
-{
-"reel": "2026-12-16_vulcan_shark_doors",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 1596.55,
-"e": 1601.6
-},
-{
-"reel": "2026-12-17_vulcan_first_rat",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 860.55,
-"e": 863.85
-},
-{
-"reel": "2026-12-17_vulcan_first_rat",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 864.55,
-"e": 868.05
-},
-{
-"reel": "2026-12-17_vulcan_first_rat",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 868.95,
-"e": 873.15
-},
-{
-"reel": "2026-12-17_vulcan_first_rat",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 874.75,
-"e": 877.2
-},
-{
-"reel": "2026-12-17_vulcan_first_rat",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 877.95,
-"e": 879.95
-},
-{
-"reel": "2026-12-17_vulcan_first_rat",
-"src": "vulcan_podcast.mp4",
-"fp": "394592728",
-"s": 880.45,
-"e": 884.3
-},
-{
-"reel": "gta_kotor_ludwig",
-"src": "ludwig_kotor.mp4",
-"fp": "114224685",
-"s": 82.62,
-"e": 85.1
-},
-{
-"reel": "gta_kotor_ludwig",
-"src": "ludwig_kotor.mp4",
-"fp": "114224685",
-"s": 85.95,
-"e": 87.85
-},
-{
-"reel": "gta_kotor_ludwig",
-"src": "ludwig_kotor.mp4",
-"fp": "114224685",
-"s": 12.3,
-"e": 13.45
-},
-{
-"reel": "gta_kotor_ludwig",
-"src": "ludwig_kotor.mp4",
-"fp": "114224685",
-"s": 13.45,
-"e": 15.05
-},
-{
-"reel": "gta_kotor_ludwig",
-"src": "ludwig_kotor.mp4",
-"fp": "114224685",
-"s": 23.1,
-"e": 25.6
-},
-{
-"reel": "gta_kotor_ludwig",
-"src": "ludwig_kotor.mp4",
-"fp": "114224685",
-"s": 62.5,
-"e": 64.0
-},
-{
-"reel": "gta_kotor_ludwig",
-"src": "ludwig_kotor.mp4",
-"fp": "114224685",
-"s": 64.0,
-"e": 65.5
-},
-{
-"reel": "gta_kotor_ludwig",
-"src": "ludwig_kotor.mp4",
-"fp": "114224685",
-"s": 104.18,
-"e": 106.2
-},
-{
-"reel": "gta_kotor_ludwig",
-"src": "ludwig_kotor.mp4",
-"fp": "114224685",
-"s": 109.25,
-"e": 111.1
-},
-{
-"reel": "gta_kotor_ludwig",
-"src": "ludwig_kotor.mp4",
-"fp": "114224685",
-"s": 111.58,
-"e": 113.2
-},
-{
-"reel": "gta_kotor_ludwig",
-"src": "ludwig_kotor.mp4",
-"fp": "114224685",
-"s": 113.2,
-"e": 115.9
-},
-{
-"reel": "gta_kotor_ludwig",
-"src": "ludwig_kotor.mp4",
-"fp": "114224685",
-"s": 126.45,
-"e": 127.75
-},
-{
-"reel": "2026-12-16_jake_goat_fight",
-"src": "jake.mp4",
-"fp": "1458494808",
-"s": 1397.6,
-"e": 1398.36
-},
-{
-"reel": "2026-12-16_jake_goat_fight",
-"src": "jake.mp4",
-"fp": "1458494808",
-"s": 1398.36,
-"e": 1400.8
-},
-{
-"reel": "2026-12-16_jake_goat_fight",
-"src": "jake.mp4",
-"fp": "1458494808",
-"s": 1400.8,
-"e": 1401.63
-},
-{
-"reel": "2026-12-16_jake_goat_fight",
-"src": "jake.mp4",
-"fp": "1458494808",
-"s": 1414.55,
-"e": 1418.4
-},
-{
-"reel": "2026-12-16_jake_goat_fight",
-"src": "jake.mp4",
-"fp": "1458494808",
-"s": 1425.0,
-"e": 1426.2
-},
-{
-"reel": "2026-12-16_jake_goat_fight",
-"src": "jake.mp4",
-"fp": "1458494808",
-"s": 1426.2,
-"e": 1428.15
-},
-{
-"reel": "2026-12-16_jake_goat_fight",
-"src": "jake.mp4",
-"fp": "1458494808",
-"s": 1437.75,
-"e": 1439.65
-},
-{
-"reel": "2026-12-16_jake_goat_fight",
-"src": "jake.mp4",
-"fp": "1458494808",
-"s": 1444.42,
-"e": 1445.64
-},
-{
-"reel": "2026-12-16_jake_goat_fight",
-"src": "jake.mp4",
-"fp": "1458494808",
-"s": 1445.64,
-"e": 1446.32
-},
-{
-"reel": "2026-12-16_jake_goat_fight",
-"src": "jake.mp4",
-"fp": "1458494808",
-"s": 1446.35,
-"e": 1449.1
-},
-{
-"reel": "2026-12-16_jake_goat_fight",
-"src": "jake.mp4",
-"fp": "1458494808",
-"s": 1452.6,
-"e": 1454.6
-},
-{
-"reel": "2026-12-16_rac_backflip_catch",
-"src": "rac_dec12_voice.wav",
-"fp": "6855530",
-"s": 8.06,
-"e": 9.06
-},
-{
-"reel": "2026-12-16_rac_backflip_catch",
-"src": "rac_dec12_voice.wav",
-"fp": "6855530",
-"s": 9.06,
-"e": 11.46
-},
-{
-"reel": "2026-12-16_rac_backflip_catch",
-"src": "rac_dec12_voice.wav",
-"fp": "6855530",
-"s": 11.46,
-"e": 13.7
-},
-{
-"reel": "2026-12-16_rac_backflip_catch",
-"src": "rac_dec12_voice.wav",
-"fp": "6855530",
-"s": 14.5,
-"e": 19.0
-},
-{
-"reel": "2026-12-16_rac_backflip_catch",
-"src": "rac_dec12_voice.wav",
-"fp": "6855530",
-"s": 20.96,
-"e": 24.8
-},
-{
-"reel": "2026-12-16_rac_backflip_catch",
-"src": "rac_dec12_voice.wav",
-"fp": "6855530",
-"s": 35.4,
-"e": 37.78
-},
-{
-"reel": "2026-12-16_rac_backflip_catch",
-"src": "rac_bf3_voice.wav",
-"fp": "4435790",
-"s": 22.96,
-"e": 25.06
-},
-{
-"reel": "2026-12-17_jake_benavidez",
-"src": "jake.mp4",
-"fp": "1458494808",
-"s": 302.0,
-"e": 303.5
-},
-{
-"reel": "2026-12-17_jake_benavidez",
-"src": "jake.mp4",
-"fp": "1458494808",
-"s": 303.5,
-"e": 304.68
-},
-{
-"reel": "2026-12-17_jake_benavidez",
-"src": "jake.mp4",
-"fp": "1458494808",
-"s": 308.0,
-"e": 309.95
-},
-{
-"reel": "2026-12-17_jake_benavidez",
-"src": "jake.mp4",
-"fp": "1458494808",
-"s": 309.95,
-"e": 311.95
-},
-{
-"reel": "2026-12-17_jake_benavidez",
-"src": "jake.mp4",
-"fp": "1458494808",
-"s": 312.2,
-"e": 313.25
-},
-{
-"reel": "2026-12-17_jake_benavidez",
-"src": "jake.mp4",
-"fp": "1458494808",
-"s": 313.88,
-"e": 315.45
-},
-{
-"reel": "2026-12-17_jake_benavidez",
-"src": "jake.mp4",
-"fp": "1458494808",
-"s": 315.45,
-"e": 316.95
-},
-{
-"reel": "2026-12-17_jake_benavidez",
-"src": "jake.mp4",
-"fp": "1458494808",
-"s": 316.95,
-"e": 318.4
-},
-{
-"reel": "2026-12-17_jake_benavidez",
-"src": "jake.mp4",
-"fp": "1458494808",
-"s": 336.7,
-"e": 337.48
-},
-{
-"reel": "2026-12-17_jake_benavidez",
-"src": "jake.mp4",
-"fp": "1458494808",
-"s": 337.48,
-"e": 338.26
-},
-{
-"reel": "2026-12-17_jake_benavidez",
-"src": "jake.mp4",
-"fp": "1458494808",
-"s": 338.26,
-"e": 339.05
-},
-{
-"reel": "2026-12-17_jake_benavidez",
-"src": "jake.mp4",
-"fp": "1458494808",
-"s": 320.2,
-"e": 322.45
-},
-{
-"reel": "2026-12-17_ramp_billy_mic",
-"src": "ramp_killbill.mov",
-"fp": "156520915",
-"s": 14.96,
-"e": 16.43
-},
-{
-"reel": "2026-12-17_ramp_billy_mic",
-"src": "ramp_killbill.mov",
-"fp": "156520915",
-"s": 16.56,
-"e": 20.15
-},
-{
-"reel": "2026-12-17_ramp_billy_mic",
-"src": "ramp_killbill.mov",
-"fp": "156520915",
-"s": 20.75,
-"e": 21.93
-},
-{
-"reel": "2026-12-17_ramp_billy_mic",
-"src": "ramp_killbill.mov",
-"fp": "156520915",
-"s": 23.0,
-"e": 25.0
-},
-{
-"reel": "2026-12-17_ramp_billy_mic",
-"src": "ramp_killbill.mov",
-"fp": "156520915",
-"s": 25.88,
-"e": 27.75
-},
-{
-"reel": "2026-12-17_ramp_billy_mic",
-"src": "ramp_killbill.mov",
-"fp": "156520915",
-"s": 28.55,
-"e": 32.95
-},
-{
-"reel": "2026-12-17_ramp_billy_mic",
-"src": "ramp_killbill.mov",
-"fp": "156520915",
-"s": 34.0,
-"e": 36.1
-},
-{
-"reel": "gta_tyr_tankjet",
-"src": "tyr_release_trailer.mp4",
-"fp": "130046994",
-"s": 72.97,
-"e": 73.6
-},
-{
-"reel": "gta_tyr_tankjet",
-"src": "tyr_release_trailer.mp4",
-"fp": "130046994",
-"s": 73.6,
-"e": 74.27
-},
-{
-"reel": "gta_tyr_tankjet",
-"src": "tyr_release_trailer.mp4",
-"fp": "130046994",
-"s": 74.3,
-"e": 75.42
-},
-{
-"reel": "gta_tyr_tankjet",
-"src": "tyr_release_trailer.mp4",
-"fp": "130046994",
-"s": 75.45,
-"e": 76.46
-},
-{
-"reel": "gta_tyr_tankjet",
-"src": "tyr_release_trailer.mp4",
-"fp": "130046994",
-"s": 77.3,
-"e": 78.85
-},
-{
-"reel": "gta_tyr_tankjet",
-"src": "tyr_release_trailer.mp4",
-"fp": "130046994",
-"s": 79.2,
-"e": 80.86
-},
-{
-"reel": "gta_tyr_tankjet",
-"src": "tyr_release_trailer.mp4",
-"fp": "130046994",
-"s": 80.92,
-"e": 82.6
-},
-{
-"reel": "gta_tyr_tankjet",
-"src": "tyr_release_trailer.mp4",
-"fp": "130046994",
-"s": 84.25,
-"e": 85.35
-},
-{
-"reel": "gta_tyr_tankjet",
-"src": "tyr_release_trailer.mp4",
-"fp": "130046994",
-"s": 88.75,
-"e": 89.7
-},
-{
-"reel": "gta_tyr_tankjet",
-"src": "tyr_release_trailer.mp4",
-"fp": "130046994",
-"s": 90.62,
-"e": 92.9
-},
-{
-"reel": "gta_tyr_tankjet",
-"src": "tyr_release_trailer.mp4",
-"fp": "130046994",
-"s": 93.1,
-"e": 94.6
-},
-{
-"reel": "gta_tyr_tankjet",
-"src": "tyr_release_trailer.mp4",
-"fp": "130046994",
-"s": 107.3,
-"e": 109.55
-},
-{
-"reel": "gta_tyr_tankjet",
-"src": "tyr_release_trailer.mp4",
-"fp": "130046994",
-"s": 109.75,
-"e": 111.56
-},
-{
-"reel": "2026-12-17_jre_cougar",
-"src": "jre1.mp4",
-"fp": "17194213",
-"s": 0.52,
-"e": 2.9
-},
-{
-"reel": "2026-12-17_jre_cougar",
-"src": "jre1.mp4",
-"fp": "17194213",
-"s": 4.4,
-"e": 5.42
-},
-{
-"reel": "2026-12-17_jre_cougar",
-"src": "jre1.mp4",
-"fp": "17194213",
-"s": 8.6,
-"e": 10.4
-},
-{
-"reel": "2026-12-17_jre_cougar",
-"src": "jre1.mp4",
-"fp": "17194213",
-"s": 12.22,
-"e": 13.1
-},
-{
-"reel": "2026-12-17_jre_cougar",
-"src": "jre1.mp4",
-"fp": "17194213",
-"s": 25.9,
-"e": 27.45
-},
-{
-"reel": "2026-12-17_jre_cougar",
-"src": "jre1.mp4",
-"fp": "17194213",
-"s": 28.36,
-"e": 34.12
-},
-{
-"reel": "2026-12-17_jre_cougar",
-"src": "jre1.mp4",
-"fp": "17194213",
-"s": 62.45,
-"e": 66.95
-},
-{
-"reel": "2026-12-17_jre_cougar",
-"src": "jre1.mp4",
-"fp": "17194213",
-"s": 78.77,
-"e": 80.18
-},
-{
-"reel": "2026-12-17_jre_cougar",
-"src": "jre1.mp4",
-"fp": "17194213",
-"s": 84.48,
-"e": 86.95
-},
-{
-"reel": "2026-12-17_jre_cougar",
-"src": "jre1.mp4",
-"fp": "17194213",
-"s": 89.5,
-"e": 93.6
-},
-{
-"reel": "2026-12-17_jre_cougar",
-"src": "jre1.mp4",
-"fp": "17194213",
-"s": 94.85,
-"e": 96.25
-},
-{
-"reel": "2026-12-17_jre_cougar",
-"src": "jre1.mp4",
-"fp": "17194213",
-"s": 99.35,
-"e": 101.92
-},
-{
-"reel": "2026-12-18_jre_catacombs",
-"src": "jre11.mp4",
-"fp": "17105911",
-"s": 0.9,
-"e": 2.42
-},
-{
-"reel": "2026-12-18_jre_catacombs",
-"src": "jre11.mp4",
-"fp": "17105911",
-"s": 4.74,
-"e": 5.22
-},
-{
-"reel": "2026-12-18_jre_catacombs",
-"src": "jre11.mp4",
-"fp": "17105911",
-"s": 15.8,
-"e": 17.52
-},
-{
-"reel": "2026-12-18_jre_catacombs",
-"src": "jre11.mp4",
-"fp": "17105911",
-"s": 22.48,
-"e": 23.5
-},
-{
-"reel": "2026-12-18_jre_catacombs",
-"src": "jre11.mp4",
-"fp": "17105911",
-"s": 24.62,
-"e": 25.92
-},
-{
-"reel": "2026-12-18_jre_catacombs",
-"src": "jre11.mp4",
-"fp": "17105911",
-"s": 56.96,
-"e": 59.72
-},
-{
-"reel": "2026-12-18_jre_catacombs",
-"src": "jre11.mp4",
-"fp": "17105911",
-"s": 68.2,
-"e": 69.06
-},
-{
-"reel": "2026-12-18_jre_catacombs",
-"src": "jre11.mp4",
-"fp": "17105911",
-"s": 98.14,
-"e": 101.98
-},
-{
-"reel": "2026-12-18_jre_catacombs",
-"src": "jre11.mp4",
-"fp": "17105911",
-"s": 110.92,
-"e": 111.62
-},
-{
-"reel": "2026-12-18_jre_catacombs",
-"src": "jre11.mp4",
-"fp": "17105911",
-"s": 113.74,
-"e": 114.3
-},
-{
-"reel": "2026-12-18_jre_catacombs",
-"src": "jre11.mp4",
-"fp": "17105911",
-"s": 115.74,
-"e": 119.98
-},
-{
-"reel": "2026-12-18_jre_catacombs",
-"src": "jre11.mp4",
-"fp": "17105911",
-"s": 120.26,
-"e": 120.98
-},
-{
-"reel": "2026-12-17_mypip_art_student",
-"src": "pip.mp4",
-"fp": "342944194",
-"s": 584.56,
-"e": 585.4933
-},
-{
-"reel": "2026-12-17_mypip_art_student",
-"src": "pip.mp4",
-"fp": "342944194",
-"s": 585.5,
-"e": 586.3333
-},
-{
-"reel": "2026-12-17_mypip_art_student",
-"src": "pip.mp4",
-"fp": "342944194",
-"s": 319.55,
-"e": 320.6833
-},
-{
-"reel": "2026-12-17_mypip_art_student",
-"src": "pip.mp4",
-"fp": "342944194",
-"s": 327.14,
-"e": 328.3733
-},
-{
-"reel": "2026-12-17_mypip_art_student",
-"src": "pip.mp4",
-"fp": "342944194",
-"s": 328.36,
-"e": 329.9933
-},
-{
-"reel": "2026-12-17_mypip_art_student",
-"src": "pip.mp4",
-"fp": "342944194",
-"s": 330.36,
-"e": 331.9933
-},
-{
-"reel": "2026-12-17_mypip_art_student",
-"src": "pip.mp4",
-"fp": "342944194",
-"s": 105.02,
-"e": 106.42
-},
-{
-"reel": "2026-12-17_mypip_art_student",
-"src": "pip.mp4",
-"fp": "342944194",
-"s": 134.55,
-"e": 139.4167
-},
-{
-"reel": "2026-12-17_mypip_art_student",
-"src": "pip.mp4",
-"fp": "342944194",
-"s": 139.78,
-"e": 140.5133
-},
-{
-"reel": "2026-12-17_mypip_art_student",
-"src": "pip.mp4",
-"fp": "342944194",
-"s": 357.08,
-"e": 358.3467
-},
-{
-"reel": "2026-12-17_mypip_art_student",
-"src": "pip.mp4",
-"fp": "342944194",
-"s": 537.5,
-"e": 538.8
-},
-{
-"reel": "2026-12-17_mypip_art_student",
-"src": "pip.mp4",
-"fp": "342944194",
-"s": 554.32,
-"e": 554.9867
-},
-{
-"reel": "2026-12-17_mypip_art_student",
-"src": "pip.mp4",
-"fp": "342944194",
-"s": 567.86,
-"e": 568.6267
-},
-{
-"reel": "2026-12-17_mypip_art_student",
-"src": "pip.mp4",
-"fp": "342944194",
-"s": 573.72,
-"e": 575.9533
-},
-{
-"reel": "2026-12-17_mypip_art_student",
-"src": "pip.mp4",
-"fp": "342944194",
-"s": 584.56,
-"e": 587.6267
-},
-{
-"reel": "2026-12-17_mypip_art_student",
-"src": "pip.mp4",
-"fp": "342944194",
-"s": 588.28,
-"e": 590.98
-},
-{
-"reel": "2026-12-17_mypip_art_student",
-"src": "pip.mp4",
-"fp": "342944194",
-"s": 592.95,
-"e": 595.3833
-},
-{
-"reel": "2026-12-17_rac_got_cut",
-"src": "rac_nyc_voice.wav",
-"fp": "4421838",
-"s": 4.3,
-"e": 5.7667
-},
-{
-"reel": "2026-12-17_rac_got_cut",
-"src": "rac_nyc_voice.wav",
-"fp": "4421838",
-"s": 5.75,
-"e": 6.7833
-},
-{
-"reel": "2026-12-17_rac_got_cut",
-"src": "rac_nyc_voice.wav",
-"fp": "4421838",
-"s": 6.8,
-"e": 7.6
-},
-{
-"reel": "2026-12-17_rac_got_cut",
-"src": "rac_nyc_voice.wav",
-"fp": "4421838",
-"s": 7.6,
-"e": 8.4333
-},
-{
-"reel": "2026-12-17_rac_got_cut",
-"src": "rac_nyc_voice.wav",
-"fp": "4421838",
-"s": 8.85,
-"e": 9.75
-},
-{
-"reel": "2026-12-17_rac_got_cut",
-"src": "rac_nyc_voice.wav",
-"fp": "4421838",
-"s": 9.75,
-"e": 10.75
-},
-{
-"reel": "2026-12-17_rac_got_cut",
-"src": "rac_nyc_voice.wav",
-"fp": "4421838",
-"s": 10.75,
-"e": 12.05
-},
-{
-"reel": "2026-12-17_rac_got_cut",
-"src": "silent.wav",
-"fp": "1411278",
-"s": 0,
-"e": 2.2
-},
-{
-"reel": "2026-12-17_rac_got_cut",
-"src": "rac_atl_voice.wav",
-"fp": "4222386",
-"s": 8.8,
-"e": 9.6
-},
-{
-"reel": "2026-12-17_rac_got_cut",
-"src": "rac_atl_voice.wav",
-"fp": "4222386",
-"s": 9.6,
-"e": 11.5
-},
-{
-"reel": "2026-12-17_rac_got_cut",
-"src": "rac_nyc_voice.wav",
-"fp": "4421838",
-"s": 19.8,
-"e": 21.4
-},
-{
-"reel": "2026-12-17_rac_got_cut",
-"src": "rac_nyc_voice.wav",
-"fp": "4421838",
-"s": 21.4,
-"e": 22.9
-},
-{
-"reel": "2026-12-17_rac_got_cut",
-"src": "rac_nyc_voice.wav",
-"fp": "4421838",
-"s": 22.9,
-"e": 24.5
-},
-{
-"reel": "2026-12-17_spyro_5_moves",
-"src": "spyro4k.mp4",
-"fp": "629576599",
-"s": 74.57,
-"e": 75.0
-},
-{
-"reel": "2026-12-17_spyro_5_moves",
-"src": "spyro4k.mp4",
-"fp": "629576599",
-"s": 42.85,
-"e": 43.95
-},
-{
-"reel": "2026-12-17_spyro_5_moves",
-"src": "spyro4k.mp4",
-"fp": "629576599",
-"s": 44.0,
-"e": 46.27
-},
-{
-"reel": "2026-12-17_spyro_5_moves",
-"src": "spyro4k.mp4",
-"fp": "629576599",
-"s": 46.27,
-"e": 47.09
-},
-{
-"reel": "2026-12-17_spyro_5_moves",
-"src": "spyro4k.mp4",
-"fp": "629576599",
-"s": 47.12,
-"e": 48.62
-},
-{
-"reel": "2026-12-17_spyro_5_moves",
-"src": "spyro4k.mp4",
-"fp": "629576599",
-"s": 50.62,
-"e": 52.95
-},
-{
-"reel": "2026-12-17_spyro_5_moves",
-"src": "spyro4k.mp4",
-"fp": "629576599",
-"s": 62.7,
-"e": 64.36
-},
-{
-"reel": "2026-12-17_spyro_5_moves",
-"src": "spyro4k.mp4",
-"fp": "629576599",
-"s": 69.05,
-"e": 69.98
-},
-{
-"reel": "2026-12-17_spyro_5_moves",
-"src": "spyro4k.mp4",
-"fp": "629576599",
-"s": 69.98,
-"e": 70.36
-},
-{
-"reel": "2026-12-17_spyro_5_moves",
-"src": "spyro4k.mp4",
-"fp": "629576599",
-"s": 71.02,
-"e": 72.88
-},
-{
-"reel": "2026-12-17_spyro_5_moves",
-"src": "spyro4k.mp4",
-"fp": "629576599",
-"s": 72.92,
-"e": 73.71
-},
-{
-"reel": "2026-12-17_spyro_5_moves",
-"src": "spyro4k.mp4",
-"fp": "629576599",
-"s": 74.44,
-"e": 75.0
-},
-{
-"reel": "2026-12-17_spyro_5_moves",
-"src": "spyro4k.mp4",
-"fp": "629576599",
-"s": 82.02,
-"e": 82.95
-},
-{
-"reel": "2026-12-17_spyro_5_moves",
-"src": "spyro4k.mp4",
-"fp": "629576599",
-"s": 82.95,
-"e": 85.5
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "117.mp4",
-"fp": "6423865",
-"s": 4.92,
-"e": 5.82
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "117.mp4",
-"fp": "6423865",
-"s": 5.92,
-"e": 7.42
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "121.mp4",
-"fp": "6594672",
-"s": 6.18,
-"e": 7.98
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "121.mp4",
-"fp": "6594672",
-"s": 7.98,
-"e": 8.88
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "108.mp4",
-"fp": "6761751",
-"s": 10.75,
-"e": 11.75
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "108.mp4",
-"fp": "6761751",
-"s": 13.1,
-"e": 13.8333
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "108.mp4",
-"fp": "6761751",
-"s": 13.85,
-"e": 15.6833
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "109.mp4",
-"fp": "6012558",
-"s": 5.42,
-"e": 6.62
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "109.mp4",
-"fp": "6012558",
-"s": 6.62,
-"e": 7.5533
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "109.mp4",
-"fp": "6012558",
-"s": 7.55,
-"e": 8.45
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "107.mp4",
-"fp": "5681817",
-"s": 17.6,
-"e": 18.6
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "107.mp4",
-"fp": "5681817",
-"s": 18.6,
-"e": 19.3
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "104.mp4",
-"fp": "6539702",
-"s": 9.15,
-"e": 10.35
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "104.mp4",
-"fp": "6539702",
-"s": 10.35,
-"e": 11.75
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "104.mp4",
-"fp": "6539702",
-"s": 11.75,
-"e": 12.9833
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "104.mp4",
-"fp": "6539702",
-"s": 13.5,
-"e": 14.3667
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "117.mp4",
-"fp": "6423865",
-"s": 0.05,
-"e": 1.4167
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "117.mp4",
-"fp": "6423865",
-"s": 1.86,
-"e": 2.7267
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "117.mp4",
-"fp": "6423865",
-"s": 3.26,
-"e": 4.36
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "119.mp4",
-"fp": "6655892",
-"s": 0.0,
-"e": 1.0333
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "119.mp4",
-"fp": "6655892",
-"s": 3.6,
-"e": 5.4
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "119.mp4",
-"fp": "6655892",
-"s": 6.52,
-"e": 7.9867
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "119.mp4",
-"fp": "6655892",
-"s": 15.96,
-"e": 16.6267
-},
-{
-"reel": "2026-12-18_ufb_stretcher",
-"src": "119.mp4",
-"fp": "6655892",
-"s": 16.62,
-"e": 18.3867
-},
-{
-"reel": "2026-12-20_jw_doors",
-"src": "miami.mp4",
-"fp": "2847118418",
-"s": 121.3,
-"e": 122.2667
-},
-{
-"reel": "2026-12-20_jw_doors",
-"src": "miami.mp4",
-"fp": "2847118418",
-"s": 122.36,
-"e": 123.6933
-},
-{
-"reel": "2026-12-20_jw_doors",
-"src": "miami.mp4",
-"fp": "2847118418",
-"s": 124.28,
-"e": 125.4133
-},
-{
-"reel": "2026-12-20_jw_doors",
-"src": "miami.mp4",
-"fp": "2847118418",
-"s": 125.42,
-"e": 126.9867
-},
-{
-"reel": "2026-12-20_jw_doors",
-"src": "miami.mp4",
-"fp": "2847118418",
-"s": 220.83,
-"e": 222.0967
-},
-{
-"reel": "2026-12-20_jw_doors",
-"src": "miami.mp4",
-"fp": "2847118418",
-"s": 222.1,
-"e": 223.6667
-},
-{
-"reel": "2026-12-20_jw_doors",
-"src": "miami.mp4",
-"fp": "2847118418",
-"s": 322.45,
-"e": 324.0167
-},
-{
-"reel": "2026-12-20_jw_doors",
-"src": "miami.mp4",
-"fp": "2847118418",
-"s": 324.0,
-"e": 325.1
-},
-{
-"reel": "2026-12-20_jw_doors",
-"src": "miami.mp4",
-"fp": "2847118418",
-"s": 325.55,
-"e": 326.2833
-},
-{
-"reel": "2026-12-20_jw_doors",
-"src": "miami.mp4",
-"fp": "2847118418",
-"s": 326.72,
-"e": 327.7533
-},
-{
-"reel": "2026-12-20_jw_doors",
-"src": "miami.mp4",
-"fp": "2847118418",
-"s": 405.68,
-"e": 406.6133
-},
-{
-"reel": "2026-12-20_jw_doors",
-"src": "miami.mp4",
-"fp": "2847118418",
-"s": 406.6,
-"e": 408.2
-},
-{
-"reel": "2026-12-20_jw_doors",
-"src": "miami.mp4",
-"fp": "2847118418",
-"s": 408.2,
-"e": 409.7667
-},
-{
-"reel": "2026-12-20_jw_doors",
-"src": "miami.mp4",
-"fp": "2847118418",
-"s": 411.5,
-"e": 412.2333
-},
-{
-"reel": "2026-12-20_jw_doors",
-"src": "miami.mp4",
-"fp": "2847118418",
-"s": 414.15,
-"e": 415.0167
-},
-{
-"reel": "2026-12-20_jw_doors",
-"src": "miami.mp4",
-"fp": "2847118418",
-"s": 415.6,
-"e": 416.3333
-},
-{
-"reel": "2026-12-20_jw_doors",
-"src": "miami.mp4",
-"fp": "2847118418",
-"s": 487.35,
-"e": 488.95
-},
-{
-"reel": "2026-12-20_jw_doors",
-"src": "miami.mp4",
-"fp": "2847118418",
-"s": 489.1,
-"e": 490.8333
-},
-{
-"reel": "2026-12-20_jw_doors",
-"src": "miami.mp4",
-"fp": "2847118418",
-"s": 490.82,
-"e": 492.3533
-},
-{
-"reel": "2026-12-20_jw_doors",
-"src": "miami.mp4",
-"fp": "2847118418",
-"s": 491.68,
-"e": 492.1133
-},
-{
-"reel": "2026-12-19_jw_yacht_sleep",
-"src": "yacht.mp4",
-"fp": "1496317207",
-"s": 267.9,
-"e": 268.9
-},
-{
-"reel": "2026-12-19_jw_yacht_sleep",
-"src": "yacht.mp4",
-"fp": "1496317207",
-"s": 268.9,
-"e": 269.9667
-},
-{
-"reel": "2026-12-19_jw_yacht_sleep",
-"src": "yacht.mp4",
-"fp": "1496317207",
-"s": 250.63,
-"e": 251.6967
-},
-{
-"reel": "2026-12-19_jw_yacht_sleep",
-"src": "yacht.mp4",
-"fp": "1496317207",
-"s": 251.74,
-"e": 253.5067
-},
-{
-"reel": "2026-12-19_jw_yacht_sleep",
-"src": "yacht.mp4",
-"fp": "1496317207",
-"s": 253.92,
-"e": 256.0867
-},
-{
-"reel": "2026-12-19_jw_yacht_sleep",
-"src": "yacht.mp4",
-"fp": "1496317207",
-"s": 256.66,
-"e": 258.0933
-},
-{
-"reel": "2026-12-19_jw_yacht_sleep",
-"src": "yacht.mp4",
-"fp": "1496317207",
-"s": 261.26,
-"e": 262.5933
-},
-{
-"reel": "2026-12-19_jw_yacht_sleep",
-"src": "yacht.mp4",
-"fp": "1496317207",
-"s": 262.66,
-"e": 264.46
-},
-{
-"reel": "2026-12-19_jw_yacht_sleep",
-"src": "yacht.mp4",
-"fp": "1496317207",
-"s": 274.46,
-"e": 275.5933
-},
-{
-"reel": "2026-12-19_jw_yacht_sleep",
-"src": "yacht.mp4",
-"fp": "1496317207",
-"s": 278.12,
-"e": 279.0533
-},
-{
-"reel": "2026-12-19_jw_yacht_sleep",
-"src": "yacht.mp4",
-"fp": "1496317207",
-"s": 279.28,
-"e": 281.6133
-},
-{
-"reel": "2026-12-19_ufb_commentator",
-"src": "304.mp4",
-"fp": "6586292",
-"s": 14.78,
-"e": 15.6133
-},
-{
-"reel": "2026-12-19_ufb_commentator",
-"src": "304.mp4",
-"fp": "6586292",
-"s": 17.42,
-"e": 18.9867
-},
-{
-"reel": "2026-12-19_ufb_commentator",
-"src": "301.mp4",
-"fp": "6143785",
-"s": 11.3,
-"e": 13.1667
-},
-{
-"reel": "2026-12-19_ufb_commentator",
-"src": "301.mp4",
-"fp": "6143785",
-"s": 13.16,
-"e": 14.6933
-},
-{
-"reel": "2026-12-19_ufb_commentator",
-"src": "302.mp4",
-"fp": "6142719",
-"s": 6.58,
-"e": 7.78
-},
-{
-"reel": "2026-12-19_ufb_commentator",
-"src": "302.mp4",
-"fp": "6142719",
-"s": 7.78,
-"e": 9.0467
-},
-{
-"reel": "2026-12-19_ufb_commentator",
-"src": "202.mp4",
-"fp": "6273008",
-"s": 21.05,
-"e": 22.35
-},
-{
-"reel": "2026-12-19_ufb_commentator",
-"src": "202.mp4",
-"fp": "6273008",
-"s": 22.78,
-"e": 24.5133
-},
-{
-"reel": "2026-12-19_ufb_commentator",
-"src": "303.mp4",
-"fp": "6162640",
-"s": 9.5,
-"e": 11.8
-},
-{
-"reel": "2026-12-19_ufb_commentator",
-"src": "304.mp4",
-"fp": "6586292",
-"s": 2.05,
-"e": 4.3167
-},
-{
-"reel": "2026-12-19_ufb_commentator",
-"src": "304.mp4",
-"fp": "6586292",
-"s": 4.3,
-"e": 5.6333
-},
-{
-"reel": "2026-12-19_ufb_commentator",
-"src": "304.mp4",
-"fp": "6586292",
-"s": 5.62,
-"e": 8.1533
-},
-{
-"reel": "2026-12-19_ufb_commentator",
-"src": "304.mp4",
-"fp": "6586292",
-"s": 8.14,
-"e": 9.7067
-},
-{
-"reel": "gta_tyr_ignite",
-"src": "ignite.mp4",
-"fp": "251588776",
-"s": 43.0,
-"e": 44.4
-},
-{
-"reel": "gta_tyr_ignite",
-"src": "ignite.mp4",
-"fp": "251588776",
-"s": 4.0,
-"e": 5.8
-},
-{
-"reel": "gta_tyr_ignite",
-"src": "ignite.mp4",
-"fp": "251588776",
-"s": 11.4,
-"e": 13.8
-},
-{
-"reel": "gta_tyr_ignite",
-"src": "ignite.mp4",
-"fp": "251588776",
-"s": 18.3,
-"e": 20.6
-},
-{
-"reel": "gta_tyr_ignite",
-"src": "ignite.mp4",
-"fp": "251588776",
-"s": 156.6,
-"e": 159.0
-},
-{
-"reel": "gta_tyr_ignite",
-"src": "ignite.mp4",
-"fp": "251588776",
-"s": 159.8,
-"e": 162.4
-},
-{
-"reel": "gta_tyr_ignite",
-"src": "ignite.mp4",
-"fp": "251588776",
-"s": 164.3,
-"e": 167.1
-},
-{
-"reel": "gta_tyr_ignite",
-"src": "ignite.mp4",
-"fp": "251588776",
-"s": 27.4,
-"e": 30.4
-},
-{
-"reel": "gta_tyr_ignite",
-"src": "ignite.mp4",
-"fp": "251588776",
-"s": 40.8,
-"e": 43.0
-},
-{
-"reel": "gta_tyr_ignite",
-"src": "ignite.mp4",
-"fp": "251588776",
-"s": 44.4,
-"e": 46.9
-},
-{
-"reel": "gta_tyr_ignite",
-"src": "ignite.mp4",
-"fp": "251588776",
-"s": 52.0,
-"e": 54.6
-},
-{
-"reel": "gta_tyr_ignite",
-"src": "ignite.mp4",
-"fp": "251588776",
-"s": 333.0,
-"e": 335.8
-},
-{
-"reel": "2026-12-22_jre_raptor_name",
-"src": "jre5.mp4",
-"fp": "6816641",
-"s": 7.84,
-"e": 10.3733
-},
-{
-"reel": "2026-12-22_jre_raptor_name",
-"src": "jre5.mp4",
-"fp": "6816641",
-"s": 2.72,
-"e": 4.2867
-},
-{
-"reel": "2026-12-22_jre_raptor_name",
-"src": "jre5.mp4",
-"fp": "6816641",
-"s": 4.3,
-"e": 5.4
-},
-{
-"reel": "2026-12-22_jre_raptor_name",
-"src": "jre5.mp4",
-"fp": "6816641",
-"s": 6.0,
-"e": 7.8333
-},
-{
-"reel": "2026-12-22_jre_raptor_name",
-"src": "jre5.mp4",
-"fp": "6816641",
-"s": 10.38,
-"e": 12.3133
-},
-{
-"reel": "2026-12-22_jre_raptor_name",
-"src": "jre5.mp4",
-"fp": "6816641",
-"s": 12.4,
-"e": 14.1667
-},
-{
-"reel": "2026-12-22_jre_raptor_name",
-"src": "jre5.mp4",
-"fp": "6816641",
-"s": 14.16,
-"e": 16.06
-},
-{
-"reel": "2026-12-22_jre_raptor_name",
-"src": "jre5.mp4",
-"fp": "6816641",
-"s": 16.06,
-"e": 17.8267
-},
-{
-"reel": "2026-12-22_jre_raptor_name",
-"src": "jre5.mp4",
-"fp": "6816641",
-"s": 19.94,
-"e": 21.9067
-},
-{
-"reel": "2026-12-22_jre_raptor_name",
-"src": "jre5.mp4",
-"fp": "6816641",
-"s": 21.92,
-"e": 23.4867
-},
-{
-"reel": "2026-12-22_jre_raptor_name",
-"src": "jre5.mp4",
-"fp": "6816641",
-"s": 39.24,
-"e": 41.0733
-},
-{
-"reel": "2026-12-22_jre_raptor_name",
-"src": "jre5.mp4",
-"fp": "6816641",
-"s": 41.06,
-"e": 42.6933
-},
-{
-"reel": "2026-12-22_jw_snap_600k",
-"src": "teen.mp4",
-"fp": "2150102029",
-"s": 130.66,
-"e": 131.9933
-},
-{
-"reel": "2026-12-22_jw_snap_600k",
-"src": "teen.mp4",
-"fp": "2150102029",
-"s": 69.66,
-"e": 71.5933
-},
-{
-"reel": "2026-12-22_jw_snap_600k",
-"src": "teen.mp4",
-"fp": "2150102029",
-"s": 71.6,
-"e": 73.9667
-},
-{
-"reel": "2026-12-22_jw_snap_600k",
-"src": "teen.mp4",
-"fp": "2150102029",
-"s": 57.8,
-"e": 59.0333
-},
-{
-"reel": "2026-12-22_jw_snap_600k",
-"src": "teen.mp4",
-"fp": "2150102029",
-"s": 59.04,
-"e": 60.7067
-},
-{
-"reel": "2026-12-22_jw_snap_600k",
-"src": "teen.mp4",
-"fp": "2150102029",
-"s": 60.76,
-"e": 62.96
-},
-{
-"reel": "2026-12-22_jw_snap_600k",
-"src": "teen.mp4",
-"fp": "2150102029",
-"s": 126.0,
-"e": 128.3667
-},
-{
-"reel": "2026-12-22_jw_snap_600k",
-"src": "teen.mp4",
-"fp": "2150102029",
-"s": 128.4,
-"e": 130.6333
-},
-{
-"reel": "2026-12-22_jw_snap_600k",
-"src": "teen.mp4",
-"fp": "2150102029",
-"s": 47.5,
-"e": 48.7
-},
-{
-"reel": "2026-12-22_jw_snap_600k",
-"src": "teen.mp4",
-"fp": "2150102029",
-"s": 48.7,
-"e": 50.0
-},
-{
-"reel": "2026-12-23_jw_sneaker_gpa",
-"src": "teen.mp4",
-"fp": "2150102029",
-"s": 250.52,
-"e": 252.7867
-},
-{
-"reel": "2026-12-23_jw_sneaker_gpa",
-"src": "teen.mp4",
-"fp": "2150102029",
-"s": 252.9,
-"e": 254.4667
-},
-{
-"reel": "2026-12-23_jw_sneaker_gpa",
-"src": "teen.mp4",
-"fp": "2150102029",
-"s": 164.14,
-"e": 166.8067
-},
-{
-"reel": "2026-12-23_jw_sneaker_gpa",
-"src": "teen.mp4",
-"fp": "2150102029",
-"s": 168.66,
-"e": 170.96
-},
-{
-"reel": "2026-12-23_jw_sneaker_gpa",
-"src": "teen.mp4",
-"fp": "2150102029",
-"s": 172.3,
-"e": 175.9333
-},
-{
-"reel": "2026-12-23_jw_sneaker_gpa",
-"src": "teen.mp4",
-"fp": "2150102029",
-"s": 234.04,
-"e": 236.4067
-},
-{
-"reel": "2026-12-23_jw_sneaker_gpa",
-"src": "teen.mp4",
-"fp": "2150102029",
-"s": 238.2,
-"e": 241.2
-},
-{
-"reel": "2026-12-23_jw_sneaker_gpa",
-"src": "teen.mp4",
-"fp": "2150102029",
-"s": 262.48,
-"e": 265.2133
-},
-{
-"reel": "2026-12-23_jw_sneaker_gpa",
-"src": "teen.mp4",
-"fp": "2150102029",
-"s": 268.42,
-"e": 269.2867
-},
-{
-"reel": "2026-12-23_airrack_7_cents",
-"src": "ytm.mp4",
-"fp": "1083977621",
-"s": 431.04,
-"e": 436.1067
-},
-{
-"reel": "2026-12-23_airrack_7_cents",
-"src": "ytm.mp4",
-"fp": "1083977621",
-"s": 364.0,
-"e": 367.1333
-},
-{
-"reel": "2026-12-23_airrack_7_cents",
-"src": "ytm.mp4",
-"fp": "1083977621",
-"s": 368.04,
-"e": 373.24
-},
-{
-"reel": "2026-12-23_airrack_7_cents",
-"src": "ytm.mp4",
-"fp": "1083977621",
-"s": 377.94,
-"e": 382.6067
-},
-{
-"reel": "2026-12-23_airrack_7_cents",
-"src": "ytm.mp4",
-"fp": "1083977621",
-"s": 437.5,
-"e": 439.5667
-},
-{
-"reel": "2026-12-23_airrack_7_cents",
-"src": "ytm.mp4",
-"fp": "1083977621",
-"s": 444.8,
-"e": 448.0
-},
-{
-"reel": "2026-12-23_trahan_penny",
-"src": "ytm.mp4",
-"fp": "1083977621",
-"s": 273.0,
-"e": 278.6667
-},
-{
-"reel": "2026-12-23_trahan_penny",
-"src": "ytm.mp4",
-"fp": "1083977621",
-"s": 305.1,
-"e": 309.3
-},
-{
-"reel": "2026-12-23_trahan_penny",
-"src": "ytm.mp4",
-"fp": "1083977621",
-"s": 312.76,
-"e": 319.46
-},
-{
-"reel": "2026-12-23_trahan_penny",
-"src": "ytm.mp4",
-"fp": "1083977621",
-"s": 324.5,
-"e": 327.1333
-},
-{
-"reel": "2026-12-23_trahan_penny",
-"src": "ytm.mp4",
-"fp": "1083977621",
-"s": 327.15,
-"e": 328.9167
-},
-{
-"reel": "2026-12-24_iman_service_5k",
-"src": "iman.mp4",
-"fp": "3275377144",
-"s": 335.38,
-"e": 338.4467
-},
-{
-"reel": "2026-12-24_iman_service_5k",
-"src": "iman.mp4",
-"fp": "3275377144",
-"s": 338.84,
-"e": 339.4733
-},
-{
-"reel": "2026-12-24_iman_service_5k",
-"src": "iman.mp4",
-"fp": "3275377144",
-"s": 339.97,
-"e": 342.07
-},
-{
-"reel": "2026-12-24_iman_service_5k",
-"src": "iman.mp4",
-"fp": "3275377144",
-"s": 342.24,
-"e": 346.5067
-},
-{
-"reel": "2026-12-24_iman_service_5k",
-"src": "iman.mp4",
-"fp": "3275377144",
-"s": 351.02,
-"e": 353.4533
-},
-{
-"reel": "2026-12-24_iman_service_5k",
-"src": "iman.mp4",
-"fp": "3275377144",
-"s": 357.08,
-"e": 366.7133
-},
-{
-"reel": "2026-12-24_iman_money_happy",
-"src": "iman.mp4",
-"fp": "3275377144",
-"s": 498.95,
-"e": 500.1167
-},
-{
-"reel": "2026-12-24_iman_money_happy",
-"src": "iman.mp4",
-"fp": "3275377144",
-"s": 468.98,
-"e": 471.7467
-},
-{
-"reel": "2026-12-24_iman_money_happy",
-"src": "iman.mp4",
-"fp": "3275377144",
-"s": 473.15,
-"e": 477.85
-},
-{
-"reel": "2026-12-24_iman_money_happy",
-"src": "iman.mp4",
-"fp": "3275377144",
-"s": 478.0,
-"e": 480.6333
-},
-{
-"reel": "2026-12-24_iman_money_happy",
-"src": "iman.mp4",
-"fp": "3275377144",
-"s": 486.05,
-"e": 489.3833
-},
-{
-"reel": "2026-12-24_iman_money_happy",
-"src": "iman.mp4",
-"fp": "3275377144",
-"s": 489.45,
-"e": 490.1167
-},
-{
-"reel": "2026-12-24_iman_money_happy",
-"src": "iman.mp4",
-"fp": "3275377144",
-"s": 492.82,
-"e": 495.9867
-},
-{
-"reel": "2026-12-24_iman_money_happy",
-"src": "iman.mp4",
-"fp": "3275377144",
-"s": 500.88,
-"e": 504.3133
-},
-{
-"reel": "2026-12-24_jre_ozempic",
-"src": "jocko.mp4",
-"fp": "18291692",
-"s": 23.42,
-"e": 24.5533
-},
-{
-"reel": "2026-12-24_jre_ozempic",
-"src": "jocko.mp4",
-"fp": "18291692",
-"s": 25.4,
-"e": 26.5
-},
-{
-"reel": "2026-12-24_jre_ozempic",
-"src": "jocko.mp4",
-"fp": "18291692",
-"s": 39.05,
-"e": 41.0167
-},
-{
-"reel": "2026-12-24_jre_ozempic",
-"src": "jocko.mp4",
-"fp": "18291692",
-"s": 47.6,
-"e": 49.0
-},
-{
-"reel": "2026-12-24_jre_ozempic",
-"src": "jocko.mp4",
-"fp": "18291692",
-"s": 54.95,
-"e": 57.05
-},
-{
-"reel": "2026-12-24_jre_ozempic",
-"src": "jocko.mp4",
-"fp": "18291692",
-"s": 57.1,
-"e": 59.0
-},
-{
-"reel": "2026-12-24_jre_ozempic",
-"src": "jocko.mp4",
-"fp": "18291692",
-"s": 67.85,
-"e": 70.1167
-},
-{
-"reel": "2026-12-24_jre_ozempic",
-"src": "jocko.mp4",
-"fp": "18291692",
-"s": 70.1,
-"e": 72.2
-}
+ {
+  "reel": "2026-11-22_boxabl_elon_guesthouse",
+  "src": "elon.mp4",
+  "s": 9.8,
+  "e": 13.4,
+  "note": "approx, reconstructed 2026-11-25 from old reel transcripts"
+ },
+ {
+  "reel": "2026-11-22_boxabl_elon_guesthouse",
+  "src": "elon.mp4",
+  "s": 61.1,
+  "e": 69.0,
+  "note": "approx, reconstructed 2026-11-25 from old reel transcripts"
+ },
+ {
+  "reel": "2026-11-22_boxabl_elon_guesthouse",
+  "src": "elon.mp4",
+  "s": 130.9,
+  "e": 145.0,
+  "note": "approx, reconstructed 2026-11-25 from old reel transcripts"
+ },
+ {
+  "reel": "2026-11-22_boxabl_elon_assembly_line",
+  "src": "graham14.mp4",
+  "s": 0,
+  "e": 19.4,
+  "note": "approx, reconstructed 2026-11-25 from old reel transcripts"
+ },
+ {
+  "reel": "2026-11-22_boxabl_hours_not_months",
+  "src": "enes8.mp4",
+  "s": 0,
+  "e": 48,
+  "note": "approx, reconstructed 2026-11-25 from old reel transcripts"
+ },
+ {
+  "reel": "2026-11-22_boxabl_phase2_future",
+  "src": "boxabl4.mp4",
+  "s": 0,
+  "e": 30.4,
+  "note": "approx, reconstructed 2026-11-25 from old reel transcripts"
+ },
+ {
+  "reel": "2026-11-22_boxabl_postmalone_kitchen",
+  "src": "post15.mp4",
+  "s": 0,
+  "e": 7.4,
+  "note": "approx, reconstructed 2026-11-25 from old reel transcripts"
+ },
+ {
+  "reel": "2026-11-22_boxabl_postmalone_kitchen",
+  "src": "enes9.mp4",
+  "s": 13,
+  "e": 34.2,
+  "note": "approx, reconstructed 2026-11-25 from old reel transcripts"
+ },
+ {
+  "reel": "2026-11-23_boxabl_airrack_night",
+  "src": "air2.mp4",
+  "s": 0,
+  "e": 10.1,
+  "note": "approx, reconstructed 2026-11-25 from old reel transcripts"
+ },
+ {
+  "reel": "2026-11-23_boxabl_airrack_night",
+  "src": "air3.mp4",
+  "s": 0,
+  "e": 29.5,
+  "note": "approx, reconstructed 2026-11-25 from old reel transcripts"
+ },
+ {
+  "reel": "2026-11-23_boxabl_airrack_night",
+  "src": "airfull.mp4",
+  "s": 0,
+  "e": 69.1,
+  "note": "approx, reconstructed 2026-11-25 from old reel transcripts"
+ },
+ {
+  "reel": "2026-11-23_boxabl_car_drop",
+  "src": "faze11.mp4",
+  "s": 0,
+  "e": 38,
+  "note": "approx, reconstructed 2026-11-25 from old reel transcripts"
+ },
+ {
+  "reel": "2026-11-24_boxabl_foam_walls",
+  "src": "faze11.mp4",
+  "s": 37.8,
+  "e": 58,
+  "note": "approx, reconstructed 2026-11-25 from old reel transcripts"
+ },
+ {
+  "reel": "2026-11-23_boxabl_elon_nda",
+  "src": "ellie5.mp4",
+  "s": 9.6,
+  "e": 42.8,
+  "note": "approx, reconstructed 2026-11-25 from old reel transcripts"
+ },
+ {
+  "reel": "2026-11-23_boxabl_caruso_30000",
+  "src": "rogan1.mp4",
+  "s": 0,
+  "e": 35.1,
+  "note": "approx, reconstructed 2026-11-25 from old reel transcripts"
+ },
+ {
+  "reel": "2026-11-24_boxabl_weight_trailer",
+  "src": "faze12.mp4",
+  "s": 0,
+  "e": 9.5,
+  "note": "approx, reconstructed 2026-11-25 from old reel transcripts"
+ },
+ {
+  "reel": "2026-11-24_boxabl_elon_all_three",
+  "src": "faze12.mp4",
+  "s": 14.4,
+  "e": 23.6,
+  "note": "approx, reconstructed 2026-11-25 from old reel transcripts"
+ },
+ {
+  "reel": "2026-11-24_boxabl_elon_all_three",
+  "src": "faze13.mp4",
+  "s": 1.7,
+  "e": 26.1,
+  "note": "approx, reconstructed 2026-11-25 from old reel transcripts"
+ },
+ {
+  "reel": "2026-11-24_boxabl_fifty_k_home",
+  "src": "faze10.mp4",
+  "s": 0,
+  "e": 45.9,
+  "note": "approx, reconstructed 2026-11-25 from old reel transcripts"
+ },
+ {
+  "reel": "2026-11-24_boxabl_fifty_k_home",
+  "src": "elonvisit.mp4",
+  "s": 0,
+  "e": 46,
+  "note": "approx, reconstructed 2026-11-25 from old reel transcripts"
+ },
+ {
+  "reel": "2026-11-23_boxabl_car_drop",
+  "src": "elonvisit.mp4",
+  "s": 475,
+  "e": 533,
+  "note": "approx, reconstructed 2026-11-25 from old reel transcripts"
+ },
+ {
+  "reel": "2026-11-25_boxabl_elon_spacex_delivery",
+  "src": "kvue.mp4",
+  "s": 11.1,
+  "e": 12.75
+ },
+ {
+  "reel": "2026-11-25_boxabl_elon_spacex_delivery",
+  "src": "kvue.mp4",
+  "s": 12.75,
+  "e": 16.2
+ },
+ {
+  "reel": "2026-11-25_boxabl_elon_spacex_delivery",
+  "src": "kvue.mp4",
+  "s": 25.9,
+  "e": 32.9
+ },
+ {
+  "reel": "2026-11-25_boxabl_elon_spacex_delivery",
+  "src": "kvue.mp4",
+  "s": 32.9,
+  "e": 38.1
+ },
+ {
+  "reel": "2026-11-25_boxabl_elon_spacex_delivery",
+  "src": "kvue.mp4",
+  "s": 38.1,
+  "e": 40.2
+ },
+ {
+  "reel": "2026-11-25_boxabl_elon_spacex_delivery",
+  "src": "kvue.mp4",
+  "s": 40.2,
+  "e": 41.72
+ },
+ {
+  "reel": "2026-11-25_boxabl_house_per_minute",
+  "src": "elonvisit.mp4",
+  "s": 121.72,
+  "e": 123.08
+ },
+ {
+  "reel": "2026-11-25_boxabl_house_per_minute",
+  "src": "elonvisit.mp4",
+  "s": 113.45,
+  "e": 120.6
+ },
+ {
+  "reel": "2026-11-25_boxabl_house_per_minute",
+  "src": "elonvisit.mp4",
+  "s": 123.3,
+  "e": 125.4
+ },
+ {
+  "reel": "2026-11-25_boxabl_house_per_minute",
+  "src": "elonvisit.mp4",
+  "s": 106.1,
+  "e": 110.6
+ },
+ {
+  "reel": "2026-11-25_boxabl_house_per_minute",
+  "src": "elonvisit.mp4",
+  "s": 110.9,
+  "e": 112.75
+ },
+ {
+  "reel": "2026-11-25_boxabl_fold_race",
+  "src": "elonvisit.mp4",
+  "s": 645.1,
+  "e": 646.62
+ },
+ {
+  "reel": "2026-11-25_boxabl_fold_race",
+  "src": "elonvisit.mp4",
+  "s": 652.36,
+  "e": 653.75
+ },
+ {
+  "reel": "2026-11-25_boxabl_fold_race",
+  "src": "elonvisit.mp4",
+  "s": 655.9,
+  "e": 658.0
+ },
+ {
+  "reel": "2026-11-25_boxabl_fold_race",
+  "src": "elonvisit.mp4",
+  "s": 688.8,
+  "e": 690.25
+ },
+ {
+  "reel": "2026-11-25_boxabl_fold_race",
+  "src": "elonvisit.mp4",
+  "s": 720.0,
+  "e": 725.05
+ },
+ {
+  "reel": "2026-11-25_boxabl_fold_race",
+  "src": "elonvisit.mp4",
+  "s": 751.72,
+  "e": 757.2
+ },
+ {
+  "reel": "2026-11-25_boxabl_fold_race",
+  "src": "elonvisit.mp4",
+  "s": 757.6,
+  "e": 761.6
+ },
+ {
+  "reel": "2026-11-25_boxabl_fold_race",
+  "src": "elonvisit.mp4",
+  "s": 773.05,
+  "e": 778.65
+ },
+ {
+  "reel": "2026-11-25_boxabl_fold_race",
+  "src": "elonvisit.mp4",
+  "s": 780.9,
+  "e": 783.1
+ },
+ {
+  "reel": "2026-11-25_boxabl_faze_backyard",
+  "src": "elonvisit.mp4",
+  "s": 369.42,
+  "e": 372.2
+ },
+ {
+  "reel": "2026-11-25_boxabl_faze_backyard",
+  "src": "elonvisit.mp4",
+  "s": 373.25,
+  "e": 380.2
+ },
+ {
+  "reel": "2026-11-25_boxabl_faze_backyard",
+  "src": "elonvisit.mp4",
+  "s": 360.0,
+  "e": 362.35
+ },
+ {
+  "reel": "2026-11-25_boxabl_faze_backyard",
+  "src": "elonvisit.mp4",
+  "s": 399.78,
+  "e": 401.3
+ },
+ {
+  "reel": "2026-11-25_boxabl_faze_backyard",
+  "src": "elonvisit.mp4",
+  "s": 401.95,
+  "e": 403.5
+ },
+ {
+  "reel": "2026-11-25_boxabl_faze_backyard",
+  "src": "elonvisit.mp4",
+  "s": 403.85,
+  "e": 407.45
+ },
+ {
+  "reel": "2026-11-25_boxabl_airrack_spacious",
+  "src": "airfull.mp4",
+  "s": 96.6,
+  "e": 100.35
+ },
+ {
+  "reel": "2026-11-25_boxabl_airrack_spacious",
+  "src": "airfull.mp4",
+  "s": 69.4,
+  "e": 74.0
+ },
+ {
+  "reel": "2026-11-25_boxabl_airrack_spacious",
+  "src": "airfull.mp4",
+  "s": 77.7,
+  "e": 79.95
+ },
+ {
+  "reel": "2026-11-25_boxabl_airrack_spacious",
+  "src": "airfull.mp4",
+  "s": 85.5,
+  "e": 89.55
+ },
+ {
+  "reel": "2026-11-25_boxabl_airrack_spacious",
+  "src": "airfull.mp4",
+  "s": 93.75,
+  "e": 95.95
+ },
+ {
+  "reel": "2026-11-25_boxabl_airrack_spacious",
+  "src": "airfull.mp4",
+  "s": 100.8,
+  "e": 103.3
+ },
+ {
+  "reel": "2026-11-25_boxabl_faze_giveaway_premium",
+  "src": "elonvisit.mp4",
+  "s": 458.6,
+  "e": 462.4
+ },
+ {
+  "reel": "2026-11-25_boxabl_faze_giveaway_premium",
+  "src": "elonvisit.mp4",
+  "s": 462.4,
+  "e": 466.4
+ },
+ {
+  "reel": "2026-11-25_boxabl_faze_giveaway_premium",
+  "src": "elonvisit.mp4",
+  "s": 467.9,
+  "e": 471.1
+ },
+ {
+  "reel": "2026-11-25_boxabl_faze_giveaway_premium",
+  "src": "elonvisit.mp4",
+  "s": 471.1,
+  "e": 471.95
+ },
+ {
+  "reel": "2026-11-25_boxabl_faze_giveaway_premium",
+  "src": "elonvisit.mp4",
+  "s": 541.0,
+  "e": 546.3
+ },
+ {
+  "reel": "2026-11-26_boxabl_elon_joke_call",
+  "src": "touring_elon.mp4",
+  "s": 123.2,
+  "e": 128.0
+ },
+ {
+  "reel": "2026-11-26_boxabl_elon_joke_call",
+  "src": "touring_elon.mp4",
+  "s": 134.5,
+  "e": 137.7
+ },
+ {
+  "reel": "2026-11-26_boxabl_elon_joke_call",
+  "src": "touring_elon.mp4",
+  "s": 143.62,
+  "e": 148.4
+ },
+ {
+  "reel": "2026-11-26_boxabl_elon_joke_call",
+  "src": "touring_elon.mp4",
+  "s": 148.95,
+  "e": 149.8
+ },
+ {
+  "reel": "2026-11-26_boxabl_elon_joke_call",
+  "src": "touring_elon.mp4",
+  "s": 169.45,
+  "e": 174.6
+ },
+ {
+  "reel": "2026-11-26_boxabl_elon_joke_call",
+  "src": "touring_elon.mp4",
+  "s": 174.88,
+  "e": 175.5
+ },
+ {
+  "reel": "2026-11-26_boxabl_house_in_a_box",
+  "src": "inside_elon.mp4",
+  "s": 605.7,
+  "e": 611.95
+ },
+ {
+  "reel": "2026-11-26_boxabl_house_in_a_box",
+  "src": "inside_elon.mp4",
+  "s": 613.3,
+  "e": 619.72
+ },
+ {
+  "reel": "2026-11-26_boxabl_house_in_a_box",
+  "src": "inside_elon.mp4",
+  "s": 619.85,
+  "e": 621.7
+ },
+ {
+  "reel": "2026-11-26_boxabl_house_in_a_box",
+  "src": "inside_elon.mp4",
+  "s": 645.3,
+  "e": 647.3
+ },
+ {
+  "reel": "2026-11-26_boxabl_house_in_a_box",
+  "src": "inside_elon.mp4",
+  "s": 653.35,
+  "e": 657.25
+ },
+ {
+  "reel": "2026-11-26_boxabl_house_in_a_box",
+  "src": "inside_elon.mp4",
+  "s": 630.25,
+  "e": 631.3
+ },
+ {
+  "reel": "2026-11-26_boxabl_faze_man_cave",
+  "src": "elonvisit.mp4",
+  "s": 827.3,
+  "e": 828.05
+ },
+ {
+  "reel": "2026-11-26_boxabl_faze_man_cave",
+  "src": "elonvisit.mp4",
+  "s": 828.05,
+  "e": 830.32
+ },
+ {
+  "reel": "2026-11-26_boxabl_faze_man_cave",
+  "src": "elonvisit.mp4",
+  "s": 816.65,
+  "e": 821.45
+ },
+ {
+  "reel": "2026-11-26_boxabl_faze_man_cave",
+  "src": "elonvisit.mp4",
+  "s": 821.5,
+  "e": 826.45
+ },
+ {
+  "reel": "2026-11-26_boxabl_faze_man_cave",
+  "src": "elonvisit.mp4",
+  "s": 832.2,
+  "e": 835.05
+ },
+ {
+  "reel": "2026-11-26_boxabl_faze_man_cave",
+  "src": "elonvisit.mp4",
+  "s": 837.55,
+  "e": 839.22
+ },
+ {
+  "reel": "2026-11-26_boxabl_faze_man_cave",
+  "src": "elonvisit.mp4",
+  "s": 848.75,
+  "e": 852.15
+ },
+ {
+  "reel": "2026-11-26_boxabl_factory_disney_ride",
+  "src": "inside_elon.mp4",
+  "s": 93.1,
+  "e": 98.3
+ },
+ {
+  "reel": "2026-11-26_boxabl_factory_disney_ride",
+  "src": "inside_elon.mp4",
+  "s": 101.48,
+  "e": 104.6
+ },
+ {
+  "reel": "2026-11-26_boxabl_factory_disney_ride",
+  "src": "inside_elon.mp4",
+  "s": 105.1,
+  "e": 109.5
+ },
+ {
+  "reel": "2026-11-26_boxabl_factory_disney_ride",
+  "src": "inside_elon.mp4",
+  "s": 110.38,
+  "e": 111.35
+ },
+ {
+  "reel": "2026-11-26_boxabl_factory_disney_ride",
+  "src": "inside_elon.mp4",
+  "s": 124.02,
+  "e": 126.15
+ },
+ {
+  "reel": "2026-11-26_boxabl_factory_disney_ride",
+  "src": "inside_elon.mp4",
+  "s": 126.6,
+  "e": 131.98
+ },
+ {
+  "reel": "2026-11-26_boxabl_shower_400",
+  "src": "touring_elon.mp4",
+  "s": 545.42,
+  "e": 549.62
+ },
+ {
+  "reel": "2026-11-26_boxabl_shower_400",
+  "src": "touring_elon.mp4",
+  "s": 549.82,
+  "e": 555.2
+ },
+ {
+  "reel": "2026-11-26_boxabl_shower_400",
+  "src": "touring_elon.mp4",
+  "s": 557.22,
+  "e": 559.45
+ },
+ {
+  "reel": "2026-11-26_boxabl_shower_400",
+  "src": "touring_elon.mp4",
+  "s": 559.45,
+  "e": 562.38
+ },
+ {
+  "reel": "2026-11-26_boxabl_shower_400",
+  "src": "touring_elon.mp4",
+  "s": 562.5,
+  "e": 566.55
+ },
+ {
+  "reel": "2026-11-26_boxabl_shower_400",
+  "src": "touring_elon.mp4",
+  "s": 568.18,
+  "e": 570.42
+ },
+ {
+  "reel": "2026-12-02_carvana_three_things",
+  "src": "carvana.mp4",
+  "s": 59.45,
+  "e": 64.0
+ },
+ {
+  "reel": "2026-12-02_carvana_three_things",
+  "src": "carvana.mp4",
+  "s": 64.0,
+  "e": 68.95
+ },
+ {
+  "reel": "2026-12-02_carvana_three_things",
+  "src": "carvana.mp4",
+  "s": 70.5,
+  "e": 79.75
+ },
+ {
+  "reel": "2026-12-02_carvana_three_things",
+  "src": "carvana.mp4",
+  "s": 80.13,
+  "e": 81.95
+ },
+ {
+  "reel": "2026-12-02_carvana_13_years",
+  "src": "carvana.mp4",
+  "s": 153.74,
+  "e": 157.85
+ },
+ {
+  "reel": "2026-12-02_carvana_13_years",
+  "src": "carvana.mp4",
+  "s": 158.26,
+  "e": 162.55
+ },
+ {
+  "reel": "2026-12-02_carvana_13_years",
+  "src": "carvana.mp4",
+  "s": 96.84,
+  "e": 103.8
+ },
+ {
+  "reel": "2026-12-02_carvana_13_years",
+  "src": "carvana.mp4",
+  "s": 103.82,
+  "e": 105.5
+ },
+ {
+  "reel": "2026-12-02_carvana_13_years",
+  "src": "carvana.mp4",
+  "s": 165.88,
+  "e": 170.3
+ },
+ {
+  "reel": "2026-12-02_boxabl_unfold_video_luck",
+  "src": "touring_elon.mp4",
+  "s": 495.64,
+  "e": 501.55
+ },
+ {
+  "reel": "2026-12-02_boxabl_unfold_video_luck",
+  "src": "touring_elon.mp4",
+  "s": 511.72,
+  "e": 520.99
+ },
+ {
+  "reel": "2026-12-02_boxabl_unfold_video_luck",
+  "src": "touring_elon.mp4",
+  "s": 520.99,
+  "e": 527.53
+ },
+ {
+  "reel": "2026-12-02_boxabl_unfold_video_luck",
+  "src": "touring_elon.mp4",
+  "s": 527.53,
+  "e": 530.85
+ },
+ {
+  "reel": "2026-12-02_carvana_mazda_serenade",
+  "src": "carvana.mp4",
+  "s": 112.42,
+  "e": 122.04
+ },
+ {
+  "reel": "2026-12-02_carvana_mazda_serenade",
+  "src": "carvana.mp4",
+  "s": 122.04,
+  "e": 126.08
+ },
+ {
+  "reel": "2026-12-02_carvana_mazda_serenade",
+  "src": "carvana.mp4",
+  "s": 126.08,
+  "e": 132.8
+ },
+ {
+  "reel": "2026-12-02_boxabl_founder_toys",
+  "src": "touring_elon.mp4",
+  "s": 577.58,
+  "e": 584.98
+ },
+ {
+  "reel": "2026-12-02_boxabl_founder_toys",
+  "src": "touring_elon.mp4",
+  "s": 591.78,
+  "e": 595.62
+ },
+ {
+  "reel": "2026-12-02_boxabl_founder_toys",
+  "src": "touring_elon.mp4",
+  "s": 600.86,
+  "e": 603.24
+ },
+ {
+  "reel": "2026-12-02_boxabl_founder_toys",
+  "src": "touring_elon.mp4",
+  "s": 603.24,
+  "e": 605.98
+ },
+ {
+  "reel": "2026-12-03_boxabl_steel_overkill",
+  "src": "inside_elon.mp4",
+  "s": 307.65,
+  "e": 310.7
+ },
+ {
+  "reel": "2026-12-03_boxabl_steel_overkill",
+  "src": "inside_elon.mp4",
+  "s": 289.45,
+  "e": 304.9
+ },
+ {
+  "reel": "2026-12-03_boxabl_steel_overkill",
+  "src": "inside_elon.mp4",
+  "s": 311.95,
+  "e": 314.6
+ },
+ {
+  "reel": "2026-12-03_boxabl_elon_waitlist",
+  "src": "touring_elon.mp4",
+  "s": 10.12,
+  "e": 12.5
+ },
+ {
+  "reel": "2026-12-03_boxabl_elon_waitlist",
+  "src": "touring_elon.mp4",
+  "s": 71.3,
+  "e": 88.38
+ },
+ {
+  "reel": "2026-12-03_boxabl_elon_waitlist",
+  "src": "touring_elon.mp4",
+  "s": 88.38,
+  "e": 90.5
+ },
+ {
+  "reel": "2026-12-03_cal_claude_codex",
+  "src": "aisubs.mp4",
+  "s": 8.06,
+  "e": 20.5
+ },
+ {
+  "reel": "2026-12-03_cal_claude_codex",
+  "src": "aisubs.mp4",
+  "s": 20.62,
+  "e": 28.95
+ },
+ {
+  "reel": "2026-12-03_cal_claude_codex",
+  "src": "aisubs.mp4",
+  "s": 42.82,
+  "e": 52.85
+ },
+ {
+  "reel": "2026-12-03_boxabl_wall_kick",
+  "src": "touring_elon.mp4",
+  "s": 181.9,
+  "e": 192.85
+ },
+ {
+  "reel": "2026-12-03_boxabl_wall_kick",
+  "src": "touring_elon.mp4",
+  "s": 192.85,
+  "e": 197.95
+ },
+ {
+  "reel": "2026-12-03_boxabl_nothing_small",
+  "src": "touring_elon.mp4",
+  "s": 479.72,
+  "e": 484.2
+ },
+ {
+  "reel": "2026-12-03_boxabl_nothing_small",
+  "src": "touring_elon.mp4",
+  "s": 467.8,
+  "e": 469.85
+ },
+ {
+  "reel": "2026-12-03_boxabl_nothing_small",
+  "src": "touring_elon.mp4",
+  "s": 470.2,
+  "e": 475.2
+ },
+ {
+  "reel": "2026-12-03_boxabl_nothing_small",
+  "src": "touring_elon.mp4",
+  "s": 475.3,
+  "e": 477.5
+ },
+ {
+  "reel": "2026-12-03_boxabl_nothing_small",
+  "src": "touring_elon.mp4",
+  "s": 484.2,
+  "e": 486.35
+ },
+ {
+  "reel": "2026-12-03_boxabl_nothing_small",
+  "src": "touring_elon.mp4",
+  "s": 491.2,
+  "e": 495.1
+ },
+ {
+  "reel": "gta_lucia_windshield",
+  "src": "lucia.mp4",
+  "s": 8.0,
+  "e": 10.6
+ },
+ {
+  "reel": "gta_lucia_windshield",
+  "src": "lucia.mp4",
+  "s": 10.6,
+  "e": 11.5
+ },
+ {
+  "reel": "gta_lucia_windshield",
+  "src": "lucia.mp4",
+  "s": 11.5,
+  "e": 13.2
+ },
+ {
+  "reel": "gta_lucia_windshield",
+  "src": "lucia.mp4",
+  "s": 13.2,
+  "e": 14.4
+ },
+ {
+  "reel": "gta_lucia_windshield",
+  "src": "lucia.mp4",
+  "s": 15.95,
+  "e": 17.9
+ },
+ {
+  "reel": "gta_lucia_windshield",
+  "src": "lucia.mp4",
+  "s": 17.9,
+  "e": 19.8
+ },
+ {
+  "reel": "gta_lucia_windshield",
+  "src": "lucia.mp4",
+  "s": 20.3,
+  "e": 22.3
+ },
+ {
+  "reel": "gta_lucia_windshield",
+  "src": "lucia.mp4",
+  "s": 22.45,
+  "e": 24.0
+ },
+ {
+  "reel": "gta_lucia_windshield",
+  "src": "lucia.mp4",
+  "s": 24.45,
+  "e": 25.75
+ },
+ {
+  "reel": "gta_lucia_windshield",
+  "src": "lucia.mp4",
+  "s": 26.75,
+  "e": 27.55
+ },
+ {
+  "reel": "2026-12-04_speed_million_week",
+  "src": "speed.mp4",
+  "s": 2001.5,
+  "e": 2008.5
+ },
+ {
+  "reel": "2026-12-04_speed_million_week",
+  "src": "speed.mp4",
+  "s": 2010.38,
+  "e": 2012.3
+ },
+ {
+  "reel": "2026-12-04_speed_million_week",
+  "src": "speed.mp4",
+  "s": 2012.3,
+  "e": 2019.8
+ },
+ {
+  "reel": "2026-12-04_speed_million_week",
+  "src": "speed.mp4",
+  "s": 2037.7,
+  "e": 2042.95
+ },
+ {
+  "reel": "2026-12-04_speed_pack_of_gum",
+  "src": "speed.mp4",
+  "s": 1084.36,
+  "e": 1087.62
+ },
+ {
+  "reel": "2026-12-04_speed_pack_of_gum",
+  "src": "speed.mp4",
+  "s": 1092.85,
+  "e": 1095.95
+ },
+ {
+  "reel": "2026-12-04_speed_pack_of_gum",
+  "src": "speed.mp4",
+  "s": 1096.8,
+  "e": 1106.25
+ },
+ {
+  "reel": "2026-12-04_speed_pack_of_gum",
+  "src": "speed.mp4",
+  "s": 1108.2,
+  "e": 1111.35
+ },
+ {
+  "reel": "2026-12-04_speed_six_figures",
+  "src": "speed.mp4",
+  "s": 2300.8,
+  "e": 2303.2
+ },
+ {
+  "reel": "2026-12-04_speed_six_figures",
+  "src": "speed.mp4",
+  "s": 2306.05,
+  "e": 2307.45
+ },
+ {
+  "reel": "2026-12-04_speed_six_figures",
+  "src": "speed.mp4",
+  "s": 2314.5,
+  "e": 2317.7
+ },
+ {
+  "reel": "2026-12-04_speed_six_figures",
+  "src": "speed.mp4",
+  "s": 2326.95,
+  "e": 2331.95
+ },
+ {
+  "reel": "2026-12-04_speed_six_figures",
+  "src": "speed.mp4",
+  "s": 2338.55,
+  "e": 2340.95
+ },
+ {
+  "reel": "2026-12-04_speed_six_figures",
+  "src": "speed.mp4",
+  "s": 2385.75,
+  "e": 2391.95
+ },
+ {
+  "reel": "2026-12-04_boxabl_copycats",
+  "src": "touring_elon.mp4",
+  "s": 324.55,
+  "e": 329.64
+ },
+ {
+  "reel": "2026-12-04_boxabl_copycats",
+  "src": "touring_elon.mp4",
+  "s": 330.14,
+  "e": 336.85
+ },
+ {
+  "reel": "2026-12-04_boxabl_copycats",
+  "src": "touring_elon.mp4",
+  "s": 98.2,
+  "e": 103.95
+ },
+ {
+  "reel": "2026-12-04_speed_barking",
+  "src": "speed.mp4",
+  "s": 817.45,
+  "e": 821.5
+ },
+ {
+  "reel": "2026-12-04_speed_barking",
+  "src": "speed.mp4",
+  "s": 821.6,
+  "e": 822.55
+ },
+ {
+  "reel": "2026-12-04_speed_barking",
+  "src": "speed.mp4",
+  "s": 823.5,
+  "e": 825.95
+ },
+ {
+  "reel": "2026-12-04_speed_barking",
+  "src": "speed.mp4",
+  "s": 826.45,
+  "e": 831.1
+ },
+ {
+  "reel": "2026-12-04_speed_barking",
+  "src": "speed.mp4",
+  "s": 794.3,
+  "e": 801.45
+ },
+ {
+  "reel": "2026-12-04_speed_discipline_rules",
+  "src": "speed.mp4",
+  "s": 2101.55,
+  "e": 2105.65
+ },
+ {
+  "reel": "2026-12-04_speed_discipline_rules",
+  "src": "speed.mp4",
+  "s": 1755.3,
+  "e": 1763.2
+ },
+ {
+  "reel": "2026-12-04_speed_discipline_rules",
+  "src": "speed.mp4",
+  "s": 1764.4,
+  "e": 1767.4
+ },
+ {
+  "reel": "2026-12-04_speed_discipline_rules",
+  "src": "speed.mp4",
+  "s": 1774.5,
+  "e": 1776.8
+ },
+ {
+  "reel": "2026-12-04_speed_discipline_rules",
+  "src": "speed.mp4",
+  "s": 1791.0,
+  "e": 1793.55
+ },
+ {
+  "reel": "gta_dog_kill",
+  "src": "dog.mp4",
+  "s": 7.8,
+  "e": 9.8
+ },
+ {
+  "reel": "gta_dog_kill",
+  "src": "dog.mp4",
+  "s": 10.8,
+  "e": 13.4
+ },
+ {
+  "reel": "gta_dog_kill",
+  "src": "dog.mp4",
+  "s": 14.0,
+  "e": 16.0
+ },
+ {
+  "reel": "gta_dog_kill",
+  "src": "dog.mp4",
+  "s": 18.5,
+  "e": 20.3
+ },
+ {
+  "reel": "gta_dog_kill",
+  "src": "dog.mp4",
+  "s": 22.3,
+  "e": 24.1
+ },
+ {
+  "reel": "gta_dog_kill",
+  "src": "dog.mp4",
+  "s": 24.1,
+  "e": 25.1
+ },
+ {
+  "reel": "gta_dog_kill",
+  "src": "dog.mp4",
+  "s": 25.8,
+  "e": 27.0
+ },
+ {
+  "reel": "gta_dog_kill",
+  "src": "dog.mp4",
+  "s": 27.0,
+  "e": 28.7
+ },
+ {
+  "reel": "gta_dog_kill",
+  "src": "dog.mp4",
+  "s": 28.7,
+  "e": 31.0
+ },
+ {
+  "reel": "2026-12-05_boxabl_scooter_lego",
+  "src": "inside_elon.mp4",
+  "s": 554.6,
+  "e": 574.95
+ },
+ {
+  "reel": "2026-12-05_boxabl_hinge_move",
+  "src": "inside_elon.mp4",
+  "s": 362.45,
+  "e": 378.65
+ },
+ {
+  "reel": "2026-12-05_boxabl_ceilings_tall",
+  "src": "touring_elon.mp4",
+  "s": 392.6,
+  "e": 395.6
+ },
+ {
+  "reel": "2026-12-05_boxabl_ceilings_tall",
+  "src": "touring_elon.mp4",
+  "s": 397.7,
+  "e": 405.9
+ },
+ {
+  "reel": "2026-12-05_boxabl_ceilings_tall",
+  "src": "touring_elon.mp4",
+  "s": 409.8,
+  "e": 415.1
+ },
+ {
+  "reel": "2026-12-05_boxabl_ceilings_tall",
+  "src": "touring_elon.mp4",
+  "s": 415.1,
+  "e": 417.05
+ },
+ {
+  "reel": "2026-12-05_boxabl_ceilings_tall",
+  "src": "touring_elon.mp4",
+  "s": 423.5,
+  "e": 427.62
+ },
+ {
+  "reel": "2026-12-05_boxabl_fifteen_min",
+  "src": "inside_elon.mp4",
+  "s": 472.8,
+  "e": 473.84
+ },
+ {
+  "reel": "2026-12-05_boxabl_fifteen_min",
+  "src": "inside_elon.mp4",
+  "s": 473.84,
+  "e": 489.4
+ },
+ {
+  "reel": "gta_van_bridge",
+  "src": "van.mp4",
+  "s": 8.6,
+  "e": 10.9
+ },
+ {
+  "reel": "gta_van_bridge",
+  "src": "van.mp4",
+  "s": 14.0,
+  "e": 16.2
+ },
+ {
+  "reel": "gta_van_bridge",
+  "src": "van.mp4",
+  "s": 16.2,
+  "e": 18.4
+ },
+ {
+  "reel": "gta_van_bridge",
+  "src": "van.mp4",
+  "s": 20.3,
+  "e": 22.6
+ },
+ {
+  "reel": "gta_van_bridge",
+  "src": "van.mp4",
+  "s": 23.0,
+  "e": 25.0
+ },
+ {
+  "reel": "gta_van_bridge",
+  "src": "van.mp4",
+  "s": 25.0,
+  "e": 27.3
+ },
+ {
+  "reel": "gta_van_bridge",
+  "src": "van.mp4",
+  "s": 27.3,
+  "e": 29.95
+ },
+ {
+  "reel": "2026-12-08_vulcan_sales",
+  "src": "vulcan_st.mp4",
+  "s": 240.4,
+  "e": 251.1,
+  "fp": "2504237650"
+ },
+ {
+  "reel": "2026-12-08_vulcan_sales",
+  "src": "vulcan_st.mp4",
+  "s": 255.5,
+  "e": 268.55,
+  "fp": "2504237650"
+ },
+ {
+  "reel": "2026-12-08_vulcan_deal",
+  "src": "vulcan_st.mp4",
+  "s": 509.55,
+  "e": 519.9,
+  "fp": "2504237650"
+ },
+ {
+  "reel": "2026-12-08_vulcan_deal",
+  "src": "vulcan_st.mp4",
+  "s": 556.6,
+  "e": 559.0,
+  "fp": "2504237650"
+ },
+ {
+  "reel": "2026-12-08_vulcan_deal",
+  "src": "vulcan_st.mp4",
+  "s": 565.4,
+  "e": 575.3,
+  "fp": "2504237650"
+ },
+ {
+  "reel": "2026-12-08_demond_capitalism",
+  "src": "dm_capitalism.mp4",
+  "s": 36.55,
+  "e": 48.35
+ },
+ {
+  "reel": "2026-12-08_demond_capitalism",
+  "src": "dm_capitalism.mp4",
+  "s": 53.8,
+  "e": 58.2
+ },
+ {
+  "reel": "2026-12-08_demond_capitalism",
+  "src": "dm_capitalism.mp4",
+  "s": 58.75,
+  "e": 71.95
+ },
+ {
+  "reel": "2026-12-08_demond_burnout",
+  "src": "dm_friends.mp4",
+  "s": 19.75,
+  "e": 34.62
+ },
+ {
+  "reel": "2026-12-08_demond_burnout",
+  "src": "dm_friends.mp4",
+  "s": 43.15,
+  "e": 54.85
+ },
+ {
+  "reel": "2026-12-09_opinion_stowed_away",
+  "src": "stowed.mp4",
+  "s": 7.15,
+  "e": 35.05
+ },
+ {
+  "reel": "2026-12-09_opinion_father_absence",
+  "src": "dad.mp4",
+  "s": 3.5,
+  "e": 19.45
+ },
+ {
+  "reel": "2026-12-09_vulcan_trap_resets",
+  "src": "vulcan_st.mp4",
+  "s": 99.8,
+  "e": 126.75,
+  "fp": "2504237650"
+ },
+ {
+  "reel": "2026-12-09_vulcan_royalty_offer",
+  "src": "vulcan_st.mp4",
+  "s": 311.9,
+  "e": 314.2,
+  "fp": "2504237650"
+ },
+ {
+  "reel": "2026-12-09_vulcan_royalty_offer",
+  "src": "vulcan_st.mp4",
+  "s": 318.6,
+  "e": 336.1,
+  "fp": "2504237650"
+ },
+ {
+  "reel": "2026-12-09_vulcan_royalty_offer",
+  "src": "vulcan_st.mp4",
+  "s": 343.25,
+  "e": 351.2,
+  "fp": "2504237650"
+ },
+ {
+  "reel": "2026-12-10_vulcan_barbara_rats",
+  "src": "vulcan_st.mp4",
+  "s": 189.1,
+  "e": 190.3,
+  "fp": "2504237650"
+ },
+ {
+  "reel": "2026-12-10_vulcan_barbara_rats",
+  "src": "vulcan_st.mp4",
+  "s": 194.25,
+  "e": 214.85,
+  "fp": "2504237650"
+ },
+ {
+  "reel": "2026-12-11_gurudev_proud_failure",
+  "src": "gurudev_finding_mastery.mp4",
+  "s": 511.3,
+  "e": 535.1,
+  "fp": "313316588"
+ },
+ {
+  "reel": "2026-12-10_gurudev_pinch_salt",
+  "src": "gurudev_finding_mastery.mp4",
+  "s": 1139.55,
+  "e": 1153.5,
+  "fp": "313316588"
+ },
+ {
+  "reel": "2026-12-10_gurudev_pinch_salt",
+  "src": "gurudev_finding_mastery.mp4",
+  "s": 1155.0,
+  "e": 1159.7,
+  "fp": "313316588"
+ },
+ {
+  "reel": "2026-12-10_vulcan_daymond_zoo",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 361.08,
+  "e": 362.45
+ },
+ {
+  "reel": "2026-12-10_vulcan_daymond_zoo",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 364.25,
+  "e": 374.3
+ },
+ {
+  "reel": "2026-12-10_vulcan_daymond_zoo",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 601.8,
+  "e": 605.5
+ },
+ {
+  "reel": "2026-12-10_vulcan_daymond_zoo",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 608.6,
+  "e": 617.95
+ },
+ {
+  "reel": "2026-12-10_vulcan_daymond_zoo",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 623.7,
+  "e": 624.3
+ },
+ {
+  "reel": "2026-12-11_vulcan_crocodile_dad",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 34.3,
+  "e": 36.6
+ },
+ {
+  "reel": "2026-12-11_vulcan_crocodile_dad",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 28.9,
+  "e": 34.3
+ },
+ {
+  "reel": "2026-12-11_vulcan_crocodile_dad",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 37.3,
+  "e": 40.55
+ },
+ {
+  "reel": "2026-12-11_vulcan_crocodile_dad",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 45.7,
+  "e": 55.6
+ },
+ {
+  "reel": "2026-12-11_vulcan_crocodile_dad",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 58.95,
+  "e": 60.85
+ },
+ {
+  "reel": "2026-12-11_vulcan_crocodile_dad",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 61.4,
+  "e": 70.4
+ },
+ {
+  "reel": "2026-12-11_demond_full_fulfilled",
+  "src": "demond_naacp.mp4",
+  "fp": "2783052259",
+  "s": 904.2,
+  "e": 908.3
+ },
+ {
+  "reel": "2026-12-11_demond_full_fulfilled",
+  "src": "demond_naacp.mp4",
+  "fp": "2783052259",
+  "s": 909.45,
+  "e": 916.5
+ },
+ {
+  "reel": "2026-12-11_demond_full_fulfilled",
+  "src": "demond_naacp.mp4",
+  "fp": "2783052259",
+  "s": 917.05,
+  "e": 928.3
+ },
+ {
+  "reel": "2026-12-11_demond_full_fulfilled",
+  "src": "demond_naacp.mp4",
+  "fp": "2783052259",
+  "s": 931.9,
+  "e": 943.1
+ },
+ {
+  "reel": "2026-12-11_vulcan_rat_training",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 159.3,
+  "e": 168.1
+ },
+ {
+  "reel": "2026-12-11_vulcan_rat_training",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 153.45,
+  "e": 158.15
+ },
+ {
+  "reel": "2026-12-11_vulcan_rat_training",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 172.0,
+  "e": 177.25
+ },
+ {
+  "reel": "2026-12-11_vulcan_rat_training",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 177.3,
+  "e": 182.45
+ },
+ {
+  "reel": "2026-12-12_demond_kids_mask",
+  "src": "demond_naacp.mp4",
+  "fp": "2783052259",
+  "s": 1418.85,
+  "e": 1440.8
+ },
+ {
+  "reel": "2026-12-12_demond_therapist_depression",
+  "src": "demond_naacp.mp4",
+  "fp": "2783052259",
+  "s": 1379.85,
+  "e": 1383.72
+ },
+ {
+  "reel": "2026-12-12_demond_therapist_depression",
+  "src": "demond_naacp.mp4",
+  "fp": "2783052259",
+  "s": 1347.45,
+  "e": 1348.72
+ },
+ {
+  "reel": "2026-12-12_demond_therapist_depression",
+  "src": "demond_naacp.mp4",
+  "fp": "2783052259",
+  "s": 1350.68,
+  "e": 1358.42
+ },
+ {
+  "reel": "2026-12-12_demond_therapist_depression",
+  "src": "demond_naacp.mp4",
+  "fp": "2783052259",
+  "s": 1358.7,
+  "e": 1362.6
+ },
+ {
+  "reel": "2026-12-12_demond_therapist_depression",
+  "src": "demond_naacp.mp4",
+  "fp": "2783052259",
+  "s": 1370.6,
+  "e": 1374.55
+ },
+ {
+  "reel": "2026-12-12_demond_therapist_depression",
+  "src": "demond_naacp.mp4",
+  "fp": "2783052259",
+  "s": 1384.1,
+  "e": 1392.35
+ },
+ {
+  "reel": "2026-12-12_vulcan_lori_out",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 456.55,
+  "e": 462.25
+ },
+ {
+  "reel": "2026-12-12_vulcan_lori_out",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 439.1,
+  "e": 442.6
+ },
+ {
+  "reel": "2026-12-12_vulcan_lori_out",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 494.1,
+  "e": 501.2
+ },
+ {
+  "reel": "2026-12-12_vulcan_lori_out",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 501.55,
+  "e": 503.65
+ },
+ {
+  "reel": "2026-12-12_vulcan_lori_out",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 504.5,
+  "e": 506.1
+ },
+ {
+  "reel": "2026-12-12_vulcan_barbara_social",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 303.05,
+  "e": 309.95
+ },
+ {
+  "reel": "2026-12-12_vulcan_barbara_social",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 310.35,
+  "e": 311.6
+ },
+ {
+  "reel": "2026-12-12_vulcan_barbara_social",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 269.55,
+  "e": 272.5
+ },
+ {
+  "reel": "2026-12-12_vulcan_barbara_social",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 272.7,
+  "e": 276.75
+ },
+ {
+  "reel": "2026-12-12_vulcan_barbara_social",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 278.05,
+  "e": 283.5
+ },
+ {
+  "reel": "2026-12-12_vulcan_barbara_social",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 284.05,
+  "e": 289.95
+ },
+ {
+  "reel": "2026-12-13_cal_mum_cofounder",
+  "src": "ep1.mov",
+  "fp": "4486082785",
+  "s": 58.45,
+  "e": 67.75
+ },
+ {
+  "reel": "2026-12-13_cal_mum_cofounder",
+  "src": "ep1.mov",
+  "fp": "4486082785",
+  "s": 101.2,
+  "e": 104.4
+ },
+ {
+  "reel": "2026-12-13_cal_mum_cofounder",
+  "src": "ep1.mov",
+  "fp": "4486082785",
+  "s": 107.38,
+  "e": 110.9
+ },
+ {
+  "reel": "2026-12-13_cal_mum_cofounder",
+  "src": "ep1.mov",
+  "fp": "4486082785",
+  "s": 87.05,
+  "e": 95.15
+ },
+ {
+  "reel": "2026-12-13_samham_pump_jacket",
+  "src": "samham_dbx.mp4",
+  "fp": "480002096",
+  "s": 504.2,
+  "e": 505.05
+ },
+ {
+  "reel": "2026-12-13_samham_pump_jacket",
+  "src": "samham_dbx.mp4",
+  "fp": "480002096",
+  "s": 513.4,
+  "e": 514.6
+ },
+ {
+  "reel": "2026-12-13_samham_pump_jacket",
+  "src": "samham_dbx.mp4",
+  "fp": "480002096",
+  "s": 491.3,
+  "e": 497.35
+ },
+ {
+  "reel": "2026-12-13_samham_pump_jacket",
+  "src": "samham_dbx.mp4",
+  "fp": "480002096",
+  "s": 476.5,
+  "e": 480.85
+ },
+ {
+  "reel": "2026-12-13_samham_pump_jacket",
+  "src": "samham_dbx.mp4",
+  "fp": "480002096",
+  "s": 483.35,
+  "e": 485.45
+ },
+ {
+  "reel": "2026-12-13_samham_pump_jacket",
+  "src": "samham_dbx.mp4",
+  "fp": "480002096",
+  "s": 510.5,
+  "e": 513.4
+ },
+ {
+  "reel": "2026-12-13_samham_pump_jacket",
+  "src": "samham_dbx.mp4",
+  "fp": "480002096",
+  "s": 517.1,
+  "e": 519.85
+ },
+ {
+  "reel": "2026-12-13_vulcan_stop_selling",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 534.3,
+  "e": 537.6
+ },
+ {
+  "reel": "2026-12-13_vulcan_stop_selling",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 537.65,
+  "e": 541.9
+ },
+ {
+  "reel": "2026-12-13_vulcan_stop_selling",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 542.3,
+  "e": 555.0
+ },
+ {
+  "reel": "2026-12-14_samham_huarache",
+  "src": "samham_dbx.mp4",
+  "fp": "480002096",
+  "s": 149.05,
+  "e": 150.95
+ },
+ {
+  "reel": "2026-12-14_samham_huarache",
+  "src": "samham_dbx.mp4",
+  "fp": "480002096",
+  "s": 145.6,
+  "e": 148.55
+ },
+ {
+  "reel": "2026-12-14_samham_huarache",
+  "src": "samham_dbx.mp4",
+  "fp": "480002096",
+  "s": 153.0,
+  "e": 155.15
+ },
+ {
+  "reel": "2026-12-14_samham_huarache",
+  "src": "samham_dbx.mp4",
+  "fp": "480002096",
+  "s": 157.2,
+  "e": 162.6
+ },
+ {
+  "reel": "2026-12-14_samham_huarache",
+  "src": "samham_dbx.mp4",
+  "fp": "480002096",
+  "s": 162.7,
+  "e": 168.15
+ },
+ {
+  "reel": "2026-12-14_samham_huarache",
+  "src": "samham_dbx.mp4",
+  "fp": "480002096",
+  "s": 168.3,
+  "e": 169.75
+ },
+ {
+  "reel": "2026-12-14_cal_lottery_parents",
+  "src": "ep1.mov",
+  "fp": "4486082785",
+  "s": 213.6,
+  "e": 219.0
+ },
+ {
+  "reel": "2026-12-14_cal_lottery_parents",
+  "src": "ep1.mov",
+  "fp": "4486082785",
+  "s": 194.3,
+  "e": 201.6
+ },
+ {
+  "reel": "2026-12-14_cal_lottery_parents",
+  "src": "ep1.mov",
+  "fp": "4486082785",
+  "s": 223.25,
+  "e": 228.75
+ },
+ {
+  "reel": "2026-12-14_cal_lottery_parents",
+  "src": "ep1.mov",
+  "fp": "4486082785",
+  "s": 231.45,
+  "e": 239.05
+ },
+ {
+  "reel": "2026-12-13_vulcan_daymond_work",
+  "src": "vulcan_st.mp4",
+  "fp": "2504237650",
+  "s": 398.8,
+  "e": 415.6
+ },
+ {
+  "reel": "2026-12-15_samham_lebron_cried",
+  "src": "samham_dbx.mp4",
+  "fp": "480002096",
+  "s": 247.62,
+  "e": 256.6
+ },
+ {
+  "reel": "2026-12-15_samham_lebron_cried",
+  "src": "samham_dbx.mp4",
+  "fp": "480002096",
+  "s": 233.0,
+  "e": 245.4
+ },
+ {
+  "reel": "2026-12-14_vulcan_401k_loan",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 1019.3,
+  "e": 1027.5
+ },
+ {
+  "reel": "2026-12-14_vulcan_401k_loan",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 1028.2,
+  "e": 1032.5
+ },
+ {
+  "reel": "2026-12-14_vulcan_401k_loan",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 1039.75,
+  "e": 1041.65
+ },
+ {
+  "reel": "2026-12-14_vulcan_401k_loan",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 1309.6,
+  "e": 1317.45
+ },
+ {
+  "reel": "2026-12-15_vulcan_audition",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 1457.5,
+  "e": 1468.3
+ },
+ {
+  "reel": "2026-12-15_vulcan_audition",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 1468.78,
+  "e": 1475.3
+ },
+ {
+  "reel": "2026-12-15_vulcan_audition",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 1509.82,
+  "e": 1515.0
+ },
+ {
+  "reel": "2026-12-16_samham_time_capsule",
+  "src": "samham_dbx.mp4",
+  "fp": "480002096",
+  "s": 129.48,
+  "e": 129.93
+ },
+ {
+  "reel": "2026-12-16_samham_time_capsule",
+  "src": "samham_dbx.mp4",
+  "fp": "480002096",
+  "s": 129.93,
+  "e": 135.78
+ },
+ {
+  "reel": "2026-12-16_samham_time_capsule",
+  "src": "samham_dbx.mp4",
+  "fp": "480002096",
+  "s": 123.5,
+  "e": 129.26
+ },
+ {
+  "reel": "2026-12-16_samham_time_capsule",
+  "src": "samham_dbx.mp4",
+  "fp": "480002096",
+  "s": 135.82,
+  "e": 142.9
+ },
+ {
+  "reel": "2026-12-15_vulcan_fifty_mice",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 725.05,
+  "e": 726.62
+ },
+ {
+  "reel": "2026-12-15_vulcan_fifty_mice",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 728.55,
+  "e": 732.05
+ },
+ {
+  "reel": "2026-12-15_vulcan_fifty_mice",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 733.15,
+  "e": 736.45
+ },
+ {
+  "reel": "2026-12-15_vulcan_fifty_mice",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 738.35,
+  "e": 743.3
+ },
+ {
+  "reel": "2026-12-15_vulcan_fifty_mice",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 755.5,
+  "e": 760.95
+ },
+ {
+  "reel": "2026-12-15_vulcan_fifty_mice",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 762.05,
+  "e": 763.75
+ },
+ {
+  "reel": "2026-12-16_vulcan_2am_cashflow",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 1350.5,
+  "e": 1357.1
+ },
+ {
+  "reel": "2026-12-16_vulcan_2am_cashflow",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 1364.8,
+  "e": 1368.6
+ },
+ {
+  "reel": "2026-12-16_vulcan_2am_cashflow",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 1370.95,
+  "e": 1374.45
+ },
+ {
+  "reel": "2026-12-16_vulcan_2am_cashflow",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 1375.25,
+  "e": 1379.2
+ },
+ {
+  "reel": "2026-12-16_vulcan_shark_doors",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 1575.7,
+  "e": 1577.85
+ },
+ {
+  "reel": "2026-12-16_vulcan_shark_doors",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 1569.65,
+  "e": 1572.95
+ },
+ {
+  "reel": "2026-12-16_vulcan_shark_doors",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 1573.55,
+  "e": 1574.85
+ },
+ {
+  "reel": "2026-12-16_vulcan_shark_doors",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 1578.85,
+  "e": 1585.6
+ },
+ {
+  "reel": "2026-12-16_vulcan_shark_doors",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 1586.25,
+  "e": 1587.95
+ },
+ {
+  "reel": "2026-12-16_vulcan_shark_doors",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 1588.75,
+  "e": 1590.75
+ },
+ {
+  "reel": "2026-12-16_vulcan_shark_doors",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 1596.55,
+  "e": 1601.6
+ },
+ {
+  "reel": "2026-12-17_vulcan_first_rat",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 860.55,
+  "e": 863.85
+ },
+ {
+  "reel": "2026-12-17_vulcan_first_rat",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 864.55,
+  "e": 868.05
+ },
+ {
+  "reel": "2026-12-17_vulcan_first_rat",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 868.95,
+  "e": 873.15
+ },
+ {
+  "reel": "2026-12-17_vulcan_first_rat",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 874.75,
+  "e": 877.2
+ },
+ {
+  "reel": "2026-12-17_vulcan_first_rat",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 877.95,
+  "e": 879.95
+ },
+ {
+  "reel": "2026-12-17_vulcan_first_rat",
+  "src": "vulcan_podcast.mp4",
+  "fp": "394592728",
+  "s": 880.45,
+  "e": 884.3
+ },
+ {
+  "reel": "gta_kotor_ludwig",
+  "src": "ludwig_kotor.mp4",
+  "fp": "114224685",
+  "s": 82.62,
+  "e": 85.1
+ },
+ {
+  "reel": "gta_kotor_ludwig",
+  "src": "ludwig_kotor.mp4",
+  "fp": "114224685",
+  "s": 85.95,
+  "e": 87.85
+ },
+ {
+  "reel": "gta_kotor_ludwig",
+  "src": "ludwig_kotor.mp4",
+  "fp": "114224685",
+  "s": 12.3,
+  "e": 13.45
+ },
+ {
+  "reel": "gta_kotor_ludwig",
+  "src": "ludwig_kotor.mp4",
+  "fp": "114224685",
+  "s": 13.45,
+  "e": 15.05
+ },
+ {
+  "reel": "gta_kotor_ludwig",
+  "src": "ludwig_kotor.mp4",
+  "fp": "114224685",
+  "s": 23.1,
+  "e": 25.6
+ },
+ {
+  "reel": "gta_kotor_ludwig",
+  "src": "ludwig_kotor.mp4",
+  "fp": "114224685",
+  "s": 62.5,
+  "e": 64.0
+ },
+ {
+  "reel": "gta_kotor_ludwig",
+  "src": "ludwig_kotor.mp4",
+  "fp": "114224685",
+  "s": 64.0,
+  "e": 65.5
+ },
+ {
+  "reel": "gta_kotor_ludwig",
+  "src": "ludwig_kotor.mp4",
+  "fp": "114224685",
+  "s": 104.18,
+  "e": 106.2
+ },
+ {
+  "reel": "gta_kotor_ludwig",
+  "src": "ludwig_kotor.mp4",
+  "fp": "114224685",
+  "s": 109.25,
+  "e": 111.1
+ },
+ {
+  "reel": "gta_kotor_ludwig",
+  "src": "ludwig_kotor.mp4",
+  "fp": "114224685",
+  "s": 111.58,
+  "e": 113.2
+ },
+ {
+  "reel": "gta_kotor_ludwig",
+  "src": "ludwig_kotor.mp4",
+  "fp": "114224685",
+  "s": 113.2,
+  "e": 115.9
+ },
+ {
+  "reel": "gta_kotor_ludwig",
+  "src": "ludwig_kotor.mp4",
+  "fp": "114224685",
+  "s": 126.45,
+  "e": 127.75
+ },
+ {
+  "reel": "2026-12-16_jake_goat_fight",
+  "src": "jake.mp4",
+  "fp": "1458494808",
+  "s": 1397.6,
+  "e": 1398.36
+ },
+ {
+  "reel": "2026-12-16_jake_goat_fight",
+  "src": "jake.mp4",
+  "fp": "1458494808",
+  "s": 1398.36,
+  "e": 1400.8
+ },
+ {
+  "reel": "2026-12-16_jake_goat_fight",
+  "src": "jake.mp4",
+  "fp": "1458494808",
+  "s": 1400.8,
+  "e": 1401.63
+ },
+ {
+  "reel": "2026-12-16_jake_goat_fight",
+  "src": "jake.mp4",
+  "fp": "1458494808",
+  "s": 1414.55,
+  "e": 1418.4
+ },
+ {
+  "reel": "2026-12-16_jake_goat_fight",
+  "src": "jake.mp4",
+  "fp": "1458494808",
+  "s": 1425.0,
+  "e": 1426.2
+ },
+ {
+  "reel": "2026-12-16_jake_goat_fight",
+  "src": "jake.mp4",
+  "fp": "1458494808",
+  "s": 1426.2,
+  "e": 1428.15
+ },
+ {
+  "reel": "2026-12-16_jake_goat_fight",
+  "src": "jake.mp4",
+  "fp": "1458494808",
+  "s": 1437.75,
+  "e": 1439.65
+ },
+ {
+  "reel": "2026-12-16_jake_goat_fight",
+  "src": "jake.mp4",
+  "fp": "1458494808",
+  "s": 1444.42,
+  "e": 1445.64
+ },
+ {
+  "reel": "2026-12-16_jake_goat_fight",
+  "src": "jake.mp4",
+  "fp": "1458494808",
+  "s": 1445.64,
+  "e": 1446.32
+ },
+ {
+  "reel": "2026-12-16_jake_goat_fight",
+  "src": "jake.mp4",
+  "fp": "1458494808",
+  "s": 1446.35,
+  "e": 1449.1
+ },
+ {
+  "reel": "2026-12-16_jake_goat_fight",
+  "src": "jake.mp4",
+  "fp": "1458494808",
+  "s": 1452.6,
+  "e": 1454.6
+ },
+ {
+  "reel": "2026-12-16_rac_backflip_catch",
+  "src": "rac_dec12_voice.wav",
+  "fp": "6855530",
+  "s": 8.06,
+  "e": 9.06
+ },
+ {
+  "reel": "2026-12-16_rac_backflip_catch",
+  "src": "rac_dec12_voice.wav",
+  "fp": "6855530",
+  "s": 9.06,
+  "e": 11.46
+ },
+ {
+  "reel": "2026-12-16_rac_backflip_catch",
+  "src": "rac_dec12_voice.wav",
+  "fp": "6855530",
+  "s": 11.46,
+  "e": 13.7
+ },
+ {
+  "reel": "2026-12-16_rac_backflip_catch",
+  "src": "rac_dec12_voice.wav",
+  "fp": "6855530",
+  "s": 14.5,
+  "e": 19.0
+ },
+ {
+  "reel": "2026-12-16_rac_backflip_catch",
+  "src": "rac_dec12_voice.wav",
+  "fp": "6855530",
+  "s": 20.96,
+  "e": 24.8
+ },
+ {
+  "reel": "2026-12-16_rac_backflip_catch",
+  "src": "rac_dec12_voice.wav",
+  "fp": "6855530",
+  "s": 35.4,
+  "e": 37.78
+ },
+ {
+  "reel": "2026-12-16_rac_backflip_catch",
+  "src": "rac_bf3_voice.wav",
+  "fp": "4435790",
+  "s": 22.96,
+  "e": 25.06
+ },
+ {
+  "reel": "2026-12-17_jake_benavidez",
+  "src": "jake.mp4",
+  "fp": "1458494808",
+  "s": 302.0,
+  "e": 303.5
+ },
+ {
+  "reel": "2026-12-17_jake_benavidez",
+  "src": "jake.mp4",
+  "fp": "1458494808",
+  "s": 303.5,
+  "e": 304.68
+ },
+ {
+  "reel": "2026-12-17_jake_benavidez",
+  "src": "jake.mp4",
+  "fp": "1458494808",
+  "s": 308.0,
+  "e": 309.95
+ },
+ {
+  "reel": "2026-12-17_jake_benavidez",
+  "src": "jake.mp4",
+  "fp": "1458494808",
+  "s": 309.95,
+  "e": 311.95
+ },
+ {
+  "reel": "2026-12-17_jake_benavidez",
+  "src": "jake.mp4",
+  "fp": "1458494808",
+  "s": 312.2,
+  "e": 313.25
+ },
+ {
+  "reel": "2026-12-17_jake_benavidez",
+  "src": "jake.mp4",
+  "fp": "1458494808",
+  "s": 313.88,
+  "e": 315.45
+ },
+ {
+  "reel": "2026-12-17_jake_benavidez",
+  "src": "jake.mp4",
+  "fp": "1458494808",
+  "s": 315.45,
+  "e": 316.95
+ },
+ {
+  "reel": "2026-12-17_jake_benavidez",
+  "src": "jake.mp4",
+  "fp": "1458494808",
+  "s": 316.95,
+  "e": 318.4
+ },
+ {
+  "reel": "2026-12-17_jake_benavidez",
+  "src": "jake.mp4",
+  "fp": "1458494808",
+  "s": 336.7,
+  "e": 337.48
+ },
+ {
+  "reel": "2026-12-17_jake_benavidez",
+  "src": "jake.mp4",
+  "fp": "1458494808",
+  "s": 337.48,
+  "e": 338.26
+ },
+ {
+  "reel": "2026-12-17_jake_benavidez",
+  "src": "jake.mp4",
+  "fp": "1458494808",
+  "s": 338.26,
+  "e": 339.05
+ },
+ {
+  "reel": "2026-12-17_jake_benavidez",
+  "src": "jake.mp4",
+  "fp": "1458494808",
+  "s": 320.2,
+  "e": 322.45
+ },
+ {
+  "reel": "2026-12-17_ramp_billy_mic",
+  "src": "ramp_killbill.mov",
+  "fp": "156520915",
+  "s": 14.96,
+  "e": 16.43
+ },
+ {
+  "reel": "2026-12-17_ramp_billy_mic",
+  "src": "ramp_killbill.mov",
+  "fp": "156520915",
+  "s": 16.56,
+  "e": 20.15
+ },
+ {
+  "reel": "2026-12-17_ramp_billy_mic",
+  "src": "ramp_killbill.mov",
+  "fp": "156520915",
+  "s": 20.75,
+  "e": 21.93
+ },
+ {
+  "reel": "2026-12-17_ramp_billy_mic",
+  "src": "ramp_killbill.mov",
+  "fp": "156520915",
+  "s": 23.0,
+  "e": 25.0
+ },
+ {
+  "reel": "2026-12-17_ramp_billy_mic",
+  "src": "ramp_killbill.mov",
+  "fp": "156520915",
+  "s": 25.88,
+  "e": 27.75
+ },
+ {
+  "reel": "2026-12-17_ramp_billy_mic",
+  "src": "ramp_killbill.mov",
+  "fp": "156520915",
+  "s": 28.55,
+  "e": 32.95
+ },
+ {
+  "reel": "2026-12-17_ramp_billy_mic",
+  "src": "ramp_killbill.mov",
+  "fp": "156520915",
+  "s": 34.0,
+  "e": 36.1
+ },
+ {
+  "reel": "gta_tyr_tankjet",
+  "src": "tyr_release_trailer.mp4",
+  "fp": "130046994",
+  "s": 72.97,
+  "e": 73.6
+ },
+ {
+  "reel": "gta_tyr_tankjet",
+  "src": "tyr_release_trailer.mp4",
+  "fp": "130046994",
+  "s": 73.6,
+  "e": 74.27
+ },
+ {
+  "reel": "gta_tyr_tankjet",
+  "src": "tyr_release_trailer.mp4",
+  "fp": "130046994",
+  "s": 74.3,
+  "e": 75.42
+ },
+ {
+  "reel": "gta_tyr_tankjet",
+  "src": "tyr_release_trailer.mp4",
+  "fp": "130046994",
+  "s": 75.45,
+  "e": 76.46
+ },
+ {
+  "reel": "gta_tyr_tankjet",
+  "src": "tyr_release_trailer.mp4",
+  "fp": "130046994",
+  "s": 77.3,
+  "e": 78.85
+ },
+ {
+  "reel": "gta_tyr_tankjet",
+  "src": "tyr_release_trailer.mp4",
+  "fp": "130046994",
+  "s": 79.2,
+  "e": 80.86
+ },
+ {
+  "reel": "gta_tyr_tankjet",
+  "src": "tyr_release_trailer.mp4",
+  "fp": "130046994",
+  "s": 80.92,
+  "e": 82.6
+ },
+ {
+  "reel": "gta_tyr_tankjet",
+  "src": "tyr_release_trailer.mp4",
+  "fp": "130046994",
+  "s": 84.25,
+  "e": 85.35
+ },
+ {
+  "reel": "gta_tyr_tankjet",
+  "src": "tyr_release_trailer.mp4",
+  "fp": "130046994",
+  "s": 88.75,
+  "e": 89.7
+ },
+ {
+  "reel": "gta_tyr_tankjet",
+  "src": "tyr_release_trailer.mp4",
+  "fp": "130046994",
+  "s": 90.62,
+  "e": 92.9
+ },
+ {
+  "reel": "gta_tyr_tankjet",
+  "src": "tyr_release_trailer.mp4",
+  "fp": "130046994",
+  "s": 93.1,
+  "e": 94.6
+ },
+ {
+  "reel": "gta_tyr_tankjet",
+  "src": "tyr_release_trailer.mp4",
+  "fp": "130046994",
+  "s": 107.3,
+  "e": 109.55
+ },
+ {
+  "reel": "gta_tyr_tankjet",
+  "src": "tyr_release_trailer.mp4",
+  "fp": "130046994",
+  "s": 109.75,
+  "e": 111.56
+ },
+ {
+  "reel": "2026-12-17_jre_cougar",
+  "src": "jre1.mp4",
+  "fp": "17194213",
+  "s": 0.52,
+  "e": 2.9
+ },
+ {
+  "reel": "2026-12-17_jre_cougar",
+  "src": "jre1.mp4",
+  "fp": "17194213",
+  "s": 4.4,
+  "e": 5.42
+ },
+ {
+  "reel": "2026-12-17_jre_cougar",
+  "src": "jre1.mp4",
+  "fp": "17194213",
+  "s": 8.6,
+  "e": 10.4
+ },
+ {
+  "reel": "2026-12-17_jre_cougar",
+  "src": "jre1.mp4",
+  "fp": "17194213",
+  "s": 12.22,
+  "e": 13.1
+ },
+ {
+  "reel": "2026-12-17_jre_cougar",
+  "src": "jre1.mp4",
+  "fp": "17194213",
+  "s": 25.9,
+  "e": 27.45
+ },
+ {
+  "reel": "2026-12-17_jre_cougar",
+  "src": "jre1.mp4",
+  "fp": "17194213",
+  "s": 28.36,
+  "e": 34.12
+ },
+ {
+  "reel": "2026-12-17_jre_cougar",
+  "src": "jre1.mp4",
+  "fp": "17194213",
+  "s": 62.45,
+  "e": 66.95
+ },
+ {
+  "reel": "2026-12-17_jre_cougar",
+  "src": "jre1.mp4",
+  "fp": "17194213",
+  "s": 78.77,
+  "e": 80.18
+ },
+ {
+  "reel": "2026-12-17_jre_cougar",
+  "src": "jre1.mp4",
+  "fp": "17194213",
+  "s": 84.48,
+  "e": 86.95
+ },
+ {
+  "reel": "2026-12-17_jre_cougar",
+  "src": "jre1.mp4",
+  "fp": "17194213",
+  "s": 89.5,
+  "e": 93.6
+ },
+ {
+  "reel": "2026-12-17_jre_cougar",
+  "src": "jre1.mp4",
+  "fp": "17194213",
+  "s": 94.85,
+  "e": 96.25
+ },
+ {
+  "reel": "2026-12-17_jre_cougar",
+  "src": "jre1.mp4",
+  "fp": "17194213",
+  "s": 99.35,
+  "e": 101.92
+ },
+ {
+  "reel": "2026-12-18_jre_catacombs",
+  "src": "jre11.mp4",
+  "fp": "17105911",
+  "s": 0.9,
+  "e": 2.42
+ },
+ {
+  "reel": "2026-12-18_jre_catacombs",
+  "src": "jre11.mp4",
+  "fp": "17105911",
+  "s": 4.74,
+  "e": 5.22
+ },
+ {
+  "reel": "2026-12-18_jre_catacombs",
+  "src": "jre11.mp4",
+  "fp": "17105911",
+  "s": 15.8,
+  "e": 17.52
+ },
+ {
+  "reel": "2026-12-18_jre_catacombs",
+  "src": "jre11.mp4",
+  "fp": "17105911",
+  "s": 22.48,
+  "e": 23.5
+ },
+ {
+  "reel": "2026-12-18_jre_catacombs",
+  "src": "jre11.mp4",
+  "fp": "17105911",
+  "s": 24.62,
+  "e": 25.92
+ },
+ {
+  "reel": "2026-12-18_jre_catacombs",
+  "src": "jre11.mp4",
+  "fp": "17105911",
+  "s": 56.96,
+  "e": 59.72
+ },
+ {
+  "reel": "2026-12-18_jre_catacombs",
+  "src": "jre11.mp4",
+  "fp": "17105911",
+  "s": 68.2,
+  "e": 69.06
+ },
+ {
+  "reel": "2026-12-18_jre_catacombs",
+  "src": "jre11.mp4",
+  "fp": "17105911",
+  "s": 98.14,
+  "e": 101.98
+ },
+ {
+  "reel": "2026-12-18_jre_catacombs",
+  "src": "jre11.mp4",
+  "fp": "17105911",
+  "s": 110.92,
+  "e": 111.62
+ },
+ {
+  "reel": "2026-12-18_jre_catacombs",
+  "src": "jre11.mp4",
+  "fp": "17105911",
+  "s": 113.74,
+  "e": 114.3
+ },
+ {
+  "reel": "2026-12-18_jre_catacombs",
+  "src": "jre11.mp4",
+  "fp": "17105911",
+  "s": 115.74,
+  "e": 119.98
+ },
+ {
+  "reel": "2026-12-18_jre_catacombs",
+  "src": "jre11.mp4",
+  "fp": "17105911",
+  "s": 120.26,
+  "e": 120.98
+ },
+ {
+  "reel": "2026-12-17_mypip_art_student",
+  "src": "pip.mp4",
+  "fp": "342944194",
+  "s": 584.56,
+  "e": 585.4933
+ },
+ {
+  "reel": "2026-12-17_mypip_art_student",
+  "src": "pip.mp4",
+  "fp": "342944194",
+  "s": 585.5,
+  "e": 586.3333
+ },
+ {
+  "reel": "2026-12-17_mypip_art_student",
+  "src": "pip.mp4",
+  "fp": "342944194",
+  "s": 319.55,
+  "e": 320.6833
+ },
+ {
+  "reel": "2026-12-17_mypip_art_student",
+  "src": "pip.mp4",
+  "fp": "342944194",
+  "s": 327.14,
+  "e": 328.3733
+ },
+ {
+  "reel": "2026-12-17_mypip_art_student",
+  "src": "pip.mp4",
+  "fp": "342944194",
+  "s": 328.36,
+  "e": 329.9933
+ },
+ {
+  "reel": "2026-12-17_mypip_art_student",
+  "src": "pip.mp4",
+  "fp": "342944194",
+  "s": 330.36,
+  "e": 331.9933
+ },
+ {
+  "reel": "2026-12-17_mypip_art_student",
+  "src": "pip.mp4",
+  "fp": "342944194",
+  "s": 105.02,
+  "e": 106.42
+ },
+ {
+  "reel": "2026-12-17_mypip_art_student",
+  "src": "pip.mp4",
+  "fp": "342944194",
+  "s": 134.55,
+  "e": 139.4167
+ },
+ {
+  "reel": "2026-12-17_mypip_art_student",
+  "src": "pip.mp4",
+  "fp": "342944194",
+  "s": 139.78,
+  "e": 140.5133
+ },
+ {
+  "reel": "2026-12-17_mypip_art_student",
+  "src": "pip.mp4",
+  "fp": "342944194",
+  "s": 357.08,
+  "e": 358.3467
+ },
+ {
+  "reel": "2026-12-17_mypip_art_student",
+  "src": "pip.mp4",
+  "fp": "342944194",
+  "s": 537.5,
+  "e": 538.8
+ },
+ {
+  "reel": "2026-12-17_mypip_art_student",
+  "src": "pip.mp4",
+  "fp": "342944194",
+  "s": 554.32,
+  "e": 554.9867
+ },
+ {
+  "reel": "2026-12-17_mypip_art_student",
+  "src": "pip.mp4",
+  "fp": "342944194",
+  "s": 567.86,
+  "e": 568.6267
+ },
+ {
+  "reel": "2026-12-17_mypip_art_student",
+  "src": "pip.mp4",
+  "fp": "342944194",
+  "s": 573.72,
+  "e": 575.9533
+ },
+ {
+  "reel": "2026-12-17_mypip_art_student",
+  "src": "pip.mp4",
+  "fp": "342944194",
+  "s": 584.56,
+  "e": 587.6267
+ },
+ {
+  "reel": "2026-12-17_mypip_art_student",
+  "src": "pip.mp4",
+  "fp": "342944194",
+  "s": 588.28,
+  "e": 590.98
+ },
+ {
+  "reel": "2026-12-17_mypip_art_student",
+  "src": "pip.mp4",
+  "fp": "342944194",
+  "s": 592.95,
+  "e": 595.3833
+ },
+ {
+  "reel": "2026-12-17_rac_got_cut",
+  "src": "rac_nyc_voice.wav",
+  "fp": "4421838",
+  "s": 4.3,
+  "e": 5.7667
+ },
+ {
+  "reel": "2026-12-17_rac_got_cut",
+  "src": "rac_nyc_voice.wav",
+  "fp": "4421838",
+  "s": 5.75,
+  "e": 6.7833
+ },
+ {
+  "reel": "2026-12-17_rac_got_cut",
+  "src": "rac_nyc_voice.wav",
+  "fp": "4421838",
+  "s": 6.8,
+  "e": 7.6
+ },
+ {
+  "reel": "2026-12-17_rac_got_cut",
+  "src": "rac_nyc_voice.wav",
+  "fp": "4421838",
+  "s": 7.6,
+  "e": 8.4333
+ },
+ {
+  "reel": "2026-12-17_rac_got_cut",
+  "src": "rac_nyc_voice.wav",
+  "fp": "4421838",
+  "s": 8.85,
+  "e": 9.75
+ },
+ {
+  "reel": "2026-12-17_rac_got_cut",
+  "src": "rac_nyc_voice.wav",
+  "fp": "4421838",
+  "s": 9.75,
+  "e": 10.75
+ },
+ {
+  "reel": "2026-12-17_rac_got_cut",
+  "src": "rac_nyc_voice.wav",
+  "fp": "4421838",
+  "s": 10.75,
+  "e": 12.05
+ },
+ {
+  "reel": "2026-12-17_rac_got_cut",
+  "src": "silent.wav",
+  "fp": "1411278",
+  "s": 0,
+  "e": 2.2
+ },
+ {
+  "reel": "2026-12-17_rac_got_cut",
+  "src": "rac_atl_voice.wav",
+  "fp": "4222386",
+  "s": 8.8,
+  "e": 9.6
+ },
+ {
+  "reel": "2026-12-17_rac_got_cut",
+  "src": "rac_atl_voice.wav",
+  "fp": "4222386",
+  "s": 9.6,
+  "e": 11.5
+ },
+ {
+  "reel": "2026-12-17_rac_got_cut",
+  "src": "rac_nyc_voice.wav",
+  "fp": "4421838",
+  "s": 19.8,
+  "e": 21.4
+ },
+ {
+  "reel": "2026-12-17_rac_got_cut",
+  "src": "rac_nyc_voice.wav",
+  "fp": "4421838",
+  "s": 21.4,
+  "e": 22.9
+ },
+ {
+  "reel": "2026-12-17_rac_got_cut",
+  "src": "rac_nyc_voice.wav",
+  "fp": "4421838",
+  "s": 22.9,
+  "e": 24.5
+ },
+ {
+  "reel": "2026-12-17_spyro_5_moves",
+  "src": "spyro4k.mp4",
+  "fp": "629576599",
+  "s": 74.57,
+  "e": 75.0
+ },
+ {
+  "reel": "2026-12-17_spyro_5_moves",
+  "src": "spyro4k.mp4",
+  "fp": "629576599",
+  "s": 42.85,
+  "e": 43.95
+ },
+ {
+  "reel": "2026-12-17_spyro_5_moves",
+  "src": "spyro4k.mp4",
+  "fp": "629576599",
+  "s": 44.0,
+  "e": 46.27
+ },
+ {
+  "reel": "2026-12-17_spyro_5_moves",
+  "src": "spyro4k.mp4",
+  "fp": "629576599",
+  "s": 46.27,
+  "e": 47.09
+ },
+ {
+  "reel": "2026-12-17_spyro_5_moves",
+  "src": "spyro4k.mp4",
+  "fp": "629576599",
+  "s": 47.12,
+  "e": 48.62
+ },
+ {
+  "reel": "2026-12-17_spyro_5_moves",
+  "src": "spyro4k.mp4",
+  "fp": "629576599",
+  "s": 50.62,
+  "e": 52.95
+ },
+ {
+  "reel": "2026-12-17_spyro_5_moves",
+  "src": "spyro4k.mp4",
+  "fp": "629576599",
+  "s": 62.7,
+  "e": 64.36
+ },
+ {
+  "reel": "2026-12-17_spyro_5_moves",
+  "src": "spyro4k.mp4",
+  "fp": "629576599",
+  "s": 69.05,
+  "e": 69.98
+ },
+ {
+  "reel": "2026-12-17_spyro_5_moves",
+  "src": "spyro4k.mp4",
+  "fp": "629576599",
+  "s": 69.98,
+  "e": 70.36
+ },
+ {
+  "reel": "2026-12-17_spyro_5_moves",
+  "src": "spyro4k.mp4",
+  "fp": "629576599",
+  "s": 71.02,
+  "e": 72.88
+ },
+ {
+  "reel": "2026-12-17_spyro_5_moves",
+  "src": "spyro4k.mp4",
+  "fp": "629576599",
+  "s": 72.92,
+  "e": 73.71
+ },
+ {
+  "reel": "2026-12-17_spyro_5_moves",
+  "src": "spyro4k.mp4",
+  "fp": "629576599",
+  "s": 74.44,
+  "e": 75.0
+ },
+ {
+  "reel": "2026-12-17_spyro_5_moves",
+  "src": "spyro4k.mp4",
+  "fp": "629576599",
+  "s": 82.02,
+  "e": 82.95
+ },
+ {
+  "reel": "2026-12-17_spyro_5_moves",
+  "src": "spyro4k.mp4",
+  "fp": "629576599",
+  "s": 82.95,
+  "e": 85.5
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "117.mp4",
+  "fp": "6423865",
+  "s": 4.92,
+  "e": 5.82
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "117.mp4",
+  "fp": "6423865",
+  "s": 5.92,
+  "e": 7.42
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "121.mp4",
+  "fp": "6594672",
+  "s": 6.18,
+  "e": 7.98
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "121.mp4",
+  "fp": "6594672",
+  "s": 7.98,
+  "e": 8.88
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "108.mp4",
+  "fp": "6761751",
+  "s": 10.75,
+  "e": 11.75
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "108.mp4",
+  "fp": "6761751",
+  "s": 13.1,
+  "e": 13.8333
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "108.mp4",
+  "fp": "6761751",
+  "s": 13.85,
+  "e": 15.6833
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "109.mp4",
+  "fp": "6012558",
+  "s": 5.42,
+  "e": 6.62
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "109.mp4",
+  "fp": "6012558",
+  "s": 6.62,
+  "e": 7.5533
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "109.mp4",
+  "fp": "6012558",
+  "s": 7.55,
+  "e": 8.45
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "107.mp4",
+  "fp": "5681817",
+  "s": 17.6,
+  "e": 18.6
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "107.mp4",
+  "fp": "5681817",
+  "s": 18.6,
+  "e": 19.3
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "104.mp4",
+  "fp": "6539702",
+  "s": 9.15,
+  "e": 10.35
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "104.mp4",
+  "fp": "6539702",
+  "s": 10.35,
+  "e": 11.75
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "104.mp4",
+  "fp": "6539702",
+  "s": 11.75,
+  "e": 12.9833
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "104.mp4",
+  "fp": "6539702",
+  "s": 13.5,
+  "e": 14.3667
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "117.mp4",
+  "fp": "6423865",
+  "s": 0.05,
+  "e": 1.4167
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "117.mp4",
+  "fp": "6423865",
+  "s": 1.86,
+  "e": 2.7267
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "117.mp4",
+  "fp": "6423865",
+  "s": 3.26,
+  "e": 4.36
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "119.mp4",
+  "fp": "6655892",
+  "s": 0.0,
+  "e": 1.0333
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "119.mp4",
+  "fp": "6655892",
+  "s": 3.6,
+  "e": 5.4
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "119.mp4",
+  "fp": "6655892",
+  "s": 6.52,
+  "e": 7.9867
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "119.mp4",
+  "fp": "6655892",
+  "s": 15.96,
+  "e": 16.6267
+ },
+ {
+  "reel": "2026-12-18_ufb_stretcher",
+  "src": "119.mp4",
+  "fp": "6655892",
+  "s": 16.62,
+  "e": 18.3867
+ },
+ {
+  "reel": "2026-12-20_jw_doors",
+  "src": "miami.mp4",
+  "fp": "2847118418",
+  "s": 121.3,
+  "e": 122.2667
+ },
+ {
+  "reel": "2026-12-20_jw_doors",
+  "src": "miami.mp4",
+  "fp": "2847118418",
+  "s": 122.36,
+  "e": 123.6933
+ },
+ {
+  "reel": "2026-12-20_jw_doors",
+  "src": "miami.mp4",
+  "fp": "2847118418",
+  "s": 124.28,
+  "e": 125.4133
+ },
+ {
+  "reel": "2026-12-20_jw_doors",
+  "src": "miami.mp4",
+  "fp": "2847118418",
+  "s": 125.42,
+  "e": 126.9867
+ },
+ {
+  "reel": "2026-12-20_jw_doors",
+  "src": "miami.mp4",
+  "fp": "2847118418",
+  "s": 220.83,
+  "e": 222.0967
+ },
+ {
+  "reel": "2026-12-20_jw_doors",
+  "src": "miami.mp4",
+  "fp": "2847118418",
+  "s": 222.1,
+  "e": 223.6667
+ },
+ {
+  "reel": "2026-12-20_jw_doors",
+  "src": "miami.mp4",
+  "fp": "2847118418",
+  "s": 322.45,
+  "e": 324.0167
+ },
+ {
+  "reel": "2026-12-20_jw_doors",
+  "src": "miami.mp4",
+  "fp": "2847118418",
+  "s": 324.0,
+  "e": 325.1
+ },
+ {
+  "reel": "2026-12-20_jw_doors",
+  "src": "miami.mp4",
+  "fp": "2847118418",
+  "s": 325.55,
+  "e": 326.2833
+ },
+ {
+  "reel": "2026-12-20_jw_doors",
+  "src": "miami.mp4",
+  "fp": "2847118418",
+  "s": 326.72,
+  "e": 327.7533
+ },
+ {
+  "reel": "2026-12-20_jw_doors",
+  "src": "miami.mp4",
+  "fp": "2847118418",
+  "s": 405.68,
+  "e": 406.6133
+ },
+ {
+  "reel": "2026-12-20_jw_doors",
+  "src": "miami.mp4",
+  "fp": "2847118418",
+  "s": 406.6,
+  "e": 408.2
+ },
+ {
+  "reel": "2026-12-20_jw_doors",
+  "src": "miami.mp4",
+  "fp": "2847118418",
+  "s": 408.2,
+  "e": 409.7667
+ },
+ {
+  "reel": "2026-12-20_jw_doors",
+  "src": "miami.mp4",
+  "fp": "2847118418",
+  "s": 411.5,
+  "e": 412.2333
+ },
+ {
+  "reel": "2026-12-20_jw_doors",
+  "src": "miami.mp4",
+  "fp": "2847118418",
+  "s": 414.15,
+  "e": 415.0167
+ },
+ {
+  "reel": "2026-12-20_jw_doors",
+  "src": "miami.mp4",
+  "fp": "2847118418",
+  "s": 415.6,
+  "e": 416.3333
+ },
+ {
+  "reel": "2026-12-20_jw_doors",
+  "src": "miami.mp4",
+  "fp": "2847118418",
+  "s": 487.35,
+  "e": 488.95
+ },
+ {
+  "reel": "2026-12-20_jw_doors",
+  "src": "miami.mp4",
+  "fp": "2847118418",
+  "s": 489.1,
+  "e": 490.8333
+ },
+ {
+  "reel": "2026-12-20_jw_doors",
+  "src": "miami.mp4",
+  "fp": "2847118418",
+  "s": 490.82,
+  "e": 492.3533
+ },
+ {
+  "reel": "2026-12-20_jw_doors",
+  "src": "miami.mp4",
+  "fp": "2847118418",
+  "s": 491.68,
+  "e": 492.1133
+ },
+ {
+  "reel": "2026-12-19_jw_yacht_sleep",
+  "src": "yacht.mp4",
+  "fp": "1496317207",
+  "s": 267.9,
+  "e": 268.9
+ },
+ {
+  "reel": "2026-12-19_jw_yacht_sleep",
+  "src": "yacht.mp4",
+  "fp": "1496317207",
+  "s": 268.9,
+  "e": 269.9667
+ },
+ {
+  "reel": "2026-12-19_jw_yacht_sleep",
+  "src": "yacht.mp4",
+  "fp": "1496317207",
+  "s": 250.63,
+  "e": 251.6967
+ },
+ {
+  "reel": "2026-12-19_jw_yacht_sleep",
+  "src": "yacht.mp4",
+  "fp": "1496317207",
+  "s": 251.74,
+  "e": 253.5067
+ },
+ {
+  "reel": "2026-12-19_jw_yacht_sleep",
+  "src": "yacht.mp4",
+  "fp": "1496317207",
+  "s": 253.92,
+  "e": 256.0867
+ },
+ {
+  "reel": "2026-12-19_jw_yacht_sleep",
+  "src": "yacht.mp4",
+  "fp": "1496317207",
+  "s": 256.66,
+  "e": 258.0933
+ },
+ {
+  "reel": "2026-12-19_jw_yacht_sleep",
+  "src": "yacht.mp4",
+  "fp": "1496317207",
+  "s": 261.26,
+  "e": 262.5933
+ },
+ {
+  "reel": "2026-12-19_jw_yacht_sleep",
+  "src": "yacht.mp4",
+  "fp": "1496317207",
+  "s": 262.66,
+  "e": 264.46
+ },
+ {
+  "reel": "2026-12-19_jw_yacht_sleep",
+  "src": "yacht.mp4",
+  "fp": "1496317207",
+  "s": 274.46,
+  "e": 275.5933
+ },
+ {
+  "reel": "2026-12-19_jw_yacht_sleep",
+  "src": "yacht.mp4",
+  "fp": "1496317207",
+  "s": 278.12,
+  "e": 279.0533
+ },
+ {
+  "reel": "2026-12-19_jw_yacht_sleep",
+  "src": "yacht.mp4",
+  "fp": "1496317207",
+  "s": 279.28,
+  "e": 281.6133
+ },
+ {
+  "reel": "2026-12-19_ufb_commentator",
+  "src": "304.mp4",
+  "fp": "6586292",
+  "s": 14.78,
+  "e": 15.6133
+ },
+ {
+  "reel": "2026-12-19_ufb_commentator",
+  "src": "304.mp4",
+  "fp": "6586292",
+  "s": 17.42,
+  "e": 18.9867
+ },
+ {
+  "reel": "2026-12-19_ufb_commentator",
+  "src": "301.mp4",
+  "fp": "6143785",
+  "s": 11.3,
+  "e": 13.1667
+ },
+ {
+  "reel": "2026-12-19_ufb_commentator",
+  "src": "301.mp4",
+  "fp": "6143785",
+  "s": 13.16,
+  "e": 14.6933
+ },
+ {
+  "reel": "2026-12-19_ufb_commentator",
+  "src": "302.mp4",
+  "fp": "6142719",
+  "s": 6.58,
+  "e": 7.78
+ },
+ {
+  "reel": "2026-12-19_ufb_commentator",
+  "src": "302.mp4",
+  "fp": "6142719",
+  "s": 7.78,
+  "e": 9.0467
+ },
+ {
+  "reel": "2026-12-19_ufb_commentator",
+  "src": "202.mp4",
+  "fp": "6273008",
+  "s": 21.05,
+  "e": 22.35
+ },
+ {
+  "reel": "2026-12-19_ufb_commentator",
+  "src": "202.mp4",
+  "fp": "6273008",
+  "s": 22.78,
+  "e": 24.5133
+ },
+ {
+  "reel": "2026-12-19_ufb_commentator",
+  "src": "303.mp4",
+  "fp": "6162640",
+  "s": 9.5,
+  "e": 11.8
+ },
+ {
+  "reel": "2026-12-19_ufb_commentator",
+  "src": "304.mp4",
+  "fp": "6586292",
+  "s": 2.05,
+  "e": 4.3167
+ },
+ {
+  "reel": "2026-12-19_ufb_commentator",
+  "src": "304.mp4",
+  "fp": "6586292",
+  "s": 4.3,
+  "e": 5.6333
+ },
+ {
+  "reel": "2026-12-19_ufb_commentator",
+  "src": "304.mp4",
+  "fp": "6586292",
+  "s": 5.62,
+  "e": 8.1533
+ },
+ {
+  "reel": "2026-12-19_ufb_commentator",
+  "src": "304.mp4",
+  "fp": "6586292",
+  "s": 8.14,
+  "e": 9.7067
+ },
+ {
+  "reel": "gta_tyr_ignite",
+  "src": "ignite.mp4",
+  "fp": "251588776",
+  "s": 43.0,
+  "e": 44.4
+ },
+ {
+  "reel": "gta_tyr_ignite",
+  "src": "ignite.mp4",
+  "fp": "251588776",
+  "s": 4.0,
+  "e": 5.8
+ },
+ {
+  "reel": "gta_tyr_ignite",
+  "src": "ignite.mp4",
+  "fp": "251588776",
+  "s": 11.4,
+  "e": 13.8
+ },
+ {
+  "reel": "gta_tyr_ignite",
+  "src": "ignite.mp4",
+  "fp": "251588776",
+  "s": 18.3,
+  "e": 20.6
+ },
+ {
+  "reel": "gta_tyr_ignite",
+  "src": "ignite.mp4",
+  "fp": "251588776",
+  "s": 156.6,
+  "e": 159.0
+ },
+ {
+  "reel": "gta_tyr_ignite",
+  "src": "ignite.mp4",
+  "fp": "251588776",
+  "s": 159.8,
+  "e": 162.4
+ },
+ {
+  "reel": "gta_tyr_ignite",
+  "src": "ignite.mp4",
+  "fp": "251588776",
+  "s": 164.3,
+  "e": 167.1
+ },
+ {
+  "reel": "gta_tyr_ignite",
+  "src": "ignite.mp4",
+  "fp": "251588776",
+  "s": 27.4,
+  "e": 30.4
+ },
+ {
+  "reel": "gta_tyr_ignite",
+  "src": "ignite.mp4",
+  "fp": "251588776",
+  "s": 40.8,
+  "e": 43.0
+ },
+ {
+  "reel": "gta_tyr_ignite",
+  "src": "ignite.mp4",
+  "fp": "251588776",
+  "s": 44.4,
+  "e": 46.9
+ },
+ {
+  "reel": "gta_tyr_ignite",
+  "src": "ignite.mp4",
+  "fp": "251588776",
+  "s": 52.0,
+  "e": 54.6
+ },
+ {
+  "reel": "gta_tyr_ignite",
+  "src": "ignite.mp4",
+  "fp": "251588776",
+  "s": 333.0,
+  "e": 335.8
+ },
+ {
+  "reel": "2026-12-22_jre_raptor_name",
+  "src": "jre5.mp4",
+  "fp": "6816641",
+  "s": 7.84,
+  "e": 10.3733
+ },
+ {
+  "reel": "2026-12-22_jre_raptor_name",
+  "src": "jre5.mp4",
+  "fp": "6816641",
+  "s": 2.72,
+  "e": 4.2867
+ },
+ {
+  "reel": "2026-12-22_jre_raptor_name",
+  "src": "jre5.mp4",
+  "fp": "6816641",
+  "s": 4.3,
+  "e": 5.4
+ },
+ {
+  "reel": "2026-12-22_jre_raptor_name",
+  "src": "jre5.mp4",
+  "fp": "6816641",
+  "s": 6.0,
+  "e": 7.8333
+ },
+ {
+  "reel": "2026-12-22_jre_raptor_name",
+  "src": "jre5.mp4",
+  "fp": "6816641",
+  "s": 10.38,
+  "e": 12.3133
+ },
+ {
+  "reel": "2026-12-22_jre_raptor_name",
+  "src": "jre5.mp4",
+  "fp": "6816641",
+  "s": 12.4,
+  "e": 14.1667
+ },
+ {
+  "reel": "2026-12-22_jre_raptor_name",
+  "src": "jre5.mp4",
+  "fp": "6816641",
+  "s": 14.16,
+  "e": 16.06
+ },
+ {
+  "reel": "2026-12-22_jre_raptor_name",
+  "src": "jre5.mp4",
+  "fp": "6816641",
+  "s": 16.06,
+  "e": 17.8267
+ },
+ {
+  "reel": "2026-12-22_jre_raptor_name",
+  "src": "jre5.mp4",
+  "fp": "6816641",
+  "s": 19.94,
+  "e": 21.9067
+ },
+ {
+  "reel": "2026-12-22_jre_raptor_name",
+  "src": "jre5.mp4",
+  "fp": "6816641",
+  "s": 21.92,
+  "e": 23.4867
+ },
+ {
+  "reel": "2026-12-22_jre_raptor_name",
+  "src": "jre5.mp4",
+  "fp": "6816641",
+  "s": 39.24,
+  "e": 41.0733
+ },
+ {
+  "reel": "2026-12-22_jre_raptor_name",
+  "src": "jre5.mp4",
+  "fp": "6816641",
+  "s": 41.06,
+  "e": 42.6933
+ },
+ {
+  "reel": "2026-12-22_jw_snap_600k",
+  "src": "teen.mp4",
+  "fp": "2150102029",
+  "s": 130.66,
+  "e": 131.9933
+ },
+ {
+  "reel": "2026-12-22_jw_snap_600k",
+  "src": "teen.mp4",
+  "fp": "2150102029",
+  "s": 69.66,
+  "e": 71.5933
+ },
+ {
+  "reel": "2026-12-22_jw_snap_600k",
+  "src": "teen.mp4",
+  "fp": "2150102029",
+  "s": 71.6,
+  "e": 73.9667
+ },
+ {
+  "reel": "2026-12-22_jw_snap_600k",
+  "src": "teen.mp4",
+  "fp": "2150102029",
+  "s": 57.8,
+  "e": 59.0333
+ },
+ {
+  "reel": "2026-12-22_jw_snap_600k",
+  "src": "teen.mp4",
+  "fp": "2150102029",
+  "s": 59.04,
+  "e": 60.7067
+ },
+ {
+  "reel": "2026-12-22_jw_snap_600k",
+  "src": "teen.mp4",
+  "fp": "2150102029",
+  "s": 60.76,
+  "e": 62.96
+ },
+ {
+  "reel": "2026-12-22_jw_snap_600k",
+  "src": "teen.mp4",
+  "fp": "2150102029",
+  "s": 126.0,
+  "e": 128.3667
+ },
+ {
+  "reel": "2026-12-22_jw_snap_600k",
+  "src": "teen.mp4",
+  "fp": "2150102029",
+  "s": 128.4,
+  "e": 130.6333
+ },
+ {
+  "reel": "2026-12-22_jw_snap_600k",
+  "src": "teen.mp4",
+  "fp": "2150102029",
+  "s": 47.5,
+  "e": 48.7
+ },
+ {
+  "reel": "2026-12-22_jw_snap_600k",
+  "src": "teen.mp4",
+  "fp": "2150102029",
+  "s": 48.7,
+  "e": 50.0
+ },
+ {
+  "reel": "2026-12-23_jw_sneaker_gpa",
+  "src": "teen.mp4",
+  "fp": "2150102029",
+  "s": 250.52,
+  "e": 252.7867
+ },
+ {
+  "reel": "2026-12-23_jw_sneaker_gpa",
+  "src": "teen.mp4",
+  "fp": "2150102029",
+  "s": 252.9,
+  "e": 254.4667
+ },
+ {
+  "reel": "2026-12-23_jw_sneaker_gpa",
+  "src": "teen.mp4",
+  "fp": "2150102029",
+  "s": 164.14,
+  "e": 166.8067
+ },
+ {
+  "reel": "2026-12-23_jw_sneaker_gpa",
+  "src": "teen.mp4",
+  "fp": "2150102029",
+  "s": 168.66,
+  "e": 170.96
+ },
+ {
+  "reel": "2026-12-23_jw_sneaker_gpa",
+  "src": "teen.mp4",
+  "fp": "2150102029",
+  "s": 172.3,
+  "e": 175.9333
+ },
+ {
+  "reel": "2026-12-23_jw_sneaker_gpa",
+  "src": "teen.mp4",
+  "fp": "2150102029",
+  "s": 234.04,
+  "e": 236.4067
+ },
+ {
+  "reel": "2026-12-23_jw_sneaker_gpa",
+  "src": "teen.mp4",
+  "fp": "2150102029",
+  "s": 238.2,
+  "e": 241.2
+ },
+ {
+  "reel": "2026-12-23_jw_sneaker_gpa",
+  "src": "teen.mp4",
+  "fp": "2150102029",
+  "s": 262.48,
+  "e": 265.2133
+ },
+ {
+  "reel": "2026-12-23_jw_sneaker_gpa",
+  "src": "teen.mp4",
+  "fp": "2150102029",
+  "s": 268.42,
+  "e": 269.2867
+ },
+ {
+  "reel": "2026-12-23_airrack_7_cents",
+  "src": "ytm.mp4",
+  "fp": "1083977621",
+  "s": 431.04,
+  "e": 436.1067
+ },
+ {
+  "reel": "2026-12-23_airrack_7_cents",
+  "src": "ytm.mp4",
+  "fp": "1083977621",
+  "s": 364.0,
+  "e": 367.1333
+ },
+ {
+  "reel": "2026-12-23_airrack_7_cents",
+  "src": "ytm.mp4",
+  "fp": "1083977621",
+  "s": 368.04,
+  "e": 373.24
+ },
+ {
+  "reel": "2026-12-23_airrack_7_cents",
+  "src": "ytm.mp4",
+  "fp": "1083977621",
+  "s": 377.94,
+  "e": 382.6067
+ },
+ {
+  "reel": "2026-12-23_airrack_7_cents",
+  "src": "ytm.mp4",
+  "fp": "1083977621",
+  "s": 437.5,
+  "e": 439.5667
+ },
+ {
+  "reel": "2026-12-23_airrack_7_cents",
+  "src": "ytm.mp4",
+  "fp": "1083977621",
+  "s": 444.8,
+  "e": 448.0
+ },
+ {
+  "reel": "2026-12-23_trahan_penny",
+  "src": "ytm.mp4",
+  "fp": "1083977621",
+  "s": 273.0,
+  "e": 278.6667
+ },
+ {
+  "reel": "2026-12-23_trahan_penny",
+  "src": "ytm.mp4",
+  "fp": "1083977621",
+  "s": 305.1,
+  "e": 309.3
+ },
+ {
+  "reel": "2026-12-23_trahan_penny",
+  "src": "ytm.mp4",
+  "fp": "1083977621",
+  "s": 312.76,
+  "e": 319.46
+ },
+ {
+  "reel": "2026-12-23_trahan_penny",
+  "src": "ytm.mp4",
+  "fp": "1083977621",
+  "s": 324.5,
+  "e": 327.1333
+ },
+ {
+  "reel": "2026-12-23_trahan_penny",
+  "src": "ytm.mp4",
+  "fp": "1083977621",
+  "s": 327.15,
+  "e": 328.9167
+ },
+ {
+  "reel": "2026-12-24_iman_service_5k",
+  "src": "iman.mp4",
+  "fp": "3275377144",
+  "s": 335.38,
+  "e": 338.4467
+ },
+ {
+  "reel": "2026-12-24_iman_service_5k",
+  "src": "iman.mp4",
+  "fp": "3275377144",
+  "s": 338.84,
+  "e": 339.4733
+ },
+ {
+  "reel": "2026-12-24_iman_service_5k",
+  "src": "iman.mp4",
+  "fp": "3275377144",
+  "s": 339.97,
+  "e": 342.07
+ },
+ {
+  "reel": "2026-12-24_iman_service_5k",
+  "src": "iman.mp4",
+  "fp": "3275377144",
+  "s": 342.24,
+  "e": 346.5067
+ },
+ {
+  "reel": "2026-12-24_iman_service_5k",
+  "src": "iman.mp4",
+  "fp": "3275377144",
+  "s": 351.02,
+  "e": 353.4533
+ },
+ {
+  "reel": "2026-12-24_iman_service_5k",
+  "src": "iman.mp4",
+  "fp": "3275377144",
+  "s": 357.08,
+  "e": 366.7133
+ },
+ {
+  "reel": "2026-12-24_iman_money_happy",
+  "src": "iman.mp4",
+  "fp": "3275377144",
+  "s": 498.95,
+  "e": 500.1167
+ },
+ {
+  "reel": "2026-12-24_iman_money_happy",
+  "src": "iman.mp4",
+  "fp": "3275377144",
+  "s": 468.98,
+  "e": 471.7467
+ },
+ {
+  "reel": "2026-12-24_iman_money_happy",
+  "src": "iman.mp4",
+  "fp": "3275377144",
+  "s": 473.15,
+  "e": 477.85
+ },
+ {
+  "reel": "2026-12-24_iman_money_happy",
+  "src": "iman.mp4",
+  "fp": "3275377144",
+  "s": 478.0,
+  "e": 480.6333
+ },
+ {
+  "reel": "2026-12-24_iman_money_happy",
+  "src": "iman.mp4",
+  "fp": "3275377144",
+  "s": 486.05,
+  "e": 489.3833
+ },
+ {
+  "reel": "2026-12-24_iman_money_happy",
+  "src": "iman.mp4",
+  "fp": "3275377144",
+  "s": 489.45,
+  "e": 490.1167
+ },
+ {
+  "reel": "2026-12-24_iman_money_happy",
+  "src": "iman.mp4",
+  "fp": "3275377144",
+  "s": 492.82,
+  "e": 495.9867
+ },
+ {
+  "reel": "2026-12-24_iman_money_happy",
+  "src": "iman.mp4",
+  "fp": "3275377144",
+  "s": 500.88,
+  "e": 504.3133
+ },
+ {
+  "reel": "2026-12-24_jre_ozempic",
+  "src": "jocko.mp4",
+  "fp": "18291692",
+  "s": 23.42,
+  "e": 24.5533
+ },
+ {
+  "reel": "2026-12-24_jre_ozempic",
+  "src": "jocko.mp4",
+  "fp": "18291692",
+  "s": 25.4,
+  "e": 26.5
+ },
+ {
+  "reel": "2026-12-24_jre_ozempic",
+  "src": "jocko.mp4",
+  "fp": "18291692",
+  "s": 39.05,
+  "e": 41.0167
+ },
+ {
+  "reel": "2026-12-24_jre_ozempic",
+  "src": "jocko.mp4",
+  "fp": "18291692",
+  "s": 47.6,
+  "e": 49.0
+ },
+ {
+  "reel": "2026-12-24_jre_ozempic",
+  "src": "jocko.mp4",
+  "fp": "18291692",
+  "s": 54.95,
+  "e": 57.05
+ },
+ {
+  "reel": "2026-12-24_jre_ozempic",
+  "src": "jocko.mp4",
+  "fp": "18291692",
+  "s": 57.1,
+  "e": 59.0
+ },
+ {
+  "reel": "2026-12-24_jre_ozempic",
+  "src": "jocko.mp4",
+  "fp": "18291692",
+  "s": 67.85,
+  "e": 70.1167
+ },
+ {
+  "reel": "2026-12-24_jre_ozempic",
+  "src": "jocko.mp4",
+  "fp": "18291692",
+  "s": 70.1,
+  "e": 72.2
+ },
+ {
+  "reel": "2026-12-25_dhar_first_dollar",
+  "src": "ytm.mp4",
+  "fp": "1083977621",
+  "s": 178.0,
+  "e": 184.2
+ },
+ {
+  "reel": "2026-12-25_dhar_first_dollar",
+  "src": "ytm.mp4",
+  "fp": "1083977621",
+  "s": 189.75,
+  "e": 197.95
+ },
+ {
+  "reel": "2026-12-25_dhar_first_dollar",
+  "src": "ytm.mp4",
+  "fp": "1083977621",
+  "s": 218.9,
+  "e": 220.4
+ },
+ {
+  "reel": "2026-12-25_dhar_first_dollar",
+  "src": "ytm.mp4",
+  "fp": "1083977621",
+  "s": 223.95,
+  "e": 229.5
+ },
+ {
+  "reel": "2026-12-25_dhar_first_dollar",
+  "src": "ytm.mp4",
+  "fp": "1083977621",
+  "s": 217.32,
+  "e": 219.9
+ },
+ {
+  "reel": "2026-12-25_trahan_30_days",
+  "src": "ytm.mp4",
+  "fp": "1083977621",
+  "s": 311.7,
+  "e": 314.15
+ },
+ {
+  "reel": "2026-12-25_trahan_30_days",
+  "src": "ytm.mp4",
+  "fp": "1083977621",
+  "s": 314.8,
+  "e": 320.4
+ },
+ {
+  "reel": "2026-12-25_trahan_30_days",
+  "src": "ytm.mp4",
+  "fp": "1083977621",
+  "s": 320.5,
+  "e": 324.25
+ },
+ {
+  "reel": "2026-12-25_trahan_30_days",
+  "src": "ytm.mp4",
+  "fp": "1083977621",
+  "s": 324.5,
+  "e": 328.8
+ },
+ {
+  "reel": "2026-12-25_trahan_30_days",
+  "src": "ytm.mp4",
+  "fp": "1083977621",
+  "s": 247.3,
+  "e": 249.9
+ },
+ {
+  "reel": "2026-12-25_suni_286_days",
+  "src": "nasa_crew9_postflight_250331.mp4",
+  "fp": "4799912205",
+  "s": 2581.55,
+  "e": 2590.8
+ },
+ {
+  "reel": "2026-12-25_suni_286_days",
+  "src": "nasa_crew9_postflight_250331.mp4",
+  "fp": "4799912205",
+  "s": 2605.2,
+  "e": 2614.0
+ },
+ {
+  "reel": "2026-12-25_suni_286_days",
+  "src": "nasa_crew9_postflight_250331.mp4",
+  "fp": "4799912205",
+  "s": 2614.85,
+  "e": 2620.95
+ }
 ]
