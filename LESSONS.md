@@ -1947,7 +1947,12 @@ CAM scores (profile 4/15): elon_10_percent 62 (hook 15, retention 11, edit 13, s
 6. **Idea test before the full edit:** first 3 s + hook through `tools/audience.py FILE "hook"`. Make it if <= 35, rework the hook or the first shot if not. It is a weak guide: link 0.51 on 52 real reels, average miss 8.4 points, best real reel ever 22.7. Never tell the owner a number under 22 from it. **1 % skip does not exist; say so.**
 7. **Hooks, from 927 real clips inside the same campaigns:** a story in the hook x1.20 views, "she / her" x1.20, a bit longer x1.12, a question x0.80. A known name in the hook lowered the test score most (Michelle 37 -> 28).
 8. **Running A/B, 25 Dec:** `ab_test` in queue.json. Listening face of the host inside 0-3 s (evy_lie, evy_choice, evy_two_words) against own-face punch-in only (evy_thief, evy_voice). The test audience liked the listening cut by 2-7 points; M125 says no other person before 3 s. After 48 h compare views and 3-s holds, then keep ONE rule and write it here. Until then the default stays M125, and a listening cut needs `cutaway` with a true reason.
-9. Not more than 3 reels of the same guest a day once other reels are ready.
+9. Not more than 3 reels of the same guest a day, never the same guest twice in a row.
+10. **Mel Robbins (FO584) is the model reel of this lane:** a name the US knows, one hard sentence in the hook, a story or an example, one thing to do at the end, 22-33 s. In the 0-3 s: her own silent face from another second of the same talk (`swap`), so the picture changes and M125 still holds.
+11. Wide shots: `podcast.py upright` now makes a film-like crop on the guest; `room=1` keeps the whole room (a photo on the wall). A board or table from above goes below the text.
+12. The space above the head stays black (`black_top`): blonde hair at the top edge used to climb up as a brown stripe.
+13. Listen to the finished file once more (whisper on the render): a cut 0.1 s too late leaves half a word.
+14. Skip poisons, killings, terror and weapons even when the story is strong (Tracy Walder, FO597): bad for monetization.
 
 ### FACEBOOK VIEWS ARE MEASURABLE (25 Dec 2026, closes M139)
 `python3 tools/fb_views.py --write` reads the public view count of every reel in queue.json with an `fb_video_id` (needs `pip install yt-dlp`) and saves `fb_views`, `fb_views_at`. Run it in every daily review and before choosing what to post.

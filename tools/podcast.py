@@ -27,7 +27,7 @@ def clear_logo(x0, y0, cw, ch, logo):
     return x0
 
 
-def upright(src, out, logo="1650,1860,30,235"):
+def upright(src, out, logo="1650,1860,30,235", room="0"):
     logo = [float(x) for x in logo.split(",")] if logo and logo != "0" else None
     fps, cut = shots(src); c = cv2.VideoCapture(src); SW, SH = int(c.get(3)), int(c.get(4)); det = cv2.FaceDetectorYN_create(os.path.join(HERE, "models", "face_detection_yunet_2023mar.onnx"), "", (SW // 2, SH // 2), .7, .3, 20); plan = []
     for a, b in zip(cut, cut[1:]):
@@ -49,10 +49,22 @@ def upright(src, out, logo="1650,1860,30,235"):
     c = cv2.VideoCapture(src); k = 0; last = [(SW * .42, SH * .1, SH * .3, SH * .35)]; vis = H - 330
     for a, b, faces, way in plan:
         wide = not faces and b - a > fps; faces = faces[:2] or last; last = faces
+        small = None
+        if wide and room == "0":                                  # wide shot: a film-like crop on the guest (the rightmost small face) instead of two tiny people. room=1 keeps the whole room (a photo on the wall)
+            S = []; d2 = cv2.VideoCapture(src)
+            for j in np.linspace(a + 2, b - 3, 9).astype(int):
+                d2.set(1, int(j)); ok, g = d2.read(); det.setInputSize((SW, SH)); r = det.detect(g)[1] if ok else None; det.setInputSize((SW // 2, SH // 2))
+                if r is not None: S += [max((tuple(q[:4]) for q in r if q[3] > SH * .035), key=lambda q: q[0], default=None)]
+            S = [q for q in S if q]; small = tuple(np.median(S, 0)) if len(S) >= 3 else None
         while k < b:
             ok, f = c.read()
             if not ok: break
-            if wide:                                              # nobody close: the whole room (or a photo they show), full width, in the middle of the black
+            if small:
+                x, y, fw, fh = small; near = (k - a) > (b - a) / 2 and b - a > 5 * fps; z = min((290 if near else 215) / fh, 3.6 if near else 2.7); cw, ch = W / z, H / z; x0 = min(max(x + fw / 2 - cw * .56, 0), SW - cw); y0 = min(max(y - 500 / z, -400 / z), SH - ch)
+                o = cv2.warpAffine(f, np.float32([[z, 0, -x0 * z], [0, z, -y0 * z]]), (W, H), flags=cv2.INTER_LANCZOS4, borderValue=(0, 0, 0)); o = cv2.addWeighted(o, 1.5, cv2.GaussianBlur(o, (0, 0), 2), -.5, 0)
+            elif wide and room == "0" and f[:SH // 8].mean() > 40:  # a table or a board from above: below the text
+                z = 1458 / SH; o = cv2.warpAffine(f, np.float32([[z, 0, (W - SW * z) / 2], [0, z, 462]]), (W, H), flags=cv2.INTER_AREA, borderValue=(0, 0, 0))
+            elif wide:                                              # nobody close: the whole room (or a photo they show), full width, in the middle of the black
                 z = W / (SW * .417); o = cv2.warpAffine(f, np.float32([[z, 0, (W - SW * z) / 2], [0, z, 40]]), (W, H), flags=cv2.INTER_AREA, borderValue=(0, 0, 0))
             elif len(faces) == 2:
                 m = (faces[0][0] + faces[0][2] + faces[1][0]) / 2; seam = SW // 2 if abs(m - SW / 2) < SW * .16 else int(m); L, R = f[:, :seam], f[:, seam:]; o = np.zeros((H, W, 3), np.uint8); y1 = 0
@@ -80,13 +92,13 @@ def swapped(src, S, out):
     """"swap": [[at, length, from, zoom], ...]  the sound goes on, the picture shows another moment of the same talk (a listening face, a smile). Never a moment where the lips say something else."""
     if os.path.exists(out) and os.path.getmtime(out) > os.path.getmtime(src) and json.load(open(out + ".swap")) == S: return out
     c = cv2.VideoCapture(src); fps = c.get(5); g = ["[0:v]setpts=PTS-STARTPTS[v0]"]
-    for k, (at, d, fr, z) in enumerate(S): g.append(f"[{k + 1}:v]setpts=PTS-STARTPTS+{at}/TB,crop=iw/{z}:ih/{z}:(iw-ow)/2:(ih-oh)*.2,scale={W}:{H}:flags=lanczos[s{k}];[v{k}][s{k}]overlay=eof_action=pass:enable='between(t,{at},{at + d})'[v{k + 1}]")
+    for k, (at, d, fr, z) in enumerate(S): g.append(f"[{k + 1}:v]setpts=PTS-STARTPTS+{at}/TB,crop=iw/{z}:ih/{z}:(iw-ow)/2:0,scale={W}:{H}:flags=lanczos[s{k}];[v{k}][s{k}]overlay=eof_action=pass:enable='between(t,{at},{at + d})'[v{k + 1}]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src] + sum((["-ss", str(fr), "-t", str(d + .1), "-i", src] for _, d, fr, _ in S), []) + ["-filter_complex", ";".join(g), "-map", f"[v{len(S)}]", "-map", "0:a", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "12", "-c:a", "copy", out], check=True); json.dump(S, open(out + ".swap", "w")); return out
 
 
 def make(plan, out, rest):
     import talk, value_gate; P = json.load(open(plan)); value_gate.enforce(P) if not P.get("fun") else None
-    a = np.fromfile(P["audio"], np.float32); A = json.load(open(P["words"])); base = os.path.splitext(out)[0]; S = dict(hold=1.6, end_len=1.8, headroom=330, y=300, push=.045); pieces, ws = [], []
+    a = np.fromfile(P["audio"], np.float32); A = json.load(open(P["words"])); base = os.path.splitext(out)[0]; S = dict(hold=1.6, end_len=1.8, headroom=330, black_top=True, y=300, push=.045); pieces, ws = [], []
     for r in P["ranges"]:
         s, e = r[:2]; q = talk.tighten(a, s, e, max(P.get("pause", .9), .55), keep=.16); pieces += [dict(src=P["src"], t0=0, s=u, e=v, crop="1080:1920:0:0", part=len(pieces)) for u, v in q]
         for x in A:
@@ -102,4 +114,4 @@ def make(plan, out, rest):
 
 
 if __name__ == "__main__":
-    c = sys.argv[1]; upright(*sys.argv[2:5]) if c == "upright" else words(*sys.argv[2:4]) if c == "words" else make(sys.argv[2], sys.argv[3], sys.argv[4:])
+    c = sys.argv[1]; upright(*sys.argv[2:6]) if c == "upright" else words(*sys.argv[2:4]) if c == "words" else make(sys.argv[2], sys.argv[3], sys.argv[4:])

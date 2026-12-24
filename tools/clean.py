@@ -174,7 +174,7 @@ def main():
     def extend(f):
         if head <= 0: return f
         top = f[:10].mean(0, keepdims=True).astype(np.float32); med = np.median(top, 1, keepdims=True); top = np.where(top.mean(2, keepdims=True) > med.mean() + 45, med, top)     # a bright wall or lamp in a corner does not climb up
-        top = cv2.GaussianBlur(np.pad(top, ((0, 0), (300, 300), (0, 0)), mode="edge"), (0, 0), 95)[:, 300:-300]; o = np.empty_like(f); o[:head] = np.clip(top, 0, 255); o[head:] = f[: H - head]
+        top = top * 0 if S.get('black_top') else top; top = cv2.GaussianBlur(np.pad(top, ((0, 0), (300, 300), (0, 0)), mode="edge"), (0, 0), 95)[:, 300:-300]; o = np.empty_like(f); o[:head] = np.clip(top, 0, 255); o[head:] = f[: H - head]
         r = 90; a = (np.linspace(0, 1, r) ** .8)[:, None, None]; o[head:head + r] = (top * (1 - a) + o[head:head + r] * a).astype(np.uint8); return o
 
     def frames(want=None):

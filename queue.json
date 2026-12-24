@@ -2948,7 +2948,9 @@
     "facebook"
    ],
    "fb_views": 20,
-   "fb_views_at": "2026-12-25 02:36"
+   "fb_views_at": "2026-12-25 02:36",
+   "fb_done": true,
+   "fb_posted_at": "2026-12-22 17:58 IST"
   },
   {
    "id": "2026-12-23_airrack_7_cents",
@@ -3425,7 +3427,7 @@
   {
    "id": "2026-12-25_evy_school_buses",
    "hook": "She hid Obama behind [school buses]",
-   "order": 1,
+   "order": 2,
    "caption": "No garbage trucks, no bulldozers. So she called the schools 🚌\nObama had to speak in an open field next to a highway. Her answer: every yellow school bus in the district. Then the rule she works by: think like the other side first and plan backwards.\nWhat would you have used?\n\nEvy Poumpouras, former US Secret Service agent, on Figuring Out with Raj Shamani (episode 563)\n#obama #secretservice #problemsolving #podcast",
    "source": "Raj Shamani, Figuring Out FO563 with Evy Poumpouras (YouTube WnYgRL456ps), 2412-2606",
    "file": "clips/2026-12-25_evy_school_buses.mp4",
@@ -3445,7 +3447,7 @@
   {
    "id": "2026-12-25_evy_lie",
    "hook": "Obama's bodyguard knows [when you lie]",
-   "order": 4,
+   "order": 7,
    "caption": "She caught liars for the US Secret Service 👀\nForget scratching the nose. First learn how a person normally talks: the tone, the hands, the speed. Then ask the question and watch for the one thing they never did before.\nWhat gives people away for you?\n\nEvy Poumpouras, former US Secret Service agent, on Figuring Out with Raj Shamani (episode 563)\n#bodylanguage #psychology #secretservice #podcast",
    "source": "Raj Shamani, Figuring Out FO563 with Evy Poumpouras (YouTube WnYgRL456ps), 3948-4078",
    "file": "clips/2026-12-25_evy_lie.mp4",
@@ -3484,7 +3486,7 @@
   {
    "id": "2026-12-25_evy_choice",
    "hook": "Obama's bodyguard told criminals [they can leave]",
-   "order": 2,
+   "order": 5,
    "caption": "She told suspects the door was unlocked 🚪\nPush people and they shut down. Give them a real choice and they start to talk. She used it in interviews for years.\nWould it work on you?\n\nEvy Poumpouras, former US Secret Service agent, on Figuring Out with Raj Shamani (episode 563)\n#psychology #communication #negotiation #podcast",
    "source": "Raj Shamani, Figuring Out FO563 with Evy Poumpouras (YouTube WnYgRL456ps), 1600-1742",
    "file": "clips/2026-12-25_evy_choice.mp4",
@@ -3504,7 +3506,7 @@
   {
    "id": "2026-12-25_evy_two_words",
    "hook": "Obama's bodyguard makes [liars talk]",
-   "order": 5,
+   "order": 9,
    "caption": "Two words: I'm impressed 😅\nShe sat with people who ran very smart scams and asked how they did it. Many of them could not wait to explain.\nWho in your life would fall for this?\n\nEvy Poumpouras, former US Secret Service agent, on Figuring Out with Raj Shamani (episode 563)\n#psychology #communication #secretservice #podcast",
    "source": "Raj Shamani, Figuring Out FO563 with Evy Poumpouras (YouTube WnYgRL456ps), 5712-5790",
    "file": "clips/2026-12-25_evy_two_words.mp4",
@@ -3524,7 +3526,7 @@
   {
    "id": "2026-12-25_evy_voice",
    "hook": "Obama's bodyguard: don't use [a high voice]",
-   "order": 7,
+   "order": 12,
    "caption": "Same words, two voices 🎙️\nShe says people decide in seconds whether to take you seriously, and most of it is how you sound and what you wear. Speak lower. Wear darker colors.\nDo you change your voice at work?\n\nEvy Poumpouras, former US Secret Service agent, on Figuring Out with Raj Shamani (episode 563)\n#communication #publicspeaking #confidence #podcast",
    "source": "Raj Shamani, Figuring Out FO563 with Evy Poumpouras (YouTube WnYgRL456ps), 1862-1992",
    "file": "clips/2026-12-25_evy_voice.mp4",
@@ -3543,7 +3545,7 @@
   {
    "id": "2026-12-25_evy_thief",
    "hook": "The thief told Obama's bodyguard: [blame the bank]",
-   "order": 6,
+   "order": 11,
    "caption": "A bank worker stole the money and blamed the bank 🏦\nThe reason: they left it out, no cameras, so they did not care. She heard it again and again in interviews: people can justify anything to themselves.\nWhat is the best excuse you ever heard?\n\nEvy Poumpouras, former US Secret Service agent, on Figuring Out with Raj Shamani (episode 563)\n#psychology #truestory #crime #podcast",
    "source": "Raj Shamani, Figuring Out FO563 with Evy Poumpouras (YouTube WnYgRL456ps), 6322-6414",
    "file": "clips/2026-12-25_evy_thief.mp4",
@@ -3558,6 +3560,96 @@
    "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'",
    "nakli_skip": 38.9,
    "ab_test": "own-face punch-in only in 0-3 s"
+  },
+  {
+   "id": "2026-12-25_mel_husband",
+   "hook": "Mel Robbins started [hating her husband]",
+   "order": 1,
+   "caption": "30 years married, and she says it out loud 💍\nThere is a name for it: normal marital hatred. Her answer for the bad days is one line you can say even in the middle of a fight.\nWho is your favorite person? Tag them.\n\nMel Robbins on Figuring Out with Raj Shamani (episode 584)\n#melrobbins #marriage #relationships #marriageadvice",
+   "source": "Raj Shamani, Figuring Out FO584 with Mel Robbins (YouTube RR2bORcvzKs), 5261-5399",
+   "file": "clips/2026-12-25_mel_husband.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-25_mel_husband.mp4",
+   "lane": "own page, Facebook views target",
+   "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
+   "platforms": [
+    "facebook"
+   ],
+   "approved": true,
+   "edit": "tools/podcast.py + clean.py",
+   "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'",
+   "nakli_skip": 39.1
+  },
+  {
+   "id": "2026-12-25_mel_debt",
+   "hook": "Mel Robbins was 41 and [$800,000 in debt]",
+   "order": 4,
+   "caption": "Three kids, no job, the restaurant going under 💸\nShe stopped waiting to feel better and asked what the person she needed would do that day. Get up. Look for work. Be kinder at home.\nWhat is the one thing you keep putting off?\n\nMel Robbins on Figuring Out with Raj Shamani (episode 584)\n#melrobbins #debt #startingover #motivation",
+   "source": "Raj Shamani, Figuring Out FO584 with Mel Robbins (YouTube RR2bORcvzKs), 3285-3450",
+   "file": "clips/2026-12-25_mel_debt.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-25_mel_debt.mp4",
+   "lane": "own page, Facebook views target",
+   "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
+   "platforms": [
+    "facebook"
+   ],
+   "approved": true,
+   "edit": "tools/podcast.py + clean.py",
+   "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'",
+   "nakli_skip": 39.0
+  },
+  {
+   "id": "2026-12-25_mel_tuesday",
+   "hook": "Mel Robbins: this is your life [in 2030]",
+   "order": 6,
+   "caption": "Same job, same body, same habits. Do you want that? 📅\nYour life is not the holidays. It is an ordinary Tuesday, repeated. Picture one four years from now and change something if you do not like it.\nWhat would you change first?\n\nMel Robbins on Figuring Out with Raj Shamani (episode 584)\n#melrobbins #habits #lifeadvice #2030",
+   "source": "Raj Shamani, Figuring Out FO584 with Mel Robbins (YouTube RR2bORcvzKs), 1418-1501",
+   "file": "clips/2026-12-25_mel_tuesday.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-25_mel_tuesday.mp4",
+   "lane": "own page, Facebook views target",
+   "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
+   "platforms": [
+    "facebook"
+   ],
+   "approved": true,
+   "edit": "tools/podcast.py + clean.py",
+   "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'",
+   "nakli_skip": 39.1
+  },
+  {
+   "id": "2026-12-25_mel_casket",
+   "hook": "Mel Robbins: motivation is [garbage]",
+   "order": 8,
+   "caption": "You will never feel ready ⏱️\nHer rule: you have about five seconds between the thought and the excuse. Count 5, 4, 3, 2, 1 and move before your brain talks you out of it.\nWhat are you waiting for right now?\n\nMel Robbins on Figuring Out with Raj Shamani (episode 584)\n#melrobbins #5secondrule #motivation #discipline",
+   "source": "Raj Shamani, Figuring Out FO584 with Mel Robbins (YouTube RR2bORcvzKs), 1780-1850",
+   "file": "clips/2026-12-25_mel_casket.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-25_mel_casket.mp4",
+   "lane": "own page, Facebook views target",
+   "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
+   "platforms": [
+    "facebook"
+   ],
+   "approved": true,
+   "edit": "tools/podcast.py + clean.py",
+   "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'",
+   "nakli_skip": 40.2
+  },
+  {
+   "id": "2026-12-25_mel_adult",
+   "hook": "Mel Robbins hates it. She [still does it]",
+   "order": 10,
+   "caption": "Dog poop, dishes, laundry. She likes none of it 🐕\nHer point: you do not have to love it, you only have to do it. Ten years of doing what you do not feel like gives you the life you wanted.\nWhat do you hate doing and still do?\n\nMel Robbins on Figuring Out with Raj Shamani (episode 584)\n#melrobbins #discipline #adulting #lifeadvice",
+   "source": "Raj Shamani, Figuring Out FO584 with Mel Robbins (YouTube RR2bORcvzKs), 1992-2044",
+   "file": "clips/2026-12-25_mel_adult.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-25_mel_adult.mp4",
+   "lane": "own page, Facebook views target",
+   "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
+   "platforms": [
+    "facebook"
+   ],
+   "approved": true,
+   "edit": "tools/podcast.py + clean.py",
+   "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'",
+   "nakli_skip": 39.6
   }
  ],
  "auto_submit": true,
