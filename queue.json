@@ -1513,20 +1513,21 @@
    "hook": "Stack these homes like [Lego]",
    "score": 70,
    "edit": "premium.py",
-   "approved": true,
+   "approved": false,
    "posted": false,
    "submitted": false,
    "precheck": "PASS 2026-12-05",
    "spectacle": "scooter ride through the BOXABL factory",
    "seated": "scooter tracking shot: both ride the whole time but the camera rides with them, so frame-diff stays low (9.3)",
-   "order": 60,
+   "order": 40,
    "platforms": [
     "facebook"
    ],
    "fb_done": false,
    "approved_by": "Zohaib 2026-12-24 ('jo video hai upload karo')",
    "old_hold_note": "CEO 2026-12-05: held for variety - max 2 reels of one campaign per day; post on a later day between other campaigns",
-   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video."
+   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video.",
+   "hold_note": "FACEBOOK ONLY: posted directly on Facebook by the CEO chat on 24-25 Dec, in this order. Not for the Instagram slots."
   },
   {
    "id": "2026-12-05_boxabl_fifteen_min",
@@ -2476,20 +2477,21 @@
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-14_cal_lottery_parents.mp4",
    "edit": "premium.py",
    "seated": "documentary interview: dad on frame 0 talking + gesturing, cut to mum at 5.4 s, wide 2-shot pip at 19 s (seated parents)",
-   "approved": true,
+   "approved": false,
    "posted": false,
    "submitted": false,
    "score": 70,
    "precheck": "PASS 2026-12-13",
    "parked": true,
-   "order": 180,
+   "order": 90,
    "platforms": [
     "facebook"
    ],
    "fb_done": false,
    "approved_by": "Zohaib 2026-12-24 ('jo video hai upload karo')",
    "old_hold_note": "auto-CEO 2026-12-13: passes all approval rules (precheck PASS, score 70) but HELD so it does not post on 13 Dec (13 Dec already has 4 reels incl. 2 seated; the poster posts the oldest approved reel). The 14 Dec batch run must approve it (approved=true) for the 14 Dec 09:00 slot. | PARKED 2026-12-14 batch run: Cal.com IG pays $0.00/1K while the page has < 100 followers (13 Dec poster note) and IG slots are now max 2/day (M98) -> its 14 Dec 09:00 slot went to a paying reel (vulcan_401k_loan). Release only when followers >= 100 or a slot would otherwise stay empty.",
-   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video."
+   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video.",
+   "hold_note": "FACEBOOK ONLY: posted directly on Facebook by the CEO chat on 24-25 Dec, in this order. Not for the Instagram slots."
   },
   {
    "id": "2026-12-14_samham_huarache",
@@ -2589,7 +2591,7 @@
    "file": "clips/2026-12-15_samham_lebron_cried.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-15_samham_lebron_cried.mp4",
    "edit": "premium.py",
-   "approved": true,
+   "approved": false,
    "posted": false,
    "submitted": false,
    "score": 70,
@@ -2598,13 +2600,14 @@
    "approve_from": "2026-12-15 00:00 IST",
    "approved_by": "Zohaib 2026-12-24 ('jo video hai upload karo')",
    "parked": true,
-   "order": 110,
+   "order": 50,
    "platforms": [
     "facebook"
    ],
    "fb_done": false,
    "old_hold_note": "auto-CEO 2026-12-15: UN-APPROVED - Samham campaign is OUT OF BUDGET since 14 Dec (CR page: $8,000/$8,000, 'Paused'), so a post earns $0. Its 15 Dec 09:00 slot went to vulcan_fifty_mice. Release only if the brand adds budget.",
-   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video."
+   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video.",
+   "hold_note": "FACEBOOK ONLY: posted directly on Facebook by the CEO chat on 24-25 Dec, in this order. Not for the Instagram slots."
   },
   {
    "id": "2026-12-15_vulcan_audition",
@@ -2661,7 +2664,7 @@
    "file": "clips/2026-12-16_samham_time_capsule.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-16_samham_time_capsule.mp4",
    "edit": "premium.py",
-   "approved": true,
+   "approved": false,
    "posted": false,
    "submitted": false,
    "score": 70,
@@ -2669,14 +2672,15 @@
    "precheck": "PASS 2026-12-14",
    "approve_from": null,
    "parked": true,
-   "order": 160,
+   "order": 70,
    "platforms": [
     "facebook"
    ],
    "fb_done": false,
    "approved_by": "Zohaib 2026-12-24 ('jo video hai upload karo')",
    "old_hold_note": "auto-CEO 2026-12-15: HELD - Samham campaign out of budget since 14 Dec ($0 left). 16 Dec slots went to Vulcan. Release only if the brand adds budget.",
-   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video."
+   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video.",
+   "hold_note": "FACEBOOK ONLY: posted directly on Facebook by the CEO chat on 24-25 Dec, in this order. Not for the Instagram slots."
   },
   {
    "id": "2026-12-15_vulcan_fifty_mice",
@@ -2732,7 +2736,7 @@
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-16_vulcan_2am_cashflow.mp4",
    "edit": "premium.py",
    "caption": "His success wakes him up at 2am\nVulcan Pest founder Ian Fleming: the quicker you grow, the tighter cashflow gets, because you have to buy more inventory. At least once a week he wakes up at 1 or 2am worrying about cashflow, can't sleep, and just starts working. @vulcan.pest\nWould you trade sleep for fast growth?\n#vulcanpest #founderstory #entrepreneur #cashflow",
-   "approved": true,
+   "approved": false,
    "posted": false,
    "submitted": false,
    "score": 71,
@@ -2740,13 +2744,14 @@
    "approved_by": "Zohaib 2026-12-24 ('jo video hai upload karo')",
    "approve_from": "2026-12-22 13:00 IST",
    "parked": true,
-   "order": 170,
+   "order": 80,
    "platforms": [
     "facebook"
    ],
    "fb_done": false,
    "old_hold_note": "daily review 2026-12-16: HELD by the look-repeat gate (M108) - 0.91 vs vulcan_audition; the last 2 reels with this exact look got 0 reach. Not dropped: re-edit so it really looks different (RULE 25) OR release from 2026-12-22 13:00 IST if precheck passes again (only ONE of these three per 7 days, they look like each other). Was slotted 2026-12-16 09:00 IST.",
-   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video."
+   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video.",
+   "hold_note": "FACEBOOK ONLY: posted directly on Facebook by the CEO chat on 24-25 Dec, in this order. Not for the Instagram slots."
   },
   {
    "id": "2026-12-16_vulcan_shark_doors",
@@ -2761,7 +2766,7 @@
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-16_vulcan_shark_doors.mp4",
    "edit": "premium.py",
    "caption": "His heart pounded outside the Shark Tank doors\nVulcan Pest founder Ian Fleming, a rugby player all his life, says waiting behind the Shark Tank doors felt like a World Cup walkout: producers hyping him up, heart racing, then \"go\" - and after all the practice it felt natural. @vulcan.pest\nEver been this nervous before a pitch?\n#sharktank #vulcanpest #founderstory #pitch",
-   "approved": true,
+   "approved": false,
    "posted": false,
    "submitted": false,
    "score": 72,
@@ -2769,13 +2774,14 @@
    "approved_by": "Zohaib 2026-12-24 ('jo video hai upload karo')",
    "approve_from": "2026-12-22 13:00 IST",
    "parked": true,
-   "order": 150,
+   "order": 60,
    "platforms": [
     "facebook"
    ],
    "fb_done": false,
    "old_hold_note": "daily review 2026-12-16: HELD by the look-repeat gate (M108) - 0.74 vs vulcan_fifty_mice; the last 2 reels with this exact look got 0 reach. Not dropped: re-edit so it really looks different (RULE 25) OR release from 2026-12-22 13:00 IST if precheck passes again (only ONE of these three per 7 days, they look like each other). Was slotted 2026-12-16 13:00 IST.",
-   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video."
+   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video.",
+   "hold_note": "FACEBOOK ONLY: posted directly on Facebook by the CEO chat on 24-25 Dec, in this order. Not for the Instagram slots."
   },
   {
    "id": "2026-12-17_vulcan_first_rat",
@@ -2790,7 +2796,7 @@
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-17_vulcan_first_rat.mp4",
    "edit": "premium.py",
    "caption": "He set his first rat free\nVulcan Pest founder Ian Fleming tested his 3D-printed prototypes at a friend's horse ranch in the Santa Cruz mountains. He'll never forget the first rat he caught - he videotaped it, drove to a field and released it. @vulcan.pest\nWould you release a rat you caught?\n#vulcanpest #founderstory #entrepreneur #prototype",
-   "approved": true,
+   "approved": false,
    "posted": false,
    "submitted": false,
    "score": 70,
@@ -2798,13 +2804,14 @@
    "approved_by": "Zohaib 2026-12-24 ('jo video hai upload karo')",
    "approve_from": "2026-12-22 13:00 IST",
    "parked": true,
-   "order": 190,
+   "order": 100,
    "platforms": [
     "facebook"
    ],
    "fb_done": false,
    "old_hold_note": "daily review 2026-12-16: HELD by the look-repeat gate (M108) - 0.91 vs vulcan_401k_loan; the last 2 reels with this exact look got 0 reach. Not dropped: re-edit so it really looks different (RULE 25) OR release from 2026-12-22 13:00 IST if precheck passes again (only ONE of these three per 7 days, they look like each other). Was slotted 2026-12-17 09:00 IST.",
-   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video."
+   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video.",
+   "hold_note": "FACEBOOK ONLY: posted directly on Facebook by the CEO chat on 24-25 Dec, in this order. Not for the Instagram slots."
   },
   {
    "id": "2026-12-16_jake_goat_fight",
@@ -2910,13 +2917,13 @@
    "seated": "standing on stage, not seated: guest hands the stolen mic back at 2.5-3.2 s; motion 14.0 is diluted by the black stage backdrop (two-thirds of the frame)",
    "precheck": "PASS 2026-12-16 (--seated)",
    "parked": true,
-   "order": 70,
+   "order": 150,
    "platforms": [
-    "facebook",
-    "instagram"
+    "instagram",
+    "facebook"
    ],
    "fb_done": false,
-   "ig_order": 70,
+   "ig_order": 150,
    "ig_done": false,
    "approved_by": "Zohaib 2026-12-24 ('jo video hai upload karo')",
    "old_hold_note": "auto-CEO 2026-12-17: below 78 (score 71) and still has the old black outline (RULE 27) - re-edit in the new format before any release.",
@@ -2941,13 +2948,13 @@
    "approve_from": null,
    "precheck": "PASS 2026-12-16",
    "parked": true,
-   "order": 10,
+   "order": 110,
    "platforms": [
-    "facebook",
-    "instagram"
+    "instagram",
+    "facebook"
    ],
    "fb_done": false,
-   "ig_order": 40,
+   "ig_order": 110,
    "ig_done": false,
    "approved_by": "Zohaib 2026-12-24 ('jo video hai upload karo')",
    "old_hold_note": "auto-CEO 2026-12-17: below 78 (score 75) and still has the old black outline (RULE 27) - re-edit in the new format before any release.",
@@ -3156,13 +3163,13 @@
    "score_by": "blind reviewer 2026-12-22 (daily review)",
    "spectacle": "a boxing robot lies on a stretcher with its LED face smiling, then the pilot celebrates from 0.9 s",
    "score": 69,
-   "order": 80,
+   "order": 160,
    "platforms": [
-    "facebook",
-    "instagram"
+    "instagram",
+    "facebook"
    ],
    "fb_done": false,
-   "ig_order": 60,
+   "ig_order": 160,
    "ig_done": false,
    "approved_by": "Zohaib 2026-12-24 ('jo video hai upload karo')",
    "old_hold_note": "daily review 2026-12-22: blind reviewer 69 (17/15/14/12/7/4; anchors 401k 74, goat 73 reproduced). Below 78. Faults: soft upscaled purple footage 0-2 s + 10.5 s; 8-19 s unclear whose robot is whose; 3 'GOOD TO KNOW' cards cover the lower third. precheck PASS.",
@@ -3202,13 +3209,13 @@
    "score_by": "blind reviewer 2026-12-22 (daily review)",
    "spectacle": "walking up to the yacht on the dock on frame 0, the owner speaks from 1.0 s",
    "score": 68,
-   "order": 140,
+   "order": 190,
    "platforms": [
-    "facebook",
-    "instagram"
+    "instagram",
+    "facebook"
    ],
    "fb_done": false,
-   "ig_order": 100,
+   "ig_order": 190,
    "ig_done": false,
    "approved_by": "Zohaib 2026-12-24 ('jo video hai upload karo')",
    "old_hold_note": "daily review 2026-12-22: blind reviewer 68 (15/16/14/10/9/4). Below 78. Frame 0 = interviewer's back, owner's first shot blurred; ends on a cut-off 'But...' under 3 stacked text layers; 'get more sleep' is generic. precheck PASS.",
@@ -3248,13 +3255,13 @@
    "score_by": "blind reviewer 2026-12-22 (daily review)",
    "score": null,
    "precheck": "FAIL",
-   "order": 130,
+   "order": 180,
    "platforms": [
-    "facebook",
-    "instagram"
+    "instagram",
+    "facebook"
    ],
    "fb_done": false,
-   "ig_order": 90,
+   "ig_order": 180,
    "ig_done": false,
    "approved_by": "Zohaib 2026-12-24 ('jo video hai upload karo')",
    "old_hold_note": "daily review 2026-12-22: precheck FAIL (0-3 s action 14.9 < 16, grade skin error 13.7 > 12) -> not scored, not approvable as is.",
@@ -3293,13 +3300,13 @@
    "submitted": false,
    "score_by": "blind reviewer 2026-12-22 (daily review)",
    "score": 70,
-   "order": 120,
+   "order": 170,
    "platforms": [
-    "facebook",
-    "instagram"
+    "instagram",
+    "facebook"
    ],
    "fb_done": false,
-   "ig_order": 80,
+   "ig_order": 170,
    "ig_done": false,
    "approved_by": "Zohaib 2026-12-24 ('jo video hai upload karo')",
    "old_hold_note": "daily review 2026-12-22: blind reviewer 70 (15/15/15/13/8/4). Below 78. Hook says 'Bad idea' but 0-3 s is a car selfie (no door / dog); 12.5-15.1 s no speech over a back shot; crypto card repeats 15.5-18 s. precheck PASS.",
@@ -3338,7 +3345,7 @@
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-22_jw_snap_600k.mp4",
    "edit": "premium.py",
    "seated": "standing balcony interview: payoff number spoken on frame 0, phone proof by 3 s; static camera so the 0-3 s motion metric reads 14",
-   "approved": true,
+   "approved": false,
    "posted": false,
    "submitted": false,
    "score": 70,
@@ -3352,7 +3359,8 @@
     "instagram"
    ],
    "old_hold_note": "auto-CEO 2026-12-22: below 78 (blind 70-73). precheck PASS. Owner can release with 'post 2026-12-22_jw_snap_600k'.",
-   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video."
+   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video.",
+   "hold_note": "INSTAGRAM ONLY: the Facebook version is live since 22 Dec, do not post it on Facebook again."
   },
   {
    "id": "2026-12-23_jw_sneaker_gpa",
@@ -3396,14 +3404,14 @@
    "date": "2026-12-23",
    "seated": "standing interview in his stockroom; payoff number in the hook on frame 0; report-card graphic at 3.3 s (only seated slot used on 23 Dec)",
    "platforms": [
-    "facebook",
-    "instagram"
+    "instagram",
+    "facebook"
    ],
    "precheck": "PASS 2026-12-23 (seated declared, slot 09:00)",
    "review_notes": "v5 remaining faults (blind): 0-1.9 s 'now' still on the bright window; 1.75-2.3 s caption stacks under the 3-line hook; Jordan cutaway captions over the bright window; split panels crop his face to forehead strip.",
-   "order": 90,
+   "order": 120,
    "fb_done": false,
-   "ig_order": 10,
+   "ig_order": 120,
    "ig_done": false,
    "old_hold_note": "NOT auto-approved 23 Dec: blind 73 + precheck PASS = passes RULE 38 (72), but the scheduled task's prompt still says 78 and auto mode stopped the approval write. Owner release: 'post 2026-12-23_jw_sneaker_gpa'. | RELEASED by owner 24 Dec (below bar, his call).",
    "release_note": "Owner 24 Dec 2026: score system off, upload every finished video."
@@ -3438,7 +3446,7 @@
    "file": "clips/2026-12-22_jre_raptor_name.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-22_jre_raptor_name.mp4",
    "edit": "premium.py",
-   "approved": true,
+   "approved": false,
    "posted": false,
    "submitted": false,
    "score": 64,
@@ -3446,13 +3454,14 @@
    "precheck": "FAIL 2026-12-22: 0-3 s action 12.9 < 16; campaign paused (budget)",
    "fail_check": "v1 66 / v2 64: 1080p 16:9 source cropped to 9:16 = back of Joe's head + mic over his mouth, soft upscale; the campaign's Perplexity panel is small (must stay uncropped) so half the reel is a cramped split; answer given before the setup. Cause = source/brief combination (16:9 profile camera + 'answer uncropped' rule) - this campaign's clips cannot fill 9:16 well.",
    "approved_by": "Zohaib 2026-12-24 ('jo video hai upload karo')",
-   "order": 40,
+   "order": 30,
    "platforms": [
     "facebook"
    ],
    "fb_done": false,
    "old_hold_note": "auto-CEO 2026-12-22: campaign OUT OF BUDGET (Paused, $0 left) + below 78. Do not post.",
-   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video."
+   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video.",
+   "hold_note": "FACEBOOK ONLY: posted directly on Facebook by the CEO chat on 24-25 Dec, in this order. Not for the Instagram slots."
   },
   {
    "hook": "His parents thought his [$600K] was fake",
@@ -3513,7 +3522,7 @@
    "file": "clips/2026-12-23_airrack_7_cents.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-23_airrack_7_cents.mp4",
    "edit": "premium.py",
-   "approved": true,
+   "approved": false,
    "posted": false,
    "submitted": false,
    "approved_by": "Zohaib 2026-12-24 (owner release in chat: 'Koi nhi upload karo' -> all 4)",
@@ -3522,10 +3531,11 @@
    "score_by": "blind reviewers 2026-12-23 (fresh agents, anchors 401k 74 / goat 73 reproduced): v1 69, v2 73 (16/16/15/13/9/4)",
    "precheck": "PASS 2026-12-23 (seated declared)",
    "review_notes": "v2 remaining faults (blind): 0-2 s hook partly over his hand/beige shirt, frame 0 low-energy (hand on chin); 8-17 s some captions sit on the split divider; 12.5-13.4 s soft selfie b-roll + wipe tear across the '300'; CTA + captions stack 21-23 s.",
-   "order": 30,
+   "order": 20,
    "fb_done": false,
    "old_hold_note": "NOT auto-approved 23 Dec: blind 73 + precheck PASS = passes RULE 38 (72), but the scheduled task's prompt still says 78 and auto mode stopped the approval write. Owner release: 'post 2026-12-23_airrack_7_cents'. | RELEASED by owner 24 Dec (below bar, his call).",
-   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video."
+   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video.",
+   "hold_note": "FACEBOOK ONLY: posted directly on Facebook by the CEO chat on 24-25 Dec, in this order. Not for the Instagram slots."
   },
   {
    "id": "2026-12-23_trahan_penny",
@@ -3558,7 +3568,7 @@
    "file": "clips/2026-12-23_trahan_penny.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-23_trahan_penny.mp4",
    "edit": "premium.py",
-   "approved": true,
+   "approved": false,
    "posted": false,
    "submitted": false,
    "approved_by": "Zohaib 2026-12-24 ('jo video hai upload karo')",
@@ -3566,10 +3576,11 @@
    "score": 70,
    "score_by": "blind reviewers 2026-12-23 (fresh agents, anchors reproduced): v1 66, v2 70 (16/16/13/12/9/4), v3 70",
    "precheck": "PASS 2026-12-23",
-   "order": 20,
+   "order": 10,
    "fb_done": false,
    "old_hold_note": "auto-CEO 2026-12-23: below 72 after 2 fix rounds -> not approvable. Next re-edit: end on 'super rewarding' (source 328.2) - reviewer still hears speech in the last 0.25 s; captions in white/dark on his white shirt (pink accent unreadable at 0.5-3 s, 15-16.5 s); split top panel at 10.4-12.5 s shows hair / half map -> use a face shot from the interview instead of his vlog b-roll.",
-   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video."
+   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video.",
+   "hold_note": "FACEBOOK ONLY: posted directly on Facebook by the CEO chat on 24-25 Dec, in this order. Not for the Instagram slots."
   },
   {
    "id": "2026-12-24_iman_service_5k",
@@ -3607,16 +3618,16 @@
    "posted": false,
    "submitted": false,
    "platforms": [
-    "facebook",
-    "instagram"
+    "instagram",
+    "facebook"
    ],
    "score": 64,
    "score_by": "blind reviewers 2026-12-24 (3 fresh agents, each calibrated on the 401k / goat anchors within 3 pts): v1 65, v2 69, v3 64 (15/14/13/10/8/4). Final = latest version's blind score.",
    "fail_check": "v1 65 (15/13/14/11/8/4): speaker shrunk into split-card top panels ~80 % of the reel (3.5-21.5 s) + faceless VS card 3 s; 'median' vs 'average' mismatch; kicker 'agency since 16' read as unsourced; 3 text layers at 0-2 s ('$5K' twice). CAUSE: split cards used as long stretches. FIXED v2: full-bleed 'over' pop-ins 2.1 s (caps off), VS 2.1 s, 'MEDIAN', J-cut on Iman while Jordan talks (his light jacket killed white captions), CTA split only for the last 3.7 s. v2 69: '$7K' not heard (reviewer) -> CAUSE (M134, code): the suspense riser (3.6 s file, gain set from its quiet first 1.5 s) masked 'personal trainer, $7,000' on the final mix (medium.en lost the words). FIXED v3: premium.py measures a riser's peak over the whole file + uses the shortest riser at voice-peak -18 dB; 'personal trainer, 7,000' audible again; kicker titles 60 px white (mg.py title_size/title_color). v3 64 (different reviewer, stricter): 7-line equation stack at 8.5 s, hook edge-to-edge over the beige sweater + captions under it, full-screen BLS card hides him 2 s, CTA panel slices his face at 21 s, value = claim without a how-to, last 4 s = host chat.",
    "approved_by": "Zohaib 2026-12-24 (owner release in chat: 'Koi nhi upload karo' -> all 4)",
-   "order": 50,
+   "order": 130,
    "fb_done": false,
-   "ig_order": 20,
+   "ig_order": 130,
    "ig_done": false,
    "old_hold_note": "auto-CEO 2026-12-24: NOT approved - blind 64 < 78 (task bar) and < 72 (RULE 38) after 2 fix rounds. Next re-edit if any: headline = his own words 'It's SO easy to make $5K/month' inside safe margins, captions hidden while the headline is up, 2-line equation, add 347-350 s ('a little coaching and guidance') as the how-to, end on Iman's laugh instead of the CTA panel. | RELEASED by owner 24 Dec (below bar, his call).",
    "release_note": "Owner 24 Dec 2026: score system off, upload every finished video."
@@ -3658,17 +3669,17 @@
    "posted": false,
    "submitted": false,
    "platforms": [
-    "facebook",
-    "instagram"
+    "instagram",
+    "facebook"
    ],
    "score": 62,
    "score_by": "blind reviewers 2026-12-24 (3 fresh agents, anchors within 3 pts): v1 59, v2 63, v3 62 (14/14/12/11/7/4)",
    "fail_check": "v1 59: hook white on his white T-shirt, '$20K+ a day' overclaimed (company revenue, not spoken), pink hook + pink captions stacked, faceless 4.0-8.5 s (VS card + tennis B-roll), Jordan's Rolex line over a different shoot, unsourced '$1.6M watches'. CAUSES: source = white shirt on a pale couch (no dark band for text; RULE 39 forbids backing), the source cuts to B-roll on the 'travel' line. FIXED v2/v3: hook = his own spoken words, VS 2.1 s, 'HE SAYS' on uncut-source facts, 0.4 s tail, riser fix (M134: '30K' audible again), bigger white kicker titles, 'I don't crack a smile' caption. v3 62: hook still barely legible on the white shirt, frame 0 eyes down/soft, speaker gone 4.0-8.75 s and shrunk in split cards ~8 s, unspoken numbers backed only by 'he says'.",
    "approved_by": "Zohaib 2026-12-24 (owner release in chat: 'Koi nhi upload karo' -> all 4)",
    "approve_from": "2026-12-25 09:00 IST",
-   "order": 100,
+   "order": 140,
    "fb_done": false,
-   "ig_order": 30,
+   "ig_order": 140,
    "ig_done": false,
    "old_hold_note": "auto-CEO 2026-12-24: NOT approved - blind 62 < 78 / < 72 after 2 fix rounds. Layout cannot carry white text (white tee); a re-edit needs the M132 code fix (luma check / placement) or a different frame-0 shot. | RELEASED by owner 24 Dec (below bar, his call).",
    "release_note": "Owner 24 Dec 2026: score system off, upload every finished video."
