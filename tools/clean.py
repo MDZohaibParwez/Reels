@@ -124,7 +124,7 @@ def main():
     fx, gold = {k.lower(): v for k, v in S.get("fix", {}).items()}, {g.lower() for g in S.get("gold", [])}; norm = lambda w: re.sub(r"[^\w$%']", "", w).lower()
     size = S.get("size", 100); font = "Poppins ExtraBold"; ff = ImageFont.truetype(os.path.join(HERE, "fonts", "Poppins-ExtraBold.ttf"), 100); KF = sum(ff.getmetrics()) / 100; base, hi = ass_c(S.get("ink", "#FFFFFF")), ass_c(S.get("accent", "#FFD84A"))
     st = "Style: %s," + font + ",%d," + base[:-1] + "," + base[:-1] + "," + base[:-1] + "," + base[:-1] + ",0,0,0,0,100,100,-1,0,1,0,0,5,60,60,0,1\n"
-    ass = "[Script Info]\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\nScaledBorderAndShadow: yes\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n" + st % ("Cap", size * KF) + "Style: Small,Poppins,30,&H50FFFFFF,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,1,0,0,5,60,60,0,1\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n"
+    ass = "[Script Info]\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\nScaledBorderAndShadow: yes\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n" + st % ("Cap", size * KF) + "Style: Small,Poppins,42,&H28FFFFFF,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,1,0,0,5,60,60,0,1\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n"
     Y = S.get("y", 335); plain = lambda t: t.replace("*", "").replace("\\h", " "); mark = lambda t: re.sub(r"\*([^*]+)\*", lambda m: "{\\c%s}%s{\\c%s}" % (hi, m.group(1), base), t)
     def ev(a, b, t, sz, pop=True):
         L = t.split("\n"); s = ""; z = min([sz] + [sz * 950 / max(1, ff.getlength(plain(x)) * sz / 100) for x in L]); lh = z * 1.12       # z = real letter size in px; libass counts line height, so * KF
@@ -140,7 +140,7 @@ def main():
     he = S.get("hook_end", 2.6) if S.get("hook") else 0; et = dur - S.get("end_len", 1.7) if S.get("end") else dur + 1
     if S.get("hook"): ass += ev(0, he, two(S["hook"]), S.get("hook_size", 100), False)
     if S.get("end"): ass += ev(et, dur + .1, two(S["end"]), S.get("hook_size", 100))
-    if S.get("credit"): ass += "Dialogue: 0,%s,%s,Small,,0,0,0,,{\\an5\\pos(540,%d)\\fad(200,300)}%s\n" % (ts(he), ts(min(dur, he + 3)), S.get("credit_y", 1500), S["credit"])
+    if S.get("credit"): ass += "Dialogue: 0,%s,%s,Small,,0,0,0,,{\\an5\\pos(540,%d)\\fad(200,300)}%s\n" % (ts(he), ts(min(dur, he + S.get("credit_len", 3))), S.get("credit_y", 1500), S["credit"])
     WEAK = set("a an the i to of in on at and or but that my your his our is was were be if for with it we you they he she so as by not very".split()); ph, cur, j = [], [], []
     for w in words:
         if j and re.match(r"^(%|[-,.]\S)", w["w"]) and w["p"] == j[-1]["p"]: j[-1]["w"] += w["w"]; j[-1]["e"] = w["e"]

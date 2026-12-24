@@ -59,4 +59,4 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--check"]: check()
     else:
         from first3 import measure
-        f = measure(sys.argv[1], " ".join(sys.argv[2:])); a = ask(f); print(json.dumps(dict(a, verdict="PASS" if a["skip"] <= PASS else "PHIR SE", first3={k: round(v, 2) if isinstance(v, float) else v for k, v in f.items()}), indent=1, ensure_ascii=False))
+        f = measure(sys.argv[1], " ".join(sys.argv[2:])); f = {k: round(float(v), 2) for k, v in f.items()}; a = ask(f); print(json.dumps(dict(a, verdict="PASS" if a["skip"] <= PASS else "PHIR SE", first3=f), indent=1, ensure_ascii=False))
