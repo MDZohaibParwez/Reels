@@ -1844,3 +1844,13 @@ Last 30 days (23 Nov - 22 Dec): 142,900 views, 98,627 viewers, 99.4 % from non-f
 Latest posts: Joe Rogan cougar 6,600 - fifty_mice 817 - Coach RAC 640 - mypip 514 - vulcan audition 420 - huarache 256 - jw_snap_600k_fb 57 in 1.5 days.
 Free Speed moments (Aspire with Emma Grede episode, timestamps of the Frame.io file): lonely in hotel 19:11-19:38, kicked out / school 5:32-5:55, 100 countries + stay humble 23:26-23:56,
 3 boxes for brand deals 36:01-36:24, risk taker / own brand 45:15-45:34, wants to act 55:50-56:11.
+
+## RULE 44 - NO DARK SMOKE ANYWHERE (24 Dec 2026, owner: the 06:43 reel "bahut rules ko follow nahi kar rahi")
+The dark gradient at the top of every reel and the dark band behind mg.py "over" cards were still black shading behind text. Both are gone in code:
+premium.py draws the top gradient only with scenes `"topgrad": true` (do not use it), vignette 0.38 -> 0.14, mg.py "over" = a clean coloured rounded card
+(`"panel_color": "#14287A"`), and any full card can take `"bg_color": "#2347D9"` instead of the near-black background. Use bright colours.
+## RULE 45 - ONE CLEAN INK PER TEXT BLOCK, PLATE WHEN THE PICTURE IS MIXED (24 Dec 2026, fixes RULE 43's mixed navy/white words)
+premium.py judges every text block on the WORST part of the picture under it. White readable everywhere -> white. Navy readable everywhere -> navy.
+Neither (white shirt + black microphone, bright window + dark hair) -> a white rounded plate with navy text and a crimson / deep accent word.
+scenes `"plate": true` = that look for the whole reel (use it whenever the speaker wears white or sits before a bright window).
+Reference: clips/2026-12-24_jre_ozempic.mp4. OLD RENDERS (before 24 Dec 07:45) are never posted again: they are in queue.json "archive" or on hold.

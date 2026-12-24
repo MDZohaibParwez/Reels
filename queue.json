@@ -3067,7 +3067,7 @@
    "file": "clips/2026-12-24_iman_service_5k.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-24_iman_service_5k.mp4",
    "edit": "premium.py",
-   "approved": true,
+   "approved": false,
    "posted": false,
    "submitted": false,
    "platforms": [
@@ -3083,7 +3083,8 @@
    "ig_order": 130,
    "ig_done": false,
    "old_hold_note": "auto-CEO 2026-12-24: NOT approved - blind 64 < 78 (task bar) and < 72 (RULE 38) after 2 fix rounds. Next re-edit if any: headline = his own words 'It's SO easy to make $5K/month' inside safe margins, captions hidden while the headline is up, 2-line equation, add 347-350 s ('a little coaching and guidance') as the how-to, end on Iman's laugh instead of the CTA panel. | RELEASED by owner 24 Dec (below bar, his call).",
-   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video."
+   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video.",
+   "hold_note": "TECHNICAL DEFECT, do not approve this file: dark smoke behind the cards (RULE 44, owner's no-black rule). Re-render from the Jordan Welch vault first."
   },
   {
    "id": "2026-12-24_iman_money_happy",
@@ -3137,6 +3138,30 @@
    "old_hold_note": "auto-CEO 2026-12-24: NOT approved - blind 62 < 78 / < 72 after 2 fix rounds. Layout cannot carry white text (white tee); a re-edit needs the M132 code fix (luma check / placement) or a different frame-0 shot. | RELEASED by owner 24 Dec (below bar, his call).",
    "release_note": "Owner 24 Dec 2026: score system off, upload every finished video.",
    "hold_note": "TECHNICAL DEFECT, do not approve this file: hook words 'money will not' cannot be read on the white shirt. Re-render with RULE 43 (text ink) first."
+  },
+  {
+   "id": "2026-12-24_jre_ozempic",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-24_jre_ozempic.mp4",
+   "hook": "Joe Rogan guessed America's [Ozempic] number",
+   "caption": "Joe Rogan guessed how many Americans are on Ozempic 👀\nHe said 39 million, Jocko Willink said 35 million, and the answer that came back was about 30 million. A KFF poll found 12% of US adults taking a GLP-1 drug now, double the 6% it found 18 months earlier. From The Joe Rogan Experience #2586 with Jocko Willink.\nHow close was your guess?\n#joerogan #jockowillink #jre #ozempic",
+   "layak": {
+    "famous_face": "yes: Joe Rogan, first frame",
+    "useful": "yes: 30M people, 12% of US adults, doubled in 18 months",
+    "real_line_2s": "yes: 0.0 s",
+    "hd_and_credit": "yes: 1080p clip from the show's clipping kit, credited, own cards",
+    "different": "yes",
+    "readable": "yes: RULE 45 plate"
+   },
+   "source": "JRE #2586 Jocko Willink (clip kit Dropbox no. 7)",
+   "facts": "KFF Health Tracking Poll 14 Nov 2025: 12% currently on a GLP-1, up from 6% 18 months earlier",
+   "platforms": [
+    "facebook"
+   ],
+   "approved": false,
+   "hold_note": "FACEBOOK ONLY: being posted by the CEO chat right now",
+   "posted": false,
+   "fb_done": false,
+   "order": 1
   }
  ],
  "auto_submit": true,

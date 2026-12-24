@@ -143,10 +143,16 @@ def _contrast(l1, l2):
 def deep(rgb):
     """Same hue, dark and saturated: an accent word that stays readable on a white shirt / window."""
     h, s_, v = colorsys.rgb_to_hsv(*[c / 255 for c in rgb])
+    if 0.09 < h < 0.2: return (206, 16, 58)   # RULE 45: dark yellow is a muddy olive -> crimson instead
     for val in (0.72, 0.62, 0.52, 0.42):
         c = tuple(int(x * 255) for x in colorsys.hsv_to_rgb(h, max(s_, 0.92), val))
         if _rel_lum(c) < 0.16: return c
     return NAVY
+
+
+def plate_inks(placed):
+    """RULE 45: the same clean plate look for a whole block (scenes "plate": true = every hook, caption and end question over footage)."""
+    o = {n: (NAVY if tuple(p[4][:3]) == (255, 255, 255) else deep(p[4][:3])) for n, p in enumerate(placed)}; o["plate"] = (255, 255, 255); return o
 
 
 def inks_for(placed, ox, oy, make_bg):
@@ -155,23 +161,20 @@ def inks_for(placed, ox, oy, make_bg):
     bright footage; an accent word turns into a deep version of its own colour. No plate, no outline, no shadow."""
     key = (id(placed), ox, oy)
     if key in _INKS and _INKS[key][0] is placed: return _INKS[key][1]
-    bg = np.asarray(make_bg().convert("RGB")); H_, W_ = bg.shape[:2]; out, want = {}, []
+    bg = np.asarray(make_bg().convert("RGB")); H_, W_ = bg.shape[:2]; out, lo_, hi_ = {}, [], []
     for n, (x, y, t, f, c, i) in enumerate(placed):
         l, tp, r, b = f.getbbox(t, anchor="ls")
         x0, x1 = int(np.clip(ox + x + l, 0, W_ - 2)), int(np.clip(ox + x + r, 1, W_)); y0, y1 = int(np.clip(oy + y + tp, 0, H_ - 2)), int(np.clip(oy + y + b, 1, H_))
-        L = float(_rel_lum(bg[y0:max(y1, y0 + 1):3, x0:max(x1, x0 + 1):3]).mean()) if t.strip() else 0.0
-        want.append(L)
-        if tuple(c[:3]) == (255, 255, 255):
-            cw, cn = _contrast(1.0, L), _contrast(float(_rel_lum(NAVY)), L)
-            out[n] = (255, 255, 255) if cw >= 3.0 or cw >= cn else NAVY
-        else:
-            d_ = deep(c[:3]); ca, cd = _contrast(float(_rel_lum(c[:3])), L), _contrast(float(_rel_lum(d_)), L)
-            out[n] = tuple(c[:3]) if ca >= 2.6 or ca >= cd else d_
-    # one ink per block when the other words can live with it (>= 3:1): mixed white / navy lines look messy
-    ws = [n for n, p in enumerate(placed) if tuple(p[4][:3]) == (255, 255, 255)]
-    for ink in ((255, 255, 255), NAVY):
-        if ws and sum(out[n] == ink for n in ws) >= 0.6 * len(ws) and all(_contrast(float(_rel_lum(ink)), want[n]) >= 2.6 for n in ws):
-            for n in ws: out[n] = ink
+        q = _rel_lum(bg[y0:max(y1, y0 + 1):3, x0:max(x1, x0 + 1):3]) if t.strip() else np.zeros(1)
+        lo_.append(float(np.percentile(q, 12))); hi_.append(float(np.percentile(q, 88)))
+    # RULE 45 (24 Dec): ONE ink for the whole block, judged on the WORST part of the picture under each word (a white shirt with a
+    # black microphone in front fooled the average). Neither ink readable everywhere -> a clean WHITE plate with navy text.
+    WHITE, navyL = (255, 255, 255), float(_rel_lum(NAVY)); isw = lambda c: tuple(c[:3]) == WHITE
+    ok_w = all(_contrast(1.0, h) >= 3.3 for h in hi_); ok_n = all(_contrast(navyL, l) >= 3.0 for l in lo_)
+    for n, (x, y, t, f, c, i) in enumerate(placed):
+        if ok_w: out[n] = WHITE if isw(c) or _contrast(float(_rel_lum(c[:3])), hi_[n]) < 1.9 else tuple(c[:3])
+        else: out[n] = NAVY if isw(c) else deep(c[:3])
+    if not ok_w and not ok_n: out["plate"] = WHITE
     _INKS[key] = (placed, out)   # keep the list alive so its id is never reused
     return out
 
@@ -184,6 +187,14 @@ def draw_tokens(img, placed, ox, oy, visible, shadow=False, ages=None, box=None,
     lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     masks = {}   # RULE 39: glow = per-colour alpha mask blurred separately (blurring an RGBA layer on (0,0,0,0) leaks a GREY/BLACK halo)
     sh = Image.new("RGBA", img.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
+    if inks is not None and inks.get("plate") and any(p[5] in visible for p in placed):   # RULE 45: one rounded plate per text line, under the words that are already said
+        glow = 0; lines = {}
+        for x, y, t, f, c, i in placed:
+            if i not in visible: continue
+            l, tp, r, b = d.textbbox((ox + x, oy + y), t, font=f, anchor="ls"); q = lines.setdefault(int(y), [l, tp, r, b])
+            q[0], q[1], q[2], q[3] = min(q[0], l), min(q[1], tp), max(q[2], r), max(q[3], b)
+        a_ = max((ages.get(p[5], 99) for p in placed if p[5] in visible), default=99) if ages else 99
+        for l, tp, r, b in lines.values(): d.rounded_rectangle((l - 24, tp - 15, r + 24, b + 17), 20, fill=inks["plate"] + (int(255 * min(1.0, (a_ + 1) / 3)),))
     for n_, (x, y, t, f, c, i) in enumerate(placed):
         if i not in visible: continue
         if inks is not None: c = inks.get(n_, c)
@@ -802,7 +813,7 @@ def main():
     punches = S.get("punch", [])
     grains = grain_frames()
     yy, xx = np.mgrid[0:H, 0:W]
-    vign = (1 - 0.38 * np.clip((np.hypot((xx - W / 2) / (W * 0.75), (yy - H * 0.42) / (H * 0.62))) - 0.35, 0, 1) ** 1.6)[..., None]
+    vign = (1 - float(S.get("vignette", 0.14)) * np.clip((np.hypot((xx - W / 2) / (W * 0.75), (yy - H * 0.42) / (H * 0.62))) - 0.35, 0, 1) ** 1.6)[..., None]
     lut = np.clip((np.arange(256) / 255 - 0.5) * 1.1 + 0.5 + 0.01, 0, 1) * 255
     topgrad = gradient_top()
     mask_pip = rounded_mask(900, 1000, 40); mask_wide = rounded_mask(940, 530, 34)
@@ -985,16 +996,16 @@ def main():
                     PLAIN = S.get("plain_caps", False)  # campaigns that forbid glow/outline/animated subtitles (Vulcan Pest)
                     draw_tokens(img, placed, 60, cy0 - hgt, vis, ages=None if PLAIN else ages,
                                 stroke=0 if PLAIN else S.get("cap_stroke", 4 if V2 else 3), glow=0 if PLAIN else (12 if V2 else 0),
-                                inks=inks_for(placed, 60, cy0 - hgt, lambda: img) if S.get("auto_ink", True) else None)
+                                inks=plate_inks(placed) if S.get("plate") and card is None else inks_for(placed, 60, cy0 - hgt, lambda: img) if S.get("auto_ink", True) else None)
                     break
         # ---- hook (frame 0, fully visible on frame 0)
         if t < hook_end + 0.2 or S.get("hook_persist"):
             al = 1.0 if t < hook_end or S.get("hook_persist") else 1 - (t - hook_end) / 0.2
             ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            if not BOX: ov.alpha_composite(topgrad)
+            if not BOX and S.get("topgrad"): ov.alpha_composite(topgrad)   # RULE 44: no dark smoke over the picture unless a scene asks for it
             draw_tokens(ov, hook_placed, 70, S.get("hook_y", 300), set(range(len(htoks))), ages=None, stroke=4,
                         glow=14 if V2 else 0,  # hook_y: move the hook off a big close-up face (2026-11-26)
-                        inks=inks_for(hook_placed, 70, S.get("hook_y", 300), lambda: Image.alpha_composite(img, ov)) if S.get("auto_ink", True) else None)
+                        inks=plate_inks(hook_placed) if S.get("plate") else inks_for(hook_placed, 70, S.get("hook_y", 300), lambda: Image.alpha_composite(img, ov)) if S.get("auto_ink", True) else None)
             if V2 and t < 0.27:   # fly-in: hook lands from 112% in 8 frames (readable on frame 0)
                 sc = 1.12 - 0.12 * ease_out(t / 0.27); cyh = S.get("hook_y", 300) + hook_h / 2
                 big = ov.resize((int(W * sc), int(H * sc)))
@@ -1029,12 +1040,13 @@ def main():
         # ---- end question
         if end_placed and t >= end_t and not card:
             ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            if not BOX: ov.alpha_composite(topgrad)
+            if not BOX and S.get("topgrad"): ov.alpha_composite(topgrad)   # RULE 44: no dark smoke over the picture unless a scene asks for it
             ages = {i: int((t - end_t) * FPS) for i in range(len(etoks))}
-            draw_tokens(ov, end_placed, 80, S.get("end_y", 360), set(range(len(etoks))), ages=ages, stroke=3,
-                        inks=inks_for(end_placed, 80, S.get("end_y", 360), lambda: Image.alpha_composite(img, ov)) if S.get("auto_ink", True) else None)
+            eink = plate_inks(end_placed) if S.get("plate") else inks_for(end_placed, 80, S.get("end_y", 360), lambda: Image.alpha_composite(img, ov)) if S.get("auto_ink", True) else None
+            draw_tokens(ov, end_placed, 80, S.get("end_y", 360), set(range(len(etoks))), ages=ages, stroke=3, inks=eink)
+            hcol = NAVY if eink and (eink.get("plate") or NAVY in eink.values()) else acc   # the handle follows the same ink
             ImageDraw.Draw(ov).text((W / 2, S.get("end_y", 360) + 20 + end_h + 70), "@mictalkclips", font=font("bold", 40),
-                                    fill=acc + (255,), anchor="ms")
+                                    fill=hcol + (255,), anchor="ms")
             img.alpha_composite(ov)
         if logo_im is not None:
             lightbg = card is not None and card.get("style", "paper") != "ink" and (not V2 or t - card["t0"] >= 0.23)
