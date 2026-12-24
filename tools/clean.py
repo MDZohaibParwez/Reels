@@ -105,6 +105,7 @@ def mix(voice, dur, S, cues):
 
 def main():
     S = json.load(open(sys.argv[1])); out = sys.argv[2]; tmp = tempfile.mkdtemp(); import cv2
+    if "--sound" not in sys.argv: import value_gate; value_gate.enforce(S)   # RULE 48: no value = no reel
     if S.get("ink") in ("box", "plate") or S.get("plate") or S.get("shadow") or S.get("outline"): sys.exit("STOP: a plate / box / outline / shadow behind text is forbidden (owner, 24 Dec 2026). Use headroom and an even background.")
     G = {"bright": 0.0, "contrast": 1.03, "gamma": 1.04, "sat": 1.05, **S.get("grade", {})}; eq = "eq=brightness=%(bright)s:contrast=%(contrast)s:gamma=%(gamma)s:saturation=%(sat)s" % G
     # ---- timeline

@@ -7,7 +7,11 @@ PLAN.json: { "src": "file or https address", "audio": "16k mono float32 .f32 of 
   "height": 1.0, "top": 0.0          use only this part of the picture height (0.85 = come closer)
   "pause": 1.0                       pauses longer than this are removed (never below 0.8, or it looks chopped)
   "xmax": 0.9                        right limit of the cut (keeps a channel logo in the corner out)
+  "value": {"takeaway": "...", "said_at": 726.4, "on_screen": "..."}   REQUIRED (RULE 48, tools/value_gate.py): the viewer's usable lesson,
+                                     where it is said in the source, and the words of it that stand in the hook or end text
   + every key of clean.py: hook, end, gold, fix, credit, headroom, grade, and the TIMELINE keys music, punch, broll, sfx (see clean.py) }
+CHOOSING (RULE 48): read the transcript (--listen) FIRST and pick only a video that has a valuable part; "ranges" = that part.
+  No valuable part = no reel, nothing gets cropped or rendered (talk.py stops at the start).
 ORDER OF WORK: --timeline (prints every word with its second in the finished reel) -> write music / punch / broll / sfx into the plan
   -> --frames and LOOK -> full render -> read OUT.mp4.cues.txt: the last line MEASURED must say "ok": true.
 words json + f32 come from:  python3 tools/talk.py --listen VIDEO NAME START-END START-END ...   (prints the text with times)"""
@@ -38,7 +42,9 @@ def tighten(a, s, e, mn, keep=.2, thr=-48):
 
 
 def main():
-    P = json.load(open(sys.argv[1])); out = sys.argv[2]; a = np.fromfile(P["audio"], np.float32); W = json.load(open(P["words"])); pieces, words = [], []
+    P = json.load(open(sys.argv[1])); out = sys.argv[2]
+    sys.path.insert(0, HERE); import value_gate; value_gate.enforce(P)   # RULE 48: no value = no reel, before any work
+    a = np.fromfile(P["audio"], np.float32); W = json.load(open(P["words"])); pieces, words = [], []
     base = os.path.splitext(out)[0]
     for i, (s, e, x) in enumerate(P["ranges"]):
         f = f"{base}_f{s:.2f}.mov"
