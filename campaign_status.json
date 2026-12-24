@@ -81,11 +81,19 @@
    ],
    "reason": "Out of budget: public CR page 22 Dec 04:30 IST shows 'Status: Paused', $15,763 / $15,763 spent, $0 remaining. Un-pause only when the page shows budget left again (held: 2026-12-22_jre_raptor_name).",
    "pause_kind": "budget"
+  },
+  "vulcan": {
+   "status": "paused",
+   "pause_kind": "distribution",
+   "since": "2026-12-24",
+   "match": [
+    "vulcan"
+   ],
+   "reason": "auto (metrics.py): low reach 2026-12-15_vulcan_audition reach 0 @228h, 2026-12-15_vulcan_fifty_mice reach 0 @232h"
   }
  },
  "account": {
   "daily_reach": {
-   "20261214": 127,
    "20261215": 1,
    "20261216": 76,
    "20261217": 254,
@@ -94,12 +102,13 @@
    "20261220": 0,
    "20261221": 0,
    "20261222": 0,
-   "20261223": 0
+   "20261223": 0,
+   "20261224": 0
   },
   "status": "check",
   "since": "2026-12-12",
-  "checked": "2026-12-23T19:50Z",
-  "reason": "5 of the last 8 mature reels have reach < 50: 2026-12-16_rac_backflip_catch 0, 2026-12-16_jake_goat_fight 0, 2026-12-15_vulcan_audition 0, 2026-12-15_vulcan_fifty_mice 0, 2026-12-14_samham_huarache 0"
+  "checked": "2026-12-24T19:54Z",
+  "reason": "3 of the last 6 mature reels have reach < 50: 2026-12-24_elon_10_percent 0, 2026-12-16_rac_backflip_catch 0, 2026-12-16_jake_goat_fight 0"
  },
  "ig_slots": {
   "allowed": [

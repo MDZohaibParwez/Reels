@@ -294,7 +294,7 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
 
 ## RULE 37 (CODE, M125) — the hook person owns 0-3 s: precheck FAILS a different person on screen >= 0.5 s inside 0-3 s (`--cutaway` to declare). Reactions after 3 s.
 
-## METRICS (Instagram via Metricool + Content Rewards, read 2026-12-24 01:30 IST. CR: 77 submissions - 74 "tracking" (= below the minimum views), 0 approved, 0 paid, **3 REJECTED** (the known 2nd Opinion ones, M79; no new ones). **No Instagram post since 18 Dec 09:00 = 136 h; no Facebook post since 22 Dec 17:58 IST (31 h)** while 2 reels pass the owner's bar (M133). Metricool page reach 0 on 18-23 Dec = nothing posted.)
+## METRICS (Instagram via Metricool + Content Rewards + FB public reel pages, read 2026-12-25 01:30 IST. CR: 77 submissions - 74 "tracking", 0 approved, 0 paid, **3 REJECTED** (the known 2nd Opinion ones, M79; no new ones). Posts 24 Dec: FB 4 (catacombs, ozempic, elon_10_percent, michelle), IG 1 (elon_10_percent = **reach 0 @12h**). Metricool page reach 0 every day 18-24 Dec. **Facebook views: NOT measurable** - Metricool has only Instagram connected (M139); public FB reel pages show reactions only.)
 CR view counts == Instagram views (re-checked 4 Dec). **Main number = SKIP RATE** (% who swipe away in the first 3 s):
 r = -0.84 vs views (Measured, 27 reels). Reach is ~100-130 for almost every reel (IG's first test batch); a high skip
 rate cuts that batch short (< 70 reach), a low one fills it - but nothing has earned a 2nd batch yet (best 203).
@@ -302,6 +302,7 @@ Refresh: Metricool calls in `tools/metrics.py` docstring + `tools/cr_read.py` �
 (updates queue.json, auto-pauses non-distributed campaigns). **Always pass --cr: Metricool lists a reel up to a day late (M122).**
 | group | n | median views | median skip |
 |---|---|---|---|
+| **25 Dec: 24 Dec posts (RULE 42/46 clean.py + 2 premium)** | FB 4 · IG 1 | FB views unknown (M139); **FB reactions**: elon_10_percent 15 (+ "2", likely comments) · jre_ozempic 4 · jre_catacombs 0 · michelle_too_high 0 (all < 19 h old) · IG elon_10_percent **0 views / reach 0 @12h** | RULE 26 test now WITH notes 3/3 distributed · WITHOUT **0/7** · all-mature IG median unchanged 129 views, skip 41.9 % (n=56) |
 | **24 Dec: current rules (RULE 38 bar 72)** | 0 IG posts since 18 Dec, 0 FB since 22 Dec | – | waiting: jw_sneaker_gpa **73** (IG+FB) + airrack_7_cents **73** (FB) PASS bar + precheck but unapproved 20+ h (M133: stored task prompts still say 78); trahan 70, jw_doors 70, snap 70, stretcher 69, yacht 68, catacombs 66, raptor 64 · all-mature median unchanged: 129 views, skip 41.9 % (n=56) |
 | **23 Dec: current rules (RULE 38 bar 72)** | 0 IG posts since 18 Dec | – | waiting reels blind 71 / 70 / 70 / 69 / 68 / 66 / 64 → **BAR BLOCKS ALL at 72 too**; best held = jw_sneaker_gpa 71 (precheck FAIL action 11.8) · all-mature median unchanged: 129 views, skip 41.9 % (n=56) |
 | **22 Dec: NEW FORMAT + 3 context notes (cougar, got_cut, mypip, 17-18 Dec), all mature** | 3 | **128** (140 / 120 / 128) | **31.6 %** (31.6 / 35.9 / 28.8) vs all-mature median 41.9 % (n=56) · watch-through 32.5 % vs 34.3 % · reach 104-114 = first batch only |
@@ -412,6 +413,7 @@ Refresh: Metricool calls in `tools/metrics.py` docstring + `tools/cr_read.py` �
 | vulcan_fifty_mice (16h, same podcast shot, 09:00, look 0.86) | **0** | **0** | – | – | 11.1 |
 | vulcan_audition (12h, same podcast shot, 13:00, look 0.92) | **0** | **0** | – | – | 10.9 |
 | samham_huarache (36h, seated, 13:00, card at 2.9 s) | **0** | **0** | – | – | 15.5 |
+| elon_10_percent (12h, clean.py RULE 46, 0 context notes, 0-3 s motion 5.1, IG 12:55 IST; FB 15 reactions) | **0** | **0** | – | – | 5.1 |
 | vulcan_stop_selling (55h, seated, 18:00) | **1** | **1** | (100) | 0.4 | 11.7 |
 | vulcan_daymond_work (52h, eyes down frame 0, 21:00) | **0** | **0** | – | – | 22.1 |
 | vulcan_trap_resets (37h, NOT submitted - M60 repeat) | 127 | 113 | 44.7 | 6.8 | - |
@@ -1909,3 +1911,29 @@ Shared Speed footage (Frame.io) is dead since Dec: needs a new link from the cam
 ### HOW TO MAKE ONE (about 10 minutes)
 `python3 tools/talk.py --listen VIDEO NAME 600-780 1000-1180` (text with times) -> write PLAN.json (see the head of tools/talk.py, examples in tools/clean_example/) -> `--timeline` (every word with its second) -> put music / punch / broll / sfx into the plan -> `--frames 0.1,3,10,20` and LOOK -> full render -> precheck.py --fb.
 ### TWO REELS OF THE SAME PERSON never go out back to back.
+
+### 2026-12-25 — daily self-review (01:20 IST). 24 Dec = first day of RULE 42/46 posting: FB 4 posts, IG 1. No new CR rejections (77: 74 tracking, 3 known, 0 paid).
+Audited (frames 0/1/3/mid/last + precheck): best = elon_10_percent (FB 15 reactions = most of the 4; IG reach 0 @12h), worst = jre_catacombs + michelle_too_high (FB 0 reactions), plus jre_ozempic.
+Views on FB are UNKNOWN (M139) -> reactions are the only FB signal, all posts < 19 h old -> **Hypothesis, Low**, not a verdict.
+CAM scores (profile 4/15): elon_10_percent 62 (hook 15, retention 11, edit 13, story 11, caption 8) · jre_ozempic 66 · michelle_too_high 57 (story 8: biography) · jre_catacombs 56 (made 17 Dec, old rules).
+- Observed: elon + michelle = SAME format (clean.py, one fixed shot 28-34 s, one-line captions, white text on an even background, no plate): caption beats carry no point ("we had maybe,", "the intention,",
+  "I was setting", "In fact,"), nothing changes on screen in the frames checked. Difference = the person + a number with stakes ("10% chance", "last dollar") vs a biography line ("aimed too high").
+  catacombs = Joe in profile with half his face cut on frame 0, 3 text layers + a dark CONTEXT box (RULE 39/45 forbid it now), blank "What's" card mid-reel. ozempic = face + number guess game + 3-line guess card, 14.0 s (precheck: length < 15).
+- **M138 Critical (new, CODE) — approved reels went to Instagram without passing precheck.** RULE 42 says "technical check only (precheck.py)", but the 24 Dec clean.py reels were approved for both lanes
+  with no IG precheck. elon_10_percent posted on IG with 4 FAILs (0-3 s action 5.1 < 16, no grade report, no slot, **0 context notes** - RULE 26) -> **reach 0 @12h**; michelle_too_high was next in the IG lane
+  (08:52 today) with 3 FAILs AND is the exact reel the owner named as "biography, nothing to apply" (RULE 48). Measured: IG reels WITHOUT our context notes since 14 Dec distributed **0 of 7**, WITH notes 3 of 3.
+  The posters are scheduled-task prompts (no code in the repo), so the gate works on the data they read:
+  -> FIX (code): `tools/lane_gate.py` runs precheck (IG mode) on every approved reel still waiting for Instagram; a FAIL removes "instagram" from `platforms` (Facebook untouched, RULE 42) and writes `ig_blocked`
+  with the FAIL lines. The RULE 42 lane (`ig_order` + 08:52/12:52) counts as the slot. metrics.py runs it at the end of every daily review; **batch runs: run `python3 tools/lane_gate.py` right after approving**.
+  Tested: dry run -> michelle BLOCK (action 11.1, grade report, 0 notes); real run -> michelle now FB-only, posted=true (FB done 24 Dec 17:54 IST). Runs in ~10 s per reel.
+  Open question for the owner: clean.py reels can never pass the IG gates (no context notes, no grade report, seated shot) -> either clean.py learns RULE 26 notes, or Instagram gets only premium reels with notes.
+  How we'll know: no IG post without `ig_blocked` absent + precheck PASS; next IG posts distributed (reach >= 50).
+- **M139 High (repeat of the 23 Dec note "FB insights unavailable via Zapier", which had no fix) — Facebook views are not measured at all, so RULE 49's kill/double (24 h after each FB post) cannot run.**
+  Evidence: Metricool brand 8249015 has only `instagramData` connected (FBRE reel rows = 0 for 1-25 Dec); the logged-out reel page shows reactions only (read today, stored as `fb_reactions`).
+  -> FIX (code alarm): metrics.py prints `FB VIEWS UNKNOWN (M139)` for every FB post 24-96 h old without `fb_views` / `fb_verdict` (tested with a shifted post time). -> Owner action: connect the Facebook page
+  in Metricool (https://app.metricool.com/brands/connections?blogId=8249015); then Metricool FBRE10 = views per FB reel, and metrics.py can read them like Instagram.
+- **M140 Low (CODE) — false "SUBMIT MISSED" for jre_catacombs:** a campaign reel posted only on Facebook while the campaign pays IG/TT/YT (and is out of budget) has nothing to submit. metrics.py now skips
+  reels whose posted platforms do not meet `pays_on`. Tested: alarm gone.
+- Process: 4 FB posts on 24 Dec = starvation over (M123/M133 closed by RULE 42). LATE/missed posts: none flagged. No failed renders logged. Vulcan auto-paused by metrics.py (IG-only effect; Facebook not affected).
+- Experiments: **RULE 26 (context notes on IG) -> KEEP, stronger evidence: with 3/3 vs without 0/7.** Next one-variable test (FB, once views are measurable): famous face + number with stakes in the hook
+  ("10% chance") vs famous face + biography line, same clean.py format - judged on FB views at 24 h. Length test (<= 22 s vs 28-30 s) still waits.
