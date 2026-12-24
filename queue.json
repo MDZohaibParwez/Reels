@@ -3157,11 +3157,13 @@
    "platforms": [
     "facebook"
    ],
-   "approved": false,
-   "hold_note": "FACEBOOK ONLY: being posted by the CEO chat right now",
-   "posted": false,
-   "fb_done": false,
-   "order": 1
+   "approved": true,
+   "posted": true,
+   "fb_done": true,
+   "order": 1,
+   "fb_video_id": "2143126147091381",
+   "fb_posted_at": "2026-12-24 07:54 IST",
+   "posted_at": "2026-12-24T02:24:00Z"
   }
  ],
  "auto_submit": true,
