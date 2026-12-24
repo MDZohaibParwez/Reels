@@ -7,7 +7,7 @@ import argparse, os, subprocess, sys
 import cv2, numpy as np
 
 A = argparse.ArgumentParser(); A.add_argument("src"); A.add_argument("s", type=float); A.add_argument("e", type=float); A.add_argument("out")
-A.add_argument("--x", type=float, default=.5); A.add_argument("--top", type=float, default=0); A.add_argument("--height", type=float, default=1); A.add_argument("--face", type=float, default=.2, help="face height as a share of the picture height; other sizes (crowd) are ignored"); a = A.parse_args()
+A.add_argument("--x", type=float, default=.5); A.add_argument("--xmax", type=float, default=1, help="right edge of the cut never goes beyond this share of the width (keeps a channel logo out)"); A.add_argument("--top", type=float, default=0); A.add_argument("--height", type=float, default=1); A.add_argument("--face", type=float, default=.2, help="face height as a share of the picture height; other sizes (crowd) are ignored"); a = A.parse_args()
 tmp = a.out + ".src.mkv"
 if not os.path.exists(tmp):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a.s), "-t", str(a.e - a.s), "-i", a.src, "-map", "0:v:0", "-map", "0:a:0", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "10", "-c:a", "pcm_s16le", tmp], check=True)
@@ -38,6 +38,6 @@ p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt
                       "-c:v", "libx264", "-preset", "veryfast", "-crf", "13", "-pix_fmt", "yuv420p", "-c:a", "pcm_s16le", "-shortest", a.out], stdin=subprocess.PIPE)
 z = 1920 / ch
 for f, cx in zip(F, out):
-    l = float(np.clip(cx - cw / 2, 0, w - cw))
+    l = float(np.clip(cx - cw / 2, 0, min(w, a.xmax * w) - cw))
     p.stdin.write(cv2.warpAffine(f, np.float32([[z, 0, -l * z], [0, z, -top * z]]), (1080, 1920), flags=cv2.INTER_CUBIC).tobytes())
 p.stdin.close(); p.wait(); print(a.out, len(F), "frames", "faces", len(X), "of", (len(F) + 3) // 4, "cuts", C, "x %.2f-%.2f" % (x.min() / w, x.max() / w), "face px", round(pw or 0))
