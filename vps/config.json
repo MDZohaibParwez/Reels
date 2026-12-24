@@ -1,0 +1,74 @@
+{
+  "note": "VPS reel poster settings (no secrets here). paused=true stops ALL posting from the VPS on its next run (Content Dept Head or owner can flip it). Secrets live only on the VPS in /opt/reelposter/secrets/secrets.env.",
+  "paused": false,
+  "tz": "Asia/Kolkata",
+  "graph_version": "v23.0",
+  "git_branch": "main",
+  "queues": {
+    "mictalk": {
+      "file": "queue.json",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
+      "ig_user_id": "17841472551282075",
+      "fb_page_id": "1373322172540123",
+      "respect_min_score": false,
+      "default_pays_on": [
+        "instagram"
+      ],
+      "platforms_field": "platforms",
+      "lanes": {
+        "facebook": {
+          "order_field": "order",
+          "done_field": "fb_done",
+          "time_field": "fb_posted_at",
+          "cap": 6,
+          "note": "Every slot (05:52 08:52 12:52 17:52 20:52 23:52 IST), one reel, smallest 'order' first. Target 1M FB views by 8 Jan 2027 (RULE 42)."
+        },
+        "instagram": {
+          "order_field": "ig_order",
+          "done_field": "ig_done",
+          "time_field": "posted_at",
+          "cap": 2,
+          "note": "08:52 and 12:52 IST only, smallest 'ig_order' first, Content Rewards submit right after when the reel has a campaign link."
+        }
+      }
+    },
+    "gaming": {
+      "file": "queue_gaming.json",
+      "platforms_field": "platforms",
+      "platforms": [
+        "youtube",
+        "facebook"
+      ],
+      "fb_page_id": "1426903957175105",
+      "youtube_feed": "vps/feeds/gaming_youtube.xml",
+      "respect_min_score": false,
+      "default_pays_on": [
+        "youtube"
+      ],
+      "caps": {
+        "youtube": 1,
+        "facebook": 1
+      }
+    }
+  },
+  "min_score_default": 72,
+  "owner_release_words": [
+    "zohaib",
+    "owner"
+  ],
+  "content_rewards": {
+    "login_url": "https://contentrewards.com/login?role=creator",
+    "code_sender": "noreply@contentrewards.com",
+    "submit_timeout_s": 60
+  },
+  "youtube": {
+    "backend": "zapier_rss",
+    "watch_minutes": 240,
+    "alert_after_minutes": 60
+  },
+  "rules_note": "LESSONS RULE 42 (24 Dec 2026): no score system. Every approved reel is posted once per platform; approval happens before (LAYAK check).",
+  "notify_success": false
+}

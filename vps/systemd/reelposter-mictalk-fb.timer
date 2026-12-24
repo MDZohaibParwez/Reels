@@ -1,0 +1,9 @@
+[Unit]
+Description=Facebook line: next mictalkclips reel by "order" (6 slots a day, RULE 42)
+
+[Timer]
+OnCalendar=*-*-* 05,08,12,17,20,23:52:00 Asia/Kolkata
+Unit=reelposter@post-mictalk-facebook.service
+
+[Install]
+WantedBy=timers.target

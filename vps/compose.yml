@@ -1,0 +1,11 @@
+# Used by the systemd timers and the `reelposter` command on the VPS.
+services:
+  poster:
+    build: .
+    image: reelposter:latest
+    volumes:
+      - /opt/reelposter/repo:/repo
+      - /opt/reelposter/state:/state
+      - /opt/reelposter/secrets:/secrets
+      - /opt/reelposter/keys:/keys:ro
+    shm_size: "1gb"

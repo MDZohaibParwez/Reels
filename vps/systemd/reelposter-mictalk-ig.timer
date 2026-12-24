@@ -1,0 +1,9 @@
+[Unit]
+Description=Instagram line: next mictalkclips reel by "ig_order" + Content Rewards submit (08:50 and 12:50 IST)
+
+[Timer]
+OnCalendar=*-*-* 08,12:50:00 Asia/Kolkata
+Unit=reelposter@post-mictalk-instagram.service
+
+[Install]
+WantedBy=timers.target
