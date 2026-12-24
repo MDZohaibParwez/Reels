@@ -1857,6 +1857,7 @@ In premium.py a mixed background only gives a warning: move the text, do not dec
 Reference: clips/2026-12-24_elon_10_percent_v3.mp4.
 
 ## RULE 46 - SIMPLE EDIT, BUT ALIVE (24 Dec 2026; morning: "over edit ekdum nahi karna", 12:07: "video bahut boring type se dikh rahi hai")
+RULE 47 (music) belongs to this rule: never make a reel without reading both.
 Talking-head reels are made with `tools/talk.py` -> `tools/clean.py` and nothing else. premium.py stays only for campaign briefs that ask for cards.
 - Font Poppins ExtraBold (tools/fonts), white, ONE accent word in yellow. One line at a time (hook and end question: two lines), always in the same place.
 - Strongest line first. A story has a turn: problem / doubt first, the good part last (re-order the sentences if the meaning stays true).

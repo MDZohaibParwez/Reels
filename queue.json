@@ -3262,18 +3262,18 @@
     "readable": "yes: white plate, navy text"
    },
    "source": "same town hall, 726.6-746.6 + 749.9-754.4 + 754.5-759.5",
-   "file": "clips/2026-12-24_obama_at_20.mp4",
-   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-24_obama_at_20.mp4",
-   "rights": "public domain (US government work), credited",
+   "file": "clips/2026-12-24_obama_at_20_v3.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-24_obama_at_20_v3.mp4",
+   "rights": "public domain (US government), credited; music composed by tools/score.py",
    "platforms": [
     "facebook",
     "instagram"
    ],
-   "approved": false,
+   "approved": true,
    "posted": false,
-   "edit": "tools/talk.py + clean.py, RULE 46",
+   "edit": "tools/clean.py v3, RULE 46 + 47",
    "lane": "own page, Facebook views target",
-   "hold_note": "TECHNICAL DEFECT (owner, 24 Dec 12:07): white plate behind the text and one flat boring music loop. Never post this file. A new version replaces it and sets approved=true again."
+   "approved_by": "owner's rules of 24 Dec 12:07 (no plate, music follows the story)"
   },
   {
    "id": "2026-12-24_michelle_too_high",
