@@ -3187,10 +3187,11 @@
     "facebook",
     "instagram"
    ],
-   "approved": true,
+   "approved": false,
    "posted": false,
    "edit": "tools/talk.py + clean.py, RULE 46",
-   "lane": "own page, Facebook views target"
+   "lane": "own page, Facebook views target",
+   "hold_note": "TECHNICAL DEFECT (owner, 24 Dec 12:07): white plate behind the text and one flat boring music loop. Never post this file. A new version replaces it and sets approved=true again."
   },
   {
    "id": "2026-12-24_obama_father",
@@ -3212,10 +3213,11 @@
    "platforms": [
     "facebook"
    ],
-   "approved": true,
+   "approved": false,
    "posted": false,
    "edit": "tools/talk.py + clean.py, RULE 46",
-   "lane": "own page, Facebook views target"
+   "lane": "own page, Facebook views target",
+   "hold_note": "TECHNICAL DEFECT (owner, 24 Dec 12:07): white plate behind the text and one flat boring music loop. Never post this file. A new version replaces it and sets approved=true again."
   },
   {
    "id": "2026-12-24_obama_work",
@@ -3239,10 +3241,11 @@
     "facebook",
     "instagram"
    ],
-   "approved": true,
+   "approved": false,
    "posted": false,
    "edit": "tools/talk.py + clean.py, RULE 46",
-   "lane": "own page, Facebook views target"
+   "lane": "own page, Facebook views target",
+   "hold_note": "TECHNICAL DEFECT (owner, 24 Dec 12:07): white plate behind the text and one flat boring music loop. Never post this file. A new version replaces it and sets approved=true again."
   },
   {
    "id": "2026-12-24_obama_at_20",
@@ -3266,10 +3269,11 @@
     "facebook",
     "instagram"
    ],
-   "approved": true,
+   "approved": false,
    "posted": false,
    "edit": "tools/talk.py + clean.py, RULE 46",
-   "lane": "own page, Facebook views target"
+   "lane": "own page, Facebook views target",
+   "hold_note": "TECHNICAL DEFECT (owner, 24 Dec 12:07): white plate behind the text and one flat boring music loop. Never post this file. A new version replaces it and sets approved=true again."
   },
   {
    "id": "2026-12-24_michelle_too_high",
@@ -3294,9 +3298,10 @@
     "facebook",
     "instagram"
    ],
-   "approved": true,
+   "approved": false,
    "posted": false,
-   "edit": "tools/talk.py + clean.py, RULE 46"
+   "edit": "tools/talk.py + clean.py, RULE 46",
+   "hold_note": "TECHNICAL DEFECT (owner, 24 Dec 12:07): white plate behind the text and one flat boring music loop. Never post this file. A new version replaces it and sets approved=true again."
   },
   {
    "id": "2026-12-24_elon_10_percent",
@@ -3321,9 +3326,10 @@
     "facebook",
     "instagram"
    ],
-   "approved": true,
+   "approved": false,
    "posted": false,
-   "edit": "tools/talk.py + clean.py, RULE 46"
+   "edit": "tools/talk.py + clean.py, RULE 46",
+   "hold_note": "TECHNICAL DEFECT (owner, 24 Dec 12:07): white plate behind the text and one flat boring music loop. Never post this file. A new version replaces it and sets approved=true again."
   },
   {
    "id": "2026-12-24_elon_joke",
@@ -3346,9 +3352,10 @@
    "platforms": [
     "facebook"
    ],
-   "approved": true,
+   "approved": false,
    "posted": false,
-   "edit": "tools/talk.py + clean.py, RULE 46"
+   "edit": "tools/talk.py + clean.py, RULE 46",
+   "hold_note": "TECHNICAL DEFECT (owner, 24 Dec 12:07): white plate behind the text and one flat boring music loop. Never post this file. A new version replaces it and sets approved=true again."
   }
  ],
  "auto_submit": true,
