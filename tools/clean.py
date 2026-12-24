@@ -70,7 +70,7 @@ def main():
     WEAK = set("a an the i to of in on at and or but that my your his our is was were be if for with it we you they he she so as by not very".split()); ph, cur = [], []
     j = []
     for w in words:                                     # "one" "-man" / "105" ",100" are one word
-        if j and re.match(r"^[-,.%]\S", w["w"]) and w["p"] == j[-1]["p"]: j[-1]["w"] += w["w"]; j[-1]["e"] = w["e"]
+        if j and re.match(r"^(%|[-,.]\S)", w["w"]) and w["p"] == j[-1]["p"]: j[-1]["w"] += w["w"]; j[-1]["e"] = w["e"]
         else: j.append(dict(w))
     words = [w for w in j if fx.get(norm(w["w"]), "x") != ""]
     for k, w in enumerate(words):

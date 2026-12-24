@@ -3195,7 +3195,7 @@
   {
    "id": "2026-12-24_obama_father",
    "hook": "Obama met his [father] for just one month",
-   "order": 2,
+   "order": 4,
    "caption": "Obama met his father for just one month 💙\nHe was 10. His mom had him at 18, then studied, worked and raised two kids with help from his grandparents. This is his answer to a boy who asked how he learned to be a good dad.\nWho raised you?\n\nVideo: The White House, July 2014\n#obama #barackobama #mom #family",
    "layak": {
     "famous_face": "yes, first frame",
@@ -3220,8 +3220,8 @@
   {
    "id": "2026-12-24_obama_work",
    "hook": "Obama: nothing worthwhile [falls] in your lap",
-   "order": 4,
-   "ig_order": 2,
+   "order": 6,
+   "ig_order": 4,
    "caption": "Obama: nothing worthwhile just falls in your lap 🏀\nHe tells students that Steph Curry and Ray Allen took thousands of shots a day, so the big shot became muscle memory. Talent came first, but they still worked.\nWhat do you practice daily?\n\nVideo: The White House, July 2014\n#obama #stephcurry #motivation #hardwork",
    "layak": {
     "famous_face": "yes, first frame",
@@ -3247,8 +3247,8 @@
   {
    "id": "2026-12-24_obama_at_20",
    "hook": "Obama changed his life at [20]",
-   "order": 6,
-   "ig_order": 4,
+   "order": 8,
+   "ig_order": 5,
    "caption": "Obama changed his life at 20 📚\nHe says he was too casual about his studies in his first two years of college. Then he set small goals, like reading a certain number of books a month, and the goals grew from there.\nYour one small goal for 2027?\n\nVideo: The White House, July 2014\n#obama #goals #2027 #selfimprovement",
    "layak": {
     "famous_face": "yes, first frame",
@@ -3270,6 +3270,85 @@
    "posted": false,
    "edit": "tools/talk.py + clean.py, RULE 46",
    "lane": "own page, Facebook views target"
+  },
+  {
+   "id": "2026-12-24_michelle_too_high",
+   "hook": "Teachers told Michelle Obama she aimed [too high]",
+   "order": 2,
+   "ig_order": 2,
+   "caption": "Teachers told Michelle Obama she aimed too high 🎓\nSome of them said she would never get into a school like Princeton. Her parents never went to college and there was no money for a tutor. She used the doubt as fuel, got in, and later became a lawyer and First Lady.\nWho said you couldn't?\n\nVideo: The White House, November 2013\n#michelleobama #motivation #education #nevergiveup",
+   "layak": {
+    "famous_face": "yes, first frame",
+    "useful": "yes: use the doubt as fuel; a family without money or college",
+    "real_line_2s": "yes: 0.0 s",
+    "hd_and_rights": "yes: US government recording, public domain, credited",
+    "different": "yes: new format (RULE 46)",
+    "readable": "yes: white plate, navy text"
+   },
+   "source": "White House, First Lady at Bell Multicultural High School, 12 Nov 2013 (Public Domain), 389.5-399.4 + 400.1-403.2 + 471.5-485.9",
+   "file": "clips/2026-12-24_michelle_too_high.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-24_michelle_too_high.mp4",
+   "lane": "own page, Facebook views target",
+   "rights": "public domain (US government work), credited",
+   "platforms": [
+    "facebook",
+    "instagram"
+   ],
+   "approved": true,
+   "posted": false,
+   "edit": "tools/talk.py + clean.py, RULE 46"
+  },
+  {
+   "id": "2026-12-24_elon_10_percent",
+   "hook": "Elon Musk gave SpaceX a [10% chance]",
+   "order": 3,
+   "ig_order": 3,
+   "caption": "Elon Musk gave SpaceX a 10% chance of reaching orbit 📉\nHe put his PayPal money into SpaceX and Tesla, and in 2008 both almost went bankrupt. The first three Falcon 1 launches failed. The fourth used all the money they had left, and it worked.\nWould you bet your last dollar?\n\nVideo: NASA, May 2020\n#elonmusk #spacex #tesla #startup",
+   "layak": {
+    "famous_face": "yes, first frame",
+    "useful": "yes: he doubted it too, three failures, last money, then it worked",
+    "real_line_2s": "yes: 0.0 s",
+    "hd_and_rights": "yes: US government recording, public domain, credited",
+    "different": "yes: new format (RULE 46)",
+    "readable": "yes: white plate, navy text"
+   },
+   "source": "NASA Demo-2 postlaunch news conference, 30 May 2020, 2765.9-2773.4 + 2784.5-2799.0 + 2803.2-2806.3 + 2832.2-2838.2",
+   "file": "clips/2026-12-24_elon_10_percent.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-24_elon_10_percent.mp4",
+   "lane": "own page, Facebook views target",
+   "rights": "public domain (US government work), credited",
+   "platforms": [
+    "facebook",
+    "instagram"
+   ],
+   "approved": true,
+   "posted": false,
+   "edit": "tools/talk.py + clean.py, RULE 46"
+  },
+  {
+   "id": "2026-12-24_elon_joke",
+   "hook": "The joke Elon Musk heard [12,000] times",
+   "order": 5,
+   "caption": "The joke Elon Musk says he heard 12,000 times 😅\nHow do you make a small fortune in the rocket industry? Start with a large one. He admits it almost came true, then SpaceX flew NASA astronauts to orbit.\nWho laughed at your dream?\n\nVideo: NASA, May 2020\n#elonmusk #spacex #motivation #startup",
+   "layak": {
+    "famous_face": "yes, first frame",
+    "useful": "yes: people laughed, he kept going",
+    "real_line_2s": "yes: 0.0 s",
+    "hd_and_rights": "yes: US government recording, public domain, credited",
+    "different": "yes: new format (RULE 46)",
+    "readable": "yes: white plate, navy text"
+   },
+   "source": "same news conference, 2811.0-2829.8",
+   "file": "clips/2026-12-24_elon_joke.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-24_elon_joke.mp4",
+   "lane": "own page, Facebook views target",
+   "rights": "public domain (US government work), credited",
+   "platforms": [
+    "facebook"
+   ],
+   "approved": true,
+   "posted": false,
+   "edit": "tools/talk.py + clean.py, RULE 46"
   }
  ],
  "auto_submit": true,

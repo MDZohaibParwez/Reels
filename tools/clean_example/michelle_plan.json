@@ -1,0 +1,44 @@
+{
+ "src": "https://obamawhitehouse.archives.gov/videos/2013/November/111213_First_Lady_Bell_HS.mp4",
+ "audio": "../mi/mi.f32",
+ "words": "../mi/mi.words.json",
+ "face": 0.235,
+ "height": 0.82,
+ "top": 0.06,
+ "y": 1420,
+ "credit": "Video: The White House",
+ "grade": {
+  "gamma": 1.04,
+  "contrast": 1.02,
+  "sat": 1.03,
+  "bright": 0.0
+ },
+ "ranges": [
+  [
+   389.6,
+   399.4,
+   0.54
+  ],
+  [
+   400.1,
+   403.2,
+   0.52
+  ],
+  [
+   471.45,
+   485.85,
+   0.52
+  ]
+ ],
+ "hook": "Teachers told Michelle Obama she aimed *too\\hhigh*",
+ "end": "Who said *you* couldn't?",
+ "gold": [
+  "too",
+  "high",
+  "never",
+  "doubt",
+  "opposite",
+  "fuel",
+  "proudest"
+ ]
+}
