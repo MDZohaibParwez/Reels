@@ -1857,18 +1857,21 @@ Reference: clips/2026-12-24_jre_ozempic.mp4. OLD RENDERS (before 24 Dec 07:45) a
 
 ## RULE 46 - SIMPLE EDIT, NEW FONT, NOTHING EXTRA (24 Dec 2026, owner: "text font nahi sahi hai ... over edit ekdum nahi karna")
 Talking-head reels are made with `tools/clean.py` and nothing else. premium.py stays only for campaign briefs that ask for cards.
-- Font Poppins Bold, white, ONE accent word in yellow. One text layer at a time in ONE place: hook (0 - 2.6 s) -> captions (2-4 words) -> end question.
+- Font Poppins Bold, navy text on a white plate, ONE accent word in crimson (`"ink": "box"`, the default of talk.py). One text layer at a time in ONE place: hook (0 - 2.6 s) -> captions (2-4 words) -> end question.
 - No cards, no emojis on the picture, no arrows, no zoom shakes, no SFX showers. Sound = voice + quiet music (~20-24 dB under the voice) + one soft swish when the hook leaves.
 - Face large, colours natural and warm, no dark shading, no outline. Source credit small at the top for the first seconds.
 - 18-40 s (a complete short story of 9-15 s is fine). The strongest sentence of the talk comes first, even if it was said later. Cuts only at pauses or sentence ends.
 - A line never ends on "the / I / a". Numbers are written as people read them ($1.3 billion, $105,100).
 - Look at stills at 0.1 s, 3 s, middle and end with `--frames` BEFORE the full render: is the mouth free? is the text readable on a phone? does anything look strange?
-- Example spec: `tools/clean_example/start100.json`.
+- Example plans: `tools/clean_example/elon18_plan.json`, `michelle_plan.json`. In a hook keep a number and its word on one line with `\\h` (`*18\\hyears*`). If the first frame has closed eyes, move the start of the first piece by 0.1 - 0.5 s in OUT.spec.json and run clean.py on it.
 ### SOURCES (in this order)
 1. **US GOVERNMENT VIDEO = PUBLIC DOMAIN, FREE, HD, FAMOUS FACES** (found 24 Dec 2026, best source so far). Works with plain curl / ffmpeg straight from the web address, no download needed.
    - White House archive: a page `https://obamawhitehouse.archives.gov/photos-and-video/video/YYYY/MM/DD/<name>` says "Public Domain" and has `/videos/YYYY/Month/<file>_HD.mp4` + `.mp3` + the official transcript.
      Find pages with a web search limited to obamawhitehouse.archives.gov (town hall, students, interns, commencement, graduates, young leaders, medal of freedom, NBA champions...).
      Used: `/videos/2014/July/072114_TownHall_HD.mp4` (My Brother's Keeper): father 1050 s, work 2501 s, at-20 goals 726 s, checklist every morning ~780-900 s.
+     Used: `/videos/2013/November/111213_First_Lady_Bell_HS.mp4` (Michelle Obama, 1080p): teachers said "too high" 389 s + 471 s. Still free there: 6 a.m. city bus every day 332-346 s, stayed up late for essays 438-459 s, "my story can be your story" ~540-600 s.
+     READY PAGES, NOT USED YET (all marked Public Domain): 2014/07/28/president-holds-town-hall-young-african-leaders (South Africa / Nigeria audience), 2015/04/09/president-obama-speaks-town-hall-young-leaders-americas-jamaica (`/videos/2015/April/040915_TownHallJamaica_HD.mp4`),
+     2016/03/23/remarks-president-obama-young-leaders-americas-initiative-town-hal, 2014/04/27/president-obama-speaks-young-southeast-asian-leaders-initiative-to, 2012/04/26/take-our-daughters-and-sons-work-day-2012 (Michelle Obama, funny answers to kids), 2010 Kalamazoo commencement. If a page answers 404, add `/index.html` or `?page=1`, or search the title again.
    - NASA: `https://images-api.nasa.gov/search?q=...&media_type=video`, files at images-assets.nasa.gov. Used: Demo-2 postlaunch news conference (Elon Musk in one clean close shot).
    - Life advice, money, work, family only. NO politics, no elections, no opinions about parties. Never make it look as if NASA or the White House supports the page. Credit "Video: NASA" / "Video: The White House".
 2. Creator vaults and clip kits that allow clipping: Jordan Welch vault (Iman Gadzhi, Luke Belmar, Airrack, Ryan Trahan, Wall Street / yacht / Miami millionaires), Joe Rogan clip kit.
