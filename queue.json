@@ -2893,7 +2893,7 @@
    "file": "clips/2026-12-23_jw_sneaker_gpa.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-23_jw_sneaker_gpa.mp4",
    "edit": "premium.py",
-   "approved": true,
+   "approved": false,
    "posted": false,
    "submitted": false,
    "score": 73,
@@ -2913,7 +2913,8 @@
    "ig_order": 120,
    "ig_done": false,
    "old_hold_note": "NOT auto-approved 23 Dec: blind 73 + precheck PASS = passes RULE 38 (72), but the scheduled task's prompt still says 78 and auto mode stopped the approval write. Owner release: 'post 2026-12-23_jw_sneaker_gpa'. | RELEASED by owner 24 Dec (below bar, his call).",
-   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video."
+   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video.",
+   "hold_note": "TECHNICAL DEFECT, do not approve this file: hook word 'now' cannot be read on the white window. Re-render with RULE 43 (text ink) first."
   },
   {
    "hook": "His parents thought his [$600K] was fake",
@@ -2987,7 +2988,7 @@
    "fb_done": false,
    "old_hold_note": "NOT auto-approved 23 Dec: blind 73 + precheck PASS = passes RULE 38 (72), but the scheduled task's prompt still says 78 and auto mode stopped the approval write. Owner release: 'post 2026-12-23_airrack_7_cents'. | RELEASED by owner 24 Dec (below bar, his call).",
    "release_note": "Owner 24 Dec 2026: score system off, upload every finished video.",
-   "hold_note": "FACEBOOK ONLY: posted directly on Facebook by the CEO chat on 24-25 Dec, in this order. Not for the Instagram slots."
+   "hold_note": "TECHNICAL DEFECT, do not approve this file: hook word 'then' is covered and the text sits on the hand. Re-render with RULE 43 (text ink) first."
   },
   {
    "id": "2026-12-23_trahan_penny",
@@ -3117,7 +3118,7 @@
    "file": "clips/2026-12-24_iman_money_happy.mp4",
    "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-24_iman_money_happy.mp4",
    "edit": "premium.py",
-   "approved": true,
+   "approved": false,
    "posted": false,
    "submitted": false,
    "platforms": [
@@ -3134,7 +3135,8 @@
    "ig_order": 140,
    "ig_done": false,
    "old_hold_note": "auto-CEO 2026-12-24: NOT approved - blind 62 < 78 / < 72 after 2 fix rounds. Layout cannot carry white text (white tee); a re-edit needs the M132 code fix (luma check / placement) or a different frame-0 shot. | RELEASED by owner 24 Dec (below bar, his call).",
-   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video."
+   "release_note": "Owner 24 Dec 2026: score system off, upload every finished video.",
+   "hold_note": "TECHNICAL DEFECT, do not approve this file: hook words 'money will not' cannot be read on the white shirt. Re-render with RULE 43 (text ink) first."
   }
  ],
  "auto_submit": true,
