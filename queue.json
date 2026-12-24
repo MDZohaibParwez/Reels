@@ -3187,11 +3187,14 @@
         "facebook",
         "instagram"
       ],
-      "approved": true,
+      "approved": false,
       "posted": false,
       "edit": "tools/clean.py v3, RULE 46 + 47",
       "lane": "own page, Facebook views target",
-      "approved_by": "owner's rules of 24 Dec 12:07 (no plate, music follows the story)"
+      "approved_by": "owner's rules of 24 Dec 12:07 (no plate, music follows the story)",
+      "hold": true,
+      "hold_note": "HOLD (owner 24 Dec 2026, RULE 48): biography only, no takeaway for the viewer. Not a score hold - do not re-approve this render; the moment may be re-made only if a real lesson is found.",
+      "held_by": "thread 24 Dec 18:31 IST, owner on call: 'jo karna hai karo'"
     },
     {
       "id": "2026-12-24_obama_father",
@@ -3213,11 +3216,14 @@
       "platforms": [
         "facebook"
       ],
-      "approved": true,
+      "approved": false,
       "posted": false,
       "edit": "tools/clean.py v3, RULE 46 + 47",
       "lane": "own page, Facebook views target",
-      "approved_by": "owner's rules of 24 Dec 12:07 (no plate, music follows the story)"
+      "approved_by": "owner's rules of 24 Dec 12:07 (no plate, music follows the story)",
+      "hold": true,
+      "hold_note": "HOLD (owner 24 Dec 2026, RULE 48): biography only, no takeaway for the viewer. Not a score hold - do not re-approve this render; the moment may be re-made only if a real lesson is found.",
+      "held_by": "thread 24 Dec 18:31 IST, owner on call: 'jo karna hai karo'"
     },
     {
       "id": "2026-12-24_obama_work",
@@ -3241,11 +3247,14 @@
         "facebook",
         "instagram"
       ],
-      "approved": true,
+      "approved": false,
       "posted": false,
       "edit": "tools/clean.py v3, RULE 46 + 47",
       "lane": "own page, Facebook views target",
-      "approved_by": "owner's rules of 24 Dec 12:07 (no plate, music follows the story)"
+      "approved_by": "owner's rules of 24 Dec 12:07 (no plate, music follows the story)",
+      "hold": true,
+      "hold_note": "HOLD (owner 24 Dec 2026, RULE 48): biography only, no takeaway for the viewer. Not a score hold - do not re-approve this render; the moment may be re-made only if a real lesson is found.",
+      "held_by": "thread 24 Dec 18:31 IST, owner on call: 'jo karna hai karo'"
     },
     {
       "id": "2026-12-24_obama_at_20",
@@ -3269,11 +3278,14 @@
         "facebook",
         "instagram"
       ],
-      "approved": true,
+      "approved": false,
       "posted": false,
       "edit": "tools/clean.py v3, RULE 46 + 47",
       "lane": "own page, Facebook views target",
-      "approved_by": "owner's rules of 24 Dec 12:07 (no plate, music follows the story)"
+      "approved_by": "owner's rules of 24 Dec 12:07 (no plate, music follows the story)",
+      "hold": true,
+      "hold_note": "HOLD (owner 24 Dec 2026, RULE 48): biography only, no takeaway for the viewer. Not a score hold - do not re-approve this render; the moment may be re-made only if a real lesson is found.",
+      "held_by": "thread 24 Dec 18:31 IST, owner on call: 'jo karna hai karo'"
     },
     {
       "id": "2026-12-24_michelle_too_high",
@@ -3362,10 +3374,13 @@
       "platforms": [
         "facebook"
       ],
-      "approved": true,
+      "approved": false,
       "posted": false,
       "edit": "tools/clean.py v3, RULE 46 + 47",
-      "approved_by": "owner's rules of 24 Dec 12:07 (no plate, music follows the story)"
+      "approved_by": "owner's rules of 24 Dec 12:07 (no plate, music follows the story)",
+      "hold": true,
+      "hold_note": "HOLD (owner 24 Dec 2026, RULE 48): biography only, no takeaway for the viewer. Not a score hold - do not re-approve this render; the moment may be re-made only if a real lesson is found.",
+      "held_by": "thread 24 Dec 18:31 IST, owner on call: 'jo karna hai karo'"
     }
   ],
   "auto_submit": true,
