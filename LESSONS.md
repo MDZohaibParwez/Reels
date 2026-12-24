@@ -1849,21 +1849,36 @@ Free Speed moments (Aspire with Emma Grede episode, timestamps of the Frame.io f
 The dark gradient at the top of every reel and the dark band behind mg.py "over" cards were still black shading behind text. Both are gone in code:
 premium.py draws the top gradient only with scenes `"topgrad": true` (do not use it), vignette 0.38 -> 0.14, mg.py "over" = a clean coloured rounded card
 (`"panel_color": "#14287A"`), and any full card can take `"bg_color": "#2347D9"` instead of the near-black background. Use bright colours.
-## RULE 45 - ONE CLEAN INK PER TEXT BLOCK, PLATE WHEN THE PICTURE IS MIXED (24 Dec 2026, fixes RULE 43's mixed navy/white words)
-premium.py judges every text block on the WORST part of the picture under it. White readable everywhere -> white. Navy readable everywhere -> navy.
-Neither (white shirt + black microphone, bright window + dark hair) -> a white rounded plate with navy text and a crimson / deep accent word.
-scenes `"plate": true` = that look for the whole reel (use it whenever the speaker wears white or sits before a bright window).
-Reference: clips/2026-12-24_jre_ozempic.mp4. OLD RENDERS (before 24 Dec 07:45) are never posted again: they are in queue.json "archive" or on hold.
+## RULE 45 - NEVER A PLATE BEHIND TEXT (owner, 24 Dec 2026 12:07: "plate nahi lagegi editing mein ... rule yaad rakhna"; replaces the plate look of the same morning)
+No plate, no box, no bubble, no outline, no shadow, no dark smoke behind any text, in every tool and every format. clean.py and premium.py stop with an error when a plan asks for one.
+The text is readable because of WHERE it stands: white (or one accent word in yellow) on an EVEN part of the picture - wall, curtain, sky, dark suit. When there is none, clean.py makes room:
+`"headroom": 320-340` lets the background go on above the head and the text stands there (y 280-420), big, away from the mouth and away from the app buttons.
+In premium.py a mixed background only gives a warning: move the text, do not decorate it.
+Reference: clips/2026-12-24_elon_10_percent_v3.mp4.
 
-## RULE 46 - SIMPLE EDIT, NEW FONT, NOTHING EXTRA (24 Dec 2026, owner: "text font nahi sahi hai ... over edit ekdum nahi karna")
-Talking-head reels are made with `tools/clean.py` and nothing else. premium.py stays only for campaign briefs that ask for cards.
-- Font Poppins Bold, navy text on a white plate, ONE accent word in crimson (`"ink": "box"`, the default of talk.py). One text layer at a time in ONE place: hook (0 - 2.6 s) -> captions (2-4 words) -> end question.
-- No cards, no emojis on the picture, no arrows, no zoom shakes, no SFX showers. Sound = voice + quiet music (~20-24 dB under the voice) + one soft swish when the hook leaves.
-- Face large, colours natural and warm, no dark shading, no outline. Source credit small at the top for the first seconds.
-- 18-40 s (a complete short story of 9-15 s is fine). The strongest sentence of the talk comes first, even if it was said later. Cuts only at pauses or sentence ends.
-- A line never ends on "the / I / a". Numbers are written as people read them ($1.3 billion, $105,100).
-- Look at stills at 0.1 s, 3 s, middle and end with `--frames` BEFORE the full render: is the mouth free? is the text readable on a phone? does anything look strange?
-- Example plans: `tools/clean_example/elon18_plan.json`, `michelle_plan.json`. In a hook keep a number and its word on one line with `\\h` (`*18\\hyears*`). If the first frame has closed eyes, move the start of the first piece by 0.1 - 0.5 s in OUT.spec.json and run clean.py on it.
+## RULE 46 - SIMPLE EDIT, BUT ALIVE (24 Dec 2026; morning: "over edit ekdum nahi karna", 12:07: "video bahut boring type se dikh rahi hai")
+Talking-head reels are made with `tools/talk.py` -> `tools/clean.py` and nothing else. premium.py stays only for campaign briefs that ask for cards.
+- Font Poppins ExtraBold (tools/fonts), white, ONE accent word in yellow. One line at a time (hook and end question: two lines), always in the same place.
+- Strongest line first. A story has a turn: problem / doubt first, the good part last (re-order the sentences if the meaning stays true).
+- Something changes every 3-6 s, quietly: slow glide in every shot, 1-3 clean punch-ins on key words (`punch`), 1-3 REAL cutaways of 1.5-2.2 s (`broll`: the rocket when he says "launch"). Only allowed footage.
+- No cards, no emojis on the picture, no arrows, no shakes.
+- 15-35 s. No pause longer than 1 s, except the planned silence of RULE 47.
+- Look at `--frames` BEFORE the full render: open eyes at 0.1 s, text on an even area in every shot, no half logo in a corner (`xmax`), hair not touching the text.
+
+## RULE 47 - THE MUSIC TELLS THE STORY (owner, 24 Dec 2026: "background music ka poora course karaya tha"; his course = skill pro-video-sound-design)
+Mistake (M137): the first seven reels of this format had one flat loop (calm_pro) under everything, about 30 dB under the voice. Nobody could feel it. Never again: clean.py has no loop any more.
+**Every reel gets its own piece**, composed for its seconds by `tools/score.py` (our own notes, sampled orchestra, free licence, no credits). The plan is part of the edit:
+`"music": {"mood": M, "build": t1, "stop": [t2, d], "lift": t3}`
+1. **mood**: build = tense pulse -> heroic (money, risk, launch) | rise = lonely piano -> proud with claps (doubt, school, being rejected) | tender = piano, cello, warm strings (family, loss) |
+   drive = dark piano + 808 -> brass (sport, hard work) | playful = pizzicato with stops -> guitar and claps (jokes) | steady = guitar and piano -> hopeful strings (habits, advice).
+2. **lift** = the first word after which the story turns good. The big downbeat lands exactly on it (the tempo is fitted to it).
+3. **stop** = 0.5-1.1 s of real silence right before the most important line (often right before the lift, or at the shock word: "it went to ... 0 %").
+4. **build** = where the stakes get bigger: strings, low drums and a rising bass join.
+5. Real ending: the last chord comes with the end question, music goes up, fades with the picture.
+**Effects** (`sfx`, his own pack): riser into the silence (-20 dB), hit on the lift (-15 dB), whoosh / deep on a cutaway (-17 dB), heartbeat that gets faster for fear or adrenaline (-13 dB), own sound of the shot (rocket) as `amb`. At most one effect every 3 s.
+**Levels are made by the program and MEASURED** (last line of OUT.mp4.cues.txt): music 20-24 dB under the voice while he speaks (goes down before the word starts), about -9 to -12 dB in pauses, about -7 dB under the end question,
+whole reel about -14.4 LUFS, peak <= -1.4 dB. `"ok": false` = do not queue it. Fix only the sound with `clean.py SPEC OUT --sound` (30 s).
+The cue sheet (time | visual | BGM | SFX) is written next to every reel; read it once: does the sound do something at every turn of the story?
 ### SOURCES (in this order)
 1. **US GOVERNMENT VIDEO = PUBLIC DOMAIN, FREE, HD, FAMOUS FACES** (found 24 Dec 2026, best source so far). Works with plain curl / ffmpeg straight from the web address, no download needed.
    - White House archive: a page `https://obamawhitehouse.archives.gov/photos-and-video/video/YYYY/MM/DD/<name>` says "Public Domain" and has `/videos/YYYY/Month/<file>_HD.mp4` + `.mp3` + the official transcript.
@@ -1879,5 +1894,5 @@ Talking-head reels are made with `tools/clean.py` and nothing else. premium.py s
 **NEVER: footage with somebody's watermark or timecode burned in (screeners, stock previews). Cropping or blurring a watermark away is not allowed.** (24 Dec: four Warren Buffett reels from a Kunhardt screener were stopped for this, before posting.)
 Shared Speed footage (Frame.io) is dead since Dec: needs a new link from the campaign.
 ### HOW TO MAKE ONE (about 10 minutes)
-`python3 tools/talk.py --listen VIDEO NAME 600-780 1000-1180` (text with times) -> write PLAN.json (see the head of tools/talk.py, example in tools/clean_example/) -> `--frames 0.2,3,10,20` and LOOK -> full render -> precheck.py --fb.
+`python3 tools/talk.py --listen VIDEO NAME 600-780 1000-1180` (text with times) -> write PLAN.json (see the head of tools/talk.py, examples in tools/clean_example/) -> `--timeline` (every word with its second) -> put music / punch / broll / sfx into the plan -> `--frames 0.1,3,10,20` and LOOK -> full render -> precheck.py --fb.
 ### TWO REELS OF THE SAME PERSON never go out back to back.

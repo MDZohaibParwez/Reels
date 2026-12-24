@@ -1,18 +1,5 @@
 {
  "src": "https://obamawhitehouse.archives.gov/videos/2013/November/111213_First_Lady_Bell_HS.mp4",
- "audio": "../mi/mi.f32",
- "words": "../mi/mi.words.json",
- "face": 0.235,
- "height": 0.82,
- "top": 0.06,
- "y": 1420,
- "credit": "Video: The White House",
- "grade": {
-  "gamma": 1.04,
-  "contrast": 1.02,
-  "sat": 1.03,
-  "bright": 0.0
- },
  "ranges": [
   [
    389.6,
@@ -30,7 +17,12 @@
    0.52
   ]
  ],
- "hook": "Teachers told Michelle Obama she aimed *too\\hhigh*",
+ "face": 0.235,
+ "height": 0.82,
+ "top": 0.06,
+ "audio": "NAME.f32",
+ "words": "NAME.words.json",
+ "hook": "Michelle Obama was told she aimed *too\\hhigh*",
  "end": "Who said *you* couldn't?",
  "gold": [
   "too",
@@ -40,5 +32,34 @@
   "opposite",
   "fuel",
   "proudest"
+ ],
+ "credit": "Video: The White House",
+ "headroom": 330,
+ "y": 320,
+ "grade": {
+  "gamma": 1.05,
+  "contrast": 1.03,
+  "sat": 1.03,
+  "bright": 0.0
+ },
+ "music": {
+  "mood": "rise",
+  "build": 5.3,
+  "stop": [
+   11.55,
+   0.6
+  ],
+  "lift": 12.15
+ },
+ "punch": [
+  6.1,
+  16.7
+ ],
+ "sfx": [
+  {
+   "t": 12.1,
+   "f": "riser",
+   "db": -20
+  }
  ]
 }

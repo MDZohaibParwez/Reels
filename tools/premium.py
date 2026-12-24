@@ -151,6 +151,7 @@ def deep(rgb):
 
 
 def plate_inks(placed):
+    raise SystemExit("STOP: plates behind text are forbidden (owner, 24 Dec 2026, RULE 45)")
     """RULE 45: the same clean plate look for a whole block (scenes "plate": true = every hook, caption and end question over footage)."""
     o = {n: (NAVY if tuple(p[4][:3]) == (255, 255, 255) else deep(p[4][:3])) for n, p in enumerate(placed)}; o["plate"] = (255, 255, 255); return o
 
@@ -174,7 +175,10 @@ def inks_for(placed, ox, oy, make_bg):
     for n, (x, y, t, f, c, i) in enumerate(placed):
         if ok_w: out[n] = WHITE if isw(c) or _contrast(float(_rel_lum(c[:3])), hi_[n]) < 1.9 else tuple(c[:3])
         else: out[n] = NAVY if isw(c) else deep(c[:3])
-    if not ok_w and not ok_n: out["plate"] = WHITE
+    if not ok_w and not ok_n:      # owner 24 Dec 12:07: NEVER a plate. Take the ink that is less bad and say so: the text has to move to an even area.
+        w = min(_contrast(1.0, h) for h in hi_) >= min(_contrast(navyL, l) for l in lo_)
+        for n, p in enumerate(placed): out[n] = (WHITE if isw(p[4]) else tuple(p[4][:3])) if w else (NAVY if isw(p[4]) else deep(p[4][:3]))
+        print("WARN RULE 45: text over a mixed picture - move it to an even area (headroom / hook_y / cap_y)", file=sys.stderr)
     _INKS[key] = (placed, out)   # keep the list alive so its id is never reused
     return out
 

@@ -1,0 +1,94 @@
+{
+ "src": "https://images-assets.nasa.gov/video/NASA%E2%80%99s%20SpaceX%20Demonstration%20Mission%202%20Postlaunch%20News%20Conference/NASA%E2%80%99s%20SpaceX%20Demonstration%20Mission%202%20Postlaunch%20News%20Conference~orig.mp4",
+ "ranges": [
+  [
+   2765.92,
+   2773.4,
+   0.53
+  ],
+  [
+   2784.45,
+   2799.0,
+   0.5
+  ],
+  [
+   2803.2,
+   2806.3,
+   0.5
+  ],
+  [
+   2832.2,
+   2838.2,
+   0.53
+  ]
+ ],
+ "face": 0.29,
+ "height": 0.94,
+ "top": 0,
+ "audio": "NAME.f32",
+ "words": "NAME.words.json",
+ "hook": "Elon Musk gave SpaceX a *10%\\hchance*",
+ "end": "Would *you* bet your last dollar?",
+ "gold": [
+  "10%",
+  "all",
+  "bankrupt",
+  "fourth",
+  "doubted"
+ ],
+ "fix": {
+  "enrolling": "rolling",
+  "into": ""
+ },
+ "credit": "Video: NASA",
+ "headroom": 340,
+ "y": 335,
+ "grade": {
+  "gamma": 1.05,
+  "contrast": 1.03,
+  "sat": 1.03,
+  "bright": 0.0
+ },
+ "music": {
+  "mood": "build",
+  "build": 7.7,
+  "stop": [
+   21.95,
+   0.6
+  ],
+  "lift": 22.55
+ },
+ "punch": [
+  15.9,
+  30.0
+ ],
+ "broll": [
+  {
+   "t": 11.9,
+   "d": 1.9,
+   "src": "https://images-assets.nasa.gov/video/KSC-20200530-MH-AJW01-0001-SpaceX_Demo-2_Isolated_Launch_Views-3250046/KSC-20200530-MH-AJW01-0001-SpaceX_Demo-2_Isolated_Launch_Views-3250046~orig.mp4",
+   "s": 13.0,
+   "x": 0.42,
+   "amb": null,
+   "fx": "whoosh"
+  },
+  {
+   "t": 24.0,
+   "d": 1.9,
+   "src": "https://images-assets.nasa.gov/video/KSC-20200530-MH-AJW01-0001-SpaceX_Demo-2_Isolated_Launch_Views-3250046/KSC-20200530-MH-AJW01-0001-SpaceX_Demo-2_Isolated_Launch_Views-3250046~orig.mp4",
+   "s": 541.0,
+   "x": 0.5,
+   "amb": -26,
+   "fx": "deep"
+  },
+  {
+   "t": 27.7,
+   "d": 2.1,
+   "src": "https://images-assets.nasa.gov/video/KSC-20200530-MH-AJW01-0001-SpaceX_Demo-2_Isolated_Launch_Views-3250046/KSC-20200530-MH-AJW01-0001-SpaceX_Demo-2_Isolated_Launch_Views-3250046~orig.mp4",
+   "s": 552.4,
+   "x": 0.5,
+   "amb": -15,
+   "fx": "deep"
+  }
+ ]
+}

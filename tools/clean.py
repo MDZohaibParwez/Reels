@@ -66,8 +66,7 @@ def auto_music(S, sents, dur):
 
 def mix(voice, dur, S, cues):
     """voice: float32 stereo. Returns the finished sound and the measured report."""
-    import pyloudnorm as pl; from pedalboard import Pedalboard, HighpassFilter, Compressor, PeakFilter, HighShelfFilter
-    from score import compose
+    from score import compose, setup; setup(); import pyloudnorm as pl; from pedalboard import Pedalboard, HighpassFilter, Compressor, PeakFilter, HighShelfFilter
     n = int(dur * SR); v = np.zeros((n, 2), np.float32); v[: min(n, len(voice))] = voice[:n]; M = S["music"]
     v = Pedalboard([HighpassFilter(75), PeakFilter(240, -1.5, 1), PeakFilter(3200, 2, .9), HighShelfFilter(9000, 1.5), Compressor(-24, 2.6, 6, 120)])(v.T, SR).T; met = pl.Meter(SR); v *= 10 ** ((-15.2 - met.integrated_loudness(v)) / 20)
     # where is he speaking? (100 blocks a second)

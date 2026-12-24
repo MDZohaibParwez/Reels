@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """One talking reel from one long HD video: pick the seconds, everything else is done here (RULE 46).
-python3 tools/talk.py PLAN.json OUT.mp4 [--frames 0.2,3,8,...]      --frames = only preview pictures, always look at them first
+python3 tools/talk.py PLAN.json OUT.mp4 [--timeline] [--frames 0.2,3,8,...]      --frames = only preview pictures, always look at them first
 PLAN.json: { "src": "file or https address", "audio": "16k mono float32 .f32 of the whole video", "words": "words json of the whole video",
   "ranges": [[start, end, x], ...]   seconds in the source, best sentence FIRST; x = where the face is (0..1) at that moment
   "face": 0.2                        face height as a share of the picture height
   "height": 1.0, "top": 0.0          use only this part of the picture height (0.85 = come closer)
   "pause": 1.0                       pauses longer than this are removed (never below 0.8, or it looks chopped)
-  + every key of clean.py: hook, end, gold, fix, credit, y, size, ink, grade, music ... }
+  "xmax": 0.9                        right limit of the cut (keeps a channel logo in the corner out)
+  + every key of clean.py: hook, end, gold, fix, credit, headroom, grade, and the TIMELINE keys music, punch, broll, sfx (see clean.py) }
+ORDER OF WORK: --timeline (prints every word with its second in the finished reel) -> write music / punch / broll / sfx into the plan
+  -> --frames and LOOK -> full render -> read OUT.mp4.cues.txt: the last line MEASURED must say "ok": true.
 words json + f32 come from:  python3 tools/talk.py --listen VIDEO NAME START-END START-END ...   (prints the text with times)"""
 import json, os, subprocess, sys
 import numpy as np
@@ -40,7 +43,7 @@ def main():
     for i, (s, e, x) in enumerate(P["ranges"]):
         f = f"{base}_f{s:.2f}.mov"
         if not os.path.exists(f):
-            subprocess.run([sys.executable, os.path.join(HERE, "follow.py"), P["src"], str(max(s - .7, 0)), str(e + .9), f, "--x", str(x), "--face", str(P.get("face", .2)), "--height", str(P.get("height", 1)), "--top", str(P.get("top", 0))], check=True)
+            subprocess.run([sys.executable, os.path.join(HERE, "follow.py"), P["src"], str(max(s - .7, 0)), str(e + .9), f, "--x", str(x), "--face", str(P.get("face", .2)), "--height", str(P.get("height", 1)), "--top", str(P.get("top", 0)), "--xmax", str(P.get("xmax", 1))], check=True)
         q = tighten(a, s, e, max(P.get("pause", 1.0), .8)); pieces += [dict(src=f, t0=round(max(s - .7, 0), 2), s=u, e=v, crop="1080:1920:0:0", part=len(pieces)) for u, v in q]
         for w in W:
             if s - .1 <= w["s"] < e:
@@ -48,8 +51,13 @@ def main():
                 for (_, b1), (a2, _) in zip(q, q[1:]):
                     if b1 - .05 <= w["s"] < a2: w["s"] = round(a2 + .02, 2); w["e"] = max(w["e"], w["s"] + .15)
                 w["s"] = max(w["s"], q[0][0]); words.append(w)
-    S = dict(y=1330, size=94, hook_size=100, hold=1.7, end_len=1.7, alt=1.0, ink="box"); S.update({k: v for k, v in P.items() if k not in ("src", "audio", "words", "ranges", "face", "height", "top", "pause")}); S.update(pieces=pieces, words=words)
+    S = dict(hold=1.7, end_len=1.7); S.update({k: v for k, v in P.items() if k not in ("src", "audio", "words", "ranges", "face", "height", "top", "pause", "xmax")}); S.update(pieces=pieces, words=words)
     json.dump(S, open(base + ".spec.json", "w"), indent=1); print(len(pieces), "pieces", round(sum(p["e"] - p["s"] for p in pieces), 1), "s", flush=True)
+    if "--timeline" in sys.argv:                        # the clock for music, punch and cutaways: seconds of the FINISHED reel
+        t = 0.0
+        for q in pieces:
+            print("%5.1f - %5.1f  %s" % (t, t + q["e"] - q["s"], " ".join(("%s@%.1f" % (w["w"], t + w["s"] - q["s"])) if k % 3 == 0 else w["w"] for k, w in enumerate(x for x in words if q["s"] - .06 <= x["s"] < q["e"] - .04)))); t += q["e"] - q["s"]
+        return
     subprocess.run([sys.executable, os.path.join(HERE, "clean.py"), base + ".spec.json", out] + sys.argv[3:], check=True)
 
 

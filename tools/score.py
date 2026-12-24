@@ -51,8 +51,19 @@ class Band:
         return out
 
 
+def setup():
+    """Fresh machine: get the free sampled orchestra and the two helpers by itself."""
+    import importlib.util, shutil
+    miss = [m for m in ("mido", "pedalboard", "pyloudnorm") if not importlib.util.find_spec(m)]
+    if miss: subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", *miss], check=True)
+    if not shutil.which("fluidsynth") or not os.path.exists(SF):
+        for c in (["apt-get", "update"], ["apt-get", "install", "-y", "fluidsynth", "fluid-soundfont-gm"]): subprocess.run(c, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if not shutil.which("fluidsynth") or not os.path.exists(SF): sys.exit("STOP: no orchestra on this machine (apt-get install fluidsynth fluid-soundfont-gm failed). Do not post a reel with the old flat loop.")
+
+
 def compose(dur, mood, lift, build=None, stop=None, end=None, seed=7):
     """Returns stereo float32 [dur*SR, 2]."""
+    setup()
     from pedalboard import Pedalboard, Reverb, HighpassFilter, LowpassFilter, Compressor, PeakFilter, Chorus
     random.seed(seed); M = MOODS[mood]; end = end if end is not None else dur - 1.7
     lift = min(max(lift, 2.0), max(end - 2, 2.0)); beats = max(4, round(lift * M["bpm"] / 60)); b = lift / beats; bar = 4 * b      # the lift is always a downbeat
