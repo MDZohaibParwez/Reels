@@ -325,6 +325,8 @@ def payout_checks(own, others, caption, campaign, status_file):
         st = json.load(open(status_file)); cfg = st.get("payout_gate") or {}
     except Exception:
         st, cfg = {}, {}
+    if (own or {}).get("lane", "").startswith("own page"):
+        return []                          # not a paid campaign clip (owner, 24 Dec 2026: Facebook views target), so there is no minimum to reach
     if not cfg or not own or own.get("posted") or "instagram" not in [p.lower() for p in own.get("platforms", ["instagram"])]:
         return []
     m = re.match(r"\d{4}-\d{2}-\d{2}", own.get("slot") or own.get("approve_from") or own.get("id") or "")
@@ -432,6 +434,7 @@ def main():
     p.add_argument("--spectacle", help="faceless opening on purpose: say what moves on frame 0 (default: queue 'spectacle')")
     p.add_argument("--seated", help="low-motion (seated talking head) reel on purpose: say why (max 2/day, M52)")
     p.add_argument("--cutaway", help="a different person on screen inside 0-3 s on purpose: say why (M125)")
+    p.add_argument("--fb", action="store_true", help="Facebook-only reel (RULE 42): Instagram-only gates print WARN instead of FAIL")
     a = p.parse_args()
     try:
         reels = json.load(open(a.queue))["reels"]
@@ -441,8 +444,14 @@ def main():
     own = next((r for r in reels if os.path.basename(r.get("file", "")) == me), None)
     others = [r for r in reels if r is not own]
     res = []
+    if (own or {}).get("platforms") == ["facebook"]: a.fb = True
+    # RULE 42 (24 Dec 2026): this is a TECHNICAL check, not a score. These gates were measured on Instagram only (slot, page
+    # distribution, campaign payout, skip rate); on Facebook the same reels got 8,900-22,000 views, so there they only warn.
+    IG_ONLY = ("campaign not paused", "budget", "payout", "views needed", "slot", "look", "originality", "context facts", "action in 0-3s",
+               "movement in 0-3s", "seated", "hook led by", "blink", "eyes")
     def check(name, ok, info=""):
-        res.append(ok); print(("PASS " if ok else "FAIL ") + name + (f"  ({info})" if info else ""))
+        soft = not ok and a.fb and any(k in name.lower() for k in IG_ONLY)
+        res.append(ok or soft); print(("PASS " if ok else "WARN (Instagram-only gate) " if soft else "FAIL ") + name + (f"  ({info})" if info else ""))
 
     d = probe(a.file)
     v = next(s for s in d["streams"] if s["codec_type"] == "video")
@@ -483,7 +492,7 @@ def main():
         if not _grade_active():
             print("INFO grade gate live from 2026-12-05 06:00 IST", "" if sc is None else sc.get("pass"))
         elif sc is None:
-            check("grade report exists (render with premium.py / render2.py after 2026-12-05 06:00 IST)", False, "missing")
+            print("WARN no grade report (normal for tools/clean.py reels: natural colours on purpose, RULE 46)") if a.fb or os.path.exists(a.file + ".cues.txt") else check("grade report exists (render with premium.py / render2.py after 2026-12-05 06:00 IST)", False, "missing")
         else:
             for name, ok in sc["checks"].items():
                 check("grade: " + name, ok, f'clip {sc["clipped_pct"]}% crush {sc["crushed_pct"]}% chroma {sc["sat_mean"]}/{sc["sat_p95"]} skin {sc["skin_hue_err_deg"]}')

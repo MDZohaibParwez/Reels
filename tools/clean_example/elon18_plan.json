@@ -1,0 +1,102 @@
+{
+ "src": "https://images-assets.nasa.gov/video/NASA%E2%80%99s%20SpaceX%20Demonstration%20Mission%202%20Postlaunch%20News%20Conference/NASA%E2%80%99s%20SpaceX%20Demonstration%20Mission%202%20Postlaunch%20News%20Conference~orig.mp4",
+ "ranges": [
+  [
+   293.4,
+   295.9,
+   0.49
+  ],
+  [
+   1143.35,
+   1161.0,
+   0.46
+  ],
+  [
+   297.85,
+   299.75,
+   0.49
+  ],
+  [
+   284.7,
+   290.6,
+   0.49
+  ]
+ ],
+ "face": 0.36,
+ "height": 0.94,
+ "top": 0,
+ "audio": "NAME.f32",
+ "words": "NAME.words.json",
+ "hook": "Elon Musk waited *18\\hyears* for this day",
+ "end": "What would *you* give 18 years to?",
+ "gold": [
+  "18",
+  "100%",
+  "0%",
+  "collapsed",
+  "emotion",
+  "year",
+  "goal"
+ ],
+ "fix": {
+  "railed": "railed"
+ },
+ "credit": "Video: NASA",
+ "headroom": 340,
+ "grade": {
+  "gamma": 1.05,
+  "contrast": 1.03,
+  "sat": 1.03,
+  "bright": 0.0
+ },
+ "music": {
+  "mood": "build",
+  "build": 5.0,
+  "stop": [
+   13.98,
+   1.05
+  ],
+  "lift": 20.45
+ },
+ "punch": [
+  8.0,
+  15.3
+ ],
+ "broll": [
+  {
+   "t": 4.6,
+   "d": 1.9,
+   "src": "https://images-assets.nasa.gov/video/KSC-20200530-MH-AJW01-0001-SpaceX_Demo-2_Isolated_Launch_Views-3250046/KSC-20200530-MH-AJW01-0001-SpaceX_Demo-2_Isolated_Launch_Views-3250046~orig.mp4",
+   "s": 541.0,
+   "x": 0.5,
+   "amb": null,
+   "fx": "deep"
+  },
+  {
+   "t": 20.42,
+   "d": 2.0,
+   "src": "https://images-assets.nasa.gov/video/KSC-20200530-MH-AJW01-0001-SpaceX_Demo-2_Isolated_Launch_Views-3250046/KSC-20200530-MH-AJW01-0001-SpaceX_Demo-2_Isolated_Launch_Views-3250046~orig.mp4",
+   "s": 552.3,
+   "x": 0.5,
+   "amb": -12,
+   "fx": null
+  }
+ ],
+ "sfx": [
+  {
+   "t": 8.1,
+   "f": "heart",
+   "db": -13
+  },
+  {
+   "t": 20.4,
+   "f": "riser",
+   "db": -19
+  },
+  {
+   "t": 14.0,
+   "f": "hit",
+   "db": -13
+  }
+ ]
+}

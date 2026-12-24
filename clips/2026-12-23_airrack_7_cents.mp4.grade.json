@@ -1,0 +1,40 @@
+{
+ "frames": 8,
+ "clipped_pct": 0.04,
+ "crushed_pct": 0.0,
+ "sat_mean": 0.079,
+ "sat_p95": 0.3,
+ "look": "podcast",
+ "skin_hue_err_deg": 2.2,
+ "checks": {
+  "highlights not clipped (< 2 % pure white)": true,
+  "blacks not crushed (< 3 % pure black)": true,
+  "not oversaturated (chroma mean <= 0.085)": true,
+  "skin on the skin-tone line (< 12 deg)": true,
+  "colour boost vs source mean <= 1.35x": true,
+  "colour boost vs source p95 <= 1.25x": true
+ },
+ "chroma_boost_mean": 1.21,
+ "chroma_boost_p95": 1.24,
+ "pass": true,
+ "context": [
+  {
+   "t0": 8.2,
+   "t1": 13.4,
+   "text": "Airrack launched his YouTube channel in July 2019",
+   "src": "en.wikipedia.org/wiki/Airrack ('launched his YouTube channel in July 2019')"
+  },
+  {
+   "t0": 13.4,
+   "t1": 18.067,
+   "text": "Eric Decker hit 1M subscribers Dec 2020, 18.7M subs today",
+   "src": "tubefilter.com 2020-12-22 (882K subs, aiming for 1M) + en.wikipedia.org/wiki/Airrack (1M on Dec 27; infobox 18.7M)"
+  },
+  {
+   "t0": 18.067,
+   "t1": 20.133,
+   "text": "$480K is 6.8 million times his first $0.07 payout",
+   "src": "arithmetic of his two spoken numbers: 480,000 / 0.07 = 6.86 million"
+  }
+ ]
+}

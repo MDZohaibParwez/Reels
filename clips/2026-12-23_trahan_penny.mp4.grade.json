@@ -1,0 +1,40 @@
+{
+ "frames": 7,
+ "clipped_pct": 0.65,
+ "crushed_pct": 0.0,
+ "sat_mean": 0.066,
+ "sat_p95": 0.138,
+ "look": "podcast",
+ "skin_hue_err_deg": 5.1,
+ "checks": {
+  "highlights not clipped (< 2 % pure white)": true,
+  "blacks not crushed (< 3 % pure black)": true,
+  "not oversaturated (chroma mean <= 0.085)": true,
+  "skin on the skin-tone line (< 12 deg)": true,
+  "colour boost vs source mean <= 1.35x": true,
+  "colour boost vs source p95 <= 1.25x": true
+ },
+ "chroma_boost_mean": 0.99,
+ "chroma_boost_p95": 0.9,
+ "pass": true,
+ "context": [
+  {
+   "t0": 3.3,
+   "t1": 5.667,
+   "text": "Texas minimum wage is $7.25 an hour, so 2 hours = $14.50",
+   "src": "twc.texas.gov/jobseekers/texas-minimum-wage-law ('Texas adopts the federal minimum wage rate', $7.25/h)"
+  },
+  {
+   "t0": 10.0,
+   "t1": 14.2,
+   "text": "Penny series 2022: 30 vlogs, 192M+ views, +2M subscribers",
+   "src": "tubefilter.com/2022/06/30/ryan-trahan-charity-vlog-series-views-raises-mrbeast/"
+  },
+  {
+   "t0": 16.567,
+   "t1": 19.2,
+   "text": "Tubefilter counted $1.38M raised for hunger relief",
+   "src": "tubefilter.com/2022/06/30/ryan-trahan-charity-vlog-series-views-raises-mrbeast/ ('raised $1.38 million', 'hunger-relief charity Feeding America')"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "note": "Campaign gate (LESSONS M44). precheck.py FAILS any reel whose caption or queue 'campaign' contains a 'match' string of a campaign with status 'paused'. metrics.py pauses a campaign automatically when >= 2 of its reels have reach < 50 after >= 12 h. Un-pause only with new evidence (owner found + fixed the cause): set status 'active' and write why.",
+ "note": "Campaign gate (LESSONS M44). precheck.py FAILS any reel whose caption or queue 'campaign' contains a 'match' string of a campaign with status 'paused'. metrics.py pauses a campaign automatically when >= 2 of its reels have reach < 50 after >= 12 h. Un-pause only with new evidence (owner found + fixed the cause): set status 'active' and write why. RULE 42 (24 Dec 2026): an Instagram-reach pause must NEVER stop Facebook posts; judge Facebook only by Facebook views.",
  "campaigns": {
   "carvana": {
    "status": "paused",
@@ -14,13 +14,15 @@
    "pause_kind": "distribution"
   },
   "aspire": {
-   "status": "paused",
-   "since": "2026-12-10",
+   "status": "active",
+   "since": "2026-12-24",
    "match": [
     "aspire"
    ],
-   "reason": "auto (metrics.py): low reach 2026-12-04_speed_discipline_rules reach 0 @124h, 2026-12-04_speed_six_figures reach 0 @132h",
-   "pause_kind": "distribution"
+   "reason": "RE-OPENED for FACEBOOK (24 Dec 2026): auto-pause of 10 Dec looked only at Instagram reach. On Facebook the same reels are our best ever: 22,000 / 10,000 / 9,800 / 8,900 / 251 views (mean 10,190 vs 299 median for all others). Facebook-only posts. auto (metrics.py): low reach 2026-12-04_speed_discipline_rules reach 0 @124h, 2026-12-04_speed_six_figures reach 0 @132h",
+   "pause_kind": null,
+   "facebook_only": true,
+   "keep_active": true
   },
   "2nd_opinion": {
    "status": "paused",
@@ -83,7 +85,6 @@
  },
  "account": {
   "daily_reach": {
-   "20261213": 334,
    "20261214": 127,
    "20261215": 1,
    "20261216": 76,
@@ -92,11 +93,12 @@
    "20261219": 0,
    "20261220": 0,
    "20261221": 0,
-   "20261222": 0
+   "20261222": 0,
+   "20261223": 0
   },
   "status": "check",
   "since": "2026-12-12",
-  "checked": "2026-12-22T20:00Z",
+  "checked": "2026-12-23T19:50Z",
   "reason": "5 of the last 8 mature reels have reach < 50: 2026-12-16_rac_backflip_catch 0, 2026-12-16_jake_goat_fight 0, 2026-12-15_vulcan_audition 0, 2026-12-15_vulcan_fifty_mice 0, 2026-12-14_samham_huarache 0"
  },
  "ig_slots": {
@@ -223,11 +225,11 @@
     "@jordanwelch",
     "8b871c87"
    ],
-   "left": 5974,
+   "left": 5885,
    "total": 6000,
    "burn_per_day": 20,
-   "checked": "2026-12-22",
-   "note": "ClipHaus 8b871c87, $0.50/1K IG+TikTok, 30 % US audience, caption must mention @jordanwelchyt @jordanwelch, no unrelated music -> no music bed | 22 Dec: $26 spent, $5,974 left",
+   "checked": "2026-12-24",
+   "note": "ClipHaus 8b871c87, $0.50/1K IG+TikTok, 30 % US audience, caption must mention @jordanwelchyt @jordanwelch, no unrelated music -> no music bed | 22 Dec: $26 spent, $5,974 left | 24 Dec public page: $1.00/1K IG, $5,885 left (cr_scan)",
    "views_to_min": 1000
   }
  },

@@ -69,7 +69,8 @@ def fit(t, k, size, maxw):
 
 
 def title(img, S, t, W, y):
-    if S.get("title"): put(img, label(S["title"], fit(S["title"], "s", 52, W - 120), (205, 208, 218)), W / 2, y - 24 * (1 - eo(t / .25)), 1, eo(t / .2))
+    # M134 (24 Dec): 52 px grey kicker titles over light footage ("over" cards) were unreadable for 2/2 blind reviewers -> "title_size" / "title_color"
+    if S.get("title"): put(img, label(S["title"], fit(S["title"], "s", S.get("title_size", 52), W - 120), hexrgb(S["title_color"]) if S.get("title_color") else (205, 208, 218)), W / 2, y - 24 * (1 - eo(t / .25)), 1, eo(t / .2))
 
 
 def k_versus(S, t, img, W, H, acc):
@@ -106,7 +107,7 @@ def k_height(S, t, img, W, H, acc):
         d = ImageDraw.Draw(img); d.text((cx, base + 62), nm, font=fit(nm, "s", 46, 330), fill=(225, 228, 236, 255), anchor="ms")
         if hot and S.get("emoji"): put(img, emoji(S["emoji"], 190), cx, base - h - 88)
         a = eo((t - t0 - .3) / .2)
-        if a > 0: put(img, label(lab, F("k", 76), (255, 255, 255)), cx, base - h + 72, 1, a)
+        if a > 0: put(img, label(lab, F("k", 76), (20, 28, 80) if (i == len(S["bars"]) - 1 and sum(acc) > 480) else (255, 255, 255)), cx, base - h + 72, 1, a)
 
 
 def k_counter(S, t, img, W, H, acc):
@@ -209,11 +210,17 @@ def top_frames(T, W, th, dur):
 
 def render(S, out):
     """kind "split" = {"top": {...}, "top_h": 820, "band": 230 (dark strip for the live captions: card "cap_y" = top_h + band - 30), "panel": {...real answer...} | "bottom": {<any spec above>}}"""
-    W, H = S.get("size", [1080, 1920]); acc = hexrgb(S.get("accent", "#2FD27A")); import colorsys as _cs; _h = _cs.rgb_to_hsv(*[c / 255 for c in acc]); acc = tuple(int(c * 255) for c in _cs.hsv_to_rgb(0.155, 0.72, 1.0)) if 0.02 < _h[0] < 0.13 and _h[1] > 0.25 else acc   # RULE 38 no orange; n = int(round(S["dur"] * FPS)); B = bg(W, H, acc)
+    W, H = S.get("size", [1080, 1920]); acc = hexrgb(S.get("accent", "#2FD27A")); import colorsys as _cs; _h = _cs.rgb_to_hsv(*[c / 255 for c in acc]); acc = tuple(int(c * 255) for c in _cs.hsv_to_rgb(0.155, 0.72, 1.0)) if 0.02 < _h[0] < 0.13 and _h[1] > 0.25 else acc
+    n = int(round(S["dur"] * FPS)); B = bg(W, H, acc)   # RULE 38 no orange (above). M129: this line used to sit inside that comment -> every mg card crashed (NameError B)
+    if S.get("bg_color"):   # RULE 44: a bright coloured card instead of the near-black one
+        c0 = np.array(hexrgb(S["bg_color"]), np.float32); g_ = np.linspace(1.08, .62, H)[:, None, None]; B = Image.fromarray(np.clip(np.repeat(c0[None, None] * g_, W, 1), 0, 255).astype(np.uint8)).convert("RGBA")
     split = S["kind"] == "split"; over = S["kind"] == "over"   # RULE 32 (18 Dec): "over" = full-bleed graded footage + the graphic on top, no dark panel
     if over:
         T = top_frames(S["video"], W, H, S["dur"]); gy0, gy1 = S.get("gy", [1180, 1640]); G_ = S["graphic"]
-        sh = np.zeros((H, 1), np.float32); ys = np.arange(H); sh[:, 0] = np.clip((ys - (gy0 - 240)) / 240, 0, 1) * np.clip((gy1 + 240 - ys) / 240, 0, 1) * S.get("shade", .62)
+        # RULE 44 (24 Dec): the dark smoke behind "over" cards is gone (owner: no black behind text). A clean coloured card instead.
+        px0 = S.get("pad", 44); _p = tuple(int(a_ * .20 + b_ * .80) for a_, b_ in zip(acc, (24, 30, 74))); _p = hexrgb(S["panel_color"]) if S.get("panel_color") else _p
+        pl = Image.new("RGBA", (W * 2, (gy1 - gy0) * 2), (0, 0, 0, 0)); ImageDraw.Draw(pl).rounded_rectangle((px0 * 2, 0, (W - px0) * 2, (gy1 - gy0) * 2 - 1), 96, fill=_p + (S.get("panel_alpha", 238),))
+        PL = pl.resize((W, gy1 - gy0), Image.LANCZOS)
     if split:
         th = S.get("top_h", 820); lo = th + S.get("band", 230); T = top_frames(S["top"], W, th, S["dur"])
         if S.get("panel"):
@@ -224,8 +231,10 @@ def render(S, out):
     for i in range(n):
         t = i / FPS; img = B.copy() if not over else None
         if over:
-            a = T[min(i, len(T) - 1)].astype(np.float32) * (1 - sh[:, :, None] * (1 if S.get("hold") else eo(t / .2))); img = Image.fromarray(a.astype(np.uint8)).convert("RGBA")
-            g = Image.new("RGBA", (W, gy1 - gy0), (0, 0, 0, 0)); KIND[G_["kind"]](G_, t, g, W, gy1 - gy0, acc); img.alpha_composite(g, (0, gy0))
+            img = Image.fromarray(T[min(i, len(T) - 1)]).convert("RGBA"); e = 1 if S.get("hold") else eo(t / .22)
+            g = PL.copy(); KIND[G_["kind"]](G_, t, g, W, gy1 - gy0, acc)
+            if e < 1: g.putalpha(g.getchannel("A").point(lambda v, e=e: int(v * e)))
+            img.alpha_composite(g, (0, gy0 + int(60 * (1 - e))))
         elif split:
             img.paste(Image.fromarray(T[min(i, len(T) - 1)]), (0, 0)); e = 1 if S.get("hold") else eo(t / .28)
             if S.get("panel"):

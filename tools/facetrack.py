@@ -10,7 +10,7 @@ window jumps straight to the new face (no slow pan across a cut). No face -> hol
 --bottom-cut 0.12 keeps the window above burned-in source subtitles (bottom 12% of the source).
 --track writes per-frame face boxes in OUTPUT coordinates (premium.py uses them for punch-in centres).
 """
-import argparse, json, os, subprocess
+import sys, argparse, json, os, subprocess
 import numpy as np, cv2
 
 OW, OH, FPS = 1080, 1920, 30
@@ -38,6 +38,7 @@ def main():
     # 2026-12-14: a burned-in GRAPHIC with a big face photo (Samham's "LeBron James 6'8.5" card) is the biggest face, and the
     # speaker in a wide shot is < 25 % of its area, so --follow never saw him. --follow-min lowers that share for --follow ranges.
     ap.add_argument("--follow-min", type=float, default=0.25, help="--follow considers faces >= this share of the biggest face")
+    ap.add_argument("--allow-soft", default="", help="accept an upscaled (soft) window on purpose: say why (M130)")
     ap.add_argument("--size", default="1080x1920", help="output WxH (2026-12-17: boxed campaign layouts, e.g. 1080x960)")
     a = ap.parse_args()
     OW, OH = [int(v) for v in a.size.split("x")]
@@ -47,6 +48,11 @@ def main():
     usable_h = sh * (1 - a.bottom_cut)
     wh = min(usable_h, sw * OH / OW) / a.zoom          # window height in source px
     ww = wh * OW / OH
+    # M130 (2026-12-23, CODE): RULE 38.3 'A1 only'. A 4K source assembled at 1920x1080 gave a 486 px window blown up 2.2x
+    # (jw_sneaker v3, blind reviewers: soft picture). Refuse a window under 75 % of the output width unless --allow-soft.
+    if ww < 0.75 * OW and not a.allow_soft:
+        sys.exit(f'LOW-RES WINDOW: {int(ww)} px wide -> {OW} px = {OW / ww:.1f}x upscale. Assemble 4K sources with "size": [3840, 2160] '
+                 'in plan.json (assemble.py downscales to the plan size), or pass --allow-soft "<why>"')
     det = cv2.FaceDetectorYN.create(MODEL, "", (320, 320), 0.6, 0.3, 50)
     dsw = 640; dsh = int(round(sh * dsw / sw)); det.setInputSize((dsw, dsh)); k = sw / dsw
 
