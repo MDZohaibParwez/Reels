@@ -177,7 +177,7 @@ def main():
         r = 90; a = (np.linspace(0, 1, r) ** .8)[:, None, None]; o[head:head + r] = (top * (1 - a) + o[head:head + r] * a).astype(np.uint8); return o
 
     def frames(want=None):
-        k = 0; last = None; cy = head + 620
+        k = 0; last = None; cy = head + 120
         for i, p in enumerate(S["pieces"]):
             pr = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(max(p["s"] - p.get("t0", 0), 0)), "-i", p["src"], "-an", "-vf", f"crop={p['crop']},scale={W}:{H}:flags=lanczos,fps={FPS},{eq}", "-frames:v", str(p["n"]), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
             for q in range(p["n"]):
@@ -186,7 +186,7 @@ def main():
                 t = k / FPS
                 if q == 0:
                     r = det.detect(cv2.resize(last, (270, 480)))[1]
-                    if r is not None: r = max(r, key=lambda d: d[2] * d[3] - 40 * abs(d[0] + d[2] / 2 - 135)); cy = head + (r[1] + r[3] / 2) * 4
+                    if r is not None: r = max(r, key=lambda d: d[2] * d[3] - 40 * abs(d[0] + d[2] / 2 - 135)); cy = head + (r[1] - r[3] * .3) * 4      # grow downwards from the hair line: the head never climbs into the text
                 yield from shot(k, t, last, i, q / max(1, p["n"] - 1), cy, want); k += 1
             pr.stdout.close(); pr.wait()
         while k < N: yield from shot(k, k / FPS, last, len(S["pieces"]) - 1, 1 + (k / FPS - t0) / max(.1, cuts[-1] - cuts[-2]), cy, want); k += 1

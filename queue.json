@@ -3180,18 +3180,18 @@
     "readable": "yes: white plate, navy text"
    },
    "source": "NASA Demo-2 postlaunch news conference, 30 May 2020 (images.nasa.gov), 293.4-299.7 + 284.7-290.5 + 1143.4-1161.0",
-   "file": "clips/2026-12-24_elon_18_years.mp4",
-   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-24_elon_18_years.mp4",
-   "rights": "public domain (US government work), credited",
+   "file": "clips/2026-12-24_elon_18_years_v3.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-24_elon_18_years_v3.mp4",
+   "rights": "public domain (US government), credited; music composed by tools/score.py",
    "platforms": [
     "facebook",
     "instagram"
    ],
-   "approved": false,
+   "approved": true,
    "posted": false,
-   "edit": "tools/talk.py + clean.py, RULE 46",
+   "edit": "tools/clean.py v3, RULE 46 + 47",
    "lane": "own page, Facebook views target",
-   "hold_note": "TECHNICAL DEFECT (owner, 24 Dec 12:07): white plate behind the text and one flat boring music loop. Never post this file. A new version replaces it and sets approved=true again."
+   "approved_by": "owner's rules of 24 Dec 12:07 (no plate, music follows the story)"
   },
   {
    "id": "2026-12-24_obama_father",
