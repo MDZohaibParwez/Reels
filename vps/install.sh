@@ -75,14 +75,15 @@ else
   echo "Secrets pehle se hain. Dobara bharne ke liye: reelposter setup"
 fi
 
-say "6/6 Timers (09:00 13:00 18:00 21:00 mictalk, 18:30 gaming, har 5 min YouTube check, 07:15 health)"
+say "6/6 Timers (Facebook 05:52 08:52 12:52 17:52 20:52 23:52, Instagram 08:50 12:50, gaming 18:30, har 5 min YouTube check, 07:15 health)"
 cp "$BASE/repo/vps/systemd/"reelposter* /etc/systemd/system/
 systemctl daemon-reload
-systemctl enable --now reelposter-mictalk.timer reelposter-gaming.timer reelposter-ytwatch.timer reelposter-health.timer >/dev/null
+systemctl disable --now reelposter-mictalk.timer >/dev/null 2>&1 || true
+systemctl enable --now reelposter-mictalk-fb.timer reelposter-mictalk-ig.timer reelposter-gaming.timer reelposter-ytwatch.timer reelposter-health.timer >/dev/null
 
 reelposter test || true
 echo
 echo "Ho gaya. Abhi DRY RUN hai: kuch bhi post nahi hoga."
-echo "Claude wala posting routine band hone ke baad posting chalu karo:   reelposter live on"
+echo "Claude wala 'reel posting slots' routine band hone ke baad posting chalu karo:   reelposter live on"
 echo "Content Rewards login ek baar check karo:                            reelposter cr-login"
 echo "Log dekhne ke liye: reelposter logs   |   band karne ke liye: reelposter live off"

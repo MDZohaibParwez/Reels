@@ -13,16 +13,27 @@
       ],
       "ig_user_id": "17841472551282075",
       "fb_page_id": "1373322172540123",
-      "respect_min_score": true,
+      "respect_min_score": false,
       "default_pays_on": [
         "instagram"
       ],
       "platforms_field": "platforms",
-      "caps": {
-        "instagram": 2,
-        "facebook": 4
-      },
-      "caps_note": "IG max 2 a day (RULE 28). Facebook never stops (RULE 38.2): FB-only quality reels (\"platforms\": [\"facebook\"]) up to 4 a day, one per slot."
+      "lanes": {
+        "facebook": {
+          "order_field": "order",
+          "done_field": "fb_done",
+          "time_field": "fb_posted_at",
+          "cap": 6,
+          "note": "Every slot (05:52 08:52 12:52 17:52 20:52 23:52 IST), one reel, smallest 'order' first. Target 1M FB views by 8 Jan 2027 (RULE 42)."
+        },
+        "instagram": {
+          "order_field": "ig_order",
+          "done_field": "ig_done",
+          "time_field": "posted_at",
+          "cap": 2,
+          "note": "08:52 and 12:52 IST only, smallest 'ig_order' first, Content Rewards submit right after when the reel has a campaign link."
+        }
+      }
     },
     "gaming": {
       "file": "queue_gaming.json",
@@ -33,7 +44,7 @@
       ],
       "fb_page_id": "1426903957175105",
       "youtube_feed": "vps/feeds/gaming_youtube.xml",
-      "respect_min_score": true,
+      "respect_min_score": false,
       "default_pays_on": [
         "youtube"
       ],
@@ -58,5 +69,6 @@
     "watch_minutes": 240,
     "alert_after_minutes": 60
   },
-  "min_score_note": "The live bar is queue.json \"min_score\" (72 since 22 Dec, RULE 38.1); this is only the fallback."
+  "rules_note": "LESSONS RULE 42 (24 Dec 2026): no score system. Every approved reel is posted once per platform; approval happens before (LAYAK check).",
+  "notify_success": false
 }

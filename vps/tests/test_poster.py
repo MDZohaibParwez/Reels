@@ -97,6 +97,12 @@ def runner(meta, cr, live=True, notes=None):
                   now=lambda: NOW, secrets=SEC, live=live)
 
 
+def push_queue(work, q):
+    (work / "queue.json").write_text(json.dumps(q, indent=1))
+    sh("git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qam", "q", cwd=str(work))
+    sh("git", "push", "-q", "origin", "HEAD:main", cwd=str(work))
+
+
 def origin_queue(work, name="queue.json"):
     sh("git", "fetch", "--quiet", "origin", cwd=str(work))
     out = subprocess.run(["git", "show", f"origin/main:{name}"], cwd=str(work), capture_output=True, text=True)
@@ -105,54 +111,81 @@ def origin_queue(work, name="queue.json"):
 
 def test_dry_run_posts_nothing(repo):
     m, cr = FakeMeta(), FakeCR()
-    assert runner(m, cr, live=False).post("mictalk") == "dry-run"
+    assert runner(m, cr, live=False).post_lane("mictalk", "facebook") == "dry-run"
     assert m.calls == [] and cr.subs == []
-    assert origin_queue(repo)["reels"][1]["posted"] is False
 
 
-def test_mictalk_ig_then_submit_then_fb(repo):
-    m, cr, notes = FakeMeta(), FakeCR(), []
-    assert runner(m, cr, notes=notes).post("mictalk") == "posted"
-    assert [c[0] for c in m.calls] == ["ig", "fb"]
-    assert m.calls[0][1].endswith("r2.mp4")  # oldest approved, r1 not approved
-    assert cr.subs == [(CAMP, "https://www.instagram.com/reel/ABC/")]  # FB not paid -> not submitted
-    e = origin_queue(repo)["reels"][1]
-    assert e["posted"] and e["submitted"] and e["submitted_platforms"] == ["instagram"]
-    assert e["post_url"].endswith("/ABC/") and e["fb_post_id"] == "v9" and e["posted_by"] == "vps-poster"
-    assert notes and "Reel live" in notes[0][0]
-
-
-def test_daily_cap_two(repo):
+def test_rule42_lanes_ig_then_fb(repo):
+    """IG line by ig_order (+ Content Rewards), FB line by order; posted=true only when both are done."""
+    q = json.loads((repo / "queue.json").read_text())
+    q["reels"][1].update(order=20, ig_order=2, platforms=["instagram", "facebook"])
+    q["reels"][2].update(order=10, ig_order=1, platforms=["instagram", "facebook"])
+    push_queue(repo, q)
     m, cr = FakeMeta(), FakeCR()
-    runner(m, cr).post("mictalk")
-    runner(m, cr).post("mictalk")
-    # third reel would exceed nothing (only r2, r3 approved) - add more and check cap
-    q = origin_queue(repo)
-    assert sum(1 for e in q["reels"] if e["posted"]) == 2
-    from reelposter import pick
-    ok = pick.posted_today(q["reels"], NOW, IST)
-    assert ok == 2
+    assert runner(m, cr).post_lane("mictalk", "instagram") == "posted"
+    e3 = origin_queue(repo)["reels"][2]
+    assert e3["ig_done"] and e3["posted"] is False and e3["submitted"] and cr.subs == [(CAMP, "https://www.instagram.com/reel/ABC/")]
+    assert runner(m, cr).post_lane("mictalk", "facebook") == "posted"
+    e3 = origin_queue(repo)["reels"][2]
+    assert e3["fb_done"] and e3["fb_video_id"] == "v9" and e3["posted"] is True and e3["fb_posted_at"].endswith("IST")
+    assert [c[0] for c in m.calls] == ["ig", "fb"]
 
 
-def test_blocks(repo):
+def test_no_score_gate_and_order(repo):
+    """RULE 42: score 60 still goes; smallest order first; unapproved never."""
+    q = json.loads((repo / "queue.json").read_text())
+    q["min_score"] = None
+    q["reels"][0].update(order=1)  # not approved
+    q["reels"][1].update(order=5, score=60, platforms=["facebook"], pays_on=[])
+    q["reels"][2].update(order=3, score=None, platforms=["facebook"], pays_on=[])
+    push_queue(repo, q)
+    m, cr = FakeMeta(), FakeCR()
+    runner(m, cr).post_lane("mictalk", "facebook")
+    runner(m, cr).post_lane("mictalk", "facebook")
+    ids = [c[2] for c in m.calls]
+    assert ids[0].endswith("r3.mp4") and ids[1].endswith("r2.mp4")
+    out = origin_queue(repo)["reels"]
+    assert out[1]["posted"] and out[2]["posted"] and not out[0]["posted"] and cr.subs == []
+
+
+def test_fb_failure_tries_next_reel(repo):
+    q = json.loads((repo / "queue.json").read_text())
+    q["reels"][1].update(order=1, platforms=["facebook"])
+    q["reels"][2].update(order=2, platforms=["facebook"])
+    push_queue(repo, q)
+
+    class Flaky(FakeMeta):
+        def fb_post_video(self, page, tok, url, desc):
+            if url.endswith("r2.mp4"):
+                from reelposter.meta import MetaError
+                raise MetaError("boom")
+            return super().fb_post_video(page, tok, url, desc)
+    m, cr, notes = Flaky(), FakeCR(), []
+    assert runner(m, cr, notes=notes).post_lane("mictalk", "facebook") == "posted"
+    out = origin_queue(repo)["reels"]
+    assert out[1]["vps_attempts_facebook"] == 1 and "boom" in out[1]["fb_error"] and out[2]["fb_done"]
+    assert notes and "dikkat" in notes[0][0]
+
+
+def test_skip_ceo_chat_and_already_on_fb(repo):
+    q = json.loads((repo / "queue.json").read_text())
+    q["reels"][1].update(order=1, platforms=["facebook"], hold_note="FACEBOOK ONLY: posted by the CEO chat")
+    q["reels"][2].update(order=2, platforms=["facebook"], fb_video_id="old1")
+    push_queue(repo, q)
+    m, cr = FakeMeta(), FakeCR()
+    assert runner(m, cr).post_lane("mictalk", "facebook") == "nothing posted"
+    out = origin_queue(repo)["reels"]
+    assert m.calls == [] and out[2]["fb_done"] is True and not out[1].get("fb_done")
+
+
+def test_fb_cap_six(repo):
     from reelposter import pick
     cfg = json.load(open(os.path.join(VPS, "config.json")))
     q = cfg["queues"]["mictalk"]
-    cs = {"campaigns": {"x": {"status": "paused", "match": ["camp -"]}}}
-    assert pick.block_reason(reel(5), q, cfg, pick.paused_matches(cs), NOW, IST).startswith("campaign paused")
-    assert "score" in pick.block_reason(reel(5, score=70), q, cfg, [], NOW, IST)
-    assert pick.block_reason(reel(5, score=70, approved_by="Zohaib 2026-12-17 (owner release)"), q, cfg, [], NOW, IST) is None
-    assert pick.block_reason(reel(5, not_before="2026-12-22 13:00 IST"), q, cfg, [], NOW, IST).startswith("not before")
-    assert pick.block_reason(reel(5, hold=True), q, cfg, [], NOW, IST) == "hold/parked"
-
-
-def test_primary_failure_counts_attempt_and_alerts(repo):
-    m, cr, notes = FakeMeta(fail_ig=True), FakeCR(), []
-    assert runner(m, cr, notes=notes).post("mictalk") == "failed"
-    e = origin_queue(repo)["reels"][1]
-    assert e["posted"] is False and e["vps_attempts"] == 1
-    assert [c[0] for c in m.calls] == ["ig", "ig"]  # one retry
-    assert "post nahi hua" in notes[0][0]
+    today = NOW.astimezone(IST).strftime("%Y-%m-%d") + " 08:52 IST"
+    ents = [reel(i, fb_posted_at=today, fb_done=True, posted=True) for i in range(6)] + [reel(9, order=1)]
+    c, why = pick.lane_queue(ents, "facebook", q, NOW, IST)
+    assert c == [] and "cap" in why
 
 
 def test_gaming_youtube_feed_and_fb(repo):
@@ -197,30 +230,3 @@ def test_code_parser():
     assert code_from_text("hello 2026 world 123456 end") == "123456"
     assert code_from_text("nothing") is None
 
-
-def test_fb_only_quality_reel_after_ig_cap(repo):
-    """RULE 38.2: a Facebook-only quality reel (no campaign, pays nowhere) still goes out after IG hit 2/day."""
-    import subprocess as sp
-    q = json.loads((repo / "queue.json").read_text())
-    q["reels"].append(reel(9, platforms=["facebook"], pays_on=[], campaign="none - Facebook quality post", score=72))
-    (repo / "queue.json").write_text(json.dumps(q, indent=1))
-    sp.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qam", "fb"], cwd=str(repo), check=True)
-    sp.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=str(repo), check=True)
-    m, cr = FakeMeta(), FakeCR()
-    for _ in range(3):
-        runner(m, cr).post("mictalk")
-    out = origin_queue(repo)["reels"]
-    assert [e["id"] for e in out if e["posted"]] == ["r2", "r3", "r9"]
-    assert [c[0] for c in m.calls] == ["ig", "fb", "ig", "fb", "fb"]  # r9 = Facebook only
-    assert len(cr.subs) == 2  # only the two IG campaign posts were submitted
-    # a 4th run: IG full, nothing else approved -> nothing posted
-    assert runner(m, cr).post("mictalk").startswith("nothing ready")
-
-
-def test_min_score_from_queue(repo):
-    from reelposter import pick
-    cfg = json.load(open(os.path.join(VPS, "config.json")))
-    q = cfg["queues"]["mictalk"]
-    cfg["_min_score"] = 72
-    assert pick.block_reason(reel(5, score=72), q, cfg, [], NOW, IST) is None
-    assert "score 71" in pick.block_reason(reel(5, score=71), q, cfg, [], NOW, IST)

@@ -102,3 +102,59 @@ def pays_on(e, qcfg):
     if "pays_on" in e:  # [] = pays nowhere (e.g. FB quality post, RULE 38.2) - never fall back to the default
         return [x.lower() for x in (e.get("pays_on") or [])]
     return list(qcfg.get("default_pays_on", []))
+
+
+# ---- RULE 42 lanes (24 Dec 2026): no score, Facebook line by "order", Instagram line by "ig_order" ----------------
+CEO_CHAT_NOTES = ("FACEBOOK ONLY", "INSTAGRAM ONLY")  # reels the CEO chat posts by hand - never touch them
+
+
+def lane_block(e, lane, lcfg, qcfg, now, zone):
+    """None if entry `e` may go out in `lane` now (no score, no campaign gate - RULE 42)."""
+    if e.get("approved") is not True:
+        return "not approved"
+    if lane not in platforms(e, qcfg):
+        return f"not a {lane} reel"
+    if e.get(lcfg["done_field"]) is True:
+        return "already done"
+    if lane == "facebook" and e.get("posted") is True:
+        return "already posted"
+    if e.get("hold") or e.get("parked"):
+        return "hold/parked"
+    if str(e.get("hold_note") or "").upper().startswith(CEO_CHAT_NOTES):
+        return "handled by the CEO chat"
+    if e.get("requires_draft_approval") and not e.get("owner_approved"):
+        return "needs campaign draft approval"
+    nb = parse_time(e.get("not_before"), zone)
+    if nb and now < nb:
+        return f"not before {e.get('not_before')}"
+    if not str(e.get("url", "")).startswith("https://"):
+        return "no public video url"
+    return None
+
+
+def lane_done_today(entries, lane, lcfg, now, zone):
+    today = now.astimezone(zone).date()
+    n = 0
+    for e in entries:
+        t = parse_time(e.get(lcfg["time_field"]), zone)
+        if lane == "instagram" and t and "instagram.com" not in str(e.get("post_url") or ""):
+            t = None
+        if t and t.astimezone(zone).date() == today:
+            n += 1
+    return n
+
+
+def lane_queue(entries, lane, qcfg, now, zone):
+    """(candidates in order, why). Smallest order first; entries without one keep list order after the numbered ones."""
+    lcfg = qcfg["lanes"][lane]
+    cap = lcfg.get("cap", 99)
+    done = lane_done_today(entries, lane, lcfg, now, zone)
+    if done >= cap:
+        return [], f"{lane} cap reached ({done}/{cap})"
+    rows = []
+    for i, e in enumerate(entries):
+        if lane_block(e, lane, lcfg, qcfg, now, zone) is None:
+            o = e.get(lcfg["order_field"])
+            rows.append(((o if isinstance(o, (int, float)) else 10 ** 6), i, e))
+    rows.sort(key=lambda r: (r[0], r[1]))
+    return [r[2] for r in rows], (f"{len(rows)} in the {lane} line" if rows else f"{lane} line is empty")

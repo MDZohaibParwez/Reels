@@ -158,6 +158,84 @@ class Runner:
         st[qname]["result"] = "posted" + (" with problems" if problems else "")
         return "posted"
 
+    # ---- RULE 42 lanes ---------------------------------------------------------------------------
+    def post_lane(self, qname, lane):
+        self.load()
+        st = load_state("runs.json")
+        key = f"{qname}-{lane}"
+        try:
+            return self._post_lane(qname, lane, key, st)
+        finally:
+            save_state("runs.json", st)
+            self.close()
+
+    def _post_lane(self, qname, lane, key, st):
+        cfg = self.cfg
+        if cfg.get("paused"):
+            st[key] = {"at": iso(self.now()), "result": "paused in vps/config.json"}
+            return "paused"
+        q = cfg["queues"][qname]
+        lcfg = q["lanes"][lane]
+        rel = q["file"]
+        data = gitq.load(rel)
+        ents = [x for x in gitq.entries(data) if int(x.get(f"vps_attempts_{lane}", 0)) < MAX_ATTEMPTS]
+        cands, why = pick.lane_queue(ents, lane, q, self.now(), self.zone)
+        st[key] = {"at": iso(self.now()), "result": why, "line_left": len(cands)}
+        if not cands:
+            log(key, why)
+            return why
+        if not self.live():
+            st[key]["result"] = f"DRY RUN: would post {cands[0]['id']} on {lane} ({why})"
+            log(key, st[key]["result"])
+            return "dry-run"
+        auto_submit = data.get("auto_submit", True) if isinstance(data, dict) else True
+        tries = cands[:2] if lane == "facebook" else cands[:1]  # FB: never leave the slot empty (RULE 42)
+        problems = []
+        for e in tries:
+            if lane == "facebook" and (e.get("fb_video_id") or e.get("fb_post_url") or e.get("fb_post_id")):
+                gitq.update_entry(rel, e["id"], {"fb_done": True}, f"vps: {e['id']} was already on Facebook", self.branch)
+                log(key, e["id"], "already on Facebook, marked fb_done")
+                continue
+            try:
+                fields, link = self._publish(qname, q, rel, e, lane)
+            except Exception as ex:
+                msg = f"{lane} post fail: {str(ex)[:200]}"
+                problems.append(f"{e['id']}: {msg}")
+                err_field = "fb_error" if lane == "facebook" else "ig_error"
+                gitq.update_entry(rel, e["id"], {
+                    f"vps_attempts_{lane}": lambda old: int(old or 0) + 1, err_field: f"{iso(self.now())} {msg}"},
+                    f"vps: {e['id']} {lane} failed", self.branch)
+                log(key, e["id"], msg)
+                continue
+            now_ist = self.now().astimezone(self.zone).strftime("%Y-%m-%d %H:%M IST")
+            if lane == "facebook":
+                fields.update({"fb_done": True, "fb_video_id": fields.get("fb_post_id"), "fb_posted_at": now_ist})
+            else:
+                fields.update({"ig_done": True, "posted_at": iso(self.now()), "ig_posted_at": now_ist})
+            other = "instagram" if lane == "facebook" else "facebook"
+            plats = pick.platforms(e, q)
+            if other not in plats or e.get("ig_done" if other == "instagram" else "fb_done") is True:
+                fields["posted"] = True
+                fields.setdefault("posted_at", e.get("posted_at") or iso(self.now()))
+            fields["posted_by"] = "vps-poster"
+            gitq.update_entry(rel, e["id"], fields, f"vps: {e['id']} posted on {lane}", self.branch)
+            done = [f"{lane}: {link}"]
+            campaign = pick.campaign_url(e)
+            if lane == "instagram" and campaign and auto_submit:
+                if self.submit(rel, e, "instagram", link, campaign, problems):
+                    done.append("Content Rewards submitted")
+            st[key].update({"result": "posted", "id": e["id"]})
+            if problems:
+                self.notifier(f"{lane}: reel gayi, par dikkat", "\n".join(done + [""] + problems))
+            elif cfg.get("notify_success"):
+                self.notifier(f"{lane} reel live: {e.get('hook') or e['id']}"[:90], "\n".join(done))
+            return "posted"
+        if problems:
+            self.notifier(f"{lane} slot khaali gaya", "\n".join(problems))
+            st[key]["result"] = "failed: " + "; ".join(problems)[:300]
+            return "failed"
+        return "nothing posted"
+
     def _publish(self, qname, q, rel, e, plat):
         url = e["url"]
         caption = e.get("caption", "")
@@ -281,9 +359,19 @@ class Runner:
             if isinstance(data, dict) and data.get("min_score"):
                 cfg["_min_score"] = data["min_score"]
             paused = pick.paused_matches(cs)
-            ready = [e["id"] for e in ents if e.get("approved") is True and e.get("posted") is not True
-                     and pick.block_reason(e, q, cfg, paused, now + dt.timedelta(days=1), zone) is None]
-            stuck = [e["id"] for e in ents if int(e.get("vps_attempts", 0)) >= MAX_ATTEMPTS and e.get("posted") is not True]
+            if q.get("lanes"):
+                lines = {lane: [x["id"] for x in pick.lane_queue(ents, lane, dict(q, lanes={lane: dict(lc, cap=99)}),
+                                                                  now + dt.timedelta(days=1), zone)[0]]
+                         for lane, lc in q["lanes"].items()}
+                ready = sorted({i for v in lines.values() for i in v})
+                if len(lines.get("facebook", [])) < q["lanes"].get("facebook", {}).get("cap", 6):
+                    p.append(f"{qname}: Facebook line mein sirf {len(lines.get('facebook', []))} reels bachi (roz 6 chahiye)")
+            else:
+                lines = None
+                ready = [e["id"] for e in ents if e.get("approved") is True and e.get("posted") is not True
+                         and pick.block_reason(e, q, cfg, paused, now + dt.timedelta(days=1), zone) is None]
+            stuck = [e["id"] for e in ents if e.get("posted") is not True and any(
+                int(e.get(k, 0)) >= MAX_ATTEMPTS for k in ("vps_attempts", "vps_attempts_facebook", "vps_attempts_instagram"))]
             recent = [e for e in ents if e.get("posted") is True and (parse_time(e.get("posted_at"), zone) or now - dt.timedelta(days=99)) > now - dt.timedelta(days=2)]
             unsub = [e["id"] for e in recent if not e.get("submitted") and pick.campaign_url(e)]
             yesterday = (now.astimezone(zone) - dt.timedelta(days=1)).date()
@@ -291,7 +379,8 @@ class Runner:
                 "ready_to_post": ready, "stuck": stuck, "posted_last_48h": [e["id"] for e in recent],
                 "posted_not_submitted": unsub,
                 "posted_yesterday": sum(1 for e in ents if (parse_time(e.get("posted_at"), zone) or now).astimezone(zone).date() == yesterday and e.get("posted") is True),
-                "last_run": load_state("runs.json").get(qname)}
+                "lines": lines,
+                "last_run": {k: v for k, v in load_state("runs.json").items() if k.startswith(qname)}}
             if not ready:
                 p.append(f"{qname}: aaj post karne layak koi approved reel nahi")
             if stuck:
@@ -308,6 +397,17 @@ class Runner:
                                                 "views_checked_at": iso(now), "views_source": "graph-api (vps)"}
                 except Exception as ex:
                     p.append(f"Instagram insights nahi mile: {str(ex)[:100]}")
+            if q.get("fb_page_id"):  # Facebook views = the 1M target (RULE 42)
+                try:
+                    tok = self.page_token(q["fb_page_id"])
+                    for e in ents:
+                        vid = e.get("fb_video_id") or e.get("fb_post_id")
+                        t = parse_time(e.get("fb_posted_at") or e.get("posted_at"), zone)
+                        if vid and t and t > now - dt.timedelta(days=7):
+                            v = self.meta.fb_video_views(vid, tok)
+                            changes.setdefault(e["id"], {}).update({"fb_views": v, "fb_views_checked_at": iso(now)})
+                except Exception as ex:
+                    p.append(f"Facebook views nahi mile: {str(ex)[:100]}")
             if changes:
                 gitq.update_many(q["file"], changes, f"vps: insights for {len(changes)} {qname} reels", self.branch)
         gitq.write_file("vps/status/health.json", json.dumps(rep, indent=1, ensure_ascii=False) + "\n",

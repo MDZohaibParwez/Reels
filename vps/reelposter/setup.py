@@ -6,7 +6,7 @@ from .meta import Meta
 from .util import config, load_secrets, save_secrets
 
 PERMS = ("instagram_basic, instagram_content_publish, instagram_manage_insights, pages_show_list, "
-         "pages_read_engagement, pages_manage_posts, business_management")
+         "pages_read_engagement, pages_manage_posts, business_management, read_insights")
 
 
 def ask(label, default=""):

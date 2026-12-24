@@ -5,13 +5,13 @@ Approved reels ab tumhare Hostinger VPS se post hote hain. Claude ki usage khata
 ## Kya karta hai
 | Kaam | Kab (IST) | Kaise |
 |---|---|---|
-| mictalkclips reel: Instagram -> turant Content Rewards submit -> Facebook | 09:00, 13:00, 18:00, 21:00 (Instagram din mein max 2) | Meta Graph API, apne Page token se |
-| Facebook-only quality reel (`"platforms": ["facebook"]`, campaign nahi) | inhi slots mein, din mein max 4, taaki Facebook kabhi na ruke | Meta Graph API |
+| Facebook line (mictalkclips): 1 reel, sabse chhota `order` pehle | 05:52, 08:52, 12:52, 17:52, 20:52, 23:52 (din mein 6) | Meta Graph API, apne Page token se |
+| Instagram line: 1 reel, sabse chhota `ig_order` pehle, phir turant Content Rewards submit | 08:50, 12:50 (din mein 2) | Meta Graph API |
 | Gaming reel: YouTube Short + Facebook (scoped moments.14) | 18:30 (din mein max 1) | YouTube: Zapier Zap (RSS -> YouTube), Facebook: Graph API |
 | YouTube pe video aaya? link save + Content Rewards submit | har 5 min | YouTube ka public feed |
-| Health check + Instagram views queue.json mein | 07:15 | `vps/status/health.json` (Content Dept Head yahi padhta hai) |
+| Health check + Instagram aur Facebook views queue.json mein, Facebook line 6 se kam ho to alert | 07:15 | `vps/status/health.json` (Content Dept Head yahi padhta hai) |
 
-Rules jo poster khud follow karta hai: sirf `approved: true`, `posted: false`; `hold` / `parked` / `not_before` maante hai; paused campaign (campaign_status.json) skip; score < queue.json ka "min_score" (abhi 72) tabhi chalega jab owner ne release kiya ho; ek reel 3 baar fail ho to ruk jaata hai aur email aata hai; Instagram pe same caption pehle se ho to dobara post nahi karta.
+Rules (LESSONS RULE 42, 24 Dec): koi score nahi; jo reel `approved: true` hai wo har platform pe ek hi baar jaati hai. `hold` / `parked` / `not_before` maante hai; hold_note "FACEBOOK ONLY" / "INSTAGRAM ONLY" wali reels CEO chat khud daalta hai, poster unhe nahi chhoota; Facebook post fail ho to usi slot mein line ki agli reel try karta hai; ek reel 3 baar fail ho to ruk jaati hai aur email aata hai; Instagram pe same caption pehle se ho to dobara post nahi karta. Email sirf dikkat pe aata hai.
 
 ## Kyun YouTube Zapier se?
 Google naye (unverified) Cloud project se API upload hone wali har video ko **private** rakhta hai jab tak project ka audit pass na ho. Zapier ka YouTube app verified hai, isliye upload public hota hai. VPS sirf feed file likhta hai, Zap upload karta hai (1 Zapier task per video). Audit pass ho jaye to `config.json` mein `"youtube": {"backend": "api"}` karke direct upload chalu ho sakta hai.
@@ -26,7 +26,7 @@ Script ye sab poochhega (sab tum khud type karoge, chat mein kabhi mat bhejna):
 3. **Meta token** (Instagram + dono Facebook pages):
    - developers.facebook.com > My Apps > Create App > type **Business**.
    - App settings > Basic: Privacy Policy URL bharo, phir App Mode **Live** karo (Development mode mein Facebook posts sirf tumhe dikhte hain).
-   - Graph API Explorer > apna app chuno > User Token > ye permissions: `instagram_basic, instagram_content_publish, instagram_manage_insights, pages_show_list, pages_read_engagement, pages_manage_posts, business_management` > Generate > dono pages (mictalkclips, scoped moments.14) aur mictalkclips Instagram tick karo.
+   - Graph API Explorer > apna app chuno > User Token > ye permissions: `instagram_basic, instagram_content_publish, instagram_manage_insights, pages_show_list, pages_read_engagement, pages_manage_posts, business_management, read_insights` > Generate > dono pages (mictalkclips, scoped moments.14) aur mictalkclips Instagram tick karo.
    - App ID, App secret aur ye token setup mein paste karo. Script khud kabhi expire na hone wale Page tokens bana lega.
 4. **YouTube channel ID** (Scopedmoments.14): YouTube Studio > Settings > Channel > Advanced settings.
 

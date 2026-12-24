@@ -2,7 +2,8 @@
 
   setup            one-time: Gmail app password, Meta Page tokens, YouTube channel id
   test             no posting: shows what each queue would post now + checks every login
-  post-mictalk     post the next approved mictalkclips reel (Instagram -> Content Rewards -> Facebook)
+  post-mictalk-facebook   Facebook line: next approved reel by "order" (every slot)
+  post-mictalk-instagram  Instagram line: next approved reel by "ig_order", then Content Rewards submit
   post-gaming      post the next approved gaming reel (YouTube via Zapier RSS + Facebook)
   ytwatch          find new YouTube uploads, save the link, submit on Content Rewards
   health           daily check + Instagram views into queue.json + vps/status/health.json
@@ -46,7 +47,12 @@ def main(argv):
     r = Runner()
     try:
         if cmd.startswith("post-"):
-            print(r.post(cmd[5:]))
+            name = cmd[5:]
+            if "-" in name:  # post-mictalk-facebook / post-mictalk-instagram (RULE 42 lanes)
+                qname, lane = name.split("-", 1)
+                print(r.post_lane(qname, lane))
+            else:
+                print(r.post(name))
         elif cmd == "ytwatch":
             print(r.ytwatch())
         elif cmd == "health":
@@ -77,8 +83,13 @@ def test(r):
         data = gitq.load(q["file"])
         if isinstance(data, dict) and data.get("min_score"):
             r.cfg["_min_score"] = data["min_score"]
-        e, why = pick.choose(gitq.entries(data), q, r.cfg, cs, r.now(), r.zone)
-        print(f"[{qname}] next: {e['id'] if e else '-'} ({why}) -> {', '.join(pick.platforms(e, q)) if e else ''}")
+        if q.get("lanes"):
+            for lane in q["lanes"]:
+                c, why = pick.lane_queue(gitq.entries(data), lane, q, r.now(), r.zone)
+                print(f"[{qname}/{lane}] next: {c[0]['id'] if c else '-'} ({why})")
+        else:
+            e, why = pick.choose(gitq.entries(data), q, r.cfg, cs, r.now(), r.zone)
+            print(f"[{qname}] next: {e['id'] if e else '-'} ({why}) -> {', '.join(pick.platforms(e, q)) if e else ''}")
         pid = q.get("fb_page_id")
         try:
             me = r.meta.whoami(r.page_token(pid))

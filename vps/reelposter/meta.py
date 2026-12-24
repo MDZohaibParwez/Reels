@@ -96,5 +96,12 @@ class Meta:
         return {"fb_post_id": vid, "fb_post_url": f"https://www.facebook.com/{vid}",
                 "fb_reel_url": f"https://www.facebook.com/reel/{vid}"}
 
+    def fb_video_views(self, video_id, token):
+        j = self.get(f"{video_id}/video_insights", token, metric="total_video_views")
+        for d in j.get("data", []):
+            vals = d.get("values") or [{}]
+            return vals[0].get("value")
+        return None
+
     def whoami(self, token):
         return self.get("me", token, fields="id,name")
