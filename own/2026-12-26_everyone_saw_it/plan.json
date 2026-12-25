@@ -1,0 +1,29 @@
+{
+ "name": "everyone_saw_it",
+ "voice": "Aiden",
+ "tempo": 1.08,
+ "max_pause": 0.26,
+ "tail": 0.5,
+ "hook": ["You tripped.", "*Everyone*", "saw it."],
+ "title": "You tripped and everyone saw it",
+ "title_marked": "You tripped and [everyone] saw it",
+ "lines": [
+  {"show": [["You tripped. And everyone saw it.", ""]]},
+  {"gap": 0.3, "show": [["Tonight you'll lie in bed,", "Tonight you'll\nlie in bed"], ["and watch it again.", "and watch it *again*"], ["And again.", "and *again*"], ["And again.", "and *again*"]]},
+  {"gap": 0.3, "src": "Cornell University, 2000", "show": [["But in one experiment,", "But in *one experiment*,", "Source: Cornell University, 2000"], ["students had to walk into a room", "students had to\nwalk into a room"], ["in an embarrassing T-shirt.", "in an *embarrassing*\nT-shirt"]]},
+  {"gap": 0.22, "show": [["They thought", "They thought"], ["half the room noticed.", "#half|the room noticed", "They guessed 46%.  Cornell University, 2000"]]},
+  {"gap": 0.75, "show": [["Not even one in four did.", "#not even 1 in 4|did", "It was 23%.  Cornell University, 2000"]]},
+  {"gap": 0.3, "show": [["Because everybody is standing", "Because *everybody*\nis standing"], ["in a spotlight of their own.", "in a spotlight\n*of their own*"], ["Worried about their own shirt.", "worried about\n*their own shirt*"]]},
+  {"gap": 0.3, "show": [["So ask the question.", "So *ask* the question"], ["Wear the jacket.", "*Wear* the jacket"], ["Walk back in.", "*Walk* back in"]]},
+  {"gap": 0.3, "show": [["Almost nobody is watching you fall.", "Almost *nobody*\nis watching you fall"], ["They're busy trying not to.", "They're busy\n*trying not to*"]]}
+ ],
+ "music": {"mood": "rise", "lift": "L4", "stop": 0.6},
+ "share": {"who": "friend -> best friend who overthinks everything", "says": "this is you after every party", "why": "us", "at": 4.0},
+ "watch": {"question": "Did everyone really see it?", "pays": 14.0},
+ "caption": "You tripped and everyone saw it. Right? 😳\nIn a Cornell experiment, students walked into a room in an embarrassing T-shirt. They guessed 46% of the people would know who was on it. It was 23%.\nPsychologists call it the spotlight effect: we all think the light is on us.\nWhat moment do you still replay at 2 a.m.?\n\nStudy: Gilovich, Medvec & Savitsky, 2000. Our own film. Voice: AI.\n#overthinking #confidence #psychology #motivation",
+ "facts": [
+  {"say": "Students in an embarrassing T-shirt guessed 46% of the people in the room could say who was on it; it was 23%", "source": "Gilovich, Medvec, Savitsky (Cornell / Northwestern / Williams): The Spotlight Effect in Social Judgment, J. of Personality and Social Psychology 78 (2000), 211-222, Study 1 and footnote 3", "url": "https://www.psychologyib.com/uploads/1/1/7/5/11758934/the_spotlight_effect_-_ib_psychology.pdf", "checked": "2026-12-26", "note": "copy of the original paper read. 15 wearers, 64 observers, 109 Cornell undergraduates in all. p. 214: the guess was exactly twice the real rate. 'Noticed' = could remember the person on the shirt (the paper uses noticed the same way). The film shows 22 people: 10 = 45 %, 5 = 23 %. That the others think of their own shirt is our picture, not a result of the study."}
+ ],
+ "duck": -20,
+ "crf": 18
+}
