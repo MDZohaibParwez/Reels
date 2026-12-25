@@ -2069,3 +2069,7 @@ CAM scores (profile 4/15 for all): evy_school_buses **69** (hook 17: she + actio
 - Experiments: **slot test of 25 Dec -> VERDICT: the 17:52 slot is fine, KEEP it** (evy_binoculars at 17:52 = 936 @7 h, michelle_full_pay at 12:52 = 146 @12 h: the reel/footage was the variable, not the slot). RULE 50.8 A/B (host listening face vs own-face in 0-3 s) still running: host 936 @8 h (n=1) vs own 136 @2 h (n=1) - no reading yet; verdict at the review of 27 Dec with `python3 tools/fb_views.py --ab`. Next one-variable test after it: own film RELATE (everyone_saw_it) vs MOTIVATION (last_week), judged on FB views at 24 h.
 - Process: 25 Dec = 6 FB posts on 6 slots (05:54, 08:54, 12:55, 17:55, 20:54, 23:54 IST), no late or missed post; no failed render logged; next in line = own_last_week 26 Dec 05:52 (first film with the "made with AI" file mark - check "AI info" on it, RULE 52.11). Open owner item unchanged: IG account status (page reach 0 since 18 Dec).
 
+
+### Night maker 26 Dec (02:45 IST): 0 new reels - 18 approved FB reels already waiting (rule: make only up to 10). All 18 files present, raw addresses 200, share_gate --queue PASS.
+- Fixed: order 20 evy_thief and 21 evy_voice were the same person back to back -> evy_voice 22, dhar_first_dollar 21. SOURCES unchanged (nothing used tonight; free moments listed above are still free).
+- Note for next nights: the line is 7 Evy + 4 Mel of 18. When it falls under 10, make the new ones from OTHER faces (Speed-type creator kits, Airrack 360-450, Suni resilience ~590-635 s) before more Evy / Mel.
