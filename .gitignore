@@ -20,3 +20,5 @@ __pycache__/
 /own/*/picture.mp4*
 /own/*/voice.wav
 /own/*/*.part.mp4
+
+/*.f32
