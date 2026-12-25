@@ -14,6 +14,7 @@ No begging: "share / tag / send this / like if / comment YES / follow" in hook, 
 
     python3 tools/share_gate.py PLAN.json            prints PASS or the reason
     python3 tools/share_gate.py --caption "text"     checks a caption for begging
+    python3 tools/share_gate.py --queue              checks every reel that still waits
 """
 import json, re, sys
 
@@ -71,5 +72,8 @@ def enforce(P):
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "--queue":                          # every reel that still waits: no begging in caption or hook
+        bad = [(r["id"], b) for r in json.load(open(sys.argv[2] if len(sys.argv) > 2 else "queue.json"))["reels"] if r.get("approved") and not (r.get("fb_done") and (r.get("ig_done") or "instagram" not in r.get("platforms", []))) and not r.get("posted") for b in [next((x for x in map(bait, (r.get("caption"), r.get("caption_fb"), r.get("hook"), r.get("end"))) if x), None)] if b]
+        print("\n".join(f"FAIL {i}: {b}" for i, b in bad) or "PASS: no begging in the waiting line"); sys.exit(1 if bad else 0)
     if sys.argv[1] == "--caption": b = bait(sys.argv[2]); print("PASS" if not b else f'FAIL: "{b}"'); sys.exit(1 if b else 0)
     r = check(json.load(open(sys.argv[1]))); print("PASS" if r is None else r); sys.exit(0 if r is None else 1)

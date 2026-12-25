@@ -1998,4 +1998,15 @@ First reading, 25 Dec about 02:40 IST:
 7. Facebook predicts, among others, "will he send it on WhatsApp", "will he watch to the end", "will he stay 10 s". Sends count most for people who do not follow us (Mosseri).
 8. **Hook pattern that worked on our page:** "She hid Obama behind [school buses]" = she + what she did + a famous name + an odd thing. 1,061 Facebook views in 4 h, the fastest so far. Use the same shape before anything else.
 9. New helpers: `tools/condense.py` (keep only the needed seconds before the slow upright step, speed up a part, make a swear word silent), `timer` and `"f": "tick:3"` in clean.py (a stopwatch with a soft clock).
-10. **First reels under this rule (25-26 Dec):** evy_binoculars, yousef_phone, yousef_multitask, yousef_night_owl. After 48 h compare views (and shares, when they can be read) with the reels of the same guest without it; then write here what was right.
+10. **First reels under this rule:** 25 Dec 17:52 evy_binoculars, 20:52 yousef_phone, 23:52 evy_spat_at; 26 Dec 05:52 yousef_multitask, 08:52 evy_phone_rang, 12:52 yousef_night_owl. After 48 h compare their views with the reels of the same guests without it, then write here what was right.
+11. **Short is fine:** a story that is told in 19-22 s stays 19-22 s. The fact goes over a silent, listening face from the same talk (`condense.py` part with `x1.0001` = silent), and the last frame is a smile with open eyes.
+
+### 25 Dec, 14:10 IST: what the first real views say (public Facebook counts)
+| Reel | Slot | Hours | Views |
+|---|---|---|---|
+| **evy_school_buses** | 08:52 | 5 | **1,693** (857 after 4 h, still climbing) |
+| mel_husband | 05:52 | 8 | 148 |
+| michelle_full_pay | 12:52 | 1 | 4 |
+| michelle_too_high | 24 Dec 17:52 | 20 | 1 |
+- **Michelle Obama / White House footage is stopped.** Two reels, two different slots, 1 and 4 views: Facebook does not show them at all. It is the footage, not the slot. No new reel from the White House archive until one has proved the opposite; the night maker takes the podcast lane (RULE 50) and creator kits first.
+- **Mistake of mine:** the caption of mel_husband ended with "Who is your favorite person? Tag them." That is tag bait, which Facebook pushes down. FIX (code): `share_gate.py --caption` now knows "tag them", and the check runs on the whole waiting line: `python3 tools/share_gate.py --queue`.
