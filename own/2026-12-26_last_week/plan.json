@@ -1,0 +1,209 @@
+{
+ "name": "last_week",
+ "voice": "Aiden",
+ "tempo": 1.05,
+ "max_pause": 0.36,
+ "tail": 0.62,
+ "hook": [
+  "That was",
+  "*last week.*"
+ ],
+ "title": "You only get 4,000 weeks. You just lost one",
+ "lines": [
+  {
+   "show": [
+    [
+     "That was last week.",
+     ""
+    ]
+   ]
+  },
+  {
+   "gap": 0.3,
+   "show": [
+    [
+     "It's not coming back.",
+     "It's *not* coming back"
+    ]
+   ]
+  },
+  {
+   "gap": 0.42,
+   "show": [
+    [
+     "You get about four thousand of them,",
+     "#4,000|weeks in a life",
+     "US life expectancy: 79.3 years (CDC, 2025)"
+    ],
+    [
+     "if you're lucky.",
+     "if you're *lucky*"
+    ]
+   ]
+  },
+  {
+   "gap": 0.34,
+   "show": [
+    [
+     "This is your whole life.",
+     "This is your *whole life*",
+     ""
+    ]
+   ]
+  },
+  {
+   "gap": 0.45,
+   "show": [
+    [
+     "If you're twenty-five,",
+     "If you're *25*,"
+    ],
+    [
+     "these are already gone.",
+     "these are already *gone*"
+    ]
+   ]
+  },
+  {
+   "gap": 0.3,
+   "show": [
+    [
+     "At forty, half.",
+     "At 40, *half*"
+    ]
+   ]
+  },
+  {
+   "gap": 0.45,
+   "show": [
+    [
+     "And the rest?",
+     "And the rest?"
+    ],
+    [
+     "We spend them waiting.",
+     "We spend them *waiting*"
+    ]
+   ]
+  },
+  {
+   "gap": 0.22,
+   "show": [
+    [
+     "For Friday.",
+     "For *Friday*"
+    ],
+    [
+     "For summer.",
+     "For *summer*"
+    ],
+    [
+     "For the right time.",
+     "For the *right time*"
+    ]
+   ]
+  },
+  {
+   "gap": 1.25,
+   "show": [
+    [
+     "But look.",
+     "But look"
+    ],
+    [
+     "One is still on.",
+     "*One* is still on"
+    ]
+   ]
+  },
+  {
+   "gap": 0.25,
+   "show": [
+    [
+     "It's this week.",
+     "It's *this week*"
+    ]
+   ]
+  },
+  {
+   "gap": 0.35,
+   "show": [
+    [
+     "So make the call.",
+     "So make *the call*"
+    ],
+    [
+     "Start the thing.",
+     "Start *the thing*"
+    ],
+    [
+     "Tell them.",
+     "*Tell them*"
+    ]
+   ]
+  },
+  {
+   "gap": 0.28,
+   "show": [
+    [
+     "Before it goes out.",
+     "Before it *goes out*"
+    ]
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "lines": [
+    0,
+    7
+   ],
+   "how": "Speak like a close friend telling a hard truth late at night: calm, low, serious, warm, slowly, with real pauses. Never sound like an advert.",
+   "take": 23
+  },
+  {
+   "lines": [
+    8,
+    11
+   ],
+   "how": "Speak like a close friend late at night: low and warm, and now there is hope in the voice. Slow, firm, quietly urgent, every sentence lands. Never sound like an advert.",
+   "take": 11
+  }
+ ],
+ "title_marked": "You only get [4,000 weeks]. You just lost one",
+ "caption": "You only get about 4,000 weeks. You just lost one. 💡\nEvery light on that wall is one week of a life. At 25, a third of them are dark. At 40, half.\nAnd the rest? We spend them waiting. For Friday. For summer. For the right time.\n\nOne is still on. What will you do with it?\n\nWho do you know that is always waiting for \"the right time\"?\n\n79.3 years = US life expectancy (CDC, 2025) = about 4,100 weeks. Our own film. Voice: AI.\n#motivation #life #time #dontwait",
+ "music": {
+  "mood": "tender",
+  "lift": "L8",
+  "stop": 0.95
+ },
+ "share": {
+  "who": "friend -> the friend who is always waiting for the right time",
+  "says": "look at this, that's how many weeks you get. call her already",
+  "why": "us",
+  "at": 17.5
+ },
+ "watch": {
+  "question": "What was that light, and how many of them are left for me?",
+  "pays": 10.5
+ },
+ "facts": [
+  {
+   "say": "about 4,000 weeks in a life: 79.3 years x 52.18 = 4,138 weeks",
+   "source": "CDC / NCHS Data Brief No. 581, Mortality in the United States, 2025 (December 2026): life expectancy at birth 79.3 years",
+   "url": "https://www.cdc.gov/nchs/products/databriefs/db581.htm",
+   "checked": "2026-12-26",
+   "note": "US number, both sexes. In many countries it is less, that is why the narrator says 'if you're lucky'"
+  },
+  {
+   "say": "at 25 the first 25 of 79 columns are dark (1,300 of 4,108 lights), at 40 half (40 of 79.3 years = 50.4%)",
+   "source": "own calculation: one column = one year = 52 lights",
+   "url": "https://www.cdc.gov/nchs/products/databriefs/db581.htm",
+   "checked": "2026-12-26"
+  }
+ ],
+ "duck": -20,
+ "crf": 18,
+ "lead": 0.62,
+ "end_hold": 0.1
+}

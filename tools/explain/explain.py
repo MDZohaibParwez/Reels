@@ -6,6 +6,7 @@ python3 tools/explain/explain.py REELDIR OUT.mp4 --keep             picture stay
 REELDIR: plan.json (script, words on screen, sources, hook, music, share, watch) + reel.js (the scenes; may export sounds(C) = [{t, f, db}])
 Words on screen, one thing at a time, always at the same place (y 345), white with one yellow accent, never a box / outline / shadow:
   "text *accent*"   "two\\nlines"   "#43%|small line below"  = giant yellow number.   "src" of a line = its source, small, under the words
+  "end_hold": .1 = the last words leave this long after they are spoken (when something moves through the text area at the end)
   "list": {"from": "left", "to": "california", "rows": [...], "small": "..."} = small rows under the picture (something worth a screenshot)"""
 import json, os, re, subprocess, sys, tempfile
 import numpy as np
@@ -36,7 +37,7 @@ def words_on_screen(P, C, y=345):
             n = len(said.split()); a, b = C["words"][i]["s"], C["words"][i + n - 1]["e"]; i += n; sh.append([a, b, shown, own[0] if own else ("Source: " + q["src"] if q.get("src") and any(c.isdigit() for c in shown) else None), k])
     if i != len(C["words"]): sys.exit("STOP: plan.json and cues.json do not fit, run voice.py again")
     for k, (a, b, t, src, li) in enumerate(sh):
-        nx = sh[k + 1][0] if k + 1 < len(sh) else C["dur"] + .2; b = nx - .02 if nx - b < .75 else b + .35; a = max(a - .04, 0)
+        nx = sh[k + 1][0] if k + 1 < len(sh) else C["dur"] + .2; b = b + P["end_hold"] if k + 1 == len(sh) and "end_hold" in P else nx - .02 if nx - b < .75 else b + .35; a = max(a - .04, 0)
         if not t or b <= he: continue
         a = max(a, he)
         if t[0] == "#": big, _, small = t[1:].partition("|"); z = fit(big, 196); put(a, b, "*%s*" % big, y - (30 if small else 0), z); bot = y - 30 + z * .42; zs = fit(small, 62) if small else 0; small and put(a, b, small, bot + 50, zs, False); bot = bot + 50 + zs * .5 if small else y + z * .42

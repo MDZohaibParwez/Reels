@@ -80,6 +80,67 @@ def shine():
     t = T(1.1); x = sum(np.sin(2 * np.pi * f * t + i) * np.exp(-((t - .09 * i) * 6).clip(0) ) * (t > .09 * i) for i, f in enumerate((1568, 1976, 2349, 3136))); return room(st(nz(x)), .4, .3)
 
 
+def _sample(path, sr=SR):
+    if path not in _C:
+        r = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(ROOT, "sfx_pack", path), "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True).stdout; x = np.frombuffer(r, np.float32).copy(); a = np.abs(x); k = np.nonzero(a > .02 * a.max())[0]; _C[path] = nz(x[k[0]:k[-1]]) if len(k) else x
+    return _C[path]
+
+
+def hall(x, d=1.6, wet=.30, seed=15, dark=4200):
+    """a big empty hall"""
+    n = int(d * SR); r = np.random.default_rng(seed); ir = r.normal(0, 1, (n, 2)); f = np.fft.rfftfreq(n, 1 / SR); ir = np.stack([np.fft.irfft(np.fft.rfft(ir[:, c]) / (1 + (f / dark) ** 2), n) for c in (0, 1)], 1) * np.exp(-T(d) * 5.2 / d)[:, None]; ir[: int(.012 * SR)] = 0; ir /= np.sqrt((ir ** 2).sum(0)); L = len(x) + n; y = np.stack([np.fft.irfft(np.fft.rfft(x[:, c], L) * np.fft.rfft(ir[:, c], L), L) for c in (0, 1)], 1) * wet; y[: len(x)] += x * (1 - wet); return y.astype(np.float32)
+
+
+def _pings(d, n, seed, early=.22, lo=2300, hi=9800, k0=26, k1=150):
+    """single small pieces of glass: high tones that fit to no scale, each with its own place"""
+    r = np.random.default_rng(int(seed)); out = np.zeros((int((d + .35) * SR), 2)); t = T(.30)
+    for _ in range(int(n)):
+        s = min(d, r.exponential(d * early)); f = lo * (hi / lo) ** r.random(); x = sum(a * np.sin(2 * np.pi * f * m * t + r.random() * 6) * np.exp(-t * r.uniform(k0, k1) * q) for m, a, q in ((1, 1, 1), (1.53, .55, 1.3), (2.31, .28, 1.8)) if f * m < 20000); x[:24] *= np.linspace(0, 1, 24); p = r.uniform(-.8, .8); i = int(s * SR); y = st(x * r.uniform(.15, 1) ** 1.7 * (1 - .55 * s / max(d, .01)), p); m = min(len(y), len(out) - i); out[i:i + m] += y[:m]
+    return out
+
+
+def glass():
+    """a light bulb that bursts on a hard floor: pop, breaking, pieces that jump away"""
+    d = 1.5; t = T(d); pop = np.sin(2 * np.pi * (150 * t + 90 * (1 - np.exp(-t * 60)) / 60)) * np.exp(-t * 46) * .75; crack = noise(d, 2600, 12000, 41) * np.exp(-t * 34) * .85 + noise(d, 900, 4200, 42) * np.exp(-t * 60) * .55; k = int(.018 * SR); crack[k:] += (noise(d, 3000, 14000, 43) * np.exp(-t * 20))[: len(t) - k] * .42; y = st(pop + crack)
+    for f, g, o in (("action_sound/ImpactGlassBottle_S08IM.299.mp3", .9, 0), ("action_sound/ImpactGlassBottle_S011IM.187.mp3", .45, .012)): x = _sample(f); i = int(o * SR); m = min(len(x), len(y) - i); y[i:i + m] += st(x[:m] * g, -.15 if o else .1)
+    p = _pings(1.1, 120, 7); y[: min(len(p), len(y))] += (p[: len(y)] / np.abs(p).max() * .55); y = nz(hall(nz(y), 1.1, .22, 16, 7000)); return nz(np.tanh(y * 5.5)).astype(np.float32)      # pressed together: loud on a phone too
+
+
+def tinkle(d=1.2, seed=3, n=34): p = _pings(d, n, seed, .45); return nz(hall(p, .9, .25, 17, 8000))
+
+
+def clunk(p=1.0):
+    """a big switch in a hall: a whole bank of lights comes on"""
+    t = T(.5); x = np.sin(2 * np.pi * (58 * p * t + 70 * p * (1 - np.exp(-t * 45)) / 45)) * np.exp(-t * 15) + noise(.5, 180, 1100, 51) * np.exp(-t * 48) * .7 + sum(a * np.sin(2 * np.pi * f * p * t) * np.exp(-t * k) for f, a, k in ((742, .22, 38), (1310, .16, 52), (2270, .10, 70))) + noise(.5, 2500, 7000, 52) * np.exp(-t * 190) * .4; return nz(hall(st(nz(x)), 1.7, .34, 18, 2600))
+
+
+def boom():
+    t = T(1.6); x = np.sin(2 * np.pi * (41 * t + 52 * (1 - np.exp(-t * 26)) / 26)) * np.exp(-t * 3.4) + noise(1.6, 60, 420, 53) * np.exp(-t * 9) * .5; return nz(hall(st(nz(x)), 2.0, .30, 19, 1500))
+
+
+def hum(d=3.0, fade=.4, f=120.0):
+    """electric light: 120 Hz and what sings along"""
+    t = T(d); x = sum(a * np.sin(2 * np.pi * f * m * t * (1 + .0004 * np.sin(2 * np.pi * .7 * t)) + m) for m, a in ((.5, .30), (1, 1), (2, .55), (3, .22), (4, .20), (6, .09), (8, .05))) * (1 + .06 * np.sin(2 * np.pi * 7.3 * t)); x += noise(d, 3000, 8000, 54) * .05; e = np.minimum(1, np.minimum(t / fade, (d - t) / fade)).clip(0); return st(nz(x) * e)
+
+
+def zap(seed=1):
+    """a lamp that flickers"""
+    r = np.random.default_rng(int(seed)); d = .16; t = T(d); g = (np.convolve((r.random(len(t)) < .004).astype(float), np.exp(-np.arange(500) / 90), "same") > .25) * 1.0; return room(st(nz((noise(d, 1800, 9000, 55 + int(seed)) * .8 + np.sign(np.sin(2 * np.pi * 120 * t)) * .25) * (g * .8 + .2) * np.exp(-t * 14))), .12, .15)
+
+
+def off(p=1.0):
+    """one light goes out"""
+    t = T(.12); x = np.sin(2 * np.pi * (310 * p * t - 620 * p * t * t)) * np.exp(-t * 46) + noise(.12, 1400, 5200, 56) * np.exp(-t * 210) * .55; return nz(hall(st(nz(x)), .7, .30, 20, 3500))
+
+
+def pops(d=1.4, rate=30, seed=5, grow=1.0):
+    """many bulbs break far below in the hall; rate = how many a second, grow > 1 = more and more"""
+    r = np.random.default_rng(int(seed)); g = glass()[: int(.55 * SR)] * np.linspace(1, 0, int(.55 * SR))[:, None] ** 1.5; out = np.zeros((int((d + .7) * SR), 2)); n = int(d * rate)
+    for _ in range(n):
+        s = d * r.random() ** (1 / grow); i = int(s * SR); q = r.uniform(.72, 1.5); m0 = int(len(g) / q); x = np.interp(np.arange(m0) * q, np.arange(len(g)), g[:, 0]); y = st(x * r.uniform(.12, 1) ** 1.6, r.uniform(-.85, .85)); m = min(len(y), len(out) - i); out[i:i + m] += y[:m]
+    return nz(hall(nz(out), 1.8, .42, 23, 3800))
+
+
+MADE = dict(wood=wood, slide=slide, thud=thud, tick=tick, note=note, bell=bell, coins=coins, air=air, shine=shine, rise=rise, glass=glass, tinkle=tinkle, clunk=clunk, boom=boom, hum=hum, zap=zap, off=off, pops=pops)
 def sound(q):
-    f, _, a = q.partition(":"); a = [float(x) for x in a.split(",")] if a else []
-    return {"wood": wood, "slide": slide, "thud": thud, "tick": tick, "note": note, "bell": bell, "coins": coins, "air": air, "shine": shine, "rise": rise}[f](*a) if f in ("wood", "slide", "thud", "tick", "note", "bell", "coins", "air", "shine", "rise") else None
+    f, _, a = q.partition(":"); a = [float(x) for x in a.split(",")] if a else []; return MADE[f](*a) if f in MADE else None
