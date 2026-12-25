@@ -4,7 +4,7 @@ python3 tools/own_reel.py add REELDIR FILE.mp4 --slot "2026-12-26 23:52"    chec
 python3 tools/own_reel.py label                                             own reels that are posted, have no "made with AI" mark in the file and no label yet (normally none)
 python3 tools/own_reel.py labelled ID                                       note that the label is set
 python3 tools/own_reel.py line                                              the waiting line with its slots"""
-import json, os, shutil, subprocess, sys
+import json, os, re, shutil, subprocess, sys
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE); os.chdir(ROOT)
@@ -58,7 +58,13 @@ def add(d, f, slot):
     if not mark(path): os.remove(path); sys.exit("NOT ADDED: the \"made with AI\" mark could not be written into the file (exiftool missing?)")
     hook = " ".join(P["hook"]).replace("*", ""); e = dict(id=i, own=True, hook=P.get("title_marked", hook), order=0, caption=c, source="our own film: script, 3D pictures, music and sounds made here; sources in %s/plan.json" % d, file=path, url=RAW + path, lane="own explainer, one a day (RULE 52)", rights="own work; voice Qwen3-TTS (Apache 2.0); map shapes US Census (public domain)",
         platforms=["facebook"], approved=True, approved_by="owner 25 Dec 2026 14:17 'roz ek reel khud banake upload karo ai voice ke sath'", edit="tools/explain", share=P["share"], watch=P["watch"], our_fact=[x["say"] for x in P["facts"]], ai_voice=True, ai_label="mark in the file", slot=slot + " IST")
-    q["reels"] = [r for r in q["reels"] if r["id"] != i] + [e]; k = S.index(want); L = W[:k] + [e] + W[k:]; low = max([r.get("order", 0) for r in q["reels"] if r.get("fb_done") and isinstance(r.get("order"), (int, float)) and r.get("order", 0) < min([w.get("order", 999) for w in W] + [999])] + [0])
+    q["reels"] = [r for r in q["reels"] if r["id"] != i] + [e]; k = S.index(want); pin = {k: e}                       # every own film keeps ITS slot, the clips flow around them
+    for r in W:
+        m = re.match(r"(\d{4}-\d\d-\d\d \d\d:\d\d)", str(r.get("slot") or "")) if r.get("own") else None; x = datetime.strptime(m.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=IST) if m else None
+        if x in S and S.index(x) not in pin: pin[S.index(x)] = r
+    free, L = [r for r in W if not any(r is p for p in pin.values())], []
+    while free or pin: L.append(pin.pop(len(L)) if len(L) in pin else free.pop(0) if free else pin.pop(min(pin)))
+    low = max([r.get("order", 0) for r in q["reels"] if r.get("fb_done") and isinstance(r.get("order"), (int, float)) and r.get("order", 0) < min([w.get("order", 999) for w in W] + [999])] + [0])
     for n, r in enumerate(L, int(low) + 1): r["order"] = n
     if len(W) < k: print("careful: only %d reels are waiting, it will go out earlier than %s" % (len(W), slot))
     save(q); print("added", i, "%.1f s, %.1f MB" % (dur, mb)); line(q)
