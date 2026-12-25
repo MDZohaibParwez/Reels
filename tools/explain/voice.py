@@ -81,14 +81,9 @@ def times(x, words):
 def main():
     d = sys.argv[1]; P = json.load(open(d + "/plan.json")); n = int(sys.argv[sys.argv.index("--takes") + 1]) if "--takes" in sys.argv else P.get("takes", 2); who = P.get("voice", "Aiden"); K = os.path.join(HOME, "takes"); os.makedirs(K, exist_ok=True); jobs, L = {False: [], True: []}, []
     for q in P["lines"]:
-<<<<<<< Updated upstream
         t = " ".join(p[0] for p in q["show"]); how = q.get("how", P.get("how", "")); seeds = [q["take"]] if "take" in q else [11 + 12 * i for i in range(n)]; f = [os.path.join(K, "%s_%s_%d.wav" % (hashlib.md5((who + how + t).encode()).hexdigest()[:10], who, s)) for s in seeds]; L.append((q, t, f)); jobs[bool(how)] += [[t, who, s, g, how] for s, g in zip(seeds, f) if not os.path.exists(g)]
     for big, j in jobs.items():
         if j: setup(big); subprocess.run([VENV + "/bin/python", "-c", MAKE, MODEL[big][0], json.dumps(j)], check=True, stderr=subprocess.DEVNULL)
-=======
-        t = " ".join(a[0] for a in q["show"]); seeds = [q["take"]] if "take" in q else [11 + 12 * i for i in range(n)]; f = [os.path.join(K, "%s_%s_%d.wav" % (hashlib.md5((who + t).encode()).hexdigest()[:10], who, s)) for s in seeds]; L.append((q, t, f)); jobs += [[t, who, s, g] for s, g in zip(seeds, f) if not os.path.exists(g)]
-    if jobs: setup(); subprocess.run([VENV + "/bin/python", "-c", MAKE, MODEL, json.dumps(jobs)], check=True, stderr=subprocess.DEVNULL)
->>>>>>> Stashed changes
     out, W, S, t0 = [], [], [], P.get("lead", .08); out.append(np.zeros(int(t0 * SR), np.float32))
     for i, (q, text, files) in enumerate(L):
         words = text.split(); best = None
