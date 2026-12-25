@@ -435,7 +435,9 @@ def main():
     p.add_argument("--seated", help="low-motion (seated talking head) reel on purpose: say why (max 2/day, M52)")
     p.add_argument("--cutaway", help="a different person on screen inside 0-3 s on purpose: say why (M125)")
     p.add_argument("--fb", action="store_true", help="Facebook-only reel (RULE 42): Instagram-only gates print WARN instead of FAIL")
+    p.add_argument("--own", action="store_true", help="our own 3D explainer (RULE 52): no face, 15-60 s, title up to 10 words")
     a = p.parse_args()
+    if a.own or "_own_" in os.path.basename(a.file): a.own = a.fb = True; a.spectacle = a.spectacle or "own 3D film"
     try:
         reels = json.load(open(a.queue))["reels"]
     except Exception:
@@ -458,7 +460,7 @@ def main():
     dur = float(d["format"]["duration"]); size = int(d["format"]["size"]) / 1e6
     check("1080x1920", (v["width"], v["height"]) == (1080, 1920), f'{v["width"]}x{v["height"]}')
     check("30fps", v["r_frame_rate"] in ("30/1", "30000/1001"), v["r_frame_rate"])
-    check("length 15-35s", 15 <= dur <= 35, f"{dur:.1f}s")
+    check("length 15-60s (own film)" if a.own else "length 15-35s", 15 <= dur <= (60 if a.own else 35), f"{dur:.1f}s")
     check("size < 30 MB", size < 30, f"{size:.1f} MB")
     has_a = any(s["codec_type"] == "audio" for s in d["streams"])
     check("has audio", has_a)
@@ -523,6 +525,7 @@ def main():
         check("hook given (--hook or queue 'hook')", False, "missing")
     else:
         for name, ok, info in hook_checks(hook, a.spectacle or (own or {}).get("spectacle")):
+            if a.own and name.startswith("hook <= 8"): name, ok = "hook <= 10 words (own film, three lines)", len(hook.split()) <= 10
             check(name, ok, info)
 
     # Campaign gate (2026-12-04, M44): campaigns whose reels IG does not distribute are paused in campaign_status.json.

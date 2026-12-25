@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""The narrator of our own explainers (RULE 52). Free voice that may be used for business: Qwen3-TTS 0.6B, voice "Aiden" (Apache 2.0). Spare voice: Kokoro (Apache 2.0).
+(ElevenLabs free plan = no commercial use, so never for this page.)
+python3 tools/explain/voice.py REELDIR [--takes 2]      reads REELDIR/plan.json -> writes voice.wav + cues.json (second of every word)
+plan.json "lines": [{"show": [["spoken words", "words on screen"], ...], "gap": 0.16, "take": 11}]   gap = silence before the line, take = fixed seed (else the clearest take wins)
+"tempo": 1.08, "max_pause": 0.28, "tail": 0.6. First start on a new machine: about 3 minutes of setup; then 6 seconds of work per second of voice."""
+import difflib, hashlib, json, os, re, subprocess, sys
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__)); HOME = os.path.expanduser("~/.cache/explain"); VENV, MODEL, SR = HOME + "/v", HOME + "/qwen06", 48000
+MAKE = '''
+import sys, json, torch, soundfile as sf, os
+torch.set_num_threads(os.cpu_count() or 2)
+from qwen_tts import Qwen3TTSModel
+m = Qwen3TTSModel.from_pretrained(sys.argv[1], device_map="cpu", dtype=torch.float32)
+for text, speaker, seed, out in json.loads(sys.argv[2]):
+    torch.manual_seed(seed); w, sr = m.generate_custom_voice(text=text, language="English", speaker=speaker); sf.write(out, w[0], sr); print("take", os.path.basename(out), round(len(w[0]) / sr, 1), "s", flush=True)
+'''
+
+
+def setup():
+    if not os.path.exists(VENV + "/ok"):
+        os.makedirs(HOME, exist_ok=True); sh = lambda *a: subprocess.run(a, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); uv = subprocess.run(["which", "uv"], capture_output=True, text=True).stdout.strip()
+        if not uv: sh(sys.executable, "-m", "pip", "install", "--break-system-packages", "-q", "uv"); uv = "uv"
+        sh(uv, "venv", "-q", "--clear", "-p", "3.12", VENV); py = VENV + "/bin/python"; sh(uv, "pip", "install", "-q", "-p", py, "torch", "torchaudio", "--index-url", "https://download.pytorch.org/whl/cpu"); sh(uv, "pip", "install", "-q", "-p", py, "qwen-tts", "soundfile", "setuptools<81"); open(VENV + "/ok", "w").write("ok")
+    if not os.path.exists(MODEL + "/ok"):
+        subprocess.run([VENV + "/bin/python", "-c", "from huggingface_hub import snapshot_download as d; d('Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice', local_dir=%r)" % MODEL], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); open(MODEL + "/ok", "w").write("ok")
+
+
+def read(f, sr=SR, af=None):
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", f] + (["-af", af] if af else []) + ["-ac", "1", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True); return np.frombuffer(r.stdout, np.float32).copy()
+
+
+def write(f, x, sr=SR): subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", f], input=np.asarray(x, np.float32).tobytes(), check=True)
+
+
+def tidy(x, longest):
+    """No dead air: edges cut, every pause at most `longest` seconds, joined with a soft 12 ms fade."""
+    b = SR // 100; e = np.sqrt((x[: len(x) // b * b].reshape(-1, b) ** 2).mean(1)) + 1e-7; db = 20 * np.log10(e); on = np.convolve(db > np.percentile(db, 95) - 38, np.ones(3), "same") >= 1; i = np.nonzero(on)[0]; a, z = max(0, i[0] - 2), min(len(on), i[-1] + 5); out = []; s = a; k = a
+    while k < z:
+        if not on[k]:
+            j = k
+            while j < z and not on[j]: j += 1
+            if (j - k) / 100 > longest: h = int(longest * 50); out.append(x[s * b:(k + h) * b]); s = j - h
+            k = j
+        else: k += 1
+    out.append(x[s * b:z * b]); y = out[0]; n = int(.012 * SR)
+    for q in out[1:]: f = np.linspace(0, 1, n); y = np.concatenate([y[:-n], y[-n:] * (1 - f) + q[:n] * f, q[n:]])
+    f = int(.006 * SR); y = y.copy(); y[:f] *= np.linspace(0, 1, f); y[-f * 4:] *= np.linspace(1, 0, f * 4); return y
+
+
+_W = {}
+def ears(x16, prompt=None):
+    from faster_whisper import WhisperModel
+    if "m" not in _W: _W["m"] = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 2)
+    s, _ = _W["m"].transcribe(x16, language="en", beam_size=5, word_timestamps=True, initial_prompt=prompt); return [w for q in s for w in q.words]
+
+
+norm = lambda w: re.sub(r"[^a-z0-9$%]", "", w.lower())
+
+
+def times(x, words):
+    """Second of every script word: matched words from the listener, words in between by their length."""
+    x16 = np.interp(np.arange(0, len(x), 3), np.arange(len(x)), x).astype(np.float32); H = ears(x16, " ".join(words)); a, b = [norm(w) for w in words], [norm(h.word) for h in H]; T = [None] * len(words)
+    for i, j, n in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+        for k in range(n): T[i + k] = (H[j + k].start, H[j + k].end)
+    i = 0; dur = len(x) / SR
+    while i < len(T):
+        if T[i] is None:
+            j = i
+            while j < len(T) and T[j] is None: j += 1
+            s = T[i - 1][1] if i else 0.0; e = T[j][0] if j < len(T) else dur; L = [len(a[k]) + 2 for k in range(i, j)]; u = s
+            for k in range(i, j): v = u + (e - s) * L[k - i] / sum(L); T[k] = (u, v); u = v
+            i = j
+        else: i += 1
+    miss = [w for w, q in zip(words, a) if q not in b]; return [(round(float(s), 3), round(float(min(e, dur)), 3)) for s, e in T], miss
+
+
+def main():
+    d = sys.argv[1]; P = json.load(open(d + "/plan.json")); n = int(sys.argv[sys.argv.index("--takes") + 1]) if "--takes" in sys.argv else P.get("takes", 2); who = P.get("voice", "Aiden"); K = os.path.join(HOME, "takes"); os.makedirs(K, exist_ok=True); jobs, L = [], []
+    for q in P["lines"]:
+        t = " ".join(a for a, _ in q["show"]); seeds = [q["take"]] if "take" in q else [11 + 12 * i for i in range(n)]; f = [os.path.join(K, "%s_%s_%d.wav" % (hashlib.md5((who + t).encode()).hexdigest()[:10], who, s)) for s in seeds]; L.append((q, t, f)); jobs += [[t, who, s, g] for s, g in zip(seeds, f) if not os.path.exists(g)]
+    if jobs: setup(); subprocess.run([VENV + "/bin/python", "-c", MAKE, MODEL, json.dumps(jobs)], check=True, stderr=subprocess.DEVNULL)
+    out, W, S, t0 = [], [], [], P.get("lead", .08); out.append(np.zeros(int(t0 * SR), np.float32))
+    for i, (q, text, files) in enumerate(L):
+        words = text.split(); best = None
+        for f in files:
+            x = tidy(read(f, af="rubberband=tempo=%.3f:pitchq=quality:formant=preserved" % P.get("tempo", 1.08)), q.get("max_pause", P.get("max_pause", .28))); T, miss = times(x, words); cost = len(miss) * 1.0 + len(x) / SR * .12
+            if best is None or cost < best[0]: best = (cost, x, T, miss, f)
+        _, x, T, miss, f = best; g = q.get("gap", .16) if i else 0; out.append(np.zeros(int(g * SR), np.float32)); t0 += int(g * SR) / SR; x = x / max(1e-6, np.sqrt((x ** 2).mean())) * .08
+        W += [dict(w=w, s=round(t0 + s, 3), e=round(t0 + e, 3)) for w, (s, e) in zip(words, T)]; S.append(dict(s=round(t0 + T[0][0], 3), e=round(t0 + len(x) / SR, 3))); out.append(x); t0 += len(x) / SR; print("%d  %5.2f - %5.2f  %s  %s%s" % (i, S[-1]["s"], S[-1]["e"], os.path.basename(f), text[:60], "   NOT HEARD: %s" % miss if miss else ""), flush=True)
+    dur = round((t0 + P.get("tail", .6)) * 30) / 30; y = np.concatenate(out); y = np.pad(y, (0, max(0, int(dur * SR) - len(y))))[: int(dur * SR)]; write(d + "/voice.wav", y / max(1e-6, np.abs(y).max()) * .9); json.dump(dict(dur=dur, lines=S, words=W), open(d + "/cues.json", "w")); print("voice.wav %.2f s, %d words, %.0f words a minute" % (dur, len(W), len(W) / dur * 60))
+
+
+if __name__ == "__main__": main()

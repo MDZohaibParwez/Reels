@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Our own explainer in the waiting line (RULE 52).
+python3 tools/own_reel.py add REELDIR FILE.mp4 --slot "2026-12-26 23:52"    checks it, copies it to clips/, puts it exactly on this Facebook slot (India time), the others keep their order
+python3 tools/own_reel.py label                                             own reels that are posted but do not carry Meta's "AI info" label yet (id, fb_video_id)
+python3 tools/own_reel.py labelled ID                                       note that the label is set
+python3 tools/own_reel.py line                                              the waiting line with its slots"""
+import json, os, shutil, subprocess, sys
+from datetime import datetime, timedelta, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE); os.chdir(ROOT)
+from queue_io import load, save
+IST = timezone(timedelta(hours=5, minutes=30)); SLOTS = ["05:52", "08:52", "12:52", "17:52", "20:52", "23:52"]; RAW = "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/"
+wait = lambda q: sorted([r for r in q["reels"] if r.get("approved") and "facebook" in r.get("platforms", []) and not r.get("fb_done")], key=lambda r: r.get("order", 999))
+
+
+def slots(n):
+    """the next n posting times"""
+    t = datetime.now(IST); out = []; d = t.date()
+    while len(out) < n:
+        for s in SLOTS:
+            x = datetime.combine(d, datetime.strptime(s, "%H:%M").time(), IST)
+            if x > t + timedelta(minutes=1) and len(out) < n: out.append(x)
+        d += timedelta(days=1)
+    return out
+
+
+def line(q):
+    W = wait(q)
+    for r, s in zip(W, slots(len(W))): print(s.strftime("%d %b %H:%M"), "| order", r.get("order"), "|", r["id"], "|", r["hook"], "| OWN" if r.get("own") else "")
+
+
+def add(d, f, slot):
+    P = json.load(open(os.path.join(d, "plan.json"))); q = load(); c = P["caption"]; bad = []
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout); mb = os.path.getsize(f) / 1e6; cues = f + ".cues.txt"
+    if not 15 <= dur <= 62: bad.append("length %.0f s (15-60)" % dur)
+    if mb > 29: bad.append("%.0f MB (max 29)" % mb)
+    if not os.path.exists(cues) or not json.loads(open(cues).read().strip().splitlines()[-1]).get("ok"): bad.append("sound report is not ok (last line of %s)" % cues)
+    if not P.get("facts") or any(not (x.get("say") and x.get("url") and x.get("checked")) for x in P["facts"]): bad.append('"facts" must list every number: say, url of the ORIGINAL source, checked (day)')
+    if "AI" not in c: bad.append('the caption must say that the voice is AI ("Voice: AI")')
+    for a in (["--caption", c],):
+        r = subprocess.run([sys.executable, os.path.join(HERE, "share_gate.py")] + a, capture_output=True, text=True)
+        if r.returncode: bad.append((r.stdout + r.stderr).strip()[-300:])
+    for k in ("share", "watch", "title"):
+        if not P.get(k): bad.append("plan.json has no \"%s\"" % k)
+    if bad: sys.exit("NOT ADDED:\n- " + "\n- ".join(bad))
+    want = datetime.strptime(slot, "%Y-%m-%d %H:%M").replace(tzinfo=IST); i = "%s_own_%s" % (want.strftime("%Y-%m-%d"), P["name"]); W = [r for r in wait(q) if r["id"] != i]; S = slots(len(W) + 8)
+    if want not in S: sys.exit("NOT ADDED: %s is not one of the next posting times %s" % (slot, SLOTS))
+    path = "clips/%s.mp4" % i; shutil.copyfile(f, path); hook = " ".join(P["hook"]).replace("*", ""); e = dict(id=i, own=True, hook=P.get("title_marked", hook), order=0, caption=c, source="our own film: script, 3D pictures, music and sounds made here; sources in %s/plan.json" % d, file=path, url=RAW + path, lane="own explainer, one a day (RULE 52)", rights="own work; voice Qwen3-TTS (Apache 2.0); map shapes US Census (public domain)",
+        platforms=["facebook"], approved=True, approved_by="owner 25 Dec 2026 14:17 'roz ek reel khud banake upload karo ai voice ke sath'", edit="tools/explain", share=P["share"], watch=P["watch"], our_fact=[x["say"] for x in P["facts"]], ai_voice=True, ai_label="todo", slot=slot + " IST")
+    q["reels"] = [r for r in q["reels"] if r["id"] != i] + [e]; k = S.index(want); L = W[:k] + [e] + W[k:]; low = max([r.get("order", 0) for r in q["reels"] if r.get("fb_done") and isinstance(r.get("order"), (int, float)) and r.get("order", 0) < min([w.get("order", 999) for w in W] + [999])] + [0])
+    for n, r in enumerate(L, int(low) + 1): r["order"] = n
+    if len(W) < k: print("careful: only %d reels are waiting, it will go out earlier than %s" % (len(W), slot))
+    save(q); print("added", i, "%.1f s, %.1f MB" % (dur, mb)); line(q)
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a[:1] == ["add"]: add(a[1].rstrip("/"), a[2], a[a.index("--slot") + 1])
+    elif a[:1] == ["label"]: print(json.dumps([dict(id=r["id"], fb_video_id=r.get("fb_video_id")) for r in load()["reels"] if r.get("own") and r.get("fb_done") and r.get("ai_label") != "set"]))
+    elif a[:1] == ["labelled"]:
+        q = load(); r = next(r for r in q["reels"] if r["id"] == a[1]); r["ai_label"] = "set"; save(q); print("noted")
+    elif a[:1] == ["line"]: line(load())
+    else: sys.exit(__doc__)

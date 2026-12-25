@@ -19,7 +19,7 @@ No begging: "share / tag / send this / like if / comment YES / follow" in hook, 
 import json, re, sys
 
 WHO = re.compile(r"\b(wife|husband|mom|mum|mother|dad|father|parents?|daughter|son|kids?|teenager|brother|sister|sibling|grand(ma|pa|mother|father|parents)|friend|best friend|roommate|partner|girlfriend|boyfriend|"
-                 r"ex|boss|manager|colleague|coworker|co-worker|employee|teammate|coach|teacher|student|classmate|neighbou?r|cousin|uncle|aunt|in-laws?|couple|crush|nurse|driver|founder|team|family|group chat)\b", re.I)
+                 r"ex|boss|manager|colleague|coworker|co-worker|employee|teammate|coach|teacher|student|classmate|neighbou?r|cousin|uncle|aunt|niece|nephew|in-laws?|couple|crush|nurse|driver|founder|team|family|group chat)\b", re.I)
 NOBODY = re.compile(r"\b(every(one|body)|all people|people in general|any(one|body)|viewers?|audience|fans?|followers?|public|world)\b", re.I)
 BAIT = re.compile(r"\b(share (this|it|with|if)|tag (a|your|someone|them|the|him|her)|send (this|it) to|like (this )?if|double tap|comment ['\"]?(yes|no|below|if)|type ['\"]?\w+['\"]? (if|below)|follow (us|me|for)|repost)\b", re.I)
 WHY = ("us", "useful", "wow", "proof", "laugh")
@@ -39,7 +39,13 @@ def reel_time(P, sec):
     return None
 
 
+def own_film(P):
+    """our own explainer (RULE 52): the whole film is ours, "at" and "pays" are seconds of the film, the checked facts are the notes"""
+    return {**P, "ranges": [[0, float(P.get("dur") or 60)]], "hook": " ".join(P["hook"]) if isinstance(P.get("hook"), list) else P.get("hook"), "notes": [{"text": f.get("say"), "src": f.get("source"), "d": 3} for f in P.get("facts") or []]}
+
+
 def check(P):
+    if P.get("lines"): P = own_film(P)
     s, w, n = P.get("share"), P.get("watch"), P.get("notes")
     if not isinstance(s, dict): return 'SHARE GATE: "share" nahi hai. Pehle likho: kaun kisko bhejega aur kya likhkar {"who","says","why","at"}. Koi ek insaan dimaag mein nahi aata to ye reel mat banao.'
     who = str(s.get("who") or "")
@@ -76,4 +82,6 @@ if __name__ == "__main__":
         bad = [(r["id"], b) for r in json.load(open(sys.argv[2] if len(sys.argv) > 2 else "queue.json"))["reels"] if r.get("approved") and not (r.get("fb_done") and (r.get("ig_done") or "instagram" not in r.get("platforms", []))) and not r.get("posted") for b in [next((x for x in map(bait, (r.get("caption"), r.get("caption_fb"), r.get("hook"), r.get("end"))) if x), None)] if b]
         print("\n".join(f"FAIL {i}: {b}" for i, b in bad) or "PASS: no begging in the waiting line"); sys.exit(1 if bad else 0)
     if sys.argv[1] == "--caption": b = bait(sys.argv[2]); print("PASS" if not b else f'FAIL: "{b}"'); sys.exit(1 if b else 0)
-    r = check(json.load(open(sys.argv[1]))); print("PASS" if r is None else r); sys.exit(0 if r is None else 1)
+    P = json.load(open(sys.argv[1])); import os; c = os.path.join(os.path.dirname(sys.argv[1]), "cues.json")
+    if P.get("lines") and os.path.exists(c): P["dur"] = json.load(open(c))["dur"]
+    r = check(P); print("PASS" if r is None else r); sys.exit(0 if r is None else 1)

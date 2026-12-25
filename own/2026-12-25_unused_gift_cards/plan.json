@@ -1,0 +1,218 @@
+{
+ "name": "unused_gift_cards",
+ "voice": "Aiden",
+ "tempo": 1.14,
+ "max_pause": 0.2,
+ "tail": 0.62,
+ "hook": [
+  "Starbucks made",
+  "*$222 million*",
+  "from coffee it never served"
+ ],
+ "title": "Starbucks made $222 million from coffee it never served",
+ "lines": [
+  {
+   "show": [
+    [
+     "Got a gift card for Christmas? The store is betting you'll forget it.",
+     ""
+    ]
+   ],
+   "take": 11
+  },
+  {
+   "gap": 0.22,
+   "take": 11,
+   "src": "Bankrate survey of US adults, 2024",
+   "show": [
+    [
+     "Forty-three percent of American adults",
+     "#43%|of American adults"
+    ],
+    [
+     "have one lying around, unused.",
+     "have one lying around, *unused*"
+    ],
+    [
+     "On average, two hundred forty-four dollars each.",
+     "On average, *each has*",
+     "Source: Bankrate survey of US adults, 2024"
+    ]
+   ]
+  },
+  {
+   "gap": 0.16,
+   "take": 23,
+   "src": "Bankrate survey of US adults, 2024",
+   "show": [
+    [
+     "Together, that's about",
+     "Together, about"
+    ],
+    [
+     "twenty-seven billion dollars.",
+     "#$27 billion|in unused cards",
+     "Source: Bankrate survey of US adults, 2024"
+    ],
+    [
+     "In hundred-dollar bills,",
+     "In *$100 bills*,",
+     ""
+    ],
+    [
+     "that's a stack",
+     "that's a stack"
+    ],
+    [
+     "three times as tall as Mount Everest.",
+     "*3 times* as tall\nas Mount Everest",
+     "270 million bills = 96,750 ft.  Everest = 29,032 ft."
+    ]
+   ]
+  },
+  {
+   "gap": 0.2,
+   "take": 11,
+   "src": "Starbucks annual report, fiscal 2026",
+   "show": [
+    [
+     "And stores count on it.",
+     "And stores *count on it*"
+    ],
+    [
+     "In one year, Starbucks booked",
+     "In one year,\n*Starbucks* booked"
+    ],
+    [
+     "two hundred twenty-two million dollars,",
+     "#$222 million"
+    ],
+    [
+     "from balances it expects",
+     "from balances it expects"
+    ],
+    [
+     "nobody will ever use.",
+     "*nobody* will ever use"
+    ]
+   ]
+  },
+  {
+   "gap": 0.62,
+   "take": 11,
+   "src": "State laws, December 2026",
+   "show": [
+    [
+     "But here's your way out.",
+     "But here's your *way out*"
+    ],
+    [
+     "In fourteen states,",
+     "#14 states"
+    ],
+    [
+     "when there's just a little left,",
+     "when there's just\n*a little left*"
+    ],
+    [
+     "the store has to give it to you in cash.",
+     "the store must give it\nto you in *cash*"
+    ],
+    [
+     "You only have to ask.",
+     "You only have to *ask*"
+    ],
+    [
+     "In California,",
+     "In *California*,"
+    ],
+    [
+     "that's anything under fifteen dollars.",
+     "#under $15",
+     "Source: California Civil Code 1749.5"
+    ]
+   ]
+  },
+  {
+   "gap": 0.24,
+   "take": 11,
+   "show": [
+    [
+     "So go find that card.",
+     "So go find *that card*"
+    ],
+    [
+     "Spend it this week.",
+     "Spend it *this week*"
+    ],
+    [
+     "And ask for your change.",
+     "And ask for\n*your change*"
+    ]
+   ]
+  }
+ ],
+ "music": {
+  "mood": "playful",
+  "lift": "L4",
+  "stop": 0.5
+ },
+ "list": {
+  "from": "left+0.55",
+  "to": "california-0.34",
+  "rows": [
+   "CA  CO  CT  HI  ME  MA  MT",
+   "NJ  NY  OR  RI  TX  VT  WA"
+  ],
+  "small": "Most pay out what is under $5. Rules differ by state.",
+  "y": 1345
+ },
+ "share": {
+  "who": "aunt -> niece who got a gift card for Christmas",
+  "says": "use the card I gave you, before you forget it",
+  "why": "useful",
+  "at": 26.1
+ },
+ "watch": {
+  "question": "How does Starbucks make money from cards nobody uses, and how do I get mine out?",
+  "pays": 26.1
+ },
+ "title_marked": "Starbucks made $222 million from coffee it [never served]",
+ "caption": "Starbucks made $222 million from coffee it never served ☕\nHow? Gift cards that people forget.\n43% of US adults have a gift card they never spent, $244 on average. In 14 states the store has to pay the small rest in cash if you ask:\n\nCA under $15\nCO, CT, HI, ME, MA, MT, NJ, NY, OR, WA about $5\nTX under $2.50\nRI, VT under $1\n\nRules differ: some states want one purchase first, and bank cards like Visa are often not included.\nHow long has yours been in the drawer?\n\nNumbers: Bankrate 2024, Starbucks annual report 2026, state laws. Our own film. Voice: AI.\n#giftcards #money #christmas #starbucks",
+ "facts": [
+  {
+   "say": "43% of US adults have an unused gift card, voucher or store credit, $244 on average, about $27 billion together",
+   "source": "Bankrate / YouGov, 2,373 adults, 2024",
+   "url": "https://www.bankrate.com/archive/gift-cards-survey/",
+   "checked": "2026-12-25",
+   "note": "page title and key figures seen in the search result of bankrate.com; the $27 billion total through three reports about the survey (bankrate.com does not let us open the page). Median is $100."
+  },
+  {
+   "say": "Starbucks booked $222.2 million of breakage revenue ($198.2M own coffeehouses + $24.0M licensed) in fiscal 2026",
+   "source": "Starbucks Form 10-K, fiscal year to 27 Sep 2026, note 1",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000829224/000082922426000162/sbux-20260927.htm",
+   "checked": "2026-12-25"
+  },
+  {
+   "say": "14 states make the store pay a small rest in cash",
+   "source": "state laws, lists of two legal overviews and the cash-out page of a big restaurant chain",
+   "url": "https://www.mcdonalds.com/us/en-us/arch-card-cash-out.html",
+   "checked": "2026-12-25",
+   "note": "same 14 names on startbusinessbystate.com (Dec 2026) and openclassactions.com"
+  },
+  {
+   "say": "California: under $15 since 1 April 2026 (before: under $10)",
+   "source": "California Civil Code 1749.5, SB 22",
+   "url": "https://www.morganlewis.com/pubs/2026/03/california-raises-gift-card-cash-out-threshold-to-15",
+   "checked": "2026-12-25"
+  },
+  {
+   "say": "$27 billion in $100 bills = 270 million bills x 0.0043 inch = 96,750 feet = 3.3 times Mount Everest (29,032 feet)",
+   "source": "own calculation; thickness of a US bill: Bureau of Engraving and Printing",
+   "url": "https://hypertextbook.com/facts/1999/DeneneWilliams.shtml",
+   "checked": "2026-12-25"
+  }
+ ],
+ "duck": -20,
+ "crf": 18
+}

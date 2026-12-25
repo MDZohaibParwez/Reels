@@ -107,7 +107,8 @@ def mix(voice, dur, S, cues):
         x = x[: len(fx) - i]; fx[i:i + len(x)] += x
     out = v + m + fx[:n]; f = int(.35 * SR); out[-f:] *= np.linspace(1, 0, f)[:, None]; pre = met.integrated_loudness(out); out *= 10 ** ((-14.3 - pre) / 20); out = limit(out, 10 ** (-1.4 / 20))
     def loud(x, mask): return float(met.integrated_loudness(x[mask])) if mask.sum() > SR * .5 else float("nan")
-    pause = ~A & (np.arange(n) < (last + 12) * b); tail = np.arange(n) >= (last + 25) * b; half = np.arange(n) < M["lift"] * SR
+    # the planned silence (music stop) does not count as a weak pause
+    pause = ~A & (np.arange(n) < (last + 12) * b); st = M.get("stop") or [0, 0]; pause &= ~((np.arange(n) >= (st[0] - .05) * SR) & (np.arange(n) < (st[0] + st[1] + .05) * SR)); tail = np.arange(n) >= (last + 25) * b; half = np.arange(n) < M["lift"] * SR
     R = {"voice_lufs": round(vs, 1), "music_under_voice_db": round(loud(m, A) - vs, 1), "music_under_voice_before_lift_db": round(loud(m, A & half) - vs, 1), "music_under_voice_after_lift_db": round(loud(m, A & ~half) - vs, 1),
          "music_in_pauses_db": round(loud(m, pause) - vs, 1), "music_at_end_db": round(loud(m, tail) - vs, 1), "final_lufs": round(met.integrated_loudness(out), 1), "peak_db": round(20 * np.log10(np.abs(out).max()), 1), "music": M}
     R = {k: float(round(float(v), 1)) if k != "music" else v for k, v in R.items()}
