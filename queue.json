@@ -4018,7 +4018,12 @@
    ],
    "ai_voice": true,
    "ai_label": "todo",
-   "slot": "2026-12-25 20:52 IST"
+   "slot": "2026-12-25 20:52 IST",
+   "fb_done": true,
+   "fb_video_id": "1207711381945609",
+   "fb_posted_at": "2026-12-25 20:54 IST",
+   "posted": true,
+   "posted_at": "2026-12-25T15:24:19Z"
   }
  ],
  "auto_submit": true,
