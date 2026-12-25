@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Our own explainer in the waiting line (RULE 52).
 python3 tools/own_reel.py add REELDIR FILE.mp4 --slot "2026-12-26 23:52"    checks it, copies it to clips/, puts it exactly on this Facebook slot (India time), the others keep their order
-python3 tools/own_reel.py label                                             own reels that are posted but do not carry Meta's "AI info" label yet (id, fb_video_id)
+python3 tools/own_reel.py label                                             own reels that are posted, have no "made with AI" mark in the file and no label yet (normally none)
 python3 tools/own_reel.py labelled ID                                       note that the label is set
 python3 tools/own_reel.py line                                              the waiting line with its slots"""
 import json, os, shutil, subprocess, sys
@@ -29,6 +29,15 @@ def line(q):
     for r, s in zip(W, slots(len(W))): print(s.strftime("%d %b %H:%M"), "| order", r.get("order"), "|", r["id"], "|", r["hook"], "| OWN" if r.get("own") else "")
 
 
+AI = "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+def mark(path):
+    """Writes the standard note "made with AI" (IPTC, XMP) into the film. Meta reads such notes and sets its "AI info" label by itself; through our posting tool nobody can set it (RULE 52, 11)."""
+    if not shutil.which("exiftool"): subprocess.run("apt-get install -y libimage-exiftool-perl || (apt-get update && apt-get install -y libimage-exiftool-perl)", shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if not shutil.which("exiftool"): return False
+    subprocess.run(["exiftool", "-q", "-overwrite_original", "-XMP-iptcExt:DigitalSourceType=" + AI, "-XMP-dc:Description=Narration: AI voice. Pictures: our own 3D animation.", path], check=True)
+    return AI in subprocess.run(["exiftool", "-s3", "-XMP-iptcExt:DigitalSourceType", path], capture_output=True, text=True).stdout
+
+
 def add(d, f, slot):
     P = json.load(open(os.path.join(d, "plan.json"))); q = load(); c = P["caption"]; bad = []
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout); mb = os.path.getsize(f) / 1e6; cues = f + ".cues.txt"
@@ -45,8 +54,10 @@ def add(d, f, slot):
     if bad: sys.exit("NOT ADDED:\n- " + "\n- ".join(bad))
     want = datetime.strptime(slot, "%Y-%m-%d %H:%M").replace(tzinfo=IST); i = "%s_own_%s" % (want.strftime("%Y-%m-%d"), P["name"]); W = [r for r in wait(q) if r["id"] != i]; S = slots(len(W) + 8)
     if want not in S: sys.exit("NOT ADDED: %s is not one of the next posting times %s" % (slot, SLOTS))
-    path = "clips/%s.mp4" % i; shutil.copyfile(f, path); hook = " ".join(P["hook"]).replace("*", ""); e = dict(id=i, own=True, hook=P.get("title_marked", hook), order=0, caption=c, source="our own film: script, 3D pictures, music and sounds made here; sources in %s/plan.json" % d, file=path, url=RAW + path, lane="own explainer, one a day (RULE 52)", rights="own work; voice Qwen3-TTS (Apache 2.0); map shapes US Census (public domain)",
-        platforms=["facebook"], approved=True, approved_by="owner 25 Dec 2026 14:17 'roz ek reel khud banake upload karo ai voice ke sath'", edit="tools/explain", share=P["share"], watch=P["watch"], our_fact=[x["say"] for x in P["facts"]], ai_voice=True, ai_label="todo", slot=slot + " IST")
+    path = "clips/%s.mp4" % i; shutil.copyfile(f, path)
+    if not mark(path): os.remove(path); sys.exit("NOT ADDED: the \"made with AI\" mark could not be written into the file (exiftool missing?)")
+    hook = " ".join(P["hook"]).replace("*", ""); e = dict(id=i, own=True, hook=P.get("title_marked", hook), order=0, caption=c, source="our own film: script, 3D pictures, music and sounds made here; sources in %s/plan.json" % d, file=path, url=RAW + path, lane="own explainer, one a day (RULE 52)", rights="own work; voice Qwen3-TTS (Apache 2.0); map shapes US Census (public domain)",
+        platforms=["facebook"], approved=True, approved_by="owner 25 Dec 2026 14:17 'roz ek reel khud banake upload karo ai voice ke sath'", edit="tools/explain", share=P["share"], watch=P["watch"], our_fact=[x["say"] for x in P["facts"]], ai_voice=True, ai_label="mark in the file", slot=slot + " IST")
     q["reels"] = [r for r in q["reels"] if r["id"] != i] + [e]; k = S.index(want); L = W[:k] + [e] + W[k:]; low = max([r.get("order", 0) for r in q["reels"] if r.get("fb_done") and isinstance(r.get("order"), (int, float)) and r.get("order", 0) < min([w.get("order", 999) for w in W] + [999])] + [0])
     for n, r in enumerate(L, int(low) + 1): r["order"] = n
     if len(W) < k: print("careful: only %d reels are waiting, it will go out earlier than %s" % (len(W), slot))
@@ -56,7 +67,7 @@ def add(d, f, slot):
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["add"]: add(a[1].rstrip("/"), a[2], a[a.index("--slot") + 1])
-    elif a[:1] == ["label"]: print(json.dumps([dict(id=r["id"], fb_video_id=r.get("fb_video_id")) for r in load()["reels"] if r.get("own") and r.get("fb_done") and r.get("ai_label") != "set"]))
+    elif a[:1] == ["label"]: print(json.dumps([dict(id=r["id"], fb_video_id=r.get("fb_video_id")) for r in load()["reels"] if r.get("own") and r.get("fb_done") and r.get("ai_label") == "todo"]))
     elif a[:1] == ["labelled"]:
         q = load(); r = next(r for r in q["reels"] if r["id"] == a[1]); r["ai_label"] = "set"; save(q); print("noted")
     elif a[:1] == ["line"]: line(load())
