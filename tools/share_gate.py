@@ -44,8 +44,49 @@ def own_film(P):
     return {**P, "ranges": [[0, float(P.get("dur") or 60)]], "hook": " ".join(P["hook"]) if isinstance(P.get("hook"), list) else P.get("hook"), "notes": [{"text": f.get("say"), "src": f.get("source"), "d": 3} for f in P.get("facts") or []]}
 
 
+# M141 (26 Dec 2026, CODE; repeat of RULE 48 "value nahi" 24 Dec): the first own film (Starbucks, gift cards, state laws) was a
+# company + money + list film = information nobody feels or sends: 14 FB views in 4 h, while the podcast clips of the same day got
+# 136-3,913. The owner corrected it at 00:06 (RULE 52.1). A written rule was the only guard, so it is code now: an own film must be
+# RELATE or MOTIVATION, speak to "you", not be led by a company, and carry at most 3 numbers. Runs at the start of voice.py (before
+# the 90 minutes of work) and again in explain.py.
+BRANDS = re.compile(r"\b(starbucks|mcdonald'?s|apple|amazon|google|walmart|costco|target|tesla|nike|adidas|netflix|disney|coca[- ]cola|pepsi|"
+                    r"microsoft|meta|facebook|instagram|tiktok|uber|airbnb|spotify|samsung|ikea|chipotle|subway|kfc|burger king|wendy'?s|"
+                    r"taco bell|domino'?s|visa|mastercard|paypal|boxabl|carvana|vulcan|bank of america|chase|wells fargo|at&t|verizon)\b", re.I)
+MONEYVERB = re.compile(r"\b(made|makes|earns?|earned|booked|sold|sells|charges?|charged|profits?|revenue|pockets?|pocketed|keeps?|kept)\b", re.I)
+MONEY = re.compile(r"(\$\s?\d|\b\d[\d,.]*\s?(million|billion|trillion)\b|\b(million|billion|trillion) dollars\b)", re.I)
+YOU = re.compile(r"\b(you|your|you're|you'll|yours|yourself)\b", re.I)
+NUMW = r"(?:\d[\d,.]*%?|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|trillion|percent)"
+NUMPHRASE = re.compile(NUMW + r"(?:(?:[\s-]|\band\b)+" + NUMW + r")*", re.I)
+MAX_NUMBERS = 3        # RULE 52.1 said 2; the best own film so far (last_week) has 3 ("four thousand", "twenty-five", "forty")
+
+
+def numbers(text):
+    return [m.group(0) for m in NUMPHRASE.finditer(str(text or "")) if re.search(r"[a-z0-9]", m.group(0), re.I)]
+
+
+def own_topic(P):
+    """RULE 52.1 (owner 26 Dec 00:06) as code. None = ok, else the reason in Hinglish."""
+    hook = " ".join(P["hook"]) if isinstance(P.get("hook"), list) else str(P.get("hook") or "")
+    title = " ".join(x for x in (P.get("title"), hook) if x).replace("*", "")
+    spoken = " ".join(" ".join(s[0] for s in l.get("show", [])) for l in P.get("lines") or [])
+    if P.get("kind") not in ("relate", "motivation"):
+        return 'OWN FILM GATE (M141): plan.json mein "kind": "relate" ya "motivation" likho. Company ke numbers, survey, kanoon, saving tips = information, koi feel nahi karta aur koi bhejta nahi (owner 26 Dec 00:06).'
+    b = BRANDS.search(title)
+    if b or (MONEY.search(title) and MONEYVERB.search(title)):
+        return f'OWN FILM GATE (M141): title/hook ek company ya paise ki kamai par hai ("{b.group(0) if b else MONEY.search(title).group(0)}"). Starbucks film = 14 views. Title viewer ke baare mein ho ("You tripped and everyone saw it").'
+    if not YOU.search(title):
+        return 'OWN FILM GATE (M141): title/hook mein "you / your" nahi hai. Own film EK insaan se baat karti hai (RULE 52.1).'
+    n = numbers(spoken)
+    if len(n) > MAX_NUMBERS:
+        return f"OWN FILM GATE (M141): script mein {len(n)} numbers hain ({', '.join(n[:8])}). Zyada se zyada {MAX_NUMBERS}: number feel nahi hota."
+    return None
+
+
 def check(P):
-    if P.get("lines"): P = own_film(P)
+    if P.get("lines"):
+        r = own_topic(P)
+        if r: return r
+        P = own_film(P)
     s, w, n = P.get("share"), P.get("watch"), P.get("notes")
     if not isinstance(s, dict): return 'SHARE GATE: "share" nahi hai. Pehle likho: kaun kisko bhejega aur kya likhkar {"who","says","why","at"}. Koi ek insaan dimaag mein nahi aata to ye reel mat banao.'
     who = str(s.get("who") or "")

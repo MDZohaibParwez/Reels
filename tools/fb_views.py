@@ -25,6 +25,23 @@ def fill(q):
     return n
 
 
+def ab(q):
+    """--ab: views of every A/B group (queue field ab_test) at the same age, from the last reading (M141, 26 Dec 2026).
+    Views an hour is only fair between reels of similar age; judge after 24 h, verdict after 48 h (RULE 50.8)."""
+    import statistics; from queue_io import parse_ts; from datetime import datetime, timezone
+    G = {}
+    for r in q["reels"]:
+        g, t, v = r.get("ab_test"), parse_ts(r.get("posted_at")), r.get("fb_views")
+        if not g or not t or v is None: continue
+        h = (datetime.now(timezone.utc) - t).total_seconds() / 3600; G.setdefault(g, []).append((r["id"], round(h), v))
+    for g, L in sorted(G.items()):
+        ok = [v for i, h, v in L if h >= 24]
+        print(f"{g:6} n={len(L)} | >= 24 h: n={len(ok)} median {statistics.median(ok) if ok else '-'} | " + " · ".join(f"{i[11:]} {v} @{h}h" for i, h, v in L))
+
+
+if __name__ == "__main__" and "--ab" in sys.argv:
+    sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__))); ab(json.load(open(Q))); sys.exit(0)
+
 if __name__ == "__main__":
     q = json.load(open(Q)); now = time.time(); rows = []; got = {}
     for r in q["reels"] + q.get("archive", []):

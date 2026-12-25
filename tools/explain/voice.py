@@ -116,7 +116,10 @@ def in_one_breath(P, n, who, K):
 
 
 def main():
-    d = sys.argv[1]; P = json.load(open(d + "/plan.json")); n = int(sys.argv[sys.argv.index("--takes") + 1]) if "--takes" in sys.argv else P.get("takes", 2); who = P.get("voice", "Aiden"); K = os.path.join(HOME, "takes"); os.makedirs(K, exist_ok=True); jobs, L = {False: [], True: []}, []; one = in_one_breath(P, n, who, K)
+    d = sys.argv[1]; P = json.load(open(d + "/plan.json"))
+    sys.path.insert(0, os.path.dirname(HERE)); import share_gate; r = share_gate.own_topic(P)       # M141: topic gate BEFORE the slow voice work
+    if r: sys.exit("STOP " + r)
+    n = int(sys.argv[sys.argv.index("--takes") + 1]) if "--takes" in sys.argv else P.get("takes", 2); who = P.get("voice", "Aiden"); K = os.path.join(HOME, "takes"); os.makedirs(K, exist_ok=True); jobs, L = {False: [], True: []}, []; one = in_one_breath(P, n, who, K)
     for i, q in enumerate(P["lines"]):
         t = " ".join(p[0] for p in q["show"]); how = q.get("how", P.get("how", "")); seeds = [q["take"]] if "take" in q else [11 + 12 * i for i in range(n)]; f = [os.path.join(K, "%s_%s_%d.wav" % (hashlib.md5((who + how + t).encode()).hexdigest()[:10], who, s)) for s in seeds]; f = [one[i]] if i in one else f; L.append((q, t, f)); jobs[bool(how)] += [[t, who, s, g, how] for s, g in zip(seeds, f)]
     speak(jobs)

@@ -1,5 +1,6 @@
 {
  "name": "last_week",
+ "kind": "motivation",
  "voice": "Aiden",
  "tempo": 1.05,
  "max_pause": 0.36,

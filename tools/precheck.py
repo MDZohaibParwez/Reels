@@ -57,12 +57,24 @@ def hook_checks(hook, spectacle=None):
     bad = [x for x in LABEL if re.search(x, plain, flags=re.I if not x.startswith("^[A-Z]") else 0)]
     yield "hook is not a topic label", not bad, (bad[0] if bad else "")
     nxt = [w.lower().strip("\"',.:") for w in words[1:4]]
-    thing = (first in BRAND_OPENERS) or (first in THING_OPENERS and not any(w in PERSON_NOUNS for w in nxt))
-    if spectacle and thing:
+    brand = first in BRAND_OPENERS
+    thing = brand or (first in THING_OPENERS and not any(w in PERSON_NOUNS for w in nxt))
+    # M141 (26 Dec 2026): "Starbucks made $222 million from coffee it never served" PASSED this gate - the brand list only knew our old
+    # campaigns. Any well-known company as the subject (share_gate.BRANDS) is thing-led too.
+    try:
+        import share_gate as _sg
+        lead = " ".join(words[:2])
+        if _sg.BRANDS.match(lead):          # (company-money titles of own films: share_gate.own_topic; "Kevin made $10M" stays person-led)
+            thing = brand = True
+    except ImportError:
+        pass
+    if spectacle and thing and not brand:      # a spectacle may open on a thing, never on a company (M141: own film = spectacle, "Starbucks made...")
         yield "hook led by a person (thing-led allowed: declared spectacle)", True, f"{plain!r}; spectacle: {spectacle}"
     else:
         yield ("hook led by a PERSON, not a thing/brand (M88: thing-led median skip 56 % vs person-led 37 %) - "
                "rewrite e.g. 'This offer had a $10 catch' -> 'Kevin wanted a [$10] cut'"), not thing, plain
+    # M141: a COMPANY as the subject fails on every platform and for spectacles/own films too (the name has no IG-only words on purpose)
+    yield "subject of the hook is not a COMPANY (M141: Starbucks own film 14 FB views in 4 h vs 136-3,913 for person-led clips that day)", not brand, plain
 
 
 FACE_MODEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "face_detection_yunet_2023mar.onnx")

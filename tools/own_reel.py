@@ -45,6 +45,8 @@ def add(d, f, slot):
     if mb > 29: bad.append("%.0f MB (max 29)" % mb)
     if not os.path.exists(cues) or not json.loads(open(cues).read().strip().splitlines()[-1]).get("ok"): bad.append("sound report is not ok (last line of %s)" % cues)
     if not P.get("facts") or any(not (x.get("say") and x.get("url") and x.get("checked")) for x in P["facts"]): bad.append('"facts" must list every number: say, url of the ORIGINAL source, checked (day)')
+    import share_gate; t = share_gate.own_topic(P)                                   # M141: relate / motivation, "you", no company, <= 3 numbers
+    if t: bad.append(t)
     if "AI" not in c: bad.append('the caption must say that the voice is AI ("Voice: AI")')
     for a in (["--caption", c],):
         r = subprocess.run([sys.executable, os.path.join(HERE, "share_gate.py")] + a, capture_output=True, text=True)

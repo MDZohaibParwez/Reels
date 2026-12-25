@@ -1,5 +1,6 @@
 {
  "name": "everyone_saw_it",
+ "kind": "relate",
  "voice": "Aiden",
  "tempo": 1.08,
  "max_pause": 0.26,
