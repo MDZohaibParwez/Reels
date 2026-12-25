@@ -1,0 +1,107 @@
+{
+ "src": "rc.up.mp4",
+ "audio": "rc.f32",
+ "words": "rc.words.json",
+ "pause": 0.55,
+ "credit": "Evy Poumpouras, former NYPD and Secret Service\\NFiguring Out with Raj Shamani",
+ "credit_y": 1690,
+ "credit_len": 2.9,
+ "grade": {
+  "gamma": 1.13,
+  "contrast": 1.06,
+  "sat": 1.14,
+  "bright": 0.0
+ },
+ "ranges": [
+  [
+   0.36,
+   3.2
+  ],
+  [
+   4.28,
+   5.1
+  ],
+  [
+   5.54,
+   7.05
+  ],
+  [
+   7.27,
+   11.2
+  ],
+  [
+   11.56,
+   12.75
+  ],
+  [
+   13.1,
+   14.2
+  ],
+  [
+   14.78,
+   17.85
+  ],
+  [
+   17.94,
+   20.1
+  ],
+  [
+   40.56,
+   41.82,
+   "keep"
+  ],
+  [
+   41.9,
+   43.3,
+   "keep"
+  ],
+  [
+   43.36,
+   43.94,
+   "keep"
+  ]
+ ],
+ "value": {
+  "takeaway": "When people treat you badly while you learn, keep running and let the result answer",
+  "said_at": 19.5,
+  "on_screen": "keep running"
+ },
+ "share": {
+  "who": "mom -> son in the police academy",
+  "says": "this is why I am so proud of you",
+  "why": "us",
+  "at": 19.4
+ },
+ "watch": {
+  "question": "Why did strangers spit at her?",
+  "pays": 19.4
+ },
+ "hook": "They *spat at her*. Then\\hshe guarded Obama",
+ "end": "Let them talk. *Keep running*",
+ "notes": [
+  {
+   "t": 17.8,
+   "d": 2.75,
+   "text": "She was one of *1,500* recruits.\\nLater: beside the president",
+   "src": "Figuring Out, episode 563"
+  }
+ ],
+ "gold": [
+  "recruits.",
+  "spit",
+  "hate",
+  "help.",
+  "middle",
+  "finger."
+ ],
+ "hold": 1.0,
+ "end_len": 1.5,
+ "music": {
+  "mood": "tender",
+  "stop": [
+   15.22,
+   0.42
+  ],
+  "lift": 17.85
+ }
+}

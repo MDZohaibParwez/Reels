@@ -9,6 +9,8 @@ PLAN.json: { "src": "file or https address", "audio": "16k mono float32 .f32 of 
   "xmax": 0.9                        right limit of the cut (keeps a channel logo in the corner out)
   "value": {"takeaway": "...", "said_at": 726.4, "on_screen": "..."}   REQUIRED (RULE 48, tools/value_gate.py): the viewer's usable lesson,
                                      where it is said in the source, and the words of it that stand in the hook or end text
+  "share": {"who","says","why","at"}, "watch": {"question","pays"}, "notes": [{"t","d","text","src"}]   REQUIRED (RULE 51, tools/share_gate.py): who sends it to whom,
+                                     why one watches to the end, and one true fact of our own with its source. Full examples: tools/clean_example/podcast_*.json
   + every key of clean.py: hook, end, gold, fix, credit, headroom, grade, and the TIMELINE keys music, punch, broll, sfx (see clean.py) }
 CHOOSING (RULE 48): read the transcript (--listen) FIRST and pick only a video that has a valuable part; "ranges" = that part.
   No valuable part = no reel, nothing gets cropped or rendered (talk.py stops at the start).
