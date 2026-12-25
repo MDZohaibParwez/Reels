@@ -43,7 +43,7 @@ def tighten(a, s, e, mn, keep=.2, thr=-48):
 
 def main():
     P = json.load(open(sys.argv[1])); out = sys.argv[2]
-    sys.path.insert(0, HERE); import value_gate; value_gate.enforce(P)   # RULE 48: no value = no reel, before any work
+    sys.path.insert(0, HERE); import value_gate, share_gate; value_gate.enforce(P); share_gate.enforce(P)   # RULE 48 + 51: no value = no reel, before any work
     a = np.fromfile(P["audio"], np.float32); W = json.load(open(P["words"])); pieces, words = [], []
     base = os.path.splitext(out)[0]
     for i, (s, e, x) in enumerate(P["ranges"]):

@@ -1825,6 +1825,7 @@ No posted reel to audit -> audited the best and the worst of the 23 Dec batch (n
 Why the owner is right (Measured 24 Dec, 23 Facebook reels with view counts): all scores sat between 70 and 76 while views went from 11 to 22,000. Score vs views: Instagram rank
 correlation 0.13 (n=60). What decided Facebook views was WHO is on screen: IShowSpeed 22,000 / 10,000 / 9,800 / 8,900 / 251, Joe Rogan 6,600, Elon Musk (BOXABL) 5,900 / 5,800; every reel
 with an unknown founder / guest 11-820 (median 299). Best single reel = famous face + rules you can use ("Speed's 4 rules for blowing up online", 22,000).
+**After this rule read RULE 48, 50 and 51 as well (owner, 24-25 Dec): value, podcast lane, SHARE FIRST. They are newer and win.**
 ### LAYAK CHECK - answer the 6 questions in the queue entry field "layak" BEFORE any editing. One NAHI = the video is NOT made, pick another moment.
 1. **Mashhoor chehra** in the first second that people in the USA / South Africa / Nigeria / UK recognise at once (Speed, Joe Rogan, Elon, MrBeast, Jake Paul, Steve Harvey, Kevin Hart, Shaq, Trevor Noah...).
 2. **Kaam ki baat:** a rule, number, lesson or story the viewer can use or retell ("main bhi kar sakta hoon" / "ye mujhe nahi pata tha").
@@ -1974,3 +1975,27 @@ First reading, 25 Dec about 02:40 IST:
 | jw_snap_600k | 22 Dec 17:58 | 57 | 20 |
 - Two readings are possible with 5 reels: the 17:52 slot (07:22 in New York) is weak, or those two reels were. **Test 25 Dec:** Michelle goes to 12:52 (a slot that worked), an Evy reel goes to 17:52. Same person low again = the format; the Evy reel low = the slot, then move that slot to 03:52 IST.
 - Joe Rogan brought the most views although both reels were made under old rules: a famous face counts for more than our edit does.
+
+## RULE 51 - SHARE FIRST (owner, 25 Dec 2026 12:25: "reel ... asi ho ki kisi ko share kar paye matlab ek clear reason share karne ka aur video dekhne vale ke liye bhi ek reason hona chahiye chahe kuch bhi ho aur aacha aur valueable lagna chahiye")
+**CODE: `tools/share_gate.py` stops talk.py, duo.py and podcast.py when a plan has no reason to send, no reason to watch, or no fact of our own.** Three fields, written BEFORE any footage is cut:
+```json
+"share": {"who": "wife -> husband", "says": "dinner tonight. phones away. deal?", "why": "us", "at": 48.9},
+"watch": {"question": "What does a phone on the table tell people?", "pays": 49.2},
+"notes": [{"t": 22.5, "d": 2.65, "text": "*46%* feel snubbed by\ntheir partner's phone", "src": "Baylor University, 2015"}]
+```
+1. **who = one person the viewer thinks of at once.** "Everyone" is nobody. No person comes to mind = do not make the reel. `says` = the words the sender types. `why` = us (that is so us) / useful / wow / proof (see, I told you) / laugh.
+2. **watch:** the hook opens a question, the answer comes after the first third of the reel (`pays`). Best: at 50-80 %.
+3. **notes = one true fact that the clip does NOT say, with its source on screen.** Check the number at the original source (paper, office, university), never from memory. Put it where the voice pauses or says something that can be missed; never over the key line.
+   Why it is a must: Meta (13 Mar 2026, "Rewarding original creators on Facebook") counts clips of others as original only when something new is added (information, analysis, a person on screen). Captions, borders or speed alone = less reach, and monetization can be refused although the 1M views are there. Our own Instagram numbers point the same way: reels with our fact notes were shown 3 of 3 times, without 0 of 7 (small sample).
+4. **No begging.** "Share / tag / send this to / comment YES / follow" in hook, end, note, caption or voice = Facebook pushes the post down. `share_gate.py --caption "..."` checks the caption. End the caption with a question people like to answer ("Where will your phone be at dinner?").
+5. **Show the thing that is talked about** (the phone in her hand, the paper, the stopwatch). `podcast.py patch IN UP OUT FIX.json` gives a wider crop for a few seconds: zoom 1.472, y0 0 = the whole height of a 1080p source below the text.
+6. **What real clips say** (311 TikTok clips from the campaigns, 165 of them talking and heard by us): median 1.17 shares and 2.84 saves per 1,000 views.
+   - A laugh, an insult or a fight in the talk: **2.1 times the shares** (n=29, 1 % chance that it is luck). The only clear one. So keep the real laugh in, best near the end.
+   - Teaching something 2.6 shares and 12.4 saves (n=11), money 2.4 (n=22): from titles, small numbers.
+   - Own story, a family word, talking to "you", a number, a warning: x0.95 to x1.39, all of it can be luck. Couple clips were NOT shared more (1.11 against 1.17).
+   - The most sent single ones: a lawsuit that gives the viewer money (21 per 1,000), what the pill does to the brain (13.9), "what are you gonna do at 3 AM, bro?" (10.9: it defends people who do not get up early), "if she likes you, her schedule clears up" (8.9).
+   So look for lines that (a) defend the viewer against somebody who judges him, (b) say to a partner what the viewer does not dare to say, (c) help today with health, money, kids or the phone, (d) make both people in the room laugh.
+7. Facebook predicts, among others, "will he send it on WhatsApp", "will he watch to the end", "will he stay 10 s". Sends count most for people who do not follow us (Mosseri).
+8. **Hook pattern that worked on our page:** "She hid Obama behind [school buses]" = she + what she did + a famous name + an odd thing. 1,061 Facebook views in 4 h, the fastest so far. Use the same shape before anything else.
+9. New helpers: `tools/condense.py` (keep only the needed seconds before the slow upright step, speed up a part, make a swear word silent), `timer` and `"f": "tick:3"` in clean.py (a stopwatch with a soft clock).
+10. **First reels under this rule (25-26 Dec):** evy_binoculars, yousef_phone, yousef_multitask, yousef_night_owl. After 48 h compare views (and shares, when they can be read) with the reels of the same guest without it; then write here what was right.

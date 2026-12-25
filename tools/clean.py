@@ -8,6 +8,8 @@ SPEC: { "pieces": [{"src","s","e","crop":"w:h:x:y","t0"}], "words": [{"w","s","e
   "headroom": 320      so many pixels of clean background are added above the head (the wall / curtain simply goes on); the text stands there
   "y": 335             middle of the text; keep it between 280 and 420 (above = app buttons, below = hair)
   "gold": [words], "accent": "#FFD84A", "ink": "#FFFFFF", "size": 100, "chars": 17, "fix": {"wrong": "right"},
+  "notes": [{"t": 21.0, "d": 3.0, "text": "Moms: *2.8 hours* a day\\nDads: 1.7", "src": "US Labor Dept, 2025"}]   our own fact (RULE 51); captions are off meanwhile
+  "timer": [{"t": 9.0, "d": 3.2, "to": 17.72, "label": "One after the other"}]   a stopwatch; sound: "sfx" with "f": "tick:3.2", "db": -20
   MOVE  "punch": [t, ...]                 the picture jumps 12 % closer on a key sentence and stays there until the next cut (max 3 per reel)
         "push": 0.05                      every piece glides in by this much
         "broll": [{"t": 3.1, "d": 1.8, "src": file or https, "s": 559, "x": 0.5, "zoom": 1.0, "amb": -20, "fx": "whoosh"}]   real cutaways (allowed footage only)
@@ -43,8 +45,17 @@ def heart(d, bpm0=70, bpm1=150):
     return out
 
 
+def ticks(d, gap=.25):
+    """A soft clock (our own): tick, tock, four a second. For a "timer"."""
+    out = np.zeros((int(d * SR), 2), np.float32); n = int(.045 * SR); x = np.arange(n) / SR; r = np.random.default_rng(3)
+    for k in range(int(d / gap)):
+        y = (np.sin(2 * np.pi * (2100 if k % 2 == 0 else 1650) * x) * .6 + r.normal(0, .25, n)) * np.exp(-x * 140); i = int(k * gap * SR); out[i:i + n] += y[: len(out) - i, None].astype(np.float32)
+    return out / max(1e-6, np.abs(out).max()) * .7
+
+
 def load_sfx(f):
     if f == "heart": return heart(3.2)
+    if f.startswith("tick"): return ticks(float(f.partition(":")[2] or 3))
     p = os.path.join(ROOT, SFX.get(f, f)); 
     if not os.path.exists(p) and "assets" in p: run(sys.executable, os.path.join(HERE, "sfx.py"), os.path.join(HERE, "assets"))
     x = sound(p); a = np.abs(x).max(1); k = np.nonzero(a > .01 * a.max())[0]; x = x[k[0]:k[-1] + 1]; n = min(len(x), int(.006 * SR)); x[:n] *= np.linspace(0, 1, n)[:, None]; m = min(len(x), int(.12 * SR)); x[-m:] *= np.linspace(1, 0, m)[:, None]
@@ -105,7 +116,7 @@ def mix(voice, dur, S, cues):
 
 def main():
     S = json.load(open(sys.argv[1])); out = sys.argv[2]; tmp = tempfile.mkdtemp(); import cv2
-    if "--sound" not in sys.argv: import value_gate; value_gate.enforce(S)   # RULE 48: no value = no reel
+    if "--sound" not in sys.argv: import value_gate; value_gate.enforce(S)   # RULE 48: no value = no reel (RULE 51 share gate: talk.py, duo.py, podcast.py, on the plan)
     if S.get("ink") in ("box", "plate") or S.get("plate") or S.get("shadow") or S.get("outline"): sys.exit("STOP: a plate / box / outline / shadow behind text is forbidden (owner, 24 Dec 2026). Use headroom and an even background.")
     G = {"bright": 0.0, "contrast": 1.03, "gamma": 1.04, "sat": 1.05, **S.get("grade", {})}; eq = "eq=brightness=%(bright)s:contrast=%(contrast)s:gamma=%(gamma)s:saturation=%(sat)s" % G
     # ---- timeline
@@ -158,9 +169,21 @@ def main():
         if j and len(j[-1]) == 1 and norm(j[-1][0]["w"]) in WEAK and c[0]["s"] - j[-1][0]["e"] < 3.2: j[-1] = j[-1] + c
         elif j and len(c) == 1 and c[0]["p"] == j[-1][-1]["p"] and (norm(c[0]["w"]) in WEAK or sum(len(x["w"]) + 1 for x in j[-1] + c) <= S.get("chars", 17) + 6) and not re.search(r"[.?!]$", j[-1][-1]["w"]) and c[0]["s"] - j[-1][-1]["e"] < .6: j[-1] = j[-1] + c
         else: j.append(c)
-    ph = j; mute = [(b["t"], b["t"] + b["d"]) for b in S.get("broll", []) if b.get("notext")]
+    NT = [dict(q, t=float(q["t"]), d=float(q.get("d", 3))) for q in S.get("notes", [])]
+    ph = j; mute = [(b["t"], b["t"] + b["d"]) for b in S.get("broll", []) if b.get("notext")] + [(q["t"] - .05, q["t"] + q["d"]) for q in NT]
+    for q in NT:                                         # RULE 51: a true fact that the clip does not say, with its source in small letters below
+        L = re.split(r"\n|\\[nN]", q["text"]); z = min([q.get("size", 84)] + [q.get("size", 84) * 960 / max(1, ff.getlength(plain(x)) * q.get("size", 84) / 100) for x in L]); lh = z * 1.14; top = q.get("y", Y) - (len(L) - 1) / 2 * lh - 12; top = top if "y" in q else min(top, 334 - (len(L) - 1) * lh - z * .5)     # the source line stays above the hair
+        for i, x in enumerate(L): ass += "Dialogue: 1,%s,%s,Cap,,0,0,0,,{\\an5\\pos(540,%d)\\fs%d\\fad(%d,120)}%s\n" % (ts(q["t"] + i * q.get("step", .0)), ts(q["t"] + q["d"]), top + i * lh, round(z * KF), 160, mark(x))
+        ass += "Dialogue: 1,%s,%s,Small,,0,0,0,,{\\an5\\pos(540,%d)\\fad(220,120)}%s\n" % (ts(q["t"] + .1), ts(q["t"] + q["d"]), top + (len(L) - 1) * lh + z * .5 + 38, "Source: " + q["src"])
+    for q in S.get("timer", []):                         # a stopwatch that runs to the time that was really measured, while the picture runs faster (say that in the caption of the post)
+        z, y, hold, m = q.get("size", 170), q.get("y", 350), q.get("hold", .5), int(q["d"] * 12); mute.append((q["t"] - .05, q["t"] + q["d"] + hold)); dw = max(ff.getlength(c) for c in "0123456789") * z / 100; pw = ff.getlength(".") * z / 100
+        for i in range(m + 1):
+            a, b = q["t"] + q["d"] * i / m, q["t"] + q["d"] * (i + 1) / m if i < m else q["t"] + q["d"] + hold; t = "%05.2f" % (q["to"] * i / m); x = 540 - (4 * dw + pw) / 2
+            for c in t: d = pw if c == "." else dw; ass += "Dialogue: 2,%s,%s,Cap,,0,0,0,,{\\an5\\pos(%d,%d)\\fs%d\\c%s}%s\n" % (ts(a), ts(b), x + d / 2, y, round(z * KF), hi if i == m else base, c); x += d
+        if q.get("label"): ass += "Dialogue: 2,%s,%s,Cap,,0,0,0,,{\\an5\\pos(540,%d)\\fs%d}%s\n" % (ts(q["t"]), ts(q["t"] + q["d"] + hold), y - z * .5 - 58, round(62 * KF), mark(q["label"]))
     for k, c in enumerate(ph):
         a, b = c[0]["s"], (ph[k + 1][0]["s"] if k + 1 < len(ph) and ph[k + 1][0]["s"] - c[-1]["e"] < .6 else c[-1]["e"] + .3); a, b = max(a, he), min(b, et)
+        b = min([b] + [x for x, y in mute if a < x < b])          # a caption leaves before a note or a text-free cutaway comes
         if b - a < .12 or any(x <= a < y for x, y in mute): continue
         ass += ev(a, b, mark_words(c, fx, gold, norm), size)
     af = os.path.join(tmp, "t.ass"); open(af, "w").write(ass); vf = f"ass={af}:fontsdir={os.path.join(HERE, chr(102) + "onts")},format=yuv420p"

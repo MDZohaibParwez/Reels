@@ -5,8 +5,8 @@ PLAN = talk.py plan, but ranges are [start, end, "A" or "B"] and   "people": {"A
 "zoom": 2.75 (source pixel -> screen pixel; under 3 or it looks soft), "big": 960, "small": 630, "eye": 0.36 (face height inside its half)."""
 import json, os, subprocess, sys
 import cv2, numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import talk, value_gate
-P = json.load(open(sys.argv[1])); out = sys.argv[2]; base = os.path.splitext(out)[0]; value_gate.enforce(P); W, H, FPS = 1080, 1920, 30
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import talk, value_gate, share_gate
+P = json.load(open(sys.argv[1])); out = sys.argv[2]; base = os.path.splitext(out)[0]; value_gate.enforce(P); share_gate.enforce(P); W, H, FPS = 1080, 1920, 30
 a = np.fromfile(P["audio"], np.float32); words_all = json.load(open(P["words"])); Z = P.get("zoom", 2.75); big, small = P.get("big", 960), P.get("small", 630); c = cv2.VideoCapture(P["src"]); SW, SH = int(c.get(3)), int(c.get(4)); xm = P.get("xmax", 1) * SW
 
 
@@ -16,7 +16,7 @@ def half(f, who, h):
 
 
 pieces, words = [], []
-for s, e, who in P["ranges"]:
+for s, e, who, *kp in P["ranges"]:
     f = f"{base}_d{s:.2f}{who}.mov"; t0 = round(max(s - .7, 0), 2)
     if not os.path.exists(f):
         r = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(t0), "-t", str(e + .9 - t0), "-i", P["src"], "-an", "-vf", f"fps={FPS}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
@@ -26,7 +26,7 @@ for s, e, who in P["ranges"]:
             if len(b) < SW * SH * 3: break
             g = np.frombuffer(b, np.uint8).reshape(SH, SW, 3); ha, hb = (big, small) if who == "A" else (small, big); o = np.zeros((H, W, 3), np.uint8); o[:ha] = half(g, "A", ha); o[ha:ha + hb] = half(g, "B", hb); o[ha - 3:ha + 3] = 255; o[ha + hb:] = o[ha + hb - 1]; w.stdin.write(o.tobytes())
         w.stdin.close(); w.wait()
-    q = talk.tighten(a, s, e, max(P.get("pause", 1.0), .8)); near = [r[0] for r in P["ranges"]], [r[1] for r in P["ranges"]]     # a cut inside a sentence: no overlap, no gap
+    q = [(s, e)] if kp else talk.tighten(a, s, e, max(P.get("pause", 1.0), .8)); near = [r[0] for r in P["ranges"]], [r[1] for r in P["ranges"]]     # a cut inside a sentence: no overlap, no gap
     if e in near[0]: q[-1] = (q[-1][0], e)
     if s in near[1]: q[0] = (s, q[0][1])
     pieces += [dict(src=f, t0=t0, s=u, e=v, crop="1080:1920:0:0", part=len(pieces)) for u, v in q]

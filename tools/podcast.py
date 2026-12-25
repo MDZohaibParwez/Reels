@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """A whole podcast part (many cameras, split screens) turned upright, shot by shot (25 Dec 2026).
 python3 tools/podcast.py upright IN.mp4 OUT.mp4      one face -> close-up on it, two faces -> one above the other. Leaves OUT.mp4.shots.json
+python3 tools/podcast.py patch IN.mp4 UP.mp4 OUT.mp4 FIX.json     another crop for a few seconds (see patch below)
 python3 tools/podcast.py words IN.mp4 NAME           exact words -> NAME.words.json + NAME.f32 (times = seconds of IN.mp4)
 python3 tools/podcast.py make PLAN.json OUT.mp4 [--timeline] [--frames ...]
-PLAN: {"src": upright file, "audio", "words", "ranges": [[start, end], ...] best line FIRST, "value": {...}, "hook", "end", ... every key of clean.py}
+PLAN: {"src": upright file, "audio", "words", "ranges": [[start, end], ...] best line FIRST; [start, end, "keep"] = do not cut the silence (room for a note or a laugh), "value": {...}, "hook", "end", ... every key of clean.py}
 The picture is black behind the speakers, so clean.py's headroom gives an even place for the text. Always show the show's name ("credit")."""
 import json, os, re, subprocess, sys
 import cv2, numpy as np
@@ -80,6 +81,23 @@ def upright(src, out, logo="1650,1860,30,235", room="0"):
     w.stdin.close(); w.wait(); json.dump([[round(a / fps, 3), round(b / fps, 3), len(f)] for a, b, f, _ in plan], open(out + ".shots.json", "w")); print(len(plan), "shots", [len(p[2]) for p in plan])
 
 
+def patch(src, up, out, fix):
+    """Another crop for a few seconds of an upright file (a phone in the hand, a pop-up of the show at the bottom). FIX.json = [[from, to, zoom, x0, y0], ...] in seconds and SOURCE pixels.
+    zoom 1.472, y0 0 = the whole height of a 1080p source below the text (hands and table are in the picture)."""
+    F = json.load(open(fix)); c, d = cv2.VideoCapture(src), cv2.VideoCapture(up); fps = d.get(5); k = 0; at = -1
+    w = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-i", up, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "12", "-pix_fmt", "yuv420p", "-c:a", "copy", out], stdin=subprocess.PIPE)
+    while True:
+        ok, f = d.read()
+        if not ok: break
+        q = next((q for q in F if q[0] <= k / fps < q[1]), None)
+        if q:
+            if at != k: c.set(1, k)
+            ok, g = c.read(); at = k + 1; z, x0, y0 = q[2:5]
+            if ok: f = cv2.warpAffine(g, np.float32([[z, 0, -x0 * z], [0, z, -y0 * z]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        w.stdin.write(f.tobytes()); k += 1
+    w.stdin.close(); w.wait(); print("patched", len(F), "parts")
+
+
 def words(src, name):
     from faster_whisper import WhisperModel
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vn", "-ar", str(SR), "-ac", "1", "-f", "f32le", name + ".f32"], check=True); a = np.fromfile(name + ".f32", np.float32); Q = []
@@ -97,10 +115,10 @@ def swapped(src, S, out):
 
 
 def make(plan, out, rest):
-    import talk, value_gate; P = json.load(open(plan)); value_gate.enforce(P) if not P.get("fun") else None
+    import talk, value_gate, share_gate; P = json.load(open(plan)); value_gate.enforce(P) if not P.get("fun") else None; share_gate.enforce(P)
     a = np.fromfile(P["audio"], np.float32); A = json.load(open(P["words"])); base = os.path.splitext(out)[0]; S = dict(hold=1.6, end_len=1.8, headroom=330, black_top=True, y=300, push=.045); pieces, ws = [], []
     for r in P["ranges"]:
-        s, e = r[:2]; q = talk.tighten(a, s, e, max(P.get("pause", .9), .55), keep=.16); pieces += [dict(src=P["src"], t0=0, s=u, e=v, crop="1080:1920:0:0", part=len(pieces)) for u, v in q]
+        s, e = r[:2]; q = [(s, e)] if len(r) > 2 and r[2] == "keep" else talk.tighten(a, s, e, max(P.get("pause", .9), .55), keep=.16); pieces += [dict(src=P["src"], t0=0, s=u, e=v, crop="1080:1920:0:0", part=len(pieces)) for u, v in q]
         for x in A:
             if s - .1 <= x["s"] < e: x = dict(x); x["s"] = max(x["s"], q[0][0]); ws.append(x)
     if P.get("swap") and "--timeline" not in rest:
@@ -114,4 +132,4 @@ def make(plan, out, rest):
 
 
 if __name__ == "__main__":
-    c = sys.argv[1]; upright(*sys.argv[2:6]) if c == "upright" else words(*sys.argv[2:4]) if c == "words" else make(sys.argv[2], sys.argv[3], sys.argv[4:])
+    c = sys.argv[1]; upright(*sys.argv[2:6]) if c == "upright" else patch(*sys.argv[2:6]) if c == "patch" else words(*sys.argv[2:4]) if c == "words" else make(sys.argv[2], sys.argv[3], sys.argv[4:])
