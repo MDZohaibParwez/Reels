@@ -1,30 +1,32 @@
 #!/usr/bin/env python3
-"""The narrator of our own explainers (RULE 52). Free voice that may be used for business: Qwen3-TTS 0.6B, voice "Aiden" (Apache 2.0). Spare voice: Kokoro (Apache 2.0).
+"""The narrator of our own explainers (RULE 52). Free voice that may be used for business: Qwen3-TTS, voice "Aiden" (Apache 2.0). Spare voice: Kokoro (Apache 2.0).
+With "how" in plan.json (for the whole film or for one line) the big model (1.7B) speaks and does what the sentence says: "how": "Like a close friend telling a hard truth late at night: calm, low, warm, with real pauses." Without "how" the small one (0.6B) speaks.
 (ElevenLabs free plan = no commercial use, so never for this page.)
 python3 tools/explain/voice.py REELDIR [--takes 2]      reads REELDIR/plan.json -> writes voice.wav + cues.json (second of every word)
 plan.json "lines": [{"show": [["spoken words", "words on screen"], ...], "gap": 0.16, "take": 11}]   gap = silence before the line, take = fixed seed (else the clearest take wins)
-"tempo": 1.08, "max_pause": 0.28, "tail": 0.6. First start on a new machine: about 3 minutes of setup; then 6 seconds of work per second of voice."""
+"tempo": 1.08, "max_pause": 0.28, "tail": 0.6. First start on a new machine: about 3 minutes of setup; then 5-6 seconds of work per second of voice (both models)."""
 import difflib, hashlib, json, os, re, subprocess, sys
 import numpy as np
 
-HERE = os.path.dirname(os.path.abspath(__file__)); HOME = os.path.expanduser("~/.cache/explain"); VENV, MODEL, SR = HOME + "/v", HOME + "/qwen06", 48000
+HERE = os.path.dirname(os.path.abspath(__file__)); HOME = os.path.expanduser("~/.cache/explain"); VENV, SR = HOME + "/v", 48000; MODEL = {False: (HOME + "/qwen06", "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice"), True: (HOME + "/qwen17", "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice")}
 MAKE = '''
 import sys, json, torch, soundfile as sf, os
 torch.set_num_threads(os.cpu_count() or 2)
 from qwen_tts import Qwen3TTSModel
-m = Qwen3TTSModel.from_pretrained(sys.argv[1], device_map="cpu", dtype=torch.float32)
-for text, speaker, seed, out in json.loads(sys.argv[2]):
-    torch.manual_seed(seed); w, sr = m.generate_custom_voice(text=text, language="English", speaker=speaker); sf.write(out, w[0], sr); print("take", os.path.basename(out), round(len(w[0]) / sr, 1), "s", flush=True)
+m = Qwen3TTSModel.from_pretrained(sys.argv[1], device_map="cpu", dtype=torch.bfloat16 if "17" in sys.argv[1] else torch.float32)
+for text, speaker, seed, out, how in json.loads(sys.argv[2]):
+    torch.manual_seed(seed); w, sr = m.generate_custom_voice(text=text, language="English", speaker=speaker, **({"instruct": how} if how else {})); sf.write(out, w[0], sr); print("take", os.path.basename(out), round(len(w[0]) / sr, 1), "s", flush=True)
 '''
 
 
-def setup():
+def setup(big=False):
+    folder, name = MODEL[big]
     if not os.path.exists(VENV + "/ok"):
         os.makedirs(HOME, exist_ok=True); sh = lambda *a: subprocess.run(a, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); uv = subprocess.run(["which", "uv"], capture_output=True, text=True).stdout.strip()
         if not uv: sh(sys.executable, "-m", "pip", "install", "--break-system-packages", "-q", "uv"); uv = "uv"
         sh(uv, "venv", "-q", "--clear", "-p", "3.12", VENV); py = VENV + "/bin/python"; sh(uv, "pip", "install", "-q", "-p", py, "torch", "torchaudio", "--index-url", "https://download.pytorch.org/whl/cpu"); sh(uv, "pip", "install", "-q", "-p", py, "qwen-tts", "soundfile", "setuptools<81"); open(VENV + "/ok", "w").write("ok")
-    if not os.path.exists(MODEL + "/ok"):
-        subprocess.run([VENV + "/bin/python", "-c", "from huggingface_hub import snapshot_download as d; d('Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice', local_dir=%r)" % MODEL], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); open(MODEL + "/ok", "w").write("ok")
+    if not os.path.exists(folder + "/ok"):
+        subprocess.run([VENV + "/bin/python", "-c", "from huggingface_hub import snapshot_download as d; d(%r, local_dir=%r)" % (name, folder)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); open(folder + "/ok", "w").write("ok")
 
 
 def read(f, sr=SR, af=None):
@@ -77,10 +79,11 @@ def times(x, words):
 
 
 def main():
-    d = sys.argv[1]; P = json.load(open(d + "/plan.json")); n = int(sys.argv[sys.argv.index("--takes") + 1]) if "--takes" in sys.argv else P.get("takes", 2); who = P.get("voice", "Aiden"); K = os.path.join(HOME, "takes"); os.makedirs(K, exist_ok=True); jobs, L = [], []
+    d = sys.argv[1]; P = json.load(open(d + "/plan.json")); n = int(sys.argv[sys.argv.index("--takes") + 1]) if "--takes" in sys.argv else P.get("takes", 2); who = P.get("voice", "Aiden"); K = os.path.join(HOME, "takes"); os.makedirs(K, exist_ok=True); jobs, L = {False: [], True: []}, []
     for q in P["lines"]:
-        t = " ".join(a for a, _ in q["show"]); seeds = [q["take"]] if "take" in q else [11 + 12 * i for i in range(n)]; f = [os.path.join(K, "%s_%s_%d.wav" % (hashlib.md5((who + t).encode()).hexdigest()[:10], who, s)) for s in seeds]; L.append((q, t, f)); jobs += [[t, who, s, g] for s, g in zip(seeds, f) if not os.path.exists(g)]
-    if jobs: setup(); subprocess.run([VENV + "/bin/python", "-c", MAKE, MODEL, json.dumps(jobs)], check=True, stderr=subprocess.DEVNULL)
+        t = " ".join(p[0] for p in q["show"]); how = q.get("how", P.get("how", "")); seeds = [q["take"]] if "take" in q else [11 + 12 * i for i in range(n)]; f = [os.path.join(K, "%s_%s_%d.wav" % (hashlib.md5((who + how + t).encode()).hexdigest()[:10], who, s)) for s in seeds]; L.append((q, t, f)); jobs[bool(how)] += [[t, who, s, g, how] for s, g in zip(seeds, f) if not os.path.exists(g)]
+    for big, j in jobs.items():
+        if j: setup(big); subprocess.run([VENV + "/bin/python", "-c", MAKE, MODEL[big][0], json.dumps(j)], check=True, stderr=subprocess.DEVNULL)
     out, W, S, t0 = [], [], [], P.get("lead", .08); out.append(np.zeros(int(t0 * SR), np.float32))
     for i, (q, text, files) in enumerate(L):
         words = text.split(); best = None
