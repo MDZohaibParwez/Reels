@@ -483,6 +483,7 @@ def main():
     # Instagram connected (FBRE rows = 0) and the public reel page shows reactions only. Say it every day until fixed.
     try:
         import fb_views; print("Facebook views read for", fb_views.fill(q), "reels")      # 25 Dec: the public reel page gives them (needs: pip install yt-dlp)
+        print("\n".join(fb_views.hold_report(q)))                                       # M144: own films lose viewers in the first seconds
     except Exception as e: print("fb_views:", str(e)[:80])
     for r in q["reels"]:
         fpa = parse_ts(r.get("fb_posted_at"))

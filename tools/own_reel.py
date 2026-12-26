@@ -63,6 +63,23 @@ def place(q, e, want):
     return k
 
 
+def hold_gate(q, P, n=2):
+    """M144 (27 Dec 2026). Facebook HOLD (small / app counter, fb_views.py) of the last n own films that can be measured (>= 12 h, >= 100 plays).
+    All of them under 0.25 (clips: median 0.49) = viewers leave our films in the first seconds, whatever the test audience said (sorry_wrong: test 31.5 = our best).
+    Then a new film of the same kind is NOT added: plan.json must name ONE change in the first 3 seconds ("first3_change": what is different from those films),
+    so every new film is a one-variable test instead of more of the same. The change is copied into the queue entry ("own_variant") and judged by its own HOLD."""
+    import fb_views
+    M = [(r["id"], fb_views.measured_hold(r)) for r in sorted([r for r in q["reels"] + q.get("archive", []) if r.get("own") and r.get("fb_done")], key=lambda r: str(r.get("posted_at") or ""))]
+    M = [(i, x) for i, x in M if x is not None][-n:]
+    if len(M) < n or any(x >= fb_views.HOLD_LOW for _, x in M): return None
+    ch = str(P.get("first3_change") or "").strip()
+    if len(ch.split()) >= 4: return None
+    return ("own films lose the viewers in the first seconds (M144): Facebook HOLD of the last %d = %s, clips about 0.49, low line %.2f. "
+            "plan.json needs \"first3_change\": ONE thing in the first 3 s that is different from those films (for example: a face filling the frame in the first second instead of an object, "
+            "no narrator before the first picture hit, a real-life situation instead of a symbol, the hook spoken by a second voice), at least 4 words"
+            % (len(M), ", ".join("%s %.2f" % (i[11:], x) for i, x in M), fb_views.HOLD_LOW))
+
+
 def add(d, f, slot):
     P = json.load(open(os.path.join(d, "plan.json"))); q = load(); c = P["caption"]; bad = []
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout); mb = os.path.getsize(f) / 1e6; cues = f + ".cues.txt"
@@ -71,6 +88,8 @@ def add(d, f, slot):
     if not os.path.exists(cues) or not json.loads(open(cues).read().strip().splitlines()[-1]).get("ok"): bad.append("sound report is not ok (last line of %s)" % cues)
     if not P.get("facts") or any(not (x.get("say") and x.get("url") and x.get("checked")) for x in P["facts"]): bad.append('"facts" must list every number: say, url of the ORIGINAL source, checked (day)')
     import share_gate; t = share_gate.own_topic(P)                                   # M141: relate / motivation, "you", no company, <= 3 numbers
+    if t: bad.append(t)
+    t = hold_gate(q, P)                                                                 # M144: the real Facebook HOLD of the last own films decides, not the test audience
     if t: bad.append(t)
     if "AI" not in c: bad.append('the caption must say that the voice is AI ("Voice: AI")')
     for a in (["--caption", c],):
@@ -84,7 +103,7 @@ def add(d, f, slot):
     path = "clips/%s.mp4" % i; shutil.copyfile(f, path)
     if not mark(path): os.remove(path); sys.exit("NOT ADDED: the \"made with AI\" mark could not be written into the file (exiftool missing?)")
     hook = " ".join(P["hook"]).replace("*", ""); e = dict(id=i, own=True, hook=P.get("title_marked", hook), order=0, caption=c, source="our own film: script, 3D pictures, music and sounds made here; sources in %s/plan.json" % d, file=path, url=RAW + path, lane="own explainer, one a day (RULE 52)", rights="own work; voice Qwen3-TTS (Apache 2.0); map shapes US Census (public domain)",
-        platforms=["facebook"], approved=True, approved_by="owner 25 Dec 2026 14:17 'roz ek reel khud banake upload karo ai voice ke sath'", edit="tools/explain", share=P["share"], watch=P["watch"], bgm=(json.loads(open(cues).read().strip().splitlines()[-1]).get("music") or {}).get("track"), our_fact=[x["say"] for x in P["facts"]], ai_voice=True, ai_label="mark in the file", slot=slot + " IST")
+        platforms=["facebook"], approved=True, approved_by="owner 25 Dec 2026 14:17 'roz ek reel khud banake upload karo ai voice ke sath'", edit="tools/explain", share=P["share"], watch=P["watch"], own_variant=P.get("first3_change"), bgm=(json.loads(open(cues).read().strip().splitlines()[-1]).get("music") or {}).get("track"), our_fact=[x["say"] for x in P["facts"]], ai_voice=True, ai_label="mark in the file", slot=slot + " IST")
     q["reels"] = [r for r in q["reels"] if r["id"] != i] + [e]; k = place(q, e, want)
     if len(W) < k: print("careful: only %d reels are waiting, it will go out earlier than %s" % (len(W), slot))
     save(q); print("added", i, "%.1f s, %.1f MB" % (dur, mb)); line(q)

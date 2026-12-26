@@ -5,12 +5,14 @@ They are not invented: their taste is learned from the REAL skip rate Instagram 
 python3 tools/audience.py FILE.mp4 "hook text"      -> how many of 100 would skip in the first 3 seconds, and what costs the most
 python3 tools/audience.py --check                    -> how often the make-believe viewers were right about reels they had not seen
 Real life still decides: add every new measured reel to audience_data.json, then the viewers learn from it."""
-import json, os, sys
+import json, os, re, sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__)); DATA = os.path.join(HERE, "audience_data.json")
 KEYS = ["cuts", "motion", "conflict", "two", "color"]        # "name" taken out on 26 Dec 2026 (RULE 53: it does not matter WHO is in the reel). Test on 52 real reels: without the name the guess is almost as good (0.47 instead of 0.51), without the conflict it breaks down (0.38)
 SAY = {"cuts": "pehle 3 second mein picture badalti nahi (kam se kam 2-3 cut)", "motion": "pehle 3 second mein hulchul kam hai", "conflict": "hook mein takraav ya jhatka nahi hai", "two": "frame mein ek hi banda hai, saamne wale ka reaction nahi", "color": "rang pheeke hain"}
+OWN_WARN = ("NOT VALID for our own 3D films (M144, 27 Dec 2026): these viewers learned from live-action clips. sorry_wrong got 31.5 here (our best) "
+            "and last_week 33.0, but on Facebook own films keep 0.07-0.18 of the plays vs 0.49 for clips. Judge own films by fb_views.py --hold, never by this number.")
 PASS = 33.7          # percent: about one point worse than our best reel (mel_husband 32.5). Was 32.0 with the old scale; without the name every guess moved up by 1.7. Nobody gets 0 - our best ever is 22.7
 
 
@@ -59,4 +61,4 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--check"]: check()
     else:
         from first3 import measure
-        f = measure(sys.argv[1], " ".join(sys.argv[2:])); f = {k: round(float(v), 2) for k, v in f.items()}; a = ask(f); print(json.dumps(dict(a, verdict="PASS" if a["skip"] <= PASS else "PHIR SE", first3=f), indent=1, ensure_ascii=False))
+        f = measure(sys.argv[1], " ".join(sys.argv[2:])); f = {k: round(float(v), 2) for k, v in f.items()}; a = ask(f); a.update(warning=OWN_WARN) if re.search(r"(^|/)own/|_own_|/out/", sys.argv[1]) else None; print(json.dumps(dict(a, verdict="PASS" if a["skip"] <= PASS else "PHIR SE", first3=f), indent=1, ensure_ascii=False))

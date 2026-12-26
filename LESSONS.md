@@ -294,27 +294,33 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
 
 ## RULE 37 (CODE, M125) — the hook person owns 0-3 s: precheck FAILS a different person on screen >= 0.5 s inside 0-3 s (`--cutaway` to declare). Reactions after 3 s.
 
-## METRICS (Facebook public view counts via tools/fb_views.py + Instagram via Metricool + Content Rewards, read 2026-12-26 01:30 IST. CR: 77 submissions - 74 "tracking", 0 approved, 0 paid, 3 REJECTED (the known 2nd Opinion ones, M79; no new ones, no new submissions since 22 Dec: every post since then is Facebook-only podcast / own lane). IG: no post since 24 Dec, page reach 0 every day 18-25 Dec. **Facebook is the main number now (RULE 49).**)
+## METRICS (Facebook app view counts + HOLD via tools/fb_views.py, Instagram via Metricool, Content Rewards; read 2026-12-27 01:30 IST. CR: 77 submissions - 74 "tracking", 0 approved, 0 paid, 3 REJECTED (the known 2nd Opinion ones, M79; no new ones; no CR submission since 22 Dec - every post is Facebook-only podcast / own lane, no campaign). IG: no post since 24 Dec (60 h). **Facebook is the main number (RULE 49). New since 27 Dec: HOLD = small counter / app counter (M144), the Facebook stand-in for the skip rate; only read at >= 12 h.**)
 CR view counts == Instagram views (re-checked 4 Dec). **Main number = SKIP RATE** (% who swipe away in the first 3 s):
 r = -0.84 vs views (Measured, 27 reels). Reach is ~100-130 for almost every reel (IG's first test batch); a high skip
 rate cuts that batch short (< 70 reach), a low one fills it - but nothing has earned a 2nd batch yet (best 203).
 Refresh: Metricool calls in `tools/metrics.py` docstring + `tools/cr_read.py` → `python3 tools/metrics.py rows.json --page page.json --cr cr.json`
 (updates queue.json, auto-pauses non-distributed campaigns). **Always pass --cr: Metricool lists a reel up to a day late (M122).**
-**FACEBOOK VIEWS (public counts, 26 Dec 01:30 IST; views an hour only compares reels of similar age, judge >= 12 h - michelle_full_pay was 4 @1 h, 146 @12 h):**
-| reel | lane | slot (IST) | age h | FB views | per h |
+**FACEBOOK VIEWS (number the app shows, 27 Dec 01:30 IST; HOLD = small / app counter, trusted only at >= 12 h and >= 100 plays, M144; the small counter lags: evy_phone_rang 0.08 @1 h -> 0.45 @7 h):**
+| reel | lane | slot (IST) | age h | FB app views | HOLD |
 |---|---|---|---|---|---|
-| **evy_school_buses** | podcast RULE 50/51 | 25 Dec 08:52 | 16 | **3,913** | 245 |
-| evy_binoculars | podcast, host-listening A/B | 25 Dec 17:52 | 7 | 936 | 134 |
-| mel_husband | podcast | 25 Dec 05:52 | 19 | 840 | 44 |
-| jre_catacombs | old premium | 24 Dec 06:43 | 43 | 481 | 11 |
-| elon_10_percent | clean.py RULE 46 (NASA) | 24 Dec 12:54 | 36 | 427 | 12 |
-| jre_ozempic | old premium | 24 Dec 07:54 | 41 | 404 | 10 |
-| michelle_full_pay | clean.py (White House) | 25 Dec 12:52 | 12 | 146 | 12 |
-| yousef_phone | podcast, own-face A/B | 25 Dec 23:52 | 1 | 136 | young |
-| jw_snap_600k | vault | 22 Dec 17:58 | 79 | 20 | 0.3 |
-| own_unused_gift_cards | own film #1 (company + money) | 25 Dec 20:52 | 4 | **14** | 3.5 |
-| michelle_too_high | clean.py (White House) | 24 Dec 17:52 | 31 | **2** | 0.1 |
-Medians (Measured, small n): **podcast lane (RULE 50/51) 888** (n=4, 1-19 h old) vs clean.py / premium clips of 24-25 Dec **404** (n=5, 12-43 h old) vs own film 14 (n=1). White House footage 2 / 146 = the two lowest clips.
+| **mel_husband** | podcast | 25 Dec 05:52 | 43 | **54,760** | 0.51 |
+| **evy_school_buses** | podcast | 25 Dec 08:52 | 40 | **6,121** | **0.64** |
+| evy_binoculars | podcast | 25 Dec 17:52 | 31 | 1,706 | 0.61 |
+| elon_10_percent | clean.py (NASA) | 24 Dec 12:54 | 60 | 1,038 | 0.43 |
+| jre_catacombs | old premium | 24 Dec 06:43 | 67 | 1,010 | 0.48 |
+| jre_ozempic | old premium | 24 Dec 07:54 | 65 | 874 | 0.47 |
+| drk_divorce | podcast, RULE 54/55 | 26 Dec 20:52 | 5 | 678 | (0.45 young) |
+| yousef_phone | podcast | 25 Dec 23:52 | 25 | 627 | 0.62 |
+| michelle_full_pay | clean.py (White House) | 25 Dec 12:52 | 36 | 346 | 0.48 |
+| evy_spat_at | podcast (2nd+ of a talk) | 26 Dec 08:52 | 16 | 301 | 0.50 |
+| own_last_week | **own film** (motivation, AI label) | 26 Dec 05:52 | 20 | 292 | **0.18** |
+| mel_regret | podcast (double of mel_husband) | 26 Dec 12:52 | 12 | 273 | 0.42 |
+| evy_phone_rang | podcast (4th of a talk) | 26 Dec 17:52 | 8 | 257 | (0.45 young) |
+| own_unused_gift_cards | **own film** (company + money) | 25 Dec 20:52 | 29 | 244 | **0.07** |
+| own_sorry_wrong | **own film** (relate, 1-2-3) | 26 Dec 23:52 | 2 | 148 | (0.05 young) |
+| jw_snap_600k | vault | 22 Dec 17:58 | 103 | 82 | 0.27 |
+| michelle_too_high | clean.py (White House) | 24 Dec 17:52 | 55 | 39 | 0.21 |
+Medians (Measured): **HOLD clips 0.48-0.49 (n=10) vs own films 0.12 (n=2)** - at the SAME number of plays (~250-350: michelle_full_pay 0.48, evy_spat_at 0.50, mel_regret 0.42 vs own 0.07 / 0.18). Facebook shows our own films to as many people as a middling clip; they leave in the first seconds. Views: podcast clips >= 12 h median 1,167 (n=6) vs own films 268 (n=2). Total page: 68,706 app views (17 reels).
 
 | group | n | median views | median skip |
 |---|---|---|---|
@@ -2027,6 +2033,7 @@ A 30-45 s explainer that is completely ours: checked numbers, AI narrator, own 3
 10. **Line:** `python3 tools/own_reel.py add DIR FILE --slot "YYYY-MM-DD 23:52"`, commit, pull --rebase, push, raw address answers 200.
 11. **AI label (decides the reach).** A reel with a realistic AI voice needs Meta's "AI info" label; since 2 Dec 2026 Meta does not recommend realistic AI content without it. Tested on 25 Dec 21:05: through our Zapier connection Meta refuses it ("(#200) Viewer does not have permission to edit content") - do not try that again and look for no way around it. **So `own_reel.py add` writes the standard mark "made with AI" into the film file (IPTC DigitalSourceType = trainedAlgorithmicMedia); Meta says that it reads such marks and sets the label by itself.** **PROVEN 26 Dec 09:00 on own_last_week (the first film with the mark): its public page says `gen_ai_transparency_type: PROVENANCE_DETECTED_CREATED`, `was_detected_as_ai_generated: true`, label "AI content", `was_self_disclosed: false` = Meta read the mark in the file and set the label itself. Nobody has to do anything by hand for films that go through own_reel.py.** Check again any time: `yt-dlp --skip-download --write-pages https://www.facebook.com/reel/ID`, search the .dump for `was_detected_as_ai_generated`. The first film (25 Dec 20:54) went out without the mark, he was asked to do it by hand. The caption says "Voice: AI" too. Never put the mark or the label on the podcast clips. (For Instagram: Metricool can set it while posting, `instagramData.isAiGenerated: true`.)
 12. After 48 h: views against the clips of the same day -> write one line here (topic, title, views) and make more of what works.
+    - **Judge own films by HOLD, not by the test audience (M144, 27 Dec): `python3 tools/fb_views.py --hold`. Clips keep ~0.49 of their plays, our films 0.07 / 0.18. `own_reel.py add` refuses a new film after two films under 0.25 unless plan.json has `"first3_change"` (one different thing in the first 3 s).**
     - own_unused_gift_cards (Starbucks, company + money, no label): 8 views @3 h, 14 @12 h, 1 reaction.
     - own_last_week (motivation, "You only get 4,000 weeks. You just lost one", 26 Dec 05:54, labelled by Meta): **40 views @3 h, 3 reactions** = 5 times the first film at the same age, still far under a good podcast clip. Young; judge after 48 h (a reel can sleep 19 h and then run, see mel_husband in RULE 50).
     - own_sorry_wrong (relate, "You're saying sorry wrong", 26 Dec 23:52): the first film with one of the four openers and the 1-2-3 count from the reel the owner sent. Test audience 31.5 % skip = best of all our films on the same scale (last_week 33.0, everyone_saw_it 42.7), 26 s. Made in 70 minutes. What to keep: ONE object carries the whole story; the plate is nearly whole each time before the wrong word falls on it (hope, then the hit); the hit lands right AFTER the word has been spoken, so both are heard; the slow dark part in the middle was cut by 0.4 s and got a rocking piece; the last second belongs to a face that looks at the viewer.
@@ -2137,3 +2144,17 @@ CAM scores (profile 4/15 for all): evy_school_buses **69** (hook 17: she + actio
 6. **Build at least one moment that only the music carries:** 0.6-0.9 s without words after the hardest line (his silent face, the listener who swallows), there the music rises by itself. Then the strong part with the line that opens the heart.
 7. Listen again with whisper after mixing: every word must still be understood. If words get lost, change the piece, not the level.
 
+
+### 2026-12-27 — daily self-review (01:30 IST). No new CR rejections (77: 74 tracking, 3 known, 0 paid; nothing submitted since 22 Dec). IG: no post since 24 Dec (60 h, known M114/M138). FB: 6 posts on 26 Dec on all 6 slots, no miss, no failed render logged.
+Audited (frames 0/1/3/mid/last + precheck --fb, all PASS): **best = mel_husband (54,760 app views @43 h, HOLD 0.51)**, **worst = own_last_week (292 @20 h, HOLD 0.18)**, plus own_sorry_wrong (148 @2 h, young) and tonight's own_never_admit (pre-post).
+CAM scores (profile 4/15 for all): mel_husband **73** (hook 18: confession + her face filling the frame from frame 0; retention 16: short, no hole; edit 14: one clean framing + host cutaway at the middle; story 14: one line for one person; caption 7: still ends with "Tag them", fixed for later reels only) · own_last_week **59** (hook 11: a bulb, no person, AI narrator; retention 11; edit 16: clean 3D, clean text; story 10; caption 7) · own_sorry_wrong **64** (hook 12: a plate; retention 13; edit 16; story 11; caption 8) · own_never_admit **65** (hook 13: a toy face from second 0; retention 14; edit 15; story 11; caption 8).
+- **Observed:** best vs worst is NOT edit quality (the own films are the cleanest pictures we make). It is what is in the first second: a real human face with a real feeling and a real voice (all clips; first3 "face0" 0.38 on drk_divorce) vs an object and an AI narrator (first3 face0 = 0.0 on sorry_wrong).
+- **Measured (new number, M144):** Facebook's two counters. Small / app counter = HOLD. Clips at >= 12 h: median 0.49 (n=10, 0.42-0.64); the two weakest clips 0.21 / 0.27; own films **0.07 and 0.18** (n=2) at the SAME number of plays as middling clips (~250-350). Facebook does show our films; people leave them at once. The small counter lags in the first hours (evy_phone_rang 0.08 @1 h -> 0.45 @7 h), so HOLD is read only at >= 12 h.
+- **Hypothesis (Medium):** the test audience (audience.py) is blind to this: it learned from live-action Instagram clips, so 3D films with many cuts and bright colours score as our BEST (sorry_wrong 31.5, last_week 33.0) while the real HOLD is the worst. The "face" feature is measured by first3.py but not used by the model.
+- **M144 High (CODE) - repeat of M141 "the own film is weak".** M141 (26 Dec) fixed the TOPIC with a written + code gate (relate / motivation, "you", no company). Evidence it was not enough: the first film after it (last_week) rose from HOLD 0.07 to 0.18 and views 244 -> 292, still at a quarter of a clip's hold. Repeat = stronger fix than last time (M141 was a topic gate; this one is a gate on the REAL result):
+  -> FIX 1 (code): `fb_views.py` saves `fb_hold` per reel, prints it (marked "young" < 12 h), `--hold` = median own vs clip + every reel under 0.25; `metrics.py` prints the same lines every day.
+  -> FIX 2 (code): `own_reel.py add` - **hold_gate**: if the last 2 measurable own films (>= 12 h, >= 100 plays) are both under 0.25, a new own film is NOT ADDED unless plan.json names ONE change in the first 3 s (`"first3_change"`, >= 4 words, copied into the queue as `own_variant`). Every new film becomes a one-variable test instead of more of the same; one film >= 0.25 opens the gate again. Tested: today it blocks a plan without the field, passes with it, passes when one of the two films is good.
+  -> FIX 3 (code): `audience.py` prints a "NOT VALID for our own 3D films" warning for any own/ file, so its number is never written down as proof for an own film again (it was, in RULE 52.12 twice).
+  How we'll know: the next own film carries a `first3_change`, and the own-film median HOLD moves toward 0.30+ within 3 films; if 3 changed films all stay < 0.25, the 3D-toy format itself is the problem and the owner decides (other picture world, e.g. real footage, which this cloud machine cannot download: Pexels / Pixabay / Mixkit answer 403 / 429).
+- **Experiments:** RULE 50.8 A/B (host listening face vs own face in 0-3 s) -> **VERDICT: STOP, no difference in HOLD** (host evy_binoculars 0.61, own yousef_phone 0.62; views 1,706 vs 627 but n=1 each and different topics; RULE 54 ended the many-clips-per-talk lane that fed it). Own film RELATE vs MOTIVATION: motivation (last_week) 0.18; relate (sorry_wrong) read at >= 12 h on the 28 Dec review. **Next one-variable test: own film first second = an OBJECT (sorry_wrong plate, last_week bulb) vs a FACE (never_admit: a toy face fills the frame from 0 s), judged by HOLD at >= 12 h.**
+- RULE 54 first result: drk_divorce 678 app views @5 h (HOLD 0.45 young) vs the old-kind clips evy_phone_rang 257 @8 h, mel_regret 273 @12 h - keep, read again at 24 / 48 h. Line for 27 Dec: 05:52 bryson_father, 08:52 manson_no, 12:52 grant_half, 17:52 + 20:52 EMPTY (RULE 54 allows it), 23:52 own_never_admit.
