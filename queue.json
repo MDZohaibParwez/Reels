@@ -4540,6 +4540,41 @@
     "words_per_second": 4.43,
     "longest_hole": 0
    }
+  },
+  {
+   "id": "2026-12-27_own_never_admit",
+   "own": true,
+   "hook": "You do all 6 and [never admit it]",
+   "order": 15,
+   "caption": "You do all 6 and never admit it 😅\n1. \"haha\" with a straight face\n2. \"5 minutes away\" (from bed)\n3. winning the argument in the shower, 2 days late\n4. checking the same fridge again\n5. waving back at a wave that wasn't for you\n6. \"last video\"\n\nAnd number 1 is normal: in student diaries people laughed 30 times more often with others than alone (laughter researcher Robert Provine, 2000).\nWhich number are you?\n\nOur own film. Voice: AI.\nMusic: \"Carefree\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#relatable #funny #friends #sotrue",
+   "source": "our own film: script, 3D pictures, music and sounds made here; sources in own/2026-12-27_never_admit/plan.json",
+   "file": "clips/2026-12-27_own_never_admit.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-27_own_never_admit.mp4",
+   "lane": "own explainer, one a day (RULE 52)",
+   "rights": "own work; voice Qwen3-TTS (Apache 2.0); map shapes US Census (public domain)",
+   "platforms": [
+    "facebook"
+   ],
+   "approved": true,
+   "approved_by": "owner 25 Dec 2026 14:17 'roz ek reel khud banake upload karo ai voice ke sath'",
+   "edit": "tools/explain",
+   "share": {
+    "who": "friend -> the friend who is always late and says 'five minutes away' from bed",
+    "says": "number 2. that's you. every time.",
+    "why": "us",
+    "at": 4.7
+   },
+   "watch": {
+    "question": "Which of the six do I do, and what is number six?",
+    "pays": 17.6
+   },
+   "bgm": "carefree",
+   "our_fact": [
+    "laughter was 30 times more frequent in social than in solitary situations (student diaries, media excluded)"
+   ],
+   "ai_voice": true,
+   "ai_label": "mark in the file",
+   "slot": "2026-12-27 23:52 IST"
   }
  ],
  "auto_submit": true,

@@ -141,6 +141,26 @@ def pops(d=1.4, rate=30, seed=5, grow=1.0):
     return nz(hall(nz(out), 1.8, .42, 23, 3800))
 
 
-MADE = dict(wood=wood, slide=slide, thud=thud, tick=tick, note=note, bell=bell, coins=coins, air=air, shine=shine, rise=rise, glass=glass, tinkle=tinkle, clunk=clunk, boom=boom, hum=hum, zap=zap, off=off, pops=pops)
+def pop(p=1.0):
+    """something small jumps out (a word out of a phone): a short tone that shoots up"""
+    t = T(.11); f = 260 * p * (1 + 3.2 * (t / .11) ** 1.4); x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 26) + noise(.11, 1200, 5200, 61) * np.exp(-t * 240) * .4; x[:60] *= np.linspace(0, 1, 60); return room(st(nz(x)), .12, .12)
+
+
+def boing(p=1.0):
+    """a rubber letter that jumps on the floor"""
+    t = T(.34); f = 190 * p * (1 + .55 * np.exp(-t * 9) * np.cos(2 * np.pi * 13 * t)); x = np.sin(2 * np.pi * np.cumsum(f) / SR) + .45 * np.sin(4 * np.pi * np.cumsum(f) / SR) + .2 * np.sin(6 * np.pi * np.cumsum(f) / SR); x *= np.exp(-t * 11); x[:80] *= np.linspace(0, 1, 80); return room(st(nz(x)), .14, .12)
+
+
+def squeak(p=1.0):
+    """a rubber duck that falls: in and out"""
+    d = .36; t = T(d); k = t / d; f = p * (1150 + 900 * np.sin(np.pi * k) ** .7 + 60 * np.sin(2 * np.pi * 31 * t)); e = np.where(k < .46, np.sin(np.pi * k / .46), .7 * np.sin(np.pi * (k - .46) / .54)).clip(0) ** .6; q = 2 * np.pi * np.cumsum(f) / SR; x = (np.sin(q) + .5 * np.sin(2 * q) + .25 * np.sin(3 * q)) * e + noise(d, 2000, 7000, 62) * e * .12; return room(st(nz(x)), .14, .12)
+
+
+def buzz(d=.32):
+    """a phone that vibrates"""
+    t = T(d); e = np.minimum(1, np.minimum(t / .02, (d - t) / .03)).clip(0); x = np.tanh(2.2 * np.sin(2 * np.pi * 172 * t)) * (.8 + .2 * np.sin(2 * np.pi * 27 * t)) + noise(d, 700, 2600, 63) * .22; return room(st(nz(x * e)), .10, .10)
+
+
+MADE = dict(wood=wood, slide=slide, thud=thud, tick=tick, note=note, bell=bell, coins=coins, air=air, shine=shine, rise=rise, glass=glass, tinkle=tinkle, clunk=clunk, boom=boom, hum=hum, zap=zap, off=off, pops=pops, pop=pop, boing=boing, squeak=squeak, buzz=buzz)
 def sound(q):
     f, _, a = q.partition(":"); a = [float(x) for x in a.split(",")] if a else []; return MADE[f](*a) if f in MADE else None
