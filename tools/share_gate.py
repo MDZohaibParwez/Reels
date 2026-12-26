@@ -103,6 +103,7 @@ def check(P):
     if not isinstance(n, list) or not n: return 'SHARE GATE: "notes" nahi hai. Kam se kam ek sachcha fact JO CLIP MEIN NAHI BOLA GAYA, source ke saath (Meta sirf captions wali clip ko original nahi maanta; hamare data mein fact wali 3/3 chali, bina fact wali 0/7).'
     for q in n:
         if len(words(q.get("text"))) < 4 or len(words(q.get("src"))) < 1: return 'SHARE GATE: har note mein "text" (4+ words) aur "src" (kahan se) chahiye. Source nahi = mat likho.'
+        if q.get("in") == "caption": continue               # RULE 53: the fact stands in the caption, the reel does not stop talking for it
         if float(q.get("d", 3)) < 2.2: return "SHARE GATE: note 2.2 s se kam dikhega to padha nahi jaayega."
     for name in ("hook", "end"):
         if bait(P.get(name)): return f'SHARE GATE: {name} mein "{bait(P[name])}" likha hai. Facebook aisi bheek wali post ko neeche karta hai. Baat khud itni sahi ho ki log bhejein.'

@@ -9,13 +9,13 @@ import json, os, sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__)); DATA = os.path.join(HERE, "audience_data.json")
-KEYS = ["cuts", "motion", "conflict", "name", "two", "color"]
-SAY = {"cuts": "pehle 3 second mein picture badalti nahi (kam se kam 2-3 cut)", "motion": "pehle 3 second mein hulchul kam hai", "conflict": "hook mein takraav ya jhatka nahi hai", "name": "hook mein koi jaana-pehchana naam nahi", "two": "frame mein ek hi banda hai, saamne wale ka reaction nahi", "color": "rang pheeke hain"}
-PASS = 32.0          # percent: the best quarter of our own reels. Nobody gets 0 - our best ever is 22.7
+KEYS = ["cuts", "motion", "conflict", "two", "color"]        # "name" taken out on 26 Dec 2026 (RULE 53: it does not matter WHO is in the reel). Test on 52 real reels: without the name the guess is almost as good (0.47 instead of 0.51), without the conflict it breaks down (0.38)
+SAY = {"cuts": "pehle 3 second mein picture badalti nahi (kam se kam 2-3 cut)", "motion": "pehle 3 second mein hulchul kam hai", "conflict": "hook mein takraav ya jhatka nahi hai", "two": "frame mein ek hi banda hai, saamne wale ka reaction nahi", "color": "rang pheeke hain"}
+PASS = 33.7          # percent: about one point worse than our best reel (mel_husband 32.5). Was 32.0 with the old scale; without the name every guess moved up by 1.7. Nobody gets 0 - our best ever is 22.7
 
 
 def row(f):
-    return [np.log1p(min(f["cuts"], 8)), min(f["motion"], 20) / 10, f["conflict"], f["name"], float(f["people"] >= 1.5), min(f["color"], .6)]
+    return [np.log1p(min(f["cuts"], 8)), min(f["motion"], 20) / 10, f["conflict"], float(f["people"] >= 1.5), min(f["color"], .6)]
 
 
 def load():

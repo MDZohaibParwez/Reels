@@ -4122,7 +4122,7 @@
       "id": "2026-12-26_mel_regret",
       "hook": "Mel Robbins turned [against her husband]",
       "order": 9,
-      "caption": "He wasn't trying to fail. He was trying to fix it 💔\nHis business was going under, she was scared, and she turned against the one man who was on her side. What she had to learn: work on the problem with him instead of making him the problem.\nWho gets your worst days, and never deserved them?\n\nMel Robbins on Figuring Out with Raj Shamani (episode 584)\n#melrobbins #marriage #relationships #marriageadvice",
+      "caption": "He wasn't trying to fail. He was trying to fix it 💔\nHis business was going under, she was scared, and she turned against the one man who was on her side. What she had to learn: work on the problem with him instead of making him the problem.\nShe is not alone: 31% of partners say money is a major source of conflict (American Psychological Association).\nWho gets your worst days, and never deserved them?\n\nMel Robbins on Figuring Out with Raj Shamani (episode 584)\n#melrobbins #marriage #relationships #marriageadvice",
       "source": "Raj Shamani, Figuring Out FO584 with Mel Robbins (YouTube RR2bORcvzKs), 5451-5490 and 5809-5818",
       "file": "clips/2026-12-26_mel_regret.mp4",
       "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-26_mel_regret.mp4",
@@ -4139,7 +4139,8 @@
         "who": "wife -> husband who has a hard year",
         "says": "I'm sorry. I know you're trying to fix it",
         "why": "us",
-        "at": 75.7
+        "at": 75.7,
+        "line": "We often treat the best people in our lives the worst ways because we know they're not going to go anywhere"
       },
       "watch": {
         "question": "What did she do to him, and why?",
@@ -4150,7 +4151,15 @@
       ],
       "double_of": "2026-12-25_mel_husband (26,090 views @27 h)",
       "fb_done": false,
-      "posted": false
+      "posted": false,
+      "version": "v2 crisp (RULE 53): 29.0 s instead of 32.3, starts with \"how mean and angry I was at my husband\", no silence for a fact, whole last sentence",
+      "crisp": {
+        "length": 29.0,
+        "first_sentence": 3.5,
+        "words_per_second": 3.35,
+        "longest_hole": 0.6,
+        "holes": 0.6
+      }
     },
     {
       "id": "2026-12-26_mel_kids_marriage",

@@ -127,7 +127,7 @@ def make(plan, out, rest):
     for a0, b0, fl in P.get("srcs", []):                        # another picture file for a part of the same timeline (new crops for the first seconds without coding the whole talk again)
         for p in pieces:
             if a0 <= p["s"] < b0: p["src"] = fl
-    S.update({k: v for k, v in P.items() if k not in ("swap", "src", "srcs", "audio", "words", "ranges", "pause", "fun")}); S.update(pieces=pieces, words=ws); json.dump(S, open(base + ".spec.json", "w"), indent=1); print(len(pieces), "pieces", round(sum(p["e"] - p["s"] for p in pieces), 1), "s")
+    S.update({k: v for k, v in P.items() if k not in ("swap", "src", "srcs", "audio", "words", "ranges", "pause", "fun")}); S["notes"] = [n for n in S.get("notes", []) if n.get("in") != "caption"]; S.update(pieces=pieces, words=ws); json.dump(S, open(base + ".spec.json", "w"), indent=1); print(len(pieces), "pieces", round(sum(p["e"] - p["s"] for p in pieces), 1), "s")
     if "--timeline" in rest:
         t = 0.0
         for q in pieces: print("%5.1f - %5.1f  %s" % (t, t + q["e"] - q["s"], " ".join("%s@%.1f" % (x["w"], t + x["s"] - q["s"]) for x in ws if q["s"] - .06 <= x["s"] < q["e"] - .04))); t += q["e"] - q["s"]
