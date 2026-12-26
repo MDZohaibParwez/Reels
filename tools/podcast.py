@@ -128,13 +128,15 @@ def make(plan, out, rest):
         for p in pieces:
             if a0 <= p["s"] < b0: p["src"] = fl
     if P.get("crops"):                                          # [[from, to, zoom, x0, y0], ...] in seconds and pixels of the ORIGINAL file: no upright copy of the whole talk needed (minutes and 400 MB saved); a border inside a sentence = a punch-in
-        Q = []
+        Q, SHS = [], {}
         for p in pieces:
             u = p["s"]
             while u < p["e"] - .02:
                 c = next((c for c in P["crops"] if c[0] - 1e-6 <= u < c[1] - 1e-6), None)
                 if c is None: sys.exit("no crop for second %.2f" % u)
-                v = min(p["e"], c[1]); Q.append(dict(p, s=round(u, 3), e=round(v, 3), part=len(Q), crop="%d:%d:%d:%d" % (round(W / c[2] / 2) * 2, round(H / c[2] / 2) * 2, c[3], c[4]))); u = v
+                v = min(p["e"], c[1]); w_, h_ = round(W / c[2] / 2) * 2, round(H / c[2] / 2) * 2; sh = SHS.setdefault(p["src"], int(cv2.VideoCapture(p["src"]).get(4)))
+                cr = "%d:%d:%d:%d" % (w_, h_, c[3], c[4]) if c[4] + h_ <= sh else "%d:%d:%d:%d,pad=%d:%d:0:0:black" % (w_, sh - c[4], c[3], c[4], w_, h_)      # a zoom below 1.78 is higher than the 1080p picture: black underneath (it lies below the visible part)
+                Q.append(dict(p, s=round(u, 3), e=round(v, 3), part=len(Q), crop=cr)); u = v
         pieces = Q
     S.update({k: v for k, v in P.items() if k not in ("crops", "swap", "src", "srcs", "audio", "words", "ranges", "pause", "fun")}); S["notes"] = [n for n in S.get("notes", []) if n.get("in") != "caption"]; S.update(pieces=pieces, words=ws); json.dump(S, open(base + ".spec.json", "w"), indent=1); print(len(pieces), "pieces", round(sum(p["e"] - p["s"] for p in pieces), 1), "s")
     if "--timeline" in rest:

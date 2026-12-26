@@ -6,7 +6,7 @@ import cv2, numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__)); SR = 16000
 NAMES = r"speed|elon|musk|rogan|airrack|faze rug|post malone|lori|corcoran|barbara|daymond|logan paul|mrbeast|oprah|obama|kai cenat|jake paul|gurudev|shark tank|yankee|nike|zendaya|serena|rihanna|taylor swift|kim kardashian|mel robbins|president bush|george bush"
-CONFLICT = r"can't|cannot|didn't|don't|never|no chance|wrong|cut by|fight|fought|bet|told|beat|out because|joke|crammed|only|even|lost|fired|broke|swapped|expected|thinks|against|refus|reject|too|wasn't|stowed|\blie\b|\blies\b|liar|lying|caught|blame|thief|stole|steal|hid\b|\bhat(?:e|es|ed|ing|red)\b|\bleave\b|\bleaving\b|divorc|regret|\bangry\b|cheat"      # 26 Dec: 'hating her husband' (26,090 views, our best clip) did not count as conflict
+CONFLICT = r"can't|cannot|didn't|don't|never|no chance|wrong|cut by|fight|fought|bet|told|beat|out because|joke|crammed|only|even|lost|fired|broke|swapped|expected|thinks|against|refus|reject|too|wasn't|stowed|\blie\b|\blies\b|liar|lying|caught|blame|thief|stole|steal|hid\b|\bhat(?:e|es|ed|ing|red)\b|\bleave\b|\bleaving\b|divorc|regret|\bangry\b|cheat|\bresent|\bcontrolling\b|\bcontrols?\b|jealous|betray|ashamed|toxic"      # 26 Dec: 'hating her husband' (26,090 views, our best clip) did not count as conflict. Same day: the other words of a fight between two people (resent, controlling, jealous, betray, ashamed, toxic)
 OUTCOME = r"\$|\d|then|now|million|got|homered|sold|from"
 PROMO = r"boxabl|casita|tiny home|home|house|factory"
 
