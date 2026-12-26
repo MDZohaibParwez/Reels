@@ -4001,7 +4001,12 @@
         "In one study, a phone in another room meant better scores (UT Austin, 2017)"
       ],
       "nakli_skip": 52.2,
-      "ab_test": "own"
+      "ab_test": "own",
+      "fb_done": true,
+      "fb_video_id": "2614072502449267",
+      "fb_posted_at": "2026-12-26T17:55:12+05:30",
+      "posted": true,
+      "posted_at": "2026-12-26T12:25:12Z"
     },
     {
       "id": "2026-12-25_own_unused_gift_cards",
