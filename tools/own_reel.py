@@ -38,6 +38,21 @@ def mark(path):
     return AI in subprocess.run(["exiftool", "-s3", "-XMP-iptcExt:DigitalSourceType", path], capture_output=True, text=True).stdout
 
 
+def place(q, e, want):
+    """Puts the entry e on the posting time `want`; every own film keeps ITS slot, the other clips flow around them in their order. -> index of the slot"""
+    W = [r for r in wait(q) if r["id"] != e["id"]]; S = slots(len(W) + 8)
+    if want not in S: sys.exit("NOT PLACED: %s is not one of the next posting times %s" % (want, SLOTS))
+    k = S.index(want); pin = {k: e}
+    for r in W:
+        m = re.match(r"(\d{4}-\d\d-\d\d \d\d:\d\d)", str(r.get("slot") or "")) if r.get("own") else None; x = datetime.strptime(m.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=IST) if m else None
+        if x in S and S.index(x) not in pin: pin[S.index(x)] = r
+    free, L = [r for r in W if not any(r is p for p in pin.values())], []
+    while free or pin: L.append(pin.pop(len(L)) if len(L) in pin else free.pop(0) if free else pin.pop(min(pin)))
+    low = max([r.get("order", 0) for r in q["reels"] if r.get("fb_done") and isinstance(r.get("order"), (int, float)) and r.get("order", 0) < min([w.get("order", 999) for w in W] + [999])] + [0])
+    for n, r in enumerate(L, int(low) + 1): r["order"] = n
+    return k
+
+
 def add(d, f, slot):
     P = json.load(open(os.path.join(d, "plan.json"))); q = load(); c = P["caption"]; bad = []
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout); mb = os.path.getsize(f) / 1e6; cues = f + ".cues.txt"
@@ -60,14 +75,7 @@ def add(d, f, slot):
     if not mark(path): os.remove(path); sys.exit("NOT ADDED: the \"made with AI\" mark could not be written into the file (exiftool missing?)")
     hook = " ".join(P["hook"]).replace("*", ""); e = dict(id=i, own=True, hook=P.get("title_marked", hook), order=0, caption=c, source="our own film: script, 3D pictures, music and sounds made here; sources in %s/plan.json" % d, file=path, url=RAW + path, lane="own explainer, one a day (RULE 52)", rights="own work; voice Qwen3-TTS (Apache 2.0); map shapes US Census (public domain)",
         platforms=["facebook"], approved=True, approved_by="owner 25 Dec 2026 14:17 'roz ek reel khud banake upload karo ai voice ke sath'", edit="tools/explain", share=P["share"], watch=P["watch"], our_fact=[x["say"] for x in P["facts"]], ai_voice=True, ai_label="mark in the file", slot=slot + " IST")
-    q["reels"] = [r for r in q["reels"] if r["id"] != i] + [e]; k = S.index(want); pin = {k: e}                       # every own film keeps ITS slot, the clips flow around them
-    for r in W:
-        m = re.match(r"(\d{4}-\d\d-\d\d \d\d:\d\d)", str(r.get("slot") or "")) if r.get("own") else None; x = datetime.strptime(m.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=IST) if m else None
-        if x in S and S.index(x) not in pin: pin[S.index(x)] = r
-    free, L = [r for r in W if not any(r is p for p in pin.values())], []
-    while free or pin: L.append(pin.pop(len(L)) if len(L) in pin else free.pop(0) if free else pin.pop(min(pin)))
-    low = max([r.get("order", 0) for r in q["reels"] if r.get("fb_done") and isinstance(r.get("order"), (int, float)) and r.get("order", 0) < min([w.get("order", 999) for w in W] + [999])] + [0])
-    for n, r in enumerate(L, int(low) + 1): r["order"] = n
+    q["reels"] = [r for r in q["reels"] if r["id"] != i] + [e]; k = place(q, e, want)
     if len(W) < k: print("careful: only %d reels are waiting, it will go out earlier than %s" % (len(W), slot))
     save(q); print("added", i, "%.1f s, %.1f MB" % (dur, mb)); line(q)
 
@@ -78,5 +86,7 @@ if __name__ == "__main__":
     elif a[:1] == ["label"]: print(json.dumps([dict(id=r["id"], fb_video_id=r.get("fb_video_id")) for r in load()["reels"] if r.get("own") and r.get("fb_done") and r.get("ai_label") == "todo"]))
     elif a[:1] == ["labelled"]:
         q = load(); r = next(r for r in q["reels"] if r["id"] == a[1]); r["ai_label"] = "set"; save(q); print("noted")
+    elif a[:1] == ["put"]:                                     # put ID --slot "2026-12-26 12:52" = a waiting podcast clip goes out at this time (a double of a winner)
+        q = load(); r = next(r for r in q["reels"] if r["id"] == a[1] and r.get("approved") and not r.get("fb_done")); place(q, r, datetime.strptime(a[a.index("--slot") + 1], "%Y-%m-%d %H:%M").replace(tzinfo=IST)); save(q); line(q)
     elif a[:1] == ["line"]: line(load())
     else: sys.exit(__doc__)
