@@ -86,9 +86,12 @@ def standard(d, P, R, dur):
     if P.get("std") != 56: bad.append('plan.json needs "std": 56 (words lower middle, sounds of the recipe)')
     miss = [k for k in ("topic", "why_now", "who", "knows", "question") if not str(fr.get(k, "")).strip()]; bad += ['"frame" without ' + ", ".join(miss)] if miss else []
     B = [b.get("beat", "") for b in st.get("beats", [])]; bad += ['"story" needs hook, context, 3-5 proofs, meaning and a reveal (found %s)' % B] if not ("hook" in B and "context" in B and sum("proof" in b for b in B) >= 3 and "meaning" in B and st.get("reveal")) else []
+    if len(R.get("restless") or []) > 1: bad.append("words stand in a restless or too bright place at [second, brightness, unrest] %s: calm the scene between y 1250 and 1450 (no box, no outline)" % R["restless"])
     if not 62 <= R.get("reveal", 0) <= 86: bad.append("the turn (music.lift) stands at %s %% of the film, it belongs to 70-80 %%" % R.get("reveal"))
     if not -15.2 <= R.get("final_lufs", 0) <= -13 or R.get("peak_db", 0) > -1: bad.append("loudness %s LUFS, peak %s" % (R.get("final_lufs"), R.get("peak_db")))
-    g = os.path.join(d, "dossier.md"); D = lc.rows(g) if os.path.exists(g) else []; F, _ = lc.check(D); said = [l["show"][i][j] for l in P["lines"] for i in range(len(l["show"])) for j in (0, 1)] + [" ".join(P["hook"])]; F2, u = lc.script(D, [x.replace("#", " ").replace("|", " ") for x in said]); F3, _ = lc.script(D, P["caption"].split("\n"))
+    g = os.path.join(d, "dossier.md"); D = lc.rows(g) if os.path.exists(g) else []; F, _ = lc.check(D); said = [l["show"][i][j] for l in P["lines"] for i in range(len(l["show"])) for j in (0, 1)] + [" ".join(P["hook"])]; pos = sorted({int(m.group(1)) for x in said for m in [re.match(r"#(\d{1,2})\|", x)] if m})
+    if len(pos) >= 3 and pos[-1] - pos[0] == len(pos) - 1: said = [re.sub(r"^#\d{1,2}\|", "", x) for x in said[:-1]] + [re.sub(r"\b%d\b" % pos[-1], "", said[-1])]      # 1, 2, 3 ... of a list are places, not facts
+     F2, u = lc.script(D, [x.replace("#", " ").replace("|", " ") for x in said]); F3, _ = lc.script(D, P["caption"].split("\n"))
     bad += ["%s (from research/TEMPLATE_dossier.md): " % g + x for x in (F + F2 + F3)[:8]]; bad += ["%d different numbers in the film, at most 3: %s" % (len(u), u)] if len(u) > 3 else []; return bad
 
 
