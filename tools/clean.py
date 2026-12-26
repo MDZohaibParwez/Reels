@@ -189,7 +189,7 @@ def main():
     j = []
     for c in ph:
         if j and len(j[-1]) == 1 and norm(j[-1][0]["w"]) in WEAK and c[0]["s"] - j[-1][0]["e"] < 3.2: j[-1] = j[-1] + c
-        elif j and len(c) == 1 and c[0]["p"] == j[-1][-1]["p"] and (norm(c[0]["w"]) in WEAK or sum(len(x["w"]) + 1 for x in j[-1] + c) <= S.get("chars", 17) + 6 and not (std and len(j[-1]) >= 3)) and not re.search(r"[.?!]$", j[-1][-1]["w"]) and c[0]["s"] - j[-1][-1]["e"] < .6: j[-1] = j[-1] + c
+        elif j and len(c) == 1 and c[0]["p"] == j[-1][-1]["p"] and (norm(c[0]["w"]) in WEAK or std and len(j[-1]) == 3 or sum(len(x["w"]) + 1 for x in j[-1] + c) <= S.get("chars", 17) + 6 and not (std and len(j[-1]) >= 3)) and not re.search(r"[.?!]$", j[-1][-1]["w"]) and c[0]["s"] - j[-1][-1]["e"] < .6: j[-1] = j[-1] + c
         else: j.append(c)
     if std: j = [q for c in j for q in ([c] if len(c) <= 3 else [c[:len(c) // 2], c[len(c) // 2:]] if len(c) <= 6 else [c[i:i + 3] for i in range(0, len(c), 3)])]          # never four words in one line
     NT = [dict(q, t=float(q["t"]), d=float(q.get("d", 3))) for q in S.get("notes", [])]
@@ -208,7 +208,7 @@ def main():
     for k, c in enumerate(ph):
         a, b = c[0]["s"], (ph[k + 1][0]["s"] if k + 1 < len(ph) and ph[k + 1][0]["s"] - c[-1]["e"] < .6 else c[-1]["e"] + .3); a, b = max(a, he), min(b, et)
         b = min([b] + [x for x, y in mute if a < x < b])          # a caption leaves before a note or a text-free cutaway comes
-        if b - a < .12 or any(x <= a < y for x, y in mute): continue
+        if b - a < (.45 if std and c[0]["s"] < he else .12) or any(x <= a < y for x, y in mute): continue          # the rest of a line that began under the title does not flash up
         PH.append((c, a, b)); ass += "" if std else ev(a, b, mark_words(c, fx, gold, norm), size)
 
     def cap(c, a, b, y):                                 # standard: one line, the words come one by one exactly when they are spoken, the keyword is bold and yellow

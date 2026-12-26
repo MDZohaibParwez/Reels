@@ -70,14 +70,14 @@ def skin(src, f):
     c = im[int(y + .45 * h):int(y + .7 * h), int(x + .25 * w):int(x + .75 * w)].reshape(-1, 3).astype(float); c = c[c.sum(1) > 90]; return np.median(c, 0) / 255, float(np.percentile(im[::8, ::8].mean(2), 40))
 
 
-def look(rgb, wall):
+def look(rgb, wall, sat=1.03):
     """Same clean, slightly warm look for every guest and every camera (standard, stage 9): the skin is brought towards one natural tone and brightness, dark walls really black."""
     r, g, b = np.clip(rgb, .02, .98); kg = float(np.clip((.68 / (g / r)) ** .38, .88, 1.16)); kb = float(np.clip((.56 / (b / r)) ** .38, .85, 1.26)); gam = float(np.clip(np.log(r) / np.log(.64), 1.0, 1.5)); bl = min(.085, (wall + 3) / 255) if wall < 24 else 0      # careful: a strong correction makes grey shirts blue
-    return (f"colorlevels=rimin={bl:.3f}:gimin={bl:.3f}:bimin={bl:.3f}," if bl else "") + f"colorchannelmixer=rr=1:gg={kg:.3f}:bb={kb:.3f},eq=contrast=1.05:gamma={gam:.3f}:saturation=1.03"
+    return (f"colorlevels=rimin={bl:.3f}:gimin={bl:.3f}:bimin={bl:.3f}," if bl else "") + f"colorchannelmixer=rr=1:gg={kg:.3f}:bb={kb:.3f},eq=contrast=1.05:gamma={gam:.3f}:saturation={sat}"
 
 
 def auto_crops(P, src_size=(1920, 1080)):
-    """"shots": [[from, to, "wide" | "mid" | "close", side], ...] in seconds of the source -> [[from, to, zoom, x0, y0, {...}], ...] from the real face. side: "L" / "R" when two people are in the picture, a number = pixels sideways, {"bottom": y} = hide what lies lower in the source.
+    """"shots": [[from, to, "wide" | "mid" | "close", side], ...] in seconds of the source -> [[from, to, zoom, x0, y0, {...}], ...] from the real face. side: "L" / "R" when two people are in the picture, a number = pixels sideways, {"bottom": y} = hide what lies lower in the source, {"sat": .85} = this camera is too colourful next to the others.
     The face centre lands at y 850, so that head and chin stay between title and captions. The colour look of every shot comes from the real skin."""
     C, K = [], []
     for s in P["shots"]:
@@ -91,7 +91,7 @@ def auto_crops(P, src_size=(1920, 1080)):
         w = 1080 / z; x0 = min(max(cx - w / 2 + dx, 0), src_size[0] - w); y0 = cy - (850 - HEAD) / z; c, wall = skin(P["src"], best[sorted(best)[len(best) // 2]]); K.append((c, wall, h)); C.append([a, b, round(z, 3), round(x0), round(y0), dict(next((v for v in s[3:] if isinstance(v, dict)), {}))])
     done = []                                                         # shots of the same camera get exactly the same colour
     for i, (c, wall, h) in enumerate(K):
-        m = [j for j, (d, _, hh) in enumerate(K) if abs(d[1] / d[0] - c[1] / c[0]) < .05 and abs(d[2] / d[0] - c[2] / c[0]) < .07 and abs(d[0] - c[0]) < .06]; C[i][5]["eq"] = look(np.mean([K[j][0] for j in m], 0), float(np.mean([K[j][1] for j in m])))
+        m = [j for j, (d, _, hh) in enumerate(K) if abs(d[1] / d[0] - c[1] / c[0]) < .05 and abs(d[2] / d[0] - c[2] / c[0]) < .07 and abs(d[0] - c[0]) < .06]; C[i][5]["eq"] = look(np.mean([K[j][0] for j in m], 0), float(np.mean([K[j][1] for j in m])), C[i][5].pop("sat", 1.03))
     return C
 
 
