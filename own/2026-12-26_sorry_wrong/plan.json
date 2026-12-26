@@ -1,0 +1,193 @@
+{
+ "name": "sorry_wrong",
+ "kind": "relate",
+ "voice": "Aiden",
+ "tempo": 1.05,
+ "max_pause": 0.34,
+ "tail": 0.98,
+ "lead": 0.62,
+ "hook": [
+  "You're saying",
+  "*sorry wrong*"
+ ],
+ "title": "You're saying sorry wrong",
+ "title_marked": "You're saying [sorry] wrong",
+ "lines": [
+  {
+   "show": [
+    [
+     "You're saying sorry wrong.",
+     ""
+    ]
+   ]
+  },
+  {
+   "gap": 0.38,
+   "show": [
+    [
+     "One. I'm sorry, but...",
+     "#1|\"I'm sorry, but...\""
+    ]
+   ]
+  },
+  {
+   "gap": 0.34,
+   "show": [
+    [
+     "That but takes it all back.",
+     "That *but* takes\nit all back"
+    ]
+   ]
+  },
+  {
+   "gap": 0.36,
+   "show": [
+    [
+     "Two. I'm sorry you feel that way.",
+     "#2|\"I'm sorry you feel that way\""
+    ]
+   ]
+  },
+  {
+   "gap": 0.3,
+   "show": [
+    [
+     "That's not sorry.",
+     "That's not sorry"
+    ],
+    [
+     "That's blame.",
+     "That's *blame*"
+    ]
+   ]
+  },
+  {
+   "gap": 0.36,
+   "show": [
+    [
+     "Three. Fine, sorry!",
+     "#3|\"Fine. Sorry!\""
+    ]
+   ]
+  },
+  {
+   "gap": 0.32,
+   "show": [
+    [
+     "That only ends the talk.",
+     "That only *ends*\nthe talk"
+    ]
+   ]
+  },
+  {
+   "gap": 0.36,
+   "show": [
+    [
+     "And it's still broken.",
+     "And it's *still broken*"
+    ]
+   ]
+  },
+  {
+   "gap": 0.42,
+   "show": [
+    [
+     "So try this.",
+     "So try *this*"
+    ]
+   ]
+  },
+  {
+   "gap": 0.4,
+   "show": [
+    [
+     "I was wrong.",
+     "\"I was *wrong*\"",
+     "What matters most. Ohio State University, 2016"
+    ]
+   ]
+  },
+  {
+   "gap": 0.45,
+   "show": [
+    [
+     "I hurt you.",
+     "\"I *hurt* you\"",
+     ""
+    ]
+   ]
+  },
+  {
+   "gap": 0.45,
+   "show": [
+    [
+     "I'll make it right.",
+     "\"I'll *make it right*\"",
+     "What matters second. Ohio State University, 2016"
+    ]
+   ]
+  },
+  {
+   "gap": 0.46,
+   "show": [
+    [
+     "No but. No fine.",
+     "No *but*. No *fine*"
+    ]
+   ]
+  },
+  {
+   "gap": 0.42,
+   "show": [
+    [
+     "Somebody is still waiting for yours.",
+     "*Somebody* is still\nwaiting for yours"
+    ]
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "lines": [
+    0,
+    7
+   ],
+   "how": "Speak like a close friend telling a hard truth late at night: calm, low, dry and sure, a short pause after every number. The bad apologies are said the way people really say them. Never sound like an advert."
+  },
+  {
+   "lines": [
+    8,
+    13
+   ],
+   "how": "Speak like a close friend late at night: low, warm and sincere, slowly, now it is gentle and every sentence lands. Never sound like an advert."
+  }
+ ],
+ "music": {
+  "mood": "tender",
+  "lift": "L9",
+  "stop": 0.8,
+  "end": 25.13
+ },
+ "share": {
+  "who": "wife -> husband who always says 'sorry you feel that way'",
+  "says": "number two. that's you.",
+  "why": "us",
+  "at": 8.4
+ },
+ "watch": {
+  "question": "What is wrong with my sorry, and which one works?",
+  "pays": 18.2
+ },
+ "facts": [
+  {
+   "say": "owning the mistake matters most in an apology, offering to repair it comes second",
+   "source": "Ohio State University news release, 12 April 2016, on Lewicki, Polin and Lount, Negotiation and Conflict Management Research, May 2016 (two experiments, 755 people)",
+   "url": "https://news.osu.edu/the-6-elements-of-an-effective-apology-according-to-science/",
+   "checked": "2026-12-26"
+  }
+ ],
+ "caption": "You're saying sorry wrong. 💔\n1. \"I'm sorry, but...\" takes it back.\n2. \"I'm sorry you feel that way\" puts the blame on them.\n3. \"Fine. Sorry!\" only ends the talk.\n\nWhat works: \"I was wrong. I hurt you. I'll make it right.\" In a study with 755 people, owning the mistake mattered most and offering to repair it came second (Ohio State University, 2016).\nWhich of the three do you hear most?\n\nOur own film. Voice: AI.\n#relationships #marriage #apology #love",
+ "duck": -20,
+ "crf": 18,
+ "end_hold": 0.1
+}

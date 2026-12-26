@@ -86,7 +86,7 @@ if __name__ == "__main__":
     elif a[:1] == ["label"]: print(json.dumps([dict(id=r["id"], fb_video_id=r.get("fb_video_id")) for r in load()["reels"] if r.get("own") and r.get("fb_done") and r.get("ai_label") == "todo"]))
     elif a[:1] == ["labelled"]:
         q = load(); r = next(r for r in q["reels"] if r["id"] == a[1]); r["ai_label"] = "set"; save(q); print("noted")
-    elif a[:1] == ["put"]:                                     # put ID --slot "2026-12-26 12:52" = a waiting podcast clip goes out at this time (a double of a winner)
-        q = load(); r = next(r for r in q["reels"] if r["id"] == a[1] and r.get("approved") and not r.get("fb_done")); place(q, r, datetime.strptime(a[a.index("--slot") + 1], "%Y-%m-%d %H:%M").replace(tzinfo=IST)); save(q); line(q)
+    elif a[:1] == ["put"]:                                     # put ID --slot "2026-12-26 12:52" = a waiting clip or own film goes out at this time (an own film keeps the new time from then on)
+        q = load(); r = next(r for r in q["reels"] if r["id"] == a[1] and r.get("approved") and not r.get("fb_done")); z = a[a.index("--slot") + 1]; r.update(slot=z + " IST") if r.get("own") else None; place(q, r, datetime.strptime(z, "%Y-%m-%d %H:%M").replace(tzinfo=IST)); save(q); line(q)
     elif a[:1] == ["line"]: line(load())
     else: sys.exit(__doc__)
