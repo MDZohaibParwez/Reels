@@ -4,7 +4,9 @@ python3 tools/explain/explain.py REELDIR OUT.mp4                    everything (
 python3 tools/explain/explain.py REELDIR OUT.mp4 --frames 0,5,...   finished stills WITH the words on them: look at these before the full film
 python3 tools/explain/explain.py REELDIR OUT.mp4 --keep             picture stays (REELDIR/picture.mp4), only words and sound are made again
 REELDIR: plan.json (script, words on screen, sources, hook, music, share, watch) + reel.js (the scenes; may export sounds(C) = [{t, f, db}])
-Words on screen, one thing at a time, always at the same place (y 345), white with one yellow accent, never a box / outline / shadow:
+THE STANDARD (RULE 56, STANDARD.md): every new plan.json carries "std": 56. Then the title and the giant numbers stand at the top (y 250-450), all other words in the lower middle (y 1350, 2-3 words a line, they come one by one, only
+the keyword bold and yellow), and the sounds of the recipe (opening hit and riser, reverse cymbal - silence - hit at the turn, downlifter at the last line) are added by themselves. So the scenes keep TWO calm places: above 460 px and between 1250 and 1450 px.
+Words on screen, one thing at a time, always at the same place (old films: y 345), white with one yellow accent, never a box / outline / shadow:
   "text *accent*"   "two\\nlines"   "#43%|small line below"  = giant yellow number.   "src" of a line = its source, small, under the words
   "end_hold": .1 = the last words leave this long after they are spoken (when something moves through the text area at the end)
   "list": {"from": "left", "to": "california", "rows": [...], "small": "..."} = small rows under the picture (something worth a screenshot)"""
@@ -21,6 +23,7 @@ low = lambda w: re.sub(r"[^a-z0-9$%]", "", w.lower())
 
 
 def words_on_screen(P, C, y=345):
+    std = P.get("std") == 56; yc = P.get("cap_y", 1350) if std else y
     head = "[Script Info]\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\nScaledBorderAndShadow: yes\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n"
     head += "Style: Cap,Poppins ExtraBold,100,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,-1,0,1,0,0,5,60,60,0,1\nStyle: Small,Poppins,52,&H22FFFFFF,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,1,0,0,5,60,60,0,1\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n"; E, cues = [], []
     mark = lambda t, base=INK: re.sub(r"\*([^*]+)\*", lambda m: "{\\c%s}%s{\\c%s}" % (HI, m.group(1), base), t)
@@ -41,6 +44,11 @@ def words_on_screen(P, C, y=345):
         if not t or b <= he: continue
         a = max(a, he)
         if t[0] == "#": big, _, small = t[1:].partition("|"); z = fit(big, 196); put(a, b, "*%s*" % big, y - (30 if small else 0), z); bot = y - 30 + z * .42; zs = fit(small, 62) if small else 0; small and put(a, b, small, bot + 50, zs, False); bot = bot + 50 + zs * .5 if small else y + z * .42
+        elif std:                                                                         # one line, words one by one
+            x = t.replace("\n", " "); W_ = re.findall(r"\*[^*]+\*|[^*\s]+", x); W_ = [(w.strip("*"), w[0] == "*") for w in W_]; z = fit(x, 100, 960); n = sum(len(w.split()) for w, _ in W_); o = ""; k_ = 0
+            for w, key in W_:
+                for u in w.split(): i0 = int(1000 * (b - a) * .62 * k_ / max(1, n)); o += ("{\\fnPoppins ExtraBold\\c%s" % HI if key else "{\\fnPoppins SemiBold\\c%s" % INK) + ("\\alpha&HFF&\\t(%d,%d,\\alpha&H00&)}" % (i0, i0 + 70) if i0 > 40 else "\\alpha&H00&}") + u + " "; k_ += 1
+            E.append("Dialogue: 1,%s,%s,Cap,,0,0,0,,{\\an5\\pos(540,%d)\\fs%d}%s" % (ts(a), ts(b), yc, round(z * KF), o.rstrip())); bot = yc + z * .5
         else: L = t.split("\n"); z = min(fit(x, 88 if len(L) == 1 else 80) for x in L); lh = z * 1.12; [put(a, b, x, y + (j - (len(L) - 1) / 2) * lh, z) for j, x in enumerate(L)]; bot = y + len(L) / 2 * lh
         cues.append((a, t.replace("\n", " / ")))
         if src: E.append("Dialogue: 1,%s,%s,Small,,0,0,0,,{\\an5\\pos(540,%d)\\fad(160,60)}%s" % (ts(a + .08), ts(b), bot + 44, src))
@@ -68,8 +76,11 @@ def main():
     if M.get("build"): M["build"] = round(g(M["build"]), 2)
     J = json.loads(subprocess.run([sys.executable, HERE + "/film.py", d, "--sounds"], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1]); Q = []
     for q in J: x = foley.sound(q["f"]); Q.append(dict(q, x=x if x is not None else load_sfx(q["f"])))
+    if P.get("std") == 56:
+        import std56; he = C["lines"][0]["e"] + .06 if P.get("hook") else 1.2; et = C["lines"][-1]["s"]; Q += [q for q in std56.recipe({"music": M, "end": True, **{k: v for k, v in P.items() if k.startswith("no_")}}, C["dur"], he, [0, he, C["dur"]], et) if not any(abs(q["t"] - x["t"]) < .25 for x in J if q["f"] in ("hit", "pop"))]      # where the scene has its own bang, no second one
     v = sound(d + "/voice.wav"); y, R = mix(v, C["dur"], {"music": M, "duck": P.get("duck", -21), "swell": P.get("swell", -10), "free": P.get("free", -8)}, Q); wav = tmp + "/s.f32"; y.tofile(wav)
-    part = out + ".part.mp4"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", pic, "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", wav, "-map", "0:v", "-map", "1:a", "-vf", vf + grain + ",format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", str(P.get("crf", 19)), "-maxrate", "7M", "-bufsize", "14M", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", part], check=True); os.replace(part, out)
+    part = out + ".part.mp4"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", pic, "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", wav, "-map", "0:v", "-map", "1:a", "-vf", vf + grain + ",format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", str(P.get("crf", 17 if P.get("std") == 56 else 19)), "-maxrate", "9M" if P.get("std") == 56 and C["dur"] < 25 else "7M" if C["dur"] < 32 else "%dk" % (27.5 * 8000 / C["dur"]), "-bufsize", "14M", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", part], check=True); os.replace(part, out)
+    if P.get("std") == 56: R.update(reveal=round(100 * M["lift"] / C["dur"]), sfx=[[round(max(0, q["t"]), 2), q.get("f"), q.get("rel")] for q in Q])
     sheet = sorted([(a, "words    ", t) for a, t in shown] + [(q["t"], "sound    ", "%s  %s dB" % (q["f"], q.get("db", -14))) for q in J] + [(M["lift"], "music    ", "%s: the lift" % M["mood"])] + ([(M["stop"][0], "music    ", "silence %.2f s" % M["stop"][1])] if M.get("stop") else []))
     open(out + ".cues.txt", "w").write("\n".join("%6.2f  %s%s" % x for x in sheet) + "\n" + json.dumps(R) + "\n"); print(out, "%.1f s" % C["dur"], "%.1f MB" % (os.path.getsize(out) / 1e6), json.dumps({k: v for k, v in R.items() if k != "music"}))
 

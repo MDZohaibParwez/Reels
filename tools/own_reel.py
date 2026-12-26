@@ -80,6 +80,18 @@ def hold_gate(q, P, n=2):
             % (len(M), ", ".join("%s %.2f" % (i[11:], x) for i, x in M), fb_views.HOLD_LOW))
 
 
+def standard(d, P, R, dur):
+    """RULE 56 (STANDARD.md) for our own films. -> list of what is missing"""
+    import ledger_check as lc; bad = []; fr, st = P.get("frame") or {}, P.get("story") or {}
+    if P.get("std") != 56: bad.append('plan.json needs "std": 56 (words lower middle, sounds of the recipe)')
+    miss = [k for k in ("topic", "why_now", "who", "knows", "question") if not str(fr.get(k, "")).strip()]; bad += ['"frame" without ' + ", ".join(miss)] if miss else []
+    B = [b.get("beat", "") for b in st.get("beats", [])]; bad += ['"story" needs hook, context, 3-5 proofs, meaning and a reveal (found %s)' % B] if not ("hook" in B and "context" in B and sum("proof" in b for b in B) >= 3 and "meaning" in B and st.get("reveal")) else []
+    if not 62 <= R.get("reveal", 0) <= 86: bad.append("the turn (music.lift) stands at %s %% of the film, it belongs to 70-80 %%" % R.get("reveal"))
+    if not -15.2 <= R.get("final_lufs", 0) <= -13 or R.get("peak_db", 0) > -1: bad.append("loudness %s LUFS, peak %s" % (R.get("final_lufs"), R.get("peak_db")))
+    g = os.path.join(d, "dossier.md"); D = lc.rows(g) if os.path.exists(g) else []; F, _ = lc.check(D); said = [l["show"][i][j] for l in P["lines"] for i in range(len(l["show"])) for j in (0, 1)] + [" ".join(P["hook"])]; F2, u = lc.script(D, [x.replace("#", " ").replace("|", " ") for x in said]); F3, _ = lc.script(D, P["caption"].split("\n"))
+    bad += ["%s (from research/TEMPLATE_dossier.md): " % g + x for x in (F + F2 + F3)[:8]]; bad += ["%d different numbers in the film, at most 3: %s" % (len(u), u)] if len(u) > 3 else []; return bad
+
+
 def add(d, f, slot):
     P = json.load(open(os.path.join(d, "plan.json"))); q = load(); c = P["caption"]; bad = []
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout); mb = os.path.getsize(f) / 1e6; cues = f + ".cues.txt"
@@ -97,6 +109,7 @@ def add(d, f, slot):
         if r.returncode: bad.append((r.stdout + r.stderr).strip()[-300:])
     for k in ("share", "watch", "title"):
         if not P.get(k): bad.append("plan.json has no \"%s\"" % k)
+    if slot[:10] >= "2026-12-28" or P.get("std") == 56: bad += standard(d, P, json.loads(open(cues).read().strip().splitlines()[-1]) if os.path.exists(cues) else {}, dur)
     if bad: sys.exit("NOT ADDED:\n- " + "\n- ".join(bad))
     want = datetime.strptime(slot, "%Y-%m-%d %H:%M").replace(tzinfo=IST); i = "%s_own_%s" % (want.strftime("%Y-%m-%d"), P["name"]); W = [r for r in wait(q) if r["id"] != i]; S = slots(len(W) + 8)
     if want not in S: sys.exit("NOT ADDED: %s is not one of the next posting times %s" % (slot, SLOTS))

@@ -191,6 +191,7 @@ def main():
         if j and len(j[-1]) == 1 and norm(j[-1][0]["w"]) in WEAK and c[0]["s"] - j[-1][0]["e"] < 3.2: j[-1] = j[-1] + c
         elif j and len(c) == 1 and c[0]["p"] == j[-1][-1]["p"] and (norm(c[0]["w"]) in WEAK or sum(len(x["w"]) + 1 for x in j[-1] + c) <= S.get("chars", 17) + 6 and not (std and len(j[-1]) >= 3)) and not re.search(r"[.?!]$", j[-1][-1]["w"]) and c[0]["s"] - j[-1][-1]["e"] < .6: j[-1] = j[-1] + c
         else: j.append(c)
+    if std: j = [q for c in j for q in ([c] if len(c) <= 3 else [c[:len(c) // 2], c[len(c) // 2:]] if len(c) <= 6 else [c[i:i + 3] for i in range(0, len(c), 3)])]          # never four words in one line
     NT = [dict(q, t=float(q["t"]), d=float(q.get("d", 3))) for q in S.get("notes", [])]
     ph = j; mute = [(b["t"], b["t"] + b["d"]) for b in S.get("broll", []) if b.get("notext")] + [(q["t"] - .05, q["t"] + q["d"]) for q in NT]
     for q in NT:                                         # RULE 51: a true fact that the clip does not say, with its source in small letters below
