@@ -4,7 +4,7 @@ python3 tools/podcast.py upright IN.mp4 OUT.mp4      one face -> close-up on it,
 python3 tools/podcast.py patch IN.mp4 UP.mp4 OUT.mp4 FIX.json     another crop for a few seconds (see patch below)
 python3 tools/podcast.py words IN.mp4 NAME           exact words -> NAME.words.json + NAME.f32 (times = seconds of IN.mp4)
 python3 tools/podcast.py make PLAN.json OUT.mp4 [--timeline] [--frames ...]
-PLAN: {"src": upright file, "audio", "words", "ranges": [[start, end], ...] best line FIRST; [start, end, "keep"] = do not cut the silence (room for a note or a laugh), "value": {...}, "hook", "end", "srcs": [[from, to, file], ...] (other picture file for this part of the timeline), "crops": [[from, to, zoom, x0, y0], ...] (then "src" is the ORIGINAL 1920x1080 file, no upright step), ... every key of clean.py}
+PLAN: {"src": upright file, "audio", "words", "ranges": [[start, end], ...] best line FIRST; [start, end, "keep"] = do not cut the silence (room for a note or a laugh), "value": {...}, "hook", "end", "srcs": [[from, to, file], ...] (other picture file for this part of the timeline), "crops": [[from, to, zoom, x0, y0], ...] (then "src" is the ORIGINAL 1920x1080 file, no upright step), or simply "shots": [[from, to, "wide"|"mid"|"close", "L"|"R" (which of two people), +-pixels sideways], ...] = framed from the real face (RULE 56), "bottom": source y below which something unwanted lies (mug, pop-up), ... every key of clean.py}
 The picture is black behind the speakers, so clean.py's headroom gives an even place for the text. Always show the show's name ("credit")."""
 import json, os, re, subprocess, sys
 import cv2, numpy as np
@@ -115,7 +115,7 @@ def swapped(src, S, out):
 
 
 def make(plan, out, rest):
-    import talk, value_gate, share_gate; P = json.load(open(plan)); value_gate.enforce(P) if not P.get("fun") else None; share_gate.enforce(P)
+    import talk, value_gate, share_gate; P = json.load(open(plan)); std = P.get("std", 56) == 56; value_gate.enforce(P) if not P.get("fun") else None; share_gate.enforce(P)
     a = np.fromfile(P["audio"], np.float32); A = json.load(open(P["words"])); base = os.path.splitext(out)[0]; S = dict(hold=1.6, end_len=1.8, headroom=330, black_top=True, y=300, push=.045); pieces, ws = [], []
     for r in P["ranges"]:
         s, e = r[:2]; q = [(s, e)] if len(r) > 2 and r[2] == "keep" else talk.tighten(a, s, e, max(P.get("pause", .9), .55), keep=.16); pieces += [dict(src=P["src"], t0=0, s=u, e=v, crop="1080:1920:0:0", part=len(pieces), **(dict(look=round(r[3] + u - s, 3)) if len(r) > 3 else {})) for u, v in q]      # r[3] = "look": the sound of s-e, the PICTURE from another second (tears, a hand before the face, the silent listener)
@@ -127,6 +127,7 @@ def make(plan, out, rest):
     for a0, b0, fl in P.get("srcs", []):                        # another picture file for a part of the same timeline (new crops for the first seconds without coding the whole talk again)
         for p in pieces:
             if a0 <= p["s"] < b0: p["src"] = fl
+    if P.get("shots"): import std56; P["crops"] = std56.auto_crops(P); print("crops from the face:", P["crops"])      # "shots": [[from, to, "wide|mid|close"], ...] = the tool finds the face and frames it for the standard layout
     if P.get("crops"):                                          # [[from, to, zoom, x0, y0], ...] in seconds and pixels of the ORIGINAL file: no upright copy of the whole talk needed (minutes and 400 MB saved); a border inside a sentence = a punch-in
         Q, SHS = [], {}
         for p in pieces:
@@ -135,10 +136,12 @@ def make(plan, out, rest):
                 c = next((c for c in P["crops"] if c[0] - 1e-6 <= u + off < c[1] - 1e-6), None)
                 if c is None: sys.exit("no crop for second %.2f" % (u + off))
                 v = min(p["e"], c[1] - off); w_, h_ = round(W / c[2] / 2) * 2, round(H / c[2] / 2) * 2; sh = SHS.setdefault(p["src"], int(cv2.VideoCapture(p["src"]).get(4)))
-                cr = "%d:%d:%d:%d" % (w_, h_, c[3], c[4]) if c[4] + h_ <= sh else "%d:%d:%d:%d,pad=%d:%d:0:0:black" % (w_, sh - c[4], c[3], c[4], w_, h_)      # a zoom below 1.78 is higher than the 1080p picture: black underneath (it lies below the visible part)
-                Q.append(dict(p, s=round(u, 3), e=round(v, 3), part=len(Q), crop=cr, **(dict(look=round(u + off, 3)) if off else {}))); u = v
+                cr = "%d:%d:%d:0,pad=%d:%d:0:%d:black" % (w_, min(sh, h_ + c[4]), c[3], w_, h_, -c[4]) if c[4] < 0 else "%d:%d:%d:%d" % (w_, h_, c[3], c[4]) if c[4] + h_ <= sh else "%d:%d:%d:%d,pad=%d:%d:0:0:black" % (w_, sh - c[4], c[3], c[4], w_, h_)      # a zoom below 1.78 is higher than the 1080p picture: black underneath (it lies below the visible part)
+                Q.append(dict(p, s=round(u, 3), e=round(v, 3), part=len(Q), crop=cr, **(lambda B: {"fade": round(440 + (B - c[4]) * c[2]) - 130} if B and 440 + (B - c[4]) * c[2] < 1920 else {})((c[5].get("bottom") if len(c) > 5 else None) or P.get("bottom") or (sh - 4 if std else None)), **({"eq": c[5]["eq"]} if len(c) > 5 and c[5].get("eq") and not P.get("grade") else {}), **(dict(look=round(u + off, 3)) if off else {}))); u = v
         pieces = Q
-    S.update({k: v for k, v in P.items() if k not in ("crops", "swap", "src", "srcs", "audio", "words", "ranges", "pause", "fun")}); S["notes"] = [n for n in S.get("notes", []) if n.get("in") != "caption"]; S.update(pieces=pieces, words=ws); json.dump(S, open(base + ".spec.json", "w"), indent=1); print(len(pieces), "pieces", round(sum(p["e"] - p["s"] for p in pieces), 1), "s")
+    S.update({k: v for k, v in P.items() if k not in ("crops", "swap", "src", "srcs", "audio", "words", "ranges", "pause", "fun")}); S["notes"] = [n for n in S.get("notes", []) if n.get("in") != "caption"]; [S.pop(k, None) for k in ("shots", "bottom", "post", "ledger")]
+    if std: S.update(std=56, headroom=440, black_top=True, size=P.get("size", 94), hook_size=92); [S.pop(k, None) for k in ("y", "credit_y")]      # RULE 56: layout of the standard, old heights in a plan do not count any more
+    S.update(pieces=pieces, words=ws); json.dump(S, open(base + ".spec.json", "w"), indent=1); print(len(pieces), "pieces", round(sum(p["e"] - p["s"] for p in pieces), 1), "s")
     if "--timeline" in rest:
         t = 0.0
         for q in pieces: print("%5.1f - %5.1f  %s" % (t, t + q["e"] - q["s"], " ".join("%s@%.1f" % (x["w"], t + x["s"] - q["s"]) for x in ws if q["s"] - .06 <= x["s"] < q["e"] - .04))); t += q["e"] - q["s"]

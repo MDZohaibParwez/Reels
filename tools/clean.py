@@ -18,6 +18,8 @@ SPEC: { "pieces": [{"src","s","e","crop":"w:h:x:y","t0"}], "words": [{"w","s","e
         "sfx": [{"t": 20.4, "f": "riser|hit|whoosh|deep|pop|heart" or a file, "db": -14}]
         "duck": -11, "swell": -5         music against the voice, while he speaks / in the pauses, measured like a phone speaker (RULE 55; leave both out: these are the defaults, anything below -16 is raised to -11)
 }
+"std": 56            the standard of 27 Dec 2026 (RULE 56, STANDARD.md, tools/std56.py): title at the top inside the safe zone, captions lower middle, words one by one, sounds of the recipe by themselves,
+                     "whoosh": [t, ...] (story changes place or speaker), "numbers": [t, ...], "music": {..., "stops": [[t, d], ...]} more silences, "story": {...}, "frame": {...}, "cap_y": fixed caption height
 Times in punch / broll / music / sfx are seconds of the finished reel. Without "music" a plan is made from the text (never one flat loop)."""
 import json, os, re, subprocess, sys, tempfile
 import numpy as np
@@ -54,6 +56,8 @@ def ticks(d, gap=.25):
 
 
 def load_sfx(f):
+    import std56
+    if f in std56.OWN: return std56.OWN[f]()
     if f == "heart": return heart(3.2)
     if f.startswith("tick"): return ticks(float(f.partition(":")[2] or 3))
     p = os.path.join(ROOT, SFX.get(f, f)); 
@@ -79,6 +83,8 @@ def mix(voice, dur, S, cues):
     """voice: float32 stereo. Returns the finished sound and the measured report."""
     from score import compose, setup; setup(); import pyloudnorm as pl; from pedalboard import Pedalboard, HighpassFilter, Compressor, PeakFilter, HighShelfFilter
     n = int(dur * SR); v = np.zeros((n, 2), np.float32); v[: min(n, len(voice))] = voice[:n]; M = S["music"]
+    fl = np.sqrt((v[: n // 4800 * 4800].reshape(-1, 4800, 2) ** 2).mean((1, 2))) + 1e-7; fl = 20 * np.log10(fl[fl > 2e-6]); hiss = float(np.percentile(fl, 4) - np.percentile(fl, 90)) if len(fl) else -99
+    if S.get("std") and hiss > -40: v = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", "afftdn=nr=9:nf=-42:tn=1", "-f", "f32le", "-"], input=v.tobytes(), capture_output=True).stdout, np.float32).reshape(-1, 2).copy()[:n]; v = np.vstack([v, np.zeros((n - len(v), 2), np.float32)])      # hiss out before the music comes (standard, stage 5)
     v = Pedalboard([HighpassFilter(75), PeakFilter(240, -1.5, 1), PeakFilter(3200, 2, .9), HighShelfFilter(9000, 1.5), Compressor(-24, 2.6, 6, 120)])(v.T, SR).T; met = pl.Meter(SR); v *= 10 ** ((-15.2 - met.integrated_loudness(v)) / 20)
     # where is he speaking? (100 blocks a second)
     b = SR // 100; e = np.sqrt((v[: n // b * b].reshape(-1, b, 2) ** 2).mean((1, 2))) + 1e-7; db = 20 * np.log10(e); sp = np.percentile(db, 90); talk = db > sp - 21; k = np.convolve(talk, np.ones(5), "same") >= 2; on = np.nonzero(k)[0]; act = np.zeros(len(k), bool)
@@ -96,6 +102,8 @@ def mix(voice, dur, S, cues):
     # even out: the dark part may be softer than the lift, but only by about 5 dB
     w = SR; L = np.array([20 * np.log10(np.sqrt((m[max(0, i - w):i + w] ** 2).mean()) + 1e-6) for i in range(0, n, SR // 4)]); ref = np.percentile(L, 85); want = np.clip(ref - (ref - L) * .42, ref - 6, ref + 1); gain = np.where(L < ref - 45, 0, np.clip(want - L, -6, 16)); gain = np.convolve(np.pad(gain, 4, mode="edge"), np.ones(9) / 9, "valid"); m *= 10 ** (np.interp(np.arange(n), np.arange(len(gain)) * (SR // 4), gain) / 20)[:, None]
     if M.get("stop"): i0, i1 = (int(x * SR) for x in (M["stop"][0], sum(M["stop"]))); r = int(.15 * SR); m[i0:i0 + r] *= np.linspace(1, 0, r)[:, None]; m[i0 + r:i1] = 0
+    for a0, d0 in M.get("stops", []):                                          # more planned silences (a second key line)
+        i0, i1 = int(a0 * SR), int((a0 + d0) * SR); r = int(.10 * SR); q = int(.03 * SR); m[i0:i0 + r] *= np.linspace(1, 0, r)[:, None][: len(m[i0:i0 + r])]; m[i0 + r:i1] = 0; m[i1:i1 + q] *= np.linspace(0, 1, q)[:, None][: len(m[i1:i1 + q])]
     from pedalboard import LowShelfFilter; from scipy.signal import butter, sosfilt
     lm = met.integrated_loudness(m); m = m * 10 ** ((-20 - lm) / 20) if np.isfinite(lm) else m
     m = Pedalboard([HighpassFilter(55), LowShelfFilter(180, -3), PeakFilter(2600, -2.5, .8), Compressor(-27, 3, 18, 240)])(m.astype(np.float32).T, SR).T.copy()      # room for the consonants of the voice, no mud
@@ -108,13 +116,17 @@ def mix(voice, dur, S, cues):
         if q.sum() > SR and np.abs(m[q]).max() > 1e-4: m[mask] *= 10 ** ((want - (met.integrated_loudness(phone(m)[q]) - vp)) / 20)
     fx = np.zeros((n + 4 * SR, 2), np.float32)
     for q in cues:
-        x = q["x"] if "x" in q else load_sfx(q["f"]); x = x * 10 ** (q.get("db", -14) / 20); i = int((q["t"] - (len(x) / SR if q.get("f") == "riser" else 0)) * SR)
+        x = q["x"] if "x" in q else load_sfx(q["f"])
+        if "rel" in q: import std56; x = x[-int(q["len"] * SR):] if q.get("len") else x; q["db"] = round(float(20 * np.log10(np.percentile(np.sqrt((v[: n // 4800 * 4800].reshape(-1, 4800, 2) ** 2).mean((1, 2))), 88) + 1e-7)) + q["rel"] - std56.rms100(x), 1)      # as loud as the voice minus "rel"
+        x = x * 10 ** (q.get("db", -14) / 20); i = int((q["t"] - (len(x) / SR if q.get("f") == "riser" else 0)) * SR)
         if i < 0: x, i = x[-i:], 0
         x = x[: len(fx) - i]; fx[i:i + len(x)] += x
     out = v + m + fx[:n]; f = int(.35 * SR); out[-f:] *= np.linspace(1, 0, f)[:, None]; pre = met.integrated_loudness(out); out *= 10 ** ((-14.3 - pre) / 20); out = limit(out, 10 ** (-1.4 / 20))
     def loud(x, mask): return float(met.integrated_loudness(x[mask])) if mask.sum() > SR * .5 else float("nan")
     # the planned silence (music stop) does not count as a weak pause
-    pause = ~A & (np.arange(n) < (last + 12) * b); st = M.get("stop") or [0, 0]; pause &= ~((np.arange(n) >= (st[0] - .05) * SR) & (np.arange(n) < (st[0] + st[1] + .05) * SR)); tail = np.arange(n) >= (last + 25) * b; half = np.arange(n) < M["lift"] * SR
+    pause = ~A & (np.arange(n) < (last + 12) * b); st = M.get("stop") or [0, 0]; 
+    for a0, d0 in [st] + list(M.get("stops", [])): pause &= ~((np.arange(n) >= (a0 - .05) * SR) & (np.arange(n) < (a0 + d0 + .05) * SR))
+    tail = np.arange(n) >= (last + 25) * b; half = np.arange(n) < M["lift"] * SR
     mp = phone(m); M = dict(M, track=key) if key else M
     R = {"voice_lufs": round(vs, 1), "music_under_voice_db": round(loud(mp, A) - vp, 1), "music_under_voice_before_lift_db": round(loud(mp, A & half) - vp, 1), "music_under_voice_after_lift_db": round(loud(mp, A & ~half) - vp, 1),
          "music_in_pauses_db": round(loud(mp, pause) - vp, 1), "music_at_end_db": round(loud(mp, tail) - vp, 1), "music_under_voice_full_band_db": round(loud(m, A) - vs, 1), "final_lufs": round(met.integrated_loudness(out), 1), "peak_db": round(20 * np.log10(np.abs(out).max()), 1), "music": M}
@@ -126,7 +138,9 @@ def main():
     S = json.load(open(sys.argv[1])); out = sys.argv[2]; tmp = tempfile.mkdtemp(); import cv2
     if "--sound" not in sys.argv: import value_gate; value_gate.enforce(S)   # RULE 48: no value = no reel (RULE 51 share gate: talk.py, duo.py, podcast.py, on the plan)
     if S.get("ink") in ("box", "plate") or S.get("plate") or S.get("shadow") or S.get("outline"): sys.exit("STOP: a plate / box / outline / shadow behind text is forbidden (owner, 24 Dec 2026). Use headroom and an even background.")
-    G = {"bright": 0.0, "contrast": 1.03, "gamma": 1.04, "sat": 1.05, **S.get("grade", {})}; eq = "eq=brightness=%(bright)s:contrast=%(contrast)s:gamma=%(gamma)s:saturation=%(sat)s" % G
+    G = {"bright": 0.0, "contrast": 1.03, "gamma": 1.04, "sat": 1.05, **S.get("grade", {})}; eq = "eq=brightness=%(bright)s:contrast=%(contrast)s:gamma=%(gamma)s:saturation=%(sat)s" % G; std = S.get("std") == 56
+    if std and G.get("black", .03): eq = "colorlevels=rimin={0}:gimin={0}:bimin={0},".format(G.get("black", .03)) + eq      # dark studio walls become really black, no seam to the title area
+    if std: import std56; w_ = G.get("warm", .018); eq += f",colorbalance=rs={w_ * .6:.3f}:bs={-w_:.3f}:rm={w_:.3f}:bm={-w_:.3f}:rh={w_ * .5:.3f}:bh={-w_ * .6:.3f}"; S.setdefault("push", .035); S["credit_y"] = std56.CREDIT_Y      # warm and clean, skin natural
     # ---- timeline
     words, t0, cuts, voice = [], 0.0, [0.0], []
     for i, p in enumerate(S["pieces"]):
@@ -141,10 +155,10 @@ def main():
     # ---- text
     from PIL import ImageFont
     fx, gold = {k.lower(): v for k, v in S.get("fix", {}).items()}, {g.lower() for g in S.get("gold", [])}; norm = lambda w: re.sub(r"[^\w$%']", "", w).lower()
-    size = S.get("size", 100); font = "Poppins ExtraBold"; ff = ImageFont.truetype(os.path.join(HERE, "fonts", "Poppins-ExtraBold.ttf"), 100); KF = sum(ff.getmetrics()) / 100; base, hi = ass_c(S.get("ink", "#FFFFFF")), ass_c(S.get("accent", "#FFD84A"))
+    size = S.get("size", 100); font = "Poppins SemiBold" if std else "Poppins ExtraBold"; ff = ImageFont.truetype(os.path.join(HERE, "fonts", "Poppins-ExtraBold.ttf"), 100); KF = sum(ff.getmetrics()) / 100; base, hi = ass_c(S.get("ink", "#FFFFFF")), ass_c(S.get("accent", "#FFD84A"))
     st = "Style: %s," + font + ",%d," + base[:-1] + "," + base[:-1] + "," + base[:-1] + "," + base[:-1] + ",0,0,0,0,100,100,-1,0,1,0,0,5,60,60,0,1\n"
     ass = "[Script Info]\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\nScaledBorderAndShadow: yes\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n" + st % ("Cap", size * KF) + "Style: Small,Poppins,42,&H28FFFFFF,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,1,0,0,5,60,60,0,1\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n"
-    Y = S.get("y", 335); plain = lambda t: t.replace("*", "").replace("\\h", " "); mark = lambda t: re.sub(r"\*([^*]+)\*", lambda m: "{\\c%s}%s{\\c%s}" % (hi, m.group(1), base), t)
+    Y = std56.HOOK_Y if std else S.get("y", 335); plain = lambda t: t.replace("*", "").replace("\\h", " "); mark = lambda t: re.sub(r"\*([^*]+)\*", lambda m: ("{\\fnPoppins ExtraBold\\c%s}%s{\\fnPoppins SemiBold\\c%s}" if std else "{\\c%s}%s{\\c%s}") % (hi, m.group(1), base), t)
     def ev(a, b, t, sz, pop=True):
         L = t.split("\n"); s = ""; z = min([sz] + [sz * 950 / max(1, ff.getlength(plain(x)) * sz / 100) for x in L]); lh = z * 1.12       # z = real letter size in px; libass counts line height, so * KF
         for k, x in enumerate(L):
@@ -167,7 +181,7 @@ def main():
     words = [w for w in j if fx.get(norm(w["w"]), "x") != ""]
     for k, w in enumerate(words):
         cur.append(w); nx = words[k + 1] if k + 1 < len(words) else None; n = sum(len(c["w"]) + 1 for c in cur)
-        if not nx or nx["p"] != w["p"] or re.search(r"[.?!,]$", w["w"]) and len(cur) > 1 or re.search(r"[.?!]$", w["w"]) or n + len(nx["w"]) > S.get("chars", 17) or nx["s"] - w["e"] > .45:
+        if not nx or nx["p"] != w["p"] or re.search(r"[.?!,]$", w["w"]) and len(cur) > 1 or re.search(r"[.?!]$", w["w"]) or n + len(nx["w"]) > S.get("chars", 17) or std and len(cur) >= 3 or nx["s"] - w["e"] > .45:
             keep = []
             if nx and nx["p"] == w["p"] and not re.search(r"[.?!,]$", w["w"]) and nx["s"] - w["e"] <= .45:
                 while len(cur) > 2 and norm(cur[-1]["w"]) in WEAK: keep.insert(0, cur.pop())
@@ -175,7 +189,7 @@ def main():
     j = []
     for c in ph:
         if j and len(j[-1]) == 1 and norm(j[-1][0]["w"]) in WEAK and c[0]["s"] - j[-1][0]["e"] < 3.2: j[-1] = j[-1] + c
-        elif j and len(c) == 1 and c[0]["p"] == j[-1][-1]["p"] and (norm(c[0]["w"]) in WEAK or sum(len(x["w"]) + 1 for x in j[-1] + c) <= S.get("chars", 17) + 6) and not re.search(r"[.?!]$", j[-1][-1]["w"]) and c[0]["s"] - j[-1][-1]["e"] < .6: j[-1] = j[-1] + c
+        elif j and len(c) == 1 and c[0]["p"] == j[-1][-1]["p"] and (norm(c[0]["w"]) in WEAK or sum(len(x["w"]) + 1 for x in j[-1] + c) <= S.get("chars", 17) + 6 and not (std and len(j[-1]) >= 3)) and not re.search(r"[.?!]$", j[-1][-1]["w"]) and c[0]["s"] - j[-1][-1]["e"] < .6: j[-1] = j[-1] + c
         else: j.append(c)
     NT = [dict(q, t=float(q["t"]), d=float(q.get("d", 3))) for q in S.get("notes", [])]
     ph = j; mute = [(b["t"], b["t"] + b["d"]) for b in S.get("broll", []) if b.get("notext")] + [(q["t"] - .05, q["t"] + q["d"]) for q in NT]
@@ -189,12 +203,18 @@ def main():
             a, b = q["t"] + q["d"] * i / m, q["t"] + q["d"] * (i + 1) / m if i < m else q["t"] + q["d"] + hold; t = "%05.2f" % (q["to"] * i / m); x = 540 - (4 * dw + pw) / 2
             for c in t: d = pw if c == "." else dw; ass += "Dialogue: 2,%s,%s,Cap,,0,0,0,,{\\an5\\pos(%d,%d)\\fs%d\\c%s}%s\n" % (ts(a), ts(b), x + d / 2, y, round(z * KF), hi if i == m else base, c); x += d
         if q.get("label"): ass += "Dialogue: 2,%s,%s,Cap,,0,0,0,,{\\an5\\pos(540,%d)\\fs%d}%s\n" % (ts(q["t"]), ts(q["t"] + q["d"] + hold), y - z * .5 - 58, round(62 * KF), mark(q["label"]))
+    PH = []
     for k, c in enumerate(ph):
         a, b = c[0]["s"], (ph[k + 1][0]["s"] if k + 1 < len(ph) and ph[k + 1][0]["s"] - c[-1]["e"] < .6 else c[-1]["e"] + .3); a, b = max(a, he), min(b, et)
         b = min([b] + [x for x, y in mute if a < x < b])          # a caption leaves before a note or a text-free cutaway comes
         if b - a < .12 or any(x <= a < y for x, y in mute): continue
-        ass += ev(a, b, mark_words(c, fx, gold, norm), size)
-    af = os.path.join(tmp, "t.ass"); open(af, "w").write(ass); vf = f"ass={af}:fontsdir={os.path.join(HERE, chr(102) + "onts")},format=yuv420p"
+        PH.append((c, a, b)); ass += "" if std else ev(a, b, mark_words(c, fx, gold, norm), size)
+
+    def cap(c, a, b, y):                                 # standard: one line, the words come one by one exactly when they are spoken, the keyword is bold and yellow
+        W_ = [(fx.get(norm(x["w"]), x["w"]), norm(x["w"]) in gold, x["s"]) for x in c]; z = min(size, size * 960 / max(1, ff.getlength(" ".join(q[0] for q in W_)) * size / 100)); o = ""
+        for k, (t, g_, t1) in enumerate(W_): i = max(0, int((t1 - a) * 1000)); o += ("{\\fnPoppins ExtraBold\\c%s" % hi if g_ else "{\\fnPoppins SemiBold\\c%s" % base) + ("\\alpha&HFF&\\t(%d,%d,\\alpha&H00&)}" % (i, i + 70) if i > 40 else "\\alpha&H00&}") + t + (" " if k < len(W_) - 1 else "")
+        return "Dialogue: 1,%s,%s,Cap,,0,0,0,,{\\an5\\pos(540,%d)\\fs%d}%s\n" % (ts(a), ts(b), y, round(z * KF), o)
+    af = os.path.join(tmp, "t.ass"); vf = f"ass={af}:fontsdir={os.path.join(HERE, chr(102) + "onts")},format=yuv420p"
     # ---- picture: read, add headroom, move, cut away
     B = S.get("broll", []); 
     for b in B:
@@ -211,7 +231,7 @@ def main():
     def frames(want=None):
         k = 0; last = None; cy = head + 120
         for i, p in enumerate(S["pieces"]):
-            pr = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(max(p.get("look", p["s"]) - p.get("t0", 0), 0)), "-i", p["src"], "-an", "-vf", f"crop={p['crop']},scale={W}:{H}:flags=lanczos,fps={FPS},{eq}", "-frames:v", str(p["n"]), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
+            pr = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(max(p.get("look", p["s"]) - p.get("t0", 0), 0)), "-i", p["src"], "-an", "-vf", f"crop={p['crop']},scale={W}:{H}:flags=lanczos,fps={FPS},{p.get('eq') or eq}", "-frames:v", str(p["n"]), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
             for q in range(p["n"]):
                 raw = pr.stdout.read(W * H * 3)
                 if len(raw) == W * H * 3: last = np.frombuffer(raw, np.uint8).reshape(H, W, 3)
@@ -229,11 +249,20 @@ def main():
         for b in B:
             if b["t"] <= t < b["t"] + b["d"]:
                 c = caps.setdefault(b["t"], cv2.VideoCapture(b["file"])); n = int(round((t - b["t"]) * FPS)); c.set(1, n) if want is not None else None; ok, x = c.read(); f = x if ok else caps.get(-b["t"] - 1, f); caps[-b["t"] - 1] = f; yield k, f; return
-        z = 1 + push * min(rel, 1.4); pp = [x for x in punch if cuts[i] - .02 <= x <= t < et]
-        if pp: z += .13 * min(1, (t - pp[-1]) / .1)
+        rel = min(rel, 1.4) if not std else (min(rel, 1) ** 2 * (3 - 2 * min(rel, 1)) + .35 * max(0, min(rel, 1.4) - 1)); z = 1 + push * rel; pp = [x for x in punch if cuts[i] - .02 <= x <= t < et]
+        if pp: q_ = min(1, (t - pp[-1]) / (.28 if std else .1)); z += (.10 if std else .13) * (q_ * q_ * (3 - 2 * q_) if std else q_)
         f = extend(f)
         if z > 1.001: f = cv2.warpAffine(f, np.float32([[z, 0, 540 * (1 - z)], [0, z, cy * (1 - z)]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        if i < len(S["pieces"]) and S["pieces"][min(i, len(S["pieces"]) - 1)].get("fade"):                 # below this line lies something that must not be seen (mug, pop-up of the show): the picture runs softly into the dark
+            y0 = int(S["pieces"][min(i, len(S["pieces"]) - 1)]["fade"]); f = f.copy(); r = np.clip(1 - (np.arange(H) - y0) / 130., 0, 1); r = (r * r * (3 - 2 * r)).astype(np.float32); f[y0:] = (f[y0:] * r[y0:, None, None]).astype(np.uint8)
         yield k, f
+
+    def still(t):                                        # one finished picture without words, quickly
+        i = max(0, min(len(S["pieces"]) - 1, int(np.searchsorted(cuts, t, "right")) - 1)); p = S["pieces"][i]; d = min(t - cuts[i], p["n"] / FPS - .04); raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", "%.3f" % max(p.get("look", p["s"]) - p.get("t0", 0) + d, 0), "-i", p["src"], "-an", "-vf", f"crop={p['crop']},scale={W}:{H}:flags=lanczos,{p.get('eq') or eq}", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
+        return next(shot(0, t, np.frombuffer(raw, np.uint8).reshape(H, W, 3), i, d / max(.1, p["n"] / FPS), head + 400, None))[1] if len(raw) == W * H * 3 else None
+    capy, dim = (std56.readable(still, PH, lambda c: ff.getlength(" ".join(fx.get(norm(x["w"]), x["w"]) for x in c)) * size / 100, size, S) if "--sound" not in sys.argv else (S.get("cap_y", 1330), [])) if std else (Y, [])
+    if std: ass += "".join(cap(c, a, b, capy) for c, a, b in PH); print("captions at y", capy, "| too bright behind the words at:", dim or "nowhere")
+    open(af, "w").write(ass)
     if "--frames" in sys.argv:
         T = [float(x) for x in sys.argv[sys.argv.index("--frames") + 1].split(",")]; want = {min(N - 1, int(x * FPS)): x for x in T}
         for k, f in frames(set(want)):
@@ -246,22 +275,29 @@ def main():
         if b.get("amb") is not None:
             x = sound(b["src"], b["s"], b["d"] + .5); 
             if len(x): r = int(.12 * SR); x[:r] *= np.linspace(0, 1, r)[:, None]; m = int(.45 * SR); x[-m:] *= np.linspace(1, 0, m)[:, None]; cues.append({"t": b["t"], "x": x / max(1e-6, np.abs(x).max()), "db": b["amb"], "name": "own sound of the shot"})
-    if S["music"].get("stop") and not any(q.get("f") == "riser" for q in cues): cues.append({"t": S["music"]["stop"][0] + .05, "f": "riser", "db": -20})
-    if not any(abs(q["t"] - S["music"]["lift"]) < .1 and q.get("f") == "hit" for q in cues): cues.append({"t": S["music"]["lift"], "f": "hit", "db": -15})
+    if std: cues += std56.recipe(S, dur, he, cuts, et)
+    if not std and S["music"].get("stop") and not any(q.get("f") == "riser" for q in cues): cues.append({"t": S["music"]["stop"][0] + .05, "f": "riser", "db": -20})
+    if not std and not any(abs(q["t"] - S["music"]["lift"]) < .1 and q.get("f") == "hit" for q in cues): cues.append({"t": S["music"]["lift"], "f": "hit", "db": -15})
     snd, R = mix(voice, dur, S, cues); wav = os.path.join(tmp, "a.wav"); run_in = lambda *a: subprocess.run(list(map(str, a)), input=snd.tobytes(), check=True); run_in("ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", SR, "-ac", 2, "-i", "-", wav)
     if "--sound" in sys.argv: run("ffmpeg", "-v", "error", "-y", "-i", out, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out + ".n.mp4"); os.replace(out + ".n.mp4", out)
     else:
-        p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav, "-map", "0:v", "-map", "1:a", "-vf", vf, "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-maxrate", "6400k", "-bufsize", "12800k", "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-t", str(dur), "-movflags", "+faststart", out], stdin=subprocess.PIPE)
-        for k, f in frames(): p.stdin.write(f.tobytes())
+        p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav, "-map", "0:v", "-map", "1:a", "-vf", vf, "-c:v", "libx264", "-preset", "fast", "-crf", "17" if std else "19", "-maxrate", "%dk" % min(11000, 27.5 * 8000 / dur) if std else "6400k", "-bufsize", "16000k" if std else "12800k", "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-t", str(dur), "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+        cl = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav, "-map", "0:v", "-map", "1:a", "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-c:a", "aac", "-b:a", "192k", "-t", str(dur), "-movflags", "+faststart", out.rsplit(".", 1)[0] + ".clean.mp4"], stdin=subprocess.PIPE) if "--clean" in sys.argv else None      # the version without words, for other uses (standard, stage 10)
+        for k, f in frames():
+            b_ = f.tobytes(); p.stdin.write(b_)
+            if cl: cl.stdin.write(b_)
         p.stdin.close()
+        if cl: cl.stdin.close(); cl.wait()
         if p.wait(): sys.exit("encode failed")
+    R.update(cap_y=int(capy), too_bright=dim, reveal=round(100 * S["music"]["lift"] / dur), shots=[round(b - a, 2) for a, b in zip(cuts, cuts[1:])], sfx=[[round(max(0, q["t"]), 2), q.get("f", q.get("name")), q.get("rel")] for q in cues], words_max=max([len(c) for c, a, b in PH] + [0])) if std else None
+    if std: std56.sheet(S, out, R, cuts, dur, he, et, PH, cues)
     # ---- cue sheet: one timeline
     M = S["music"]; E = [(0, "hook text, first line of the story", f"{M['mood']}: quiet start, ducked {max(S.get('duck') or -11, -16)} dB", "-")] + [(c, "cut", "", "") for c in cuts[1:-1]] + [(x, "punch-in 13 %", "", "") for x in punch] + [(b["t"], f"cutaway {b['d']} s: {os.path.basename(str(b['src']))[:40]}", "", "") for b in B] + [(q["t"], "", "", f"{q.get('f', q.get('name'))} {q.get('db')} dB") for q in cues]
     if M.get("build"): E.append((M["build"], "", "strings / drums join, tension grows", ""))
     if M.get("stop"): E.append((M["stop"][0], "", "SILENCE %.2f s" % M["stop"][1], ""))
     E += [(M["lift"], "the story turns", "LIFT: full band on the downbeat", ""), (et, "end question", "last chord, music up to %d dB, fades out" % S.get("free", -7), "")]
     with open(out + ".cues.txt", "w") as fh: fh.write("time | visual | BGM | SFX\n" + "".join("%05.2f | %s | %s | %s\n" % e for e in sorted(E, key=lambda e: e[0])) + "MEASURED " + json.dumps({k: v for k, v in R.items() if k != "music"}) + "\n")
-    print("done", out, round(dur, 2), "s | SOUND", "OK" if R["ok"] else "CHECK", {k: v for k, v in R.items() if k not in ("music", "ok")})
+    print("done", out, round(dur, 2), "s | SOUND", "OK" if R["ok"] else "CHECK", {k: v for k, v in R.items() if k not in ("music", "ok", "sfx", "shots")})
 
 
 def mark_words(c, fx, gold, norm):

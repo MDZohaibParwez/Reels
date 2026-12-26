@@ -1,0 +1,314 @@
+{
+"pause": 0.55,
+"credit": "Adam Grant, organizational psychologist\\NFiguring Out with Raj Shamani",
+"credit_len": 3.2,
+"hold": 1.7,
+"src": "grant.mp4",
+"audio": "grant.f32",
+"words": "grant2.words.json",
+"ranges": [
+[
+15.42,
+17.62,
+"keep"
+],
+[
+17.89,
+19.5,
+"keep"
+],
+[
+20.48,
+21.44,
+"keep"
+],
+[
+21.66,
+24.42,
+"keep"
+],
+[
+34.12,
+35.36,
+"keep"
+],
+[
+35.66,
+38.06,
+"keep"
+],
+[
+100.44,
+103.84,
+"keep"
+],
+[
+104.16,
+107.74,
+"keep"
+]
+],
+"hook": "Half your friends don't *see you as one*",
+"hook_end": 3.82,
+"end": "Which half *am I in?*",
+"gold": [
+"Half",
+"back.",
+"No",
+"silver",
+"friend.",
+"missing"
+],
+"fix": {},
+"value": {
+"takeaway": "Write to one person today who you think does not count you as a friend: they may see you as one",
+"said_at": 106.8,
+"on_screen": "your friends"
+},
+"share": {
+"who": "best friend -> best friend",
+"says": "which half am I in?",
+"why": "us",
+"at": 19.0
+},
+"watch": {
+"question": "Half my friends are not my friends. And the good side of it?",
+"pays": 103.5
+},
+"notes": [
+{
+"in": "caption",
+"text": "94% of friendships were expected to be mutual, 53% really were (84 students)",
+"src": "Almaatouq et al., PLOS ONE 2016, https://pmc.ncbi.nlm.nih.gov/articles/PMC4803335"
+}
+],
+"music": {
+"mood": "rise",
+"track": "vale",
+"stop": [
+12.88,
+0.45
+],
+"lift": 13.34
+},
+"sfx": [],
+"post": {
+"episode": "FO576",
+"source": "Raj Shamani, Figuring Out FO576 with Adam Grant (YouTube khp7AnOJn8g), 2910-3003",
+"caption": "Half your friends don't see you as one. 🫣\nAdam Grant, psychologist: sociologists keep finding it. The good side: some people you don't count as friends count you as theirs.\nGood to know: in one study people expected 94% of their friendships to be mutual. Only 53% were (84 students, PLOS ONE, 2016).\nSend it to your best friend: which half am I in?\n\nAdam Grant on Figuring Out with Raj Shamani (episode 576)\n#friendship #bestfriend #friends #psychology",
+"our_fact": [
+"94% of friendship ties were expected to be mutual, 53% were (Almaatouq, Radaelli, Pentland, Shmueli, PLOS ONE 2016, 84 students, https://pmc.ncbi.nlm.nih.gov/articles/PMC4803335)"
+],
+"dum": {
+"line": "Half of the people you think of as friends do not see you as a friend back.",
+"feel": "shock, a small sting, at once you count your friends in your head",
+"retell": "Half of your friends would not call you a friend. And some you never think of would.",
+"person": "the best friend: which half am I in?"
+}
+},
+"shots": [
+[
+15.4,
+16.18,
+"wide"
+],
+[
+16.18,
+17.7,
+"close"
+],
+[
+17.8,
+18.55,
+"wide"
+],
+[
+18.55,
+19.6,
+"close"
+],
+[
+20.3,
+21.5,
+"close",
+{
+"bottom": 810
+}
+],
+[
+21.62,
+24.43,
+"mid",
+{
+"bottom": 785
+}
+],
+[
+34.0,
+35.5,
+"mid",
+"L",
+{
+"bottom": 790
+}
+],
+[
+35.5,
+36.72,
+"mid",
+"R",
+-90,
+{
+"bottom": 790
+}
+],
+[
+36.72,
+38.2,
+"close",
+"R",
+-45,
+{
+"bottom": 790
+}
+],
+[
+100.3,
+102.6,
+"mid",
+{
+"bottom": 785
+}
+],
+[
+102.6,
+103.9,
+"close",
+{
+"bottom": 785
+}
+],
+[
+104.0,
+105.7,
+"mid",
+{
+"bottom": 785
+}
+],
+[
+105.7,
+107.8,
+"close",
+{
+"bottom": 785
+}
+]
+],
+"bottom": 955,
+"size": 104,
+"whoosh": [
+3.81
+],
+"frame": {
+"topic": "half of our friends do not see us as friends",
+"why_now": "end of the year, people count who is still there",
+"who": "everybody with friends",
+"knows": "friendship goes both ways",
+"question": "Who counts me as a friend?"
+},
+"story": {
+"kind": "knowledge",
+"beats": [
+{
+"t": "00.0-03.8",
+"beat": "hook",
+"what": "half of the people you call friends do not see you as one"
+},
+{
+"t": "03.8-07.5",
+"beat": "context",
+"what": "no way; sociologists found it again and again"
+},
+{
+"t": "07.5-11.2",
+"beat": "proof 1",
+"what": "nobody wants to know it, but there is a good side"
+},
+{
+"t": "11.2-13.3",
+"beat": "proof 2",
+"what": "people you do not count as friends"
+},
+{
+"t": "14.6-18.1",
+"beat": "meaning",
+"what": "chances for connection you are missing now"
+}
+],
+"reveal": "some of them see you as a friend"
+},
+"ledger": [
+{
+"id": "C1",
+"claim": "Half (50%) of the people you think of as friends do not see you as a friend back",
+"type": "quote",
+"status": "verified",
+"tier": "T1",
+"sources": [
+"https://www.youtube.com/watch?v=khp7AnOJn8g",
+"https://pmc.ncbi.nlm.nih.gov/articles/PMC4803335"
+],
+"safe": "half your friends do not see you as one",
+"note": "heard in the footage 2910-2914 s; the paper supports it: 53% mutual"
+},
+{
+"id": "C2",
+"claim": "People expected 94% of their friendships to be mutual, 53% really were",
+"type": "number",
+"status": "verified",
+"tier": "T1",
+"sources": [
+"https://pmc.ncbi.nlm.nih.gov/articles/PMC4803335"
+],
+"safe": "In one study people expected 94% of their friendships to be mutual. Only 53% were (84 students, PLOS ONE, 2016)",
+"note": "page opened 27 Dec 2026: 1273 of 1353 and 413 of 775; one class of students, so never write \"only half your friends like you\""
+},
+{
+"id": "C3",
+"claim": "Some people you do not count as friends see you as a friend",
+"type": "quote",
+"status": "verified",
+"tier": "T1",
+"sources": [
+"https://www.youtube.com/watch?v=khp7AnOJn8g"
+],
+"safe": "there are people who see you as a friend",
+"note": "2995-2999 s"
+},
+{
+"id": "C4",
+"claim": "Adam Grant is an organizational psychologist",
+"type": "name",
+"status": "verified",
+"tier": "T1",
+"sources": [
+"https://www.youtube.com/watch?v=khp7AnOJn8g"
+],
+"safe": "organizational psychologist",
+"note": "he says it himself at 347 s"
+},
+{
+"id": "C5",
+"claim": "Sociologists found it again and again",
+"type": "opinion",
+"status": "partly",
+"tier": "T3",
+"sources": [
+"https://www.youtube.com/watch?v=khp7AnOJn8g"
+],
+"safe": "Adam Grant: sociologists keep finding it",
+"note": "his words; one paper opened, other studies only named in reports"
+}
+]
+}
