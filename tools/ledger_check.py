@@ -11,10 +11,11 @@ url = lambda s: re.findall(r"https?://[^\s,;)>\]]+", s if isinstance(s, str) els
 
 
 def rows(path):
-    R = []
+    R, on = [], True                                     # only the ledger table counts: the table with the overturning questions names the same IDs again
     for l in open(path):
         c = [x.strip() for x in l.strip().strip("|").split("|")]
-        if l.lstrip().startswith("|") and re.fullmatch(r"C\d+[a-z]?", c[0]): R.append(dict(zip(("id", "claim", "type", "status", "tier", "sources", "safe", "note"), c + [""] * 8), cells=len(c)))
+        if l.startswith("#"): on = "ledger" in l.lower() or not re.match(r"#+\s*\d", l)
+        if on and l.lstrip().startswith("|") and re.fullmatch(r"C\d+[a-z]?", c[0]): R.append(dict(zip(("id", "claim", "type", "status", "tier", "sources", "safe", "note"), c + [""] * 8), cells=len(c)))
     return R
 
 
