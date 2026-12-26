@@ -4474,11 +4474,11 @@
    "id": "2026-12-26_bryson_father",
    "hook": "His dad died before he could [say this]",
    "order": 14,
-   "caption": "His dad died before he could say this. 🕊️\nBryson DeChambeau, two-time US Open champion, on the talk he never had with his father: how much he had hurt him, and that he forgives him.\nGood to know: 27% of American adults have cut off contact with a family member (Cornell University, 2020).\nWho do you need to call today?\n\nBryson DeChambeau on Figuring Out with Raj Shamani (episode 582)\nMusic: \"Bittersweet\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#forgiveness #family #fatherandson #grudges",
+   "caption": "His dad died before he could say this. 🕊️\nBryson DeChambeau, US Open champion, on the talk he never had with his father: how much he had hurt him, and that he forgives him.\nGood to know: 27% of American adults have cut off contact with a family member (Cornell University, 2020).\nWho do you need to call today?\n\nBryson DeChambeau on Figuring Out with Raj Shamani (episode 582)\nMusic: \"Bittersweet\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#forgiveness #family #fatherandson #grudges",
    "source": "Raj Shamani, Figuring Out FO582 with Bryson DeChambeau (YouTube 67AUqNeRf6U), 7811-8027",
    "episode": "FO582",
-   "file": "clips/2026-12-26_bryson_father.mp4",
-   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-26_bryson_father.mp4",
+   "file": "clips/mictalkclips_bryson-father_2026-12-26_v1.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/mictalkclips_bryson-father_2026-12-26_v1.mp4",
    "lane": "own page, Facebook views target",
    "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
    "platforms": [
@@ -4488,7 +4488,7 @@
    "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'; chosen by RULE 54",
    "edit": "tools/podcast.py + clean.py, BGM RULE 55",
    "bgm": "bittersweet",
-   "nakli_skip": 33.0,
+   "nakli_skip": 31.9,
    "dum": {
     "line": "To anybody that's holding grudges, just forgive them. You got one life.",
     "feel": "a lump in the throat: a big champion covers his face and cries over his father",
@@ -4511,10 +4511,10 @@
    "fb_done": false,
    "posted": false,
    "crisp": {
-    "length": 25.3,
+    "length": 20.9,
     "first_sentence": 1.3,
-    "words_per_second": 4.24,
-    "longest_hole": 0.78
+    "words_per_second": 4.69,
+    "longest_hole": 0.6
    }
   },
   {
@@ -4651,11 +4651,11 @@
    "id": "2026-12-27_galloway_cars",
    "hook": "He still regrets saying [no to his son]",
    "order": 13,
-   "caption": "He still regrets saying no to his son. 🧸\nScott Galloway's little boy came to his parents' bed at night with a basket of toy cars: let me sleep here and you can have them. They said no. Today he calls it one of his biggest mistakes.\nFor babies it is different: they need their own safe bed next to yours (American Academy of Pediatrics, 2022).\nWould you have said yes?\n\nScott Galloway on Figuring Out with Raj Shamani (episode 570)\nMusic: \"Immersed\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#parenting #momlife #dadlife #family",
+   "caption": "He still regrets saying no to his son. 🧸\nScott Galloway's little boy came to his parents' bed at night with a basket of toy cars: let me sleep here and you can have them. They said no.\nFor babies it is different: they need their own safe bed next to yours (American Academy of Pediatrics).\nWould you have said yes?\n\nScott Galloway on Figuring Out with Raj Shamani (episode 570)\nMusic: \"Immersed\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#parenting #momlife #dadlife #family",
    "source": "Raj Shamani, Figuring Out FO570 with Scott Galloway (YouTube d6mAi5kHsxc), 5895-5960",
    "episode": "FO570",
-   "file": "clips/2026-12-27_galloway_cars.mp4",
-   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-27_galloway_cars.mp4",
+   "file": "clips/mictalkclips_galloway-cars_2026-12-27_v1.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/mictalkclips_galloway-cars_2026-12-27_v1.mp4",
    "lane": "own page, Facebook views target",
    "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
    "platforms": [
@@ -4665,7 +4665,7 @@
    "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'; chosen by RULE 54",
    "edit": "tools/podcast.py + clean.py, BGM RULE 55",
    "bgm": "immersed",
-   "nakli_skip": 31.8,
+   "nakli_skip": 32.8,
    "dum": {
     "line": "If you let me sleep with you guys, I'll give you this basket of cars. And we'd say no.",
     "feel": "it breaks the heart of everybody who has a small child",
@@ -4680,17 +4680,17 @@
    },
    "watch": {
     "question": "What did his little son offer him?",
-    "pays": 36.1
+    "pays": 38.2
    },
    "our_fact": [
-    "the AAP does not recommend bed sharing with a baby under any circumstances, but the same room (American Academy of Pediatrics 2022, https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx)"
+    "the AAP advises to avoid bed sharing with a baby under any circumstances and to share the room for at least the first 6 months (page of 11 Sep 2026, https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx)"
    ],
    "fb_done": false,
    "posted": false,
    "crisp": {
-    "length": 21.7,
+    "length": 15.0,
     "first_sentence": 1.4,
-    "words_per_second": 4.55,
+    "words_per_second": 5.22,
     "longest_hole": 0.66
    }
   }
