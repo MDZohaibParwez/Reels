@@ -66,7 +66,7 @@ What serves none of these beats is cut out. No logo intro, no greeting.
 - one warm, clean look, skin natural, slightly more contrast, all cameras matched BEFORE effects [code: std56.look measures the skin]; grain and halation only for nostalgia; no flicker, noise or dropped frames
 - first frame works as a thumbnail [code: eyes, title from frame 0] [hand: look at it]
 - about -14 LUFS, true peak under -1 dB [code]; file name mictalkclips_topic_date_version [code]
-- a clean version without words ("--clean"): kept for other uses, not in git
+- a clean version without words ("--clean") comes with every film; what is needed to make it again at any time stays in plans/ID.json [code] (the films themselves would make the repository too big)
 
 ## 9. Kinds of reels (A)
 talking head static (one frame, strong words, jump cut every 2 s, zoom on key lines: our podcast clips) | brainrot stack (only fun, never serious) | phone-first raw (honest, little grading) | nostalgia remix | slow-motion story (60 fps, ambient sound) | story in parts (each ends on a question, same look)

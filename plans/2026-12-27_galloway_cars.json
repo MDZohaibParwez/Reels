@@ -1,0 +1,589 @@
+{
+ "pause": 0.55,
+ "credit": "Scott Galloway, NYU professor\\NFiguring Out with Raj Shamani",
+ "credit_len": 3.2,
+ "hold": 1.75,
+ "punch": [],
+ "src": "gal.mp4",
+ "audio": "gal.f32",
+ "words": "gal2.words.json",
+ "ranges": [
+  [
+   15.16,
+   16.63,
+   "keep"
+  ],
+  [
+   16.92,
+   19.28,
+   "keep"
+  ],
+  [
+   22.48,
+   23.7,
+   "keep"
+  ],
+  [
+   31.12,
+   33.44,
+   "keep"
+  ],
+  [
+   33.5,
+   36.78,
+   "keep"
+  ],
+  [
+   37.92,
+   39.16,
+   "keep"
+  ],
+  [
+   29.68,
+   31.06,
+   "keep"
+  ]
+ ],
+ "hook": "He still regrets saying *no to his son*",
+ "hook_end": 3.9,
+ "end": "Would you have *said yes?*",
+ "gold": [
+  "regrets",
+  "basket",
+  "offering,",
+  "no.",
+  "hated",
+  "mistakes",
+  "young."
+ ],
+ "fix": {
+  "like,": ""
+ },
+ "value": {
+  "takeaway": "When your child asks for you tonight, say yes once more: one day they stop asking",
+  "said_at": 38.2,
+  "on_screen": "no to his son"
+ },
+ "share": {
+  "who": "wife -> husband with a small child",
+  "says": "we never say no to that again",
+  "why": "us",
+  "at": 38.2
+ },
+ "watch": {
+  "question": "What did his little son offer him?",
+  "pays": 38.2
+ },
+ "notes": [
+  {
+   "in": "caption",
+   "text": "Babies need their own safe bed next to yours",
+   "src": "American Academy of Pediatrics"
+  }
+ ],
+ "music": {
+  "mood": "tender",
+  "track": "immersed",
+  "stop": [
+   10.62,
+   1.27
+  ],
+  "lift": 11.89
+ },
+ "sfx": [],
+ "post": {
+  "episode": "FO570",
+  "source": "Raj Shamani, Figuring Out FO570 with Scott Galloway (YouTube d6mAi5kHsxc), 5895-5960",
+  "caption": "He still regrets saying no to his son. 🧸\nScott Galloway's little boy came to his parents' bed at night with a basket of toy cars: let me sleep here and you can have them. They said no.\nFor babies it is different: they need their own safe bed next to yours (American Academy of Pediatrics).\nWould you have said yes?\n\nScott Galloway on Figuring Out with Raj Shamani (episode 570)\n#parenting #momlife #dadlife #family",
+  "our_fact": [
+   "the AAP advises to avoid bed sharing with a baby under any circumstances and to share the room for at least the first 6 months (page of 11 Sep 2026, https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx)"
+  ],
+  "dum": {
+   "line": "If you let me sleep with you guys, I'll give you this basket of cars. And we'd say no.",
+   "feel": "it breaks the heart of everybody who has a small child",
+   "retell": "His little son brought all he had, a basket of toy cars, to be allowed into his parents' bed. They said no, and he regrets it to this day.",
+   "person": "the husband or wife with a small child, the own mother"
+  }
+ },
+ "bottom": 1030,
+ "shots": [
+  [
+   15.0,
+   15.9,
+   "wide",
+   -50
+  ],
+  [
+   15.9,
+   16.7,
+   "close"
+  ],
+  [
+   16.8,
+   18.28,
+   "wide"
+  ],
+  [
+   18.28,
+   19.4,
+   "close"
+  ],
+  [
+   22.4,
+   23.8,
+   "mid"
+  ],
+  [
+   31.0,
+   33.47,
+   430,
+   -105
+  ],
+  [
+   33.47,
+   37.0,
+   385,
+   -150
+  ],
+  [
+   37.8,
+   39.3,
+   "close"
+  ],
+  [
+   29.6,
+   31.2,
+   "mid"
+  ]
+ ],
+ "frame": {
+  "topic": "a father who said no to his little son",
+  "why_now": "parents of small children live this every night",
+  "who": "mothers and fathers with small children",
+  "knows": "children come to the bed at night",
+  "question": "What do you regret when they are grown?"
+ },
+ "story": {
+  "kind": "storytelling",
+  "beats": [
+   {
+    "t": "00.0-01.5",
+    "beat": "hook",
+    "what": "one of the biggest regrets I had"
+   },
+   {
+    "t": "01.5-05.0",
+    "beat": "context",
+    "what": "his oldest came to the bedroom and wanted to sleep there"
+   },
+   {
+    "t": "05.0-07.4",
+    "beat": "proof 1",
+    "what": "he brought a basket of cars like an offering"
+   },
+   {
+    "t": "07.4-10.7",
+    "beat": "proof 2",
+    "what": "let me sleep here and you get the cars"
+   },
+   {
+    "t": "11.9-13.3",
+    "beat": "meaning",
+    "what": "he hated it, it was so painful"
+   }
+  ],
+  "reveal": "And we said no"
+ },
+ "size": 104,
+ "ledger": [
+  {
+   "id": "C1",
+   "claim": "His little son came with a basket of cars: if you let me sleep with you guys, I'll give you this basket of cars. They said no.",
+   "type": "quote",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=d6mAi5kHsxc"
+   ],
+   "safe": "He told it himself on the show",
+   "note": "heard in the footage, 5911-5919 s"
+  },
+  {
+   "id": "C2",
+   "claim": "He calls it one of the biggest regrets and it was so painful",
+   "type": "quote",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=d6mAi5kHsxc"
+   ],
+   "safe": "one of the biggest regrets I had",
+   "note": "5895-5897 s and 5909-5911 s; order of the sentences changed, meaning the same"
+  },
+  {
+   "id": "C3",
+   "claim": "Scott Galloway is professor of marketing at NYU Stern",
+   "type": "name",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=d6mAi5kHsxc"
+   ],
+   "safe": "NYU professor",
+   "note": "introduced so on the show at 47 s and in the episode title"
+  },
+  {
+   "id": "C4",
+   "claim": "The American Academy of Pediatrics advises against bed sharing with a baby and for the same room, at least the first 6 months",
+   "type": "event",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
+   ],
+   "safe": "Babies need their own safe bed next to yours (American Academy of Pediatrics)",
+   "note": "page opened 27 Dec 2026, last updated 11 Sep 2026, for babies up to 1 year; the son in the story was a child who could carry a basket"
+  }
+ ],
+ "checked": {
+  "mute_hook": "title 'He still regrets saying no to his son' stands complete in the first picture; with the sound off it is clear who and what, only the why is open",
+  "synced": "second listener (sync_check.py): 63 of 66 words the same, middle difference 0.02 s, no word more than 0.25 s away; words on the dark shirt, nothing behind them",
+  "thumbnail": "first picture: open eyes looking aside, raised hand, title in two lines in the safe zone",
+  "faces": "19 stills looked at: skin natural in all 9 shots, no logo of the show, hand and basket gesture stay in the picture",
+  "names": "Scott Galloway, NYU professor, episode 570; no number in the reel; the age of the son is not named because he does not say it",
+  "fair": "he speaks about himself; the rule for babies stands in the caption so that nobody takes the story as advice for a baby"
+ },
+ "words_used": [
+  {
+   "w": "This",
+   "s": 15.18,
+   "e": 15.3
+  },
+  {
+   "w": "is",
+   "s": 15.3,
+   "e": 15.4
+  },
+  {
+   "w": "one",
+   "s": 15.4,
+   "e": 15.5
+  },
+  {
+   "w": "of",
+   "s": 15.5,
+   "e": 15.6
+  },
+  {
+   "w": "the",
+   "s": 15.6,
+   "e": 15.62
+  },
+  {
+   "w": "biggest",
+   "s": 15.62,
+   "e": 15.76
+  },
+  {
+   "w": "regrets",
+   "s": 15.76,
+   "e": 16.04
+  },
+  {
+   "w": "I",
+   "s": 16.04,
+   "e": 16.26
+  },
+  {
+   "w": "had",
+   "s": 16.26,
+   "e": 16.52
+  },
+  {
+   "w": "with",
+   "s": 16.94,
+   "e": 17.08
+  },
+  {
+   "w": "my",
+   "s": 17.08,
+   "e": 17.26
+  },
+  {
+   "w": "oldest,",
+   "s": 17.26,
+   "e": 17.56
+  },
+  {
+   "w": "he",
+   "s": 17.74,
+   "e": 17.88
+  },
+  {
+   "w": "used",
+   "s": 17.88,
+   "e": 18.0
+  },
+  {
+   "w": "to",
+   "s": 18.0,
+   "e": 18.16
+  },
+  {
+   "w": "come",
+   "s": 18.16,
+   "e": 18.32
+  },
+  {
+   "w": "into",
+   "s": 18.32,
+   "e": 18.48
+  },
+  {
+   "w": "our",
+   "s": 18.48,
+   "e": 18.66
+  },
+  {
+   "w": "bedroom",
+   "s": 18.66,
+   "e": 19.06
+  },
+  {
+   "w": "he",
+   "s": 22.62,
+   "e": 22.7
+  },
+  {
+   "w": "wanted",
+   "s": 22.7,
+   "e": 22.84
+  },
+  {
+   "w": "to",
+   "s": 22.84,
+   "e": 23.02
+  },
+  {
+   "w": "sleep",
+   "s": 23.02,
+   "e": 23.2
+  },
+  {
+   "w": "with",
+   "s": 23.2,
+   "e": 23.38
+  },
+  {
+   "w": "us.",
+   "s": 23.38,
+   "e": 23.66
+  },
+  {
+   "w": "And",
+   "s": 29.82,
+   "e": 29.96
+  },
+  {
+   "w": "I hated",
+   "s": 29.98,
+   "e": 30.24
+  },
+  {
+   "w": "it,",
+   "s": 30.24,
+   "e": 30.44
+  },
+  {
+   "w": "it",
+   "s": 30.44,
+   "e": 30.52
+  },
+  {
+   "w": "was",
+   "s": 30.52,
+   "e": 30.62
+  },
+  {
+   "w": "so",
+   "s": 30.62,
+   "e": 30.78
+  },
+  {
+   "w": "painful.",
+   "s": 30.78,
+   "e": 31.04
+  },
+  {
+   "w": "And",
+   "s": 31.16,
+   "e": 31.2
+  },
+  {
+   "w": "he",
+   "s": 31.2,
+   "e": 31.24
+  },
+  {
+   "w": "used",
+   "s": 31.24,
+   "e": 31.34
+  },
+  {
+   "w": "to",
+   "s": 31.34,
+   "e": 31.52
+  },
+  {
+   "w": "show",
+   "s": 31.52,
+   "e": 31.68
+  },
+  {
+   "w": "up",
+   "s": 31.68,
+   "e": 31.78
+  },
+  {
+   "w": "with",
+   "s": 31.78,
+   "e": 31.84
+  },
+  {
+   "w": "a",
+   "s": 31.84,
+   "e": 31.94
+  },
+  {
+   "w": "basket",
+   "s": 31.94,
+   "e": 32.26
+  },
+  {
+   "w": "of",
+   "s": 32.26,
+   "e": 32.42
+  },
+  {
+   "w": "cars,",
+   "s": 32.42,
+   "e": 32.66
+  },
+  {
+   "w": "like",
+   "s": 32.78,
+   "e": 32.86
+  },
+  {
+   "w": "an",
+   "s": 32.86,
+   "e": 32.96
+  },
+  {
+   "w": "offering,",
+   "s": 32.96,
+   "e": 33.34
+  },
+  {
+   "w": "like,",
+   "s": 33.52,
+   "e": 33.56
+  },
+  {
+   "w": "if",
+   "s": 33.6,
+   "e": 33.7
+  },
+  {
+   "w": "you",
+   "s": 33.7,
+   "e": 33.8
+  },
+  {
+   "w": "let",
+   "s": 33.8,
+   "e": 33.96
+  },
+  {
+   "w": "me",
+   "s": 33.96,
+   "e": 34.24
+  },
+  {
+   "w": "sleep",
+   "s": 34.24,
+   "e": 34.82
+  },
+  {
+   "w": "with",
+   "s": 34.82,
+   "e": 34.98
+  },
+  {
+   "w": "you",
+   "s": 34.98,
+   "e": 35.08
+  },
+  {
+   "w": "guys,",
+   "s": 35.08,
+   "e": 35.28
+  },
+  {
+   "w": "I'll",
+   "s": 35.34,
+   "e": 35.46
+  },
+  {
+   "w": "give",
+   "s": 35.46,
+   "e": 35.54
+  },
+  {
+   "w": "you",
+   "s": 35.54,
+   "e": 35.62
+  },
+  {
+   "w": "this",
+   "s": 35.62,
+   "e": 35.74
+  },
+  {
+   "w": "basket",
+   "s": 35.74,
+   "e": 36.08
+  },
+  {
+   "w": "of",
+   "s": 36.08,
+   "e": 36.24
+  },
+  {
+   "w": "cars.",
+   "s": 36.24,
+   "e": 36.6
+  },
+  {
+   "w": "And",
+   "s": 37.96,
+   "e": 38.04
+  },
+  {
+   "w": "we'd",
+   "s": 38.04,
+   "e": 38.16
+  },
+  {
+   "w": "say",
+   "s": 38.16,
+   "e": 38.28
+  },
+  {
+   "w": "no.",
+   "s": 38.28,
+   "e": 38.52
+  }
+ ],
+ "again": "1. bring the piece of the talk named in post.source with vps_jobs.json (same start second, so that the times fit)  2. save words_used as the file named in words  3. podcast.py make THIS.json OUT.mp4 --clean"
+}

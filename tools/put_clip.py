@@ -47,6 +47,12 @@ def write_sheet(P, f, ident, tick):
     open(os.path.join(d, ident + ".md"), "w").write(t)
 
 
+def keep_plan(P, plan, ident):
+    """plans/ID.json: everything needed to make this reel again, with or without the words on it (podcast.py make ... --clean), at any time. Only the words that are used, never the whole talk."""
+    w = P["words"] if os.path.exists(P["words"]) else os.path.join(os.path.dirname(os.path.abspath(plan)), P["words"]); W = [x for x in json.load(open(w)) if any(r[0] - .1 <= x["s"] < r[1] for r in P["ranges"])]
+    d = os.path.join(ROOT, "plans"); os.makedirs(d, exist_ok=True); json.dump(dict(P, words_used=W, again="1. bring the piece of the talk named in post.source with vps_jobs.json (same start second, so that the times fit)  2. save words_used as the file named in words  3. podcast.py make THIS.json OUT.mp4 --clean"), open(os.path.join(d, ident + ".json"), "w"), ensure_ascii=False, indent=1)
+
+
 def main(plan, f, ident, test=False):
     import audience, crisp, queue_io; from first3 import measure
     P = json.load(open(plan)); N = P["post"]; bad = []; hook = re.sub(r"\*(.+?)\*", r"[\1]", P["hook"].replace("\\N", " ")); plain = re.sub(r"[\[\]]", "", hook)
@@ -65,7 +71,7 @@ def main(plan, f, ident, test=False):
     print("hook: %s | test audience %.1f | %s | music %.1f dB under the voice" % (hook, a["skip"], "CRISP" if c["crisp"] else "SLOW", s.get("music_under_voice_db", 0)))
     if bad: print("STOP, not in the line:\n - " + "\n - ".join(bad)); return 1
     if test: print("ALL CHECKS PASSED (test only)"); return 0
-    q = queue_io.load(); L = q if isinstance(q, list) else next(v for v in q.values() if isinstance(v, list)); old0 = next((x for x in L if x["id"] == ident), None); day, topic = (ident.split("_", 1) + ["clip"])[:2]; v = 1 + int((re.findall(r"_v(\d+)\.mp4$", (old0 or {}).get("file", "")) or [0])[0]) if old0 else 1; rel = "clips/mictalkclips_%s_%s_v%d.mp4" % (topic.replace("_", "-"), day, v); write_sheet(P, f, ident, tick); shutil.copyfile(f, os.path.join(ROOT, rel)); shutil.copyfile(plan, os.path.join(ROOT, "own", "plans", ident + ".json")) if os.path.isdir(os.path.join(ROOT, "own", "plans")) else None
+    q = queue_io.load(); L = q if isinstance(q, list) else next(v for v in q.values() if isinstance(v, list)); old0 = next((x for x in L if x["id"] == ident), None); day, topic = (ident.split("_", 1) + ["clip"])[:2]; v = 1 + int((re.findall(r"_v(\d+)\.mp4$", (old0 or {}).get("file", "")) or [0])[0]) if old0 else 1; rel = "clips/mictalkclips_%s_%s_v%d.mp4" % (topic.replace("_", "-"), day, v); write_sheet(P, f, ident, tick); shutil.copyfile(f, os.path.join(ROOT, rel)); keep_plan(P, plan, ident)
     old = next((x for x in L if x["id"] == ident), None)
     if old and (old.get("posted") or old.get("fb_done")): sys.exit("this reel is already online")
     e = dict(id=ident, hook=hook, order=old["order"] if old else max([x["order"] for x in L if isinstance(x.get("order"), (int, float)) and x.get("approved") and not x.get("posted") and not x.get("fb_done")] + [10]) + 1, caption=N["caption"], source=N["source"], episode=N["episode"], file=rel,
