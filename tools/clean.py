@@ -16,7 +16,7 @@ SPEC: { "pieces": [{"src","s","e","crop":"w:h:x:y","t0"}], "words": [{"w","s","e
   SOUND "music": {"mood": "build|rise|tender|drive|playful|steady", "lift": 21.4, "build": 9.0, "stop": [20.6, 0.8]}
               lift = the second where the story turns good (first word after it lands on the downbeat); stop = silence right before it
         "sfx": [{"t": 20.4, "f": "riser|hit|whoosh|deep|pop|heart" or a file, "db": -14}]
-        "duck": -21, "swell": -9         music against the voice, while he speaks / in the pauses
+        "duck": -11, "swell": -5         music against the voice, while he speaks / in the pauses, measured like a phone speaker (RULE 55; leave both out: these are the defaults, anything below -16 is raised to -11)
 }
 Times in punch / broll / music / sfx are seconds of the finished reel. Without "music" a plan is made from the text (never one flat loop)."""
 import json, os, re, subprocess, sys, tempfile
@@ -256,7 +256,7 @@ def main():
         p.stdin.close()
         if p.wait(): sys.exit("encode failed")
     # ---- cue sheet: one timeline
-    M = S["music"]; E = [(0, "hook text, first line of the story", f"{M['mood']}: quiet start, ducked {S.get('duck', -21)} dB", "-")] + [(c, "cut", "", "") for c in cuts[1:-1]] + [(x, "punch-in 13 %", "", "") for x in punch] + [(b["t"], f"cutaway {b['d']} s: {os.path.basename(str(b['src']))[:40]}", "", "") for b in B] + [(q["t"], "", "", f"{q.get('f', q.get('name'))} {q.get('db')} dB") for q in cues]
+    M = S["music"]; E = [(0, "hook text, first line of the story", f"{M['mood']}: quiet start, ducked {max(S.get('duck') or -11, -16)} dB", "-")] + [(c, "cut", "", "") for c in cuts[1:-1]] + [(x, "punch-in 13 %", "", "") for x in punch] + [(b["t"], f"cutaway {b['d']} s: {os.path.basename(str(b['src']))[:40]}", "", "") for b in B] + [(q["t"], "", "", f"{q.get('f', q.get('name'))} {q.get('db')} dB") for q in cues]
     if M.get("build"): E.append((M["build"], "", "strings / drums join, tension grows", ""))
     if M.get("stop"): E.append((M["stop"][0], "", "SILENCE %.2f s" % M["stop"][1], ""))
     E += [(M["lift"], "the story turns", "LIFT: full band on the downbeat", ""), (et, "end question", "last chord, music up to %d dB, fades out" % S.get("free", -7), "")]
