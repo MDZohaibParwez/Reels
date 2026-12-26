@@ -230,3 +230,17 @@ def test_code_parser():
     assert code_from_text("hello 2026 world 123456 end") == "123456"
     assert code_from_text("nothing") is None
 
+
+
+def test_own_film_waits_for_its_slot_and_reserve_skipped(repo):
+    from reelposter import pick
+    cfg = json.load(open(os.path.join(VPS, "config.json")))
+    q = cfg["queues"]["mictalk"]
+    day = NOW.astimezone(IST).strftime("%Y-%m-%d")
+    film = reel(1, order=1, slot=day + " 23:52 IST")
+    ents = [film, reel(2, order=2), reel(3, order=0, reserve=True), reel(4, order=3, slot="08:52")]
+    c, _ = pick.lane_queue(ents, "facebook", q, NOW, IST)  # 09:00 IST: the film waits, the reserve never goes
+    assert [e["id"] for e in c] == [ents[1]["id"], ents[3]["id"]]
+    late = dt.datetime.fromisoformat(day + "T23:40:00").replace(tzinfo=IST)
+    c, _ = pick.lane_queue(ents, "facebook", q, late, IST)  # its slot has come: it goes first
+    assert c[0]["id"] == film["id"]

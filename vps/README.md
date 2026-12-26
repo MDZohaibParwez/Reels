@@ -51,3 +51,5 @@ Install ke baad sab **DRY RUN** mein hai: kuch post nahi hoga, sirf log mein lik
 
 ## Files
 `reelposter/` code (runner.py jobs, meta.py Instagram/Facebook, cr.py Content Rewards, youtube.py feed + watcher, gitq.py queue writes), `systemd/` timers, `tests/` (`python3 -m pytest -q tests`, sab fake: kuch post nahi hota), `CONTENT_DEPT_HEAD.md` Claude routine ka prompt.
+
+- **Own films (RULE 52/54/56):** a Facebook reel with `"slot": "YYYY-MM-DD HH:MM IST"` waits for that slot and then goes first. Reels marked `"reserve": true` (RULE 54, second clip of an episode) never go out.

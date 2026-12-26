@@ -1,4 +1,5 @@
 """Which reel goes out next. Pure functions, easy to test."""
+import datetime as dt
 import re
 
 from .util import parse_time
@@ -118,8 +119,8 @@ def lane_block(e, lane, lcfg, qcfg, now, zone):
         return "already done"
     if lane == "facebook" and e.get("posted") is True:
         return "already posted"
-    if e.get("hold") or e.get("parked"):
-        return "hold/parked"
+    if e.get("hold") or e.get("parked") or e.get("reserve"):
+        return "hold/parked/reserve"
     if str(e.get("hold_note") or "").upper().startswith(CEO_CHAT_NOTES):
         return "handled by the CEO chat"
     if e.get("requires_draft_approval") and not e.get("owner_approved"):
@@ -127,9 +128,25 @@ def lane_block(e, lane, lcfg, qcfg, now, zone):
     nb = parse_time(e.get("not_before"), zone)
     if nb and now < nb:
         return f"not before {e.get('not_before')}"
+    slot = fixed_slot(e, lane, zone)
+    if slot and now < slot - SLOT_EARLY:
+        return f"waits for its slot {e.get('slot')}"
     if not str(e.get("url", "")).startswith("https://"):
         return "no public video url"
     return None
+
+
+SLOT_EARLY = dt.timedelta(minutes=15)  # the timer fires at :52; a reel fixed to 23:52 may go from 23:37 on
+
+
+def fixed_slot(e, lane, zone):
+    """Own films keep their posting time (RULE 52/54): "slot": "YYYY-MM-DD HH:MM IST" on a Facebook reel."""
+    if lane != "facebook":
+        return None
+    s = e.get("slot")
+    if not isinstance(s, str) or not re.match(r"\d{4}-\d{2}-\d{2}[ T]\d{1,2}:\d{2}", s.strip()):
+        return None
+    return parse_time(s, zone)
 
 
 def lane_done_today(entries, lane, lcfg, now, zone):
@@ -155,6 +172,7 @@ def lane_queue(entries, lane, qcfg, now, zone):
     for i, e in enumerate(entries):
         if lane_block(e, lane, lcfg, qcfg, now, zone) is None:
             o = e.get(lcfg["order_field"])
-            rows.append(((o if isinstance(o, (int, float)) else 10 ** 6), i, e))
-    rows.sort(key=lambda r: (r[0], r[1]))
-    return [r[2] for r in rows], (f"{len(rows)} in the {lane} line" if rows else f"{lane} line is empty")
+            due = 0 if fixed_slot(e, lane, zone) else 1  # a reel whose own slot has come goes first
+            rows.append((due, (o if isinstance(o, (int, float)) else 10 ** 6), i, e))
+    rows.sort(key=lambda r: r[:3])
+    return [r[3] for r in rows], (f"{len(rows)} in the {lane} line" if rows else f"{lane} line is empty")
