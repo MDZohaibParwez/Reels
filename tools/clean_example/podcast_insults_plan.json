@@ -1,0 +1,211 @@
+{
+"pause": 0.55,
+"credit": "Mark Manson, author\\NFiguring Out with Raj Shamani",
+"credit_y": 1800,
+"credit_len": 3.2,
+"grade": {
+"gamma": 1.36,
+"contrast": 1.06,
+"sat": 1.16,
+"bright": 0.0
+},
+"hold": 1.7,
+"punch": [],
+"y": 266,
+"src": "man.mp4",
+"audio": "man.f32",
+"words": "man2.words.json",
+"ranges": [
+[
+29.93,
+33.66,
+"keep"
+],
+[
+21.84,
+22.56,
+"keep"
+],
+[
+27.43,
+29.26,
+"keep"
+],
+[
+36.03,
+37.8,
+"keep"
+],
+[
+39.17,
+40.46,
+"keep"
+],
+[
+43.61,
+45.38,
+"keep"
+],
+[
+45.74,
+46.52,
+"keep"
+],
+[
+48.13,
+50.6,
+"keep"
+],
+[
+51.5,
+53.08,
+"keep"
+]
+],
+"crops": [
+[
+29.9,
+30.27,
+1.55,
+590,
+14
+],
+[
+30.27,
+31.0,
+2.9,
+735,
+175
+],
+[
+31.0,
+31.93,
+1.95,
+655,
+48
+],
+[
+31.93,
+33.7,
+3.1,
+752,
+190
+],
+[
+21.8,
+22.6,
+1.55,
+570,
+20
+],
+[
+27.4,
+29.3,
+2.4,
+680,
+140
+],
+[
+35.9,
+38.5,
+1.75,
+632,
+45
+],
+[
+39.1,
+40.6,
+2.3,
+685,
+105
+],
+[
+43.5,
+45.5,
+1.9,
+651,
+60
+],
+[
+45.6,
+48.0,
+2.2,
+655,
+105
+],
+[
+48.0,
+50.7,
+2.7,
+700,
+165
+],
+[
+51.4,
+54,
+2.9,
+734,
+178
+]
+],
+"hook": "A narcissist can't handle *one word*",
+"hook_end": 3.72,
+"end": "Who can't handle *your no*?",
+"gold": [
+"belittle",
+"stupid,",
+"no.",
+"narcissist",
+"confident",
+"wrong.",
+"thank"
+],
+"fix": {},
+"value": {
+"takeaway": "Say no to one small thing and watch what happens: a confident person stays calm, a narcissist attacks",
+"said_at": 22.2,
+"on_screen": "one word"
+},
+"share": {
+"who": "best friend -> best friend with a difficult boyfriend or boss",
+"says": "say no to him once and watch",
+"why": "us",
+"at": 22.2
+},
+"watch": {
+"question": "Same word, two people: who attacks and who says thank you?",
+"pays": 48.6
+},
+"notes": [
+{
+"in": "caption",
+"text": "About 6 in 100 US adults had narcissistic personality disorder at some point in life (34,653 people asked)",
+"src": "Grant et al., Journal of Clinical Psychiatry 2008, https://pubmed.ncbi.nlm.nih.gov/18557663/"
+}
+],
+"music": {
+"mood": "drive",
+"track": "hitman",
+"stop": [
+3.68,
+0.72
+],
+"lift": 4.42
+},
+"sfx": [],
+"post": {
+"episode": "FO503",
+"source": "Raj Shamani, Figuring Out FO503 with Mark Manson (YouTube ig1VtIEFkcI), 2896-2928",
+"caption": "A narcissist can't handle one word: no.\nMark Manson, author: tell them no and watch. They belittle you, argue, call you stupid. A confident person thanks you for it.\nGood to know: about 6 in 100 US adults had narcissistic personality disorder at some point in life (survey of 34,653 people, 2008). Only a professional can diagnose it.\nIf you are scared to say no to someone, that is already your answer.\nWho can't handle your no?\n\nMark Manson on Figuring Out with Raj Shamani (episode 503)\n#narcissist #toxicrelationships #boundaries #psychology",
+"our_fact": [
+"lifetime prevalence of narcissistic personality disorder in US adults 6.2%, 34,653 adults interviewed (Stinson, Grant et al., J Clin Psychiatry 2008, https://pubmed.ncbi.nlm.nih.gov/18557663/)"
+],
+"dum": {
+"line": "They're gonna belittle you, they're gonna argue with you, they're gonna tell you you're stupid. Tell them no.",
+"feel": "that is exactly him: a cold shiver of recognising somebody",
+"retell": "Say no to a person once. A narcissist attacks you, a confident person says thank you.",
+"person": "the ex, the boss or the mother-in-law who never accepts a no"
+},
+"spectacle": "he speaks with lowered lids, face large in the picture"
+}
+}

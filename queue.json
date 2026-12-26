@@ -4575,6 +4575,53 @@
    "ai_voice": true,
    "ai_label": "mark in the file",
    "slot": "2026-12-27 23:52 IST"
+  },
+  {
+   "id": "2026-12-27_grant_half",
+   "hook": "Half your friends don't [see you as one]",
+   "order": 16,
+   "caption": "Half your friends don't see you as one. 🫣\nAdam Grant, psychologist: sociologists keep finding it. The good side: some people you don't count as friends count you as theirs.\nGood to know: in one study people expected 94% of their friendships to be mutual. Only 53% were (84 students, PLOS ONE, 2016).\nSend it to your best friend: which half am I in?\n\nAdam Grant on Figuring Out with Raj Shamani (episode 576)\nMusic: \"Ascending the Vale\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#friendship #bestfriend #friends #psychology",
+   "source": "Raj Shamani, Figuring Out FO576 with Adam Grant (YouTube khp7AnOJn8g), 2910-3003",
+   "episode": "FO576",
+   "file": "clips/2026-12-27_grant_half.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-27_grant_half.mp4",
+   "lane": "own page, Facebook views target",
+   "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
+   "platforms": [
+    "facebook"
+   ],
+   "approved": true,
+   "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'; chosen by RULE 54",
+   "edit": "tools/podcast.py + clean.py, BGM RULE 55",
+   "bgm": "vale",
+   "nakli_skip": 33.7,
+   "dum": {
+    "line": "Half of the people you think of as friends do not see you as a friend back.",
+    "feel": "shock, a small sting, at once you count your friends in your head",
+    "retell": "Half of your friends would not call you a friend. And some you never think of would.",
+    "person": "the best friend: which half am I in?"
+   },
+   "share": {
+    "who": "best friend -> best friend",
+    "says": "which half am I in?",
+    "why": "us",
+    "at": 19.0
+   },
+   "watch": {
+    "question": "Half my friends are not my friends. And the good side of it?",
+    "pays": 103.5
+   },
+   "our_fact": [
+    "94% of friendship ties were expected to be mutual, 53% were (Almaatouq, Radaelli, Pentland, Shmueli, PLOS ONE 2016, 84 students, https://pmc.ncbi.nlm.nih.gov/articles/PMC4803335)"
+   ],
+   "fb_done": false,
+   "posted": false,
+   "crisp": {
+    "length": 19.8,
+    "first_sentence": 3.7,
+    "words_per_second": 4.21,
+    "longest_hole": 0
+   }
   }
  ],
  "auto_submit": true,

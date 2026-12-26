@@ -1,0 +1,292 @@
+{
+"pause": 0.55,
+"credit": "Bryson DeChambeau, two-time US Open champion\\NFiguring Out with Raj Shamani",
+"credit_y": 1800,
+"credit_len": 3.2,
+"grade": {
+"gamma": 1.24,
+"contrast": 1.05,
+"sat": 1.06,
+"bright": 0.0
+},
+"hold": 1.7,
+"punch": [],
+"y": 266,
+"src": "bry.mp4",
+"audio": "bry.f32",
+"words": "bry3.words.json",
+"ranges": [
+[
+213.0,
+214.32,
+"keep",
+216.66
+],
+[
+16.8,
+19.94,
+"keep"
+],
+[
+193.74,
+196.02,
+"keep"
+],
+[
+196.36,
+197.92,
+"keep"
+],
+[
+201.74,
+204.38,
+"keep"
+],
+[
+210.7,
+211.5,
+"keep"
+],
+[
+39.32,
+42.28,
+"keep"
+],
+[
+43.15,
+44.22,
+"keep"
+],
+[
+45.36,
+46.22,
+"keep"
+],
+[
+219.16,
+219.9,
+"keep"
+],
+[
+220.0,
+220.72,
+"keep"
+],
+[
+221.56,
+222.38,
+"keep"
+],
+[
+225.1,
+226.2,
+"keep"
+],
+[
+226.72,
+227.66,
+"keep"
+],
+[
+228.36,
+229.06,
+"keep"
+],
+[
+229.36,
+230.6,
+"keep"
+],
+[
+230.94,
+231.6,
+"keep"
+]
+],
+"crops": [
+[
+16.7,
+17.48,
+3.0,
+1212,
+232
+],
+[
+17.48,
+18.28,
+1.9,
+1108,
+118
+],
+[
+18.28,
+20.0,
+3.0,
+1212,
+232
+],
+[
+193.6,
+196.1,
+1.95,
+733,
+92
+],
+[
+196.2,
+198.1,
+2.6,
+815,
+185
+],
+[
+201.6,
+202.9,
+1.95,
+733,
+92
+],
+[
+202.9,
+204.5,
+2.6,
+805,
+185
+],
+[
+210.6,
+211.6,
+2.9,
+1240,
+200
+],
+[
+39.2,
+42.4,
+1.7,
+640,
+70
+],
+[
+43.0,
+44.3,
+2.3,
+735,
+180
+],
+[
+44.3,
+46.7,
+1.8,
+665,
+90
+],
+[
+219.1,
+221.5,
+2.1,
+1130,
+150
+],
+[
+221.5,
+222.5,
+2.6,
+1190,
+200
+],
+[
+225.0,
+226.3,
+2.3,
+1085,
+170
+],
+[
+226.6,
+229.1,
+2.6,
+1185,
+200
+],
+[
+229.2,
+230.8,
+2.1,
+1130,
+150
+],
+[
+230.8,
+231.8,
+2.9,
+1205,
+215
+],
+[
+216.5,
+218.1,
+2.15,
+1115,
+165
+]
+],
+"hook": "His dad died before he could *say this*",
+"hook_end": 3.3,
+"end": "Who do you need to *forgive*?",
+"gold": [
+"forgave",
+"cry",
+"loved",
+"forgive",
+"life.",
+"grudges"
+],
+"fix": {},
+"value": {
+"takeaway": "Call the person you hold a grudge against today and say one sentence: I forgive you",
+"said_at": 221.9,
+"on_screen": "need to forgive"
+},
+"share": {
+"who": "brother -> brother who does not talk to dad any more",
+"says": "call dad today",
+"why": "us",
+"at": 221.9
+},
+"watch": {
+"question": "What did he never get to say to his dad?",
+"pays": 203.8
+},
+"notes": [
+{
+"in": "caption",
+"text": "27% of American adults have cut off contact with a family member",
+"src": "Cornell University, 2020"
+}
+],
+"music": {
+"mood": "tender",
+"track": "bittersweet",
+"stop": [
+11.0,
+0.7
+],
+"lift": 11.74
+},
+"sfx": [],
+"post": {
+"episode": "FO582",
+"source": "Raj Shamani, Figuring Out FO582 with Bryson DeChambeau (YouTube 67AUqNeRf6U), 7811-8027",
+"caption": "His dad died before he could say this. 🕊️\nBryson DeChambeau, two-time US Open champion, on the talk he never had with his father: how much he had hurt him, and that he forgives him.\nGood to know: 27% of American adults have cut off contact with a family member (Cornell University, 2020).\nWho do you need to call today?\n\nBryson DeChambeau on Figuring Out with Raj Shamani (episode 582)\n#forgiveness #family #fatherandson #grudges",
+"our_fact": [
+"27% of Americans 18 and older had cut off contact with a family member (Karl Pillemer, Cornell University, 2020, https://news.cornell.edu/node/319960)"
+],
+"dum": {
+"line": "To anybody that's holding grudges, just forgive them. You got one life.",
+"feel": "a lump in the throat: a big champion covers his face and cries over his father",
+"retell": "His father died, and only then he told him: you hurt me, and I forgive you. Now he tells everybody, do it while they live.",
+"person": "the father, brother or sister you do not talk to any more"
+}
+}
+}
