@@ -106,11 +106,10 @@
    "20261224": 0,
    "20261225": 0
   },
-  "status": "ok",
+  "status": "check",
   "since": "2026-12-12",
   "checked": "2026-12-25T19:51Z",
-  "reason": "4 of the last 8 mature reels have reach < 50: 2026-12-24_elon_10_percent 0, 2026-12-16_rac_backflip_catch 0, 2026-12-16_jake_goat_fight 0, 2026-12-14_samham_huarache 0",
-  "cleared": "2026-12-26T19:53Z"
+  "reason": "4 of the last 8 mature reels have reach < 50: 2026-12-24_elon_10_percent 0, 2026-12-16_rac_backflip_catch 0, 2026-12-16_jake_goat_fight 0, 2026-12-14_samham_huarache 0"
  },
  "ig_slots": {
   "allowed": [

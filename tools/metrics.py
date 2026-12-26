@@ -133,8 +133,15 @@ def account_alarm(rows_by_reel, status_file, now, dry, last=8, low=50, min_age=1
         msgs.append("ACCOUNT DISTRIBUTION ALARM: " + st["account"]["reason"] +
                     " -> owner checks IG Account status (recommendations) before more reels are posted")
     elif st.get("account", {}).get("status") == "check":
-        st["account"].update(status="ok", cleared=now.strftime("%Y-%m-%dT%H:%MZ"))
-        msgs.append("account distribution back to normal (alarm cleared)")
+        # M145 (27 Dec 2026): the alarm was "cleared" on a run with NO Instagram rows and no IG post for 60 h - only old reels were left to count.
+        # Clear only when at least one reel posted AFTER the alarm started is in the count.
+        try: since_h = (now - datetime.strptime(st["account"].get("since") or "", "%Y-%m-%d").replace(tzinfo=timezone.utc)).total_seconds() / 3600
+        except Exception: since_h = 0
+        if any(h < since_h for _, _, h in recent):
+            st["account"].update(status="ok", cleared=now.strftime("%Y-%m-%dT%H:%MZ"))
+            msgs.append("account distribution back to normal (alarm cleared)")
+        else:
+            msgs.append(f"account alarm KEPT: no reel posted since {st['account'].get('since')} is in the count yet (M145)")
     if msgs and not dry:
         save_status(st, status_file)
     return msgs
