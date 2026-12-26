@@ -15,5 +15,9 @@ def src(t):
     return R[-1][1]
 O=[]
 for w,s,e in W:
-    m=min(e,s+.9); O.append(dict(w=w,s=round(src(s+.01),2),e=round(src(max(s+.05,m-.02)),2)))
+    m=min(e,s+.9); c=0.                                         # a word that begins a hair before a cut belongs to the piece behind the cut
+    for p,q in R:
+        c+=q-p
+        if s<c<(s+min(e,s+.4))/2+.02: s=c; break
+    O.append(dict(w=w,s=round(src(s+.01),2),e=round(src(max(s+.05,m-.02)),2)))
 json.dump(O,open(sys.argv[2],'w')); print(round(sum(e-s for s,e in R),2),'s'); print(' '.join('%s@%.2f'%(w,s) for w,s,e in W))
