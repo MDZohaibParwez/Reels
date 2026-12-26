@@ -24,9 +24,19 @@ def slots(n):
     return out
 
 
+def when(r):
+    """The own film's fixed time ("slot"). The posting task leaves it alone until then (27 Dec 2026: with fewer strong clips in the line, RULE 54, it would have gone out at noon)."""
+    m = re.match(r"(\d{4}-\d\d-\d\d \d\d:\d\d)", str(r.get("slot") or "")); return datetime.strptime(m.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=IST) if m else None
+
+
 def line(q):
+    """What goes out when: smallest order first, a film with a slot only from its slot on. An empty time is allowed (RULE 54)."""
     W = wait(q)
-    for r, s in zip(W, slots(len(W))): print(s.strftime("%d %b %H:%M"), "| order", r.get("order"), "|", r["id"], "|", r["hook"], "| OWN" if r.get("own") else "")
+    for s in slots(60):
+        if not W: break
+        r = next((r for r in W if not when(r) or when(r) <= s + timedelta(minutes=20)), None)
+        print(s.strftime("%d %b %H:%M"), "|", ("order %s | %s | %s%s" % (r.get("order"), r["id"], r["hook"], " | OWN" if r.get("own") else "")) if r else "empty")
+        if r: W.remove(r)
 
 
 AI = "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
