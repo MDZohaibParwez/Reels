@@ -1,0 +1,227 @@
+{
+"pause": 0.55,
+"credit": "Scott Galloway, professor and author\\NFiguring Out with Raj Shamani",
+"credit_y": 1800,
+"credit_len": 3.2,
+"grade": {
+"gamma": 1.34,
+"contrast": 1.05,
+"sat": 1.1,
+"bright": 0.0
+},
+"hold": 1.7,
+"punch": [],
+"y": 266,
+"src": "gal2.mp4",
+"audio": "gal.f32",
+"words": "gal2.words.json",
+"ranges": [
+[
+15.16,
+16.63,
+"keep"
+],
+[
+16.92,
+19.28,
+"keep"
+],
+[
+22.48,
+23.7,
+"keep"
+],
+[
+31.12,
+33.44,
+"keep"
+],
+[
+33.5,
+36.78,
+"keep"
+],
+[
+37.92,
+39.16,
+"keep"
+],
+[
+29.68,
+31.06,
+"keep"
+],
+[
+70.26,
+71.78,
+"keep"
+],
+[
+72.56,
+75.3,
+"keep"
+],
+[
+75.42,
+76.74,
+"keep"
+],
+[
+78.94,
+80.0,
+"keep"
+]
+],
+"crops": [
+[
+15.0,
+15.74,
+1.6,
+740,
+0
+],
+[
+15.74,
+16.7,
+2.9,
+974,
+134
+],
+[
+16.8,
+17.68,
+1.7,
+787,
+0
+],
+[
+17.68,
+19.4,
+2.7,
+900,
+122
+],
+[
+22.4,
+23.8,
+1.7,
+780,
+0
+],
+[
+31.0,
+33.47,
+1.42,
+645,
+0
+],
+[
+33.47,
+37.0,
+1.24,
+450,
+0
+],
+[
+37.8,
+39.2,
+2.9,
+974,
+148
+],
+[
+29.6,
+31.1,
+2.0,
+861,
+55
+],
+[
+70.2,
+72.76,
+2.3,
+821,
+82
+],
+[
+72.76,
+75.36,
+1.7,
+812,
+0
+],
+[
+75.36,
+76.9,
+2.7,
+930,
+122
+],
+[
+78.9,
+80.1,
+3.1,
+958,
+150
+]
+],
+"hook": "He still regrets saying *no to his son*",
+"hook_end": 3.9,
+"end": "Would you have *said yes?*",
+"gold": [
+"regrets",
+"basket",
+"offering,",
+"no.",
+"hated",
+"mistakes",
+"young."
+],
+"fix": {},
+"value": {
+"takeaway": "When your child asks for you tonight, say yes once more: one day they stop asking",
+"said_at": 38.2,
+"on_screen": "no to his son"
+},
+"share": {
+"who": "wife -> husband with a small child",
+"says": "we never say no to that again",
+"why": "us",
+"at": 38.2
+},
+"watch": {
+"question": "What did his little son offer him?",
+"pays": 36.1
+},
+"notes": [
+{
+"in": "caption",
+"text": "Babies need their own safe bed next to the parents' bed",
+"src": "American Academy of Pediatrics 2022, https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
+}
+],
+"music": {
+"mood": "tender",
+"track": "immersed",
+"stop": [
+10.62,
+1.27
+],
+"lift": 11.89
+},
+"sfx": [],
+"post": {
+"episode": "FO570",
+"source": "Raj Shamani, Figuring Out FO570 with Scott Galloway (YouTube d6mAi5kHsxc), 5895-5960",
+"caption": "He still regrets saying no to his son. 🧸\nScott Galloway's little boy came to his parents' bed at night with a basket of toy cars: let me sleep here and you can have them. They said no. Today he calls it one of his biggest mistakes.\nFor babies it is different: they need their own safe bed next to yours (American Academy of Pediatrics, 2022).\nWould you have said yes?\n\nScott Galloway on Figuring Out with Raj Shamani (episode 570)\n#parenting #momlife #dadlife #family",
+"our_fact": [
+"the AAP does not recommend bed sharing with a baby under any circumstances, but the same room (American Academy of Pediatrics 2022, https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx)"
+],
+"dum": {
+"line": "If you let me sleep with you guys, I'll give you this basket of cars. And we'd say no.",
+"feel": "it breaks the heart of everybody who has a small child",
+"retell": "His little son brought all he had, a basket of toy cars, to be allowed into his parents' bed. They said no, and he regrets it to this day.",
+"person": "the husband or wife with a small child, the own mother"
+}
+}
+}

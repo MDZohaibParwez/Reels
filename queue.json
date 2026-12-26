@@ -4450,7 +4450,7 @@
   {
    "id": "2026-12-26_bryson_father",
    "hook": "His dad died before he could [say this]",
-   "order": 13,
+   "order": 14,
    "caption": "His dad died before he could say this. 🕊️\nBryson DeChambeau, two-time US Open champion, on the talk he never had with his father: how much he had hurt him, and that he forgives him.\nGood to know: 27% of American adults have cut off contact with a family member (Cornell University, 2020).\nWho do you need to call today?\n\nBryson DeChambeau on Figuring Out with Raj Shamani (episode 582)\nMusic: \"Bittersweet\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#forgiveness #family #fatherandson #grudges",
    "source": "Raj Shamani, Figuring Out FO582 with Bryson DeChambeau (YouTube 67AUqNeRf6U), 7811-8027",
    "episode": "FO582",
@@ -4497,7 +4497,7 @@
   {
    "id": "2026-12-26_manson_no",
    "hook": "A narcissist can't handle [one word]",
-   "order": 14,
+   "order": 15,
    "caption": "A narcissist can't handle one word: no.\nMark Manson, author: tell them no and watch. They belittle you, argue, call you stupid. A confident person thanks you for it.\nGood to know: about 6 in 100 US adults had narcissistic personality disorder at some point in life (survey of 34,653 people, 2008). Only a professional can diagnose it.\nIf you are scared to say no to someone, that is already your answer.\nWho can't handle your no?\n\nMark Manson on Figuring Out with Raj Shamani (episode 503)\nMusic: \"Hitman\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#narcissist #toxicrelationships #boundaries #psychology",
    "source": "Raj Shamani, Figuring Out FO503 with Mark Manson (YouTube ig1VtIEFkcI), 2896-2928",
    "episode": "FO503",
@@ -4545,7 +4545,7 @@
    "id": "2026-12-27_own_never_admit",
    "own": true,
    "hook": "You do all 6 and [never admit it]",
-   "order": 15,
+   "order": 12,
    "caption": "You do all 6 and never admit it 😅\n1. \"haha\" with a straight face\n2. \"5 minutes away\" (from bed)\n3. winning the argument in the shower, 2 days late\n4. checking the same fridge again\n5. waving back at a wave that wasn't for you\n6. \"last video\"\n\nAnd number 1 is normal: in student diaries people laughed 30 times more often with others than alone (laughter researcher Robert Provine, 2000).\nWhich number are you?\n\nOur own film. Voice: AI.\nMusic: \"Carefree\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#relatable #funny #friends #sotrue",
    "source": "our own film: script, 3D pictures, music and sounds made here; sources in own/2026-12-27_never_admit/plan.json",
    "file": "clips/2026-12-27_own_never_admit.mp4",
@@ -4621,6 +4621,53 @@
     "first_sentence": 3.7,
     "words_per_second": 4.21,
     "longest_hole": 0
+   }
+  },
+  {
+   "id": "2026-12-27_galloway_cars",
+   "hook": "He still regrets saying [no to his son]",
+   "order": 13,
+   "caption": "He still regrets saying no to his son. 🧸\nScott Galloway's little boy came to his parents' bed at night with a basket of toy cars: let me sleep here and you can have them. They said no. Today he calls it one of his biggest mistakes.\nFor babies it is different: they need their own safe bed next to yours (American Academy of Pediatrics, 2022).\nWould you have said yes?\n\nScott Galloway on Figuring Out with Raj Shamani (episode 570)\nMusic: \"Immersed\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#parenting #momlife #dadlife #family",
+   "source": "Raj Shamani, Figuring Out FO570 with Scott Galloway (YouTube d6mAi5kHsxc), 5895-5960",
+   "episode": "FO570",
+   "file": "clips/2026-12-27_galloway_cars.mp4",
+   "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-27_galloway_cars.mp4",
+   "lane": "own page, Facebook views target",
+   "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
+   "platforms": [
+    "facebook"
+   ],
+   "approved": true,
+   "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'; chosen by RULE 54",
+   "edit": "tools/podcast.py + clean.py, BGM RULE 55",
+   "bgm": "immersed",
+   "nakli_skip": 31.8,
+   "dum": {
+    "line": "If you let me sleep with you guys, I'll give you this basket of cars. And we'd say no.",
+    "feel": "it breaks the heart of everybody who has a small child",
+    "retell": "His little son brought all he had, a basket of toy cars, to be allowed into his parents' bed. They said no, and he regrets it to this day.",
+    "person": "the husband or wife with a small child, the own mother"
+   },
+   "share": {
+    "who": "wife -> husband with a small child",
+    "says": "we never say no to that again",
+    "why": "us",
+    "at": 38.2
+   },
+   "watch": {
+    "question": "What did his little son offer him?",
+    "pays": 36.1
+   },
+   "our_fact": [
+    "the AAP does not recommend bed sharing with a baby under any circumstances, but the same room (American Academy of Pediatrics 2022, https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx)"
+   ],
+   "fb_done": false,
+   "posted": false,
+   "crisp": {
+    "length": 21.7,
+    "first_sentence": 1.4,
+    "words_per_second": 4.55,
+    "longest_hole": 0.66
    }
   }
  ],
