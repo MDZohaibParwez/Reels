@@ -2166,4 +2166,9 @@ CAM scores (profile 4/15 for all): mel_husband **73** (hook 18: confession + her
 2. Older numbers that no longer count: captions at the top (RULE 46/47: y 266-335), "headroom 320", music -20..-24 dB, title in ExtraBold.
 3. Not taken over, on purpose: dark stroke or light box behind words (his orders of 22 and 24 Dec), trending songs inside the file (they belong to labels, the automatic upload cannot add them), points as a reason to hold a finished reel (24 Dec).
 4. The guides call for things we do not have yet: 10 pieces of music per mood (now 15 in all) and a place for the clean versions. Work on both, step by step.
+5. **The first four clips in the standard (27 Dec, night) - what the first try got wrong.** The new frames looked calmer, but the test audience left earlier: 41.2 (narcissist), 34.6 (father), 34.3 (friends) against 33.0-33.7 in the old layout. Reason: smaller faces and small zoom steps in a dark picture are not noticed as a change, so the first 3 seconds stood still. Repair: as long as only the title stands there the face is really big (960-980 px, "cy" 950-960) and alternates with the listener's face or with a medium shot that stands low and fills the frame (520 px, "cy" 1030): 32.6 / 31.9 / 31.9, toy cars 32.8. `tools/pretest.py` shows the number before the film is made (25 seconds instead of two minutes).
+6. A pop-up of the show in the source ("subscribe" bar) is not hidden by leaving the lower third black: take the listener, a closer shot or another second.
+7. The second listener (`tools/sync_check.py`) found a word 0.35 s too early that nobody had seen on the stills. It runs on every finished film.
+8. When only the picture changes inside a sentence, the voice runs through without a gap (borders on whole frames, no fade): built into podcast.py and clean.py.
+9. Compare after 24 and 48 hours: these four (new layout) against drk_divorce, evy_phone_rang, mel_regret (old layout).
 

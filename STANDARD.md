@@ -34,7 +34,7 @@ What serves none of these beats is cut out. No logo intro, no greeting.
 ## 4. Cuts (A stage 3)
 - pauses, filler words, dead air out [code: crisp.py]
 - a new picture every 1.5-3 s; the first 3 s may be faster (0.7-1.5 s) [code: no shot under 0.65 s, none over 4.5 s, the average fits the kind]
-- **the first 3 seconds** [code: `tools/pretest.py` asks the test audience with stills, before the film is made]: while only the title stands there, the face may be really big ("shots": [from, to, 980, {"cy": 960}]), then wide, then big again; or the face of the listener between two sentences (range with a fourth value = picture from another second). In a dark picture a small zoom is not noticed as a change.
+- **the first 3 seconds** [code: `tools/pretest.py` asks the test audience with stills, before the film is made]: while only the title stands there, the face may be really big ("shots": [from, to, 980, {"cy": 960}]), then a medium shot that stands low and still fills the frame ([from, to, 520, {"cy": 1030}]), then big again; or the face of the listener between two sentences (range with a fourth value = picture from another second). In a dark picture a small zoom is not noticed as a change.
 - when only the picture changes, the voice runs through without a gap [code]
 - average shot: knowledge 2-3 s calm | news 1.5-2.5 s urgent | story 2-4 s emotional | trend 0.7-1.5 s fast
 - jump cuts for talking heads, match cuts between places, J and L cuts (sound leads or trails; plan: fourth value in a range = picture from another second) [hand]

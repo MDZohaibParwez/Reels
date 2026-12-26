@@ -1,282 +1,321 @@
 {
-"pause": 0.55,
-"credit": "Mark Manson, author\\NFiguring Out with Raj Shamani",
-"credit_len": 3.2,
-"hold": 1.7,
-"src": "man.mp4",
-"audio": "man.f32",
-"words": "man2.words.json",
-"ranges": [
-[
-29.93,
-33.66,
-"keep"
-],
-[
-21.84,
-22.56,
-"keep"
-],
-[
-27.43,
-29.26,
-"keep"
-],
-[
-36.03,
-37.8,
-"keep"
-],
-[
-39.17,
-40.46,
-"keep"
-],
-[
-43.61,
-45.38,
-"keep"
-],
-[
-45.74,
-46.52,
-"keep"
-],
-[
-47.84,
-50.6,
-"keep"
-],
-[
-51.5,
-53.08,
-"keep"
-]
-],
-"hook": "A narcissist can't handle *one word*",
-"hook_end": 3.72,
-"end": "Who can't handle *your no*?",
-"gold": [
-"belittle",
-"stupid,",
-"no.",
-"narcissist",
-"confident",
-"wrong.",
-"thank"
-],
-"fix": {},
-"value": {
-"takeaway": "Say no to one small thing and watch what happens: a confident person stays calm, a narcissist attacks",
-"said_at": 22.2,
-"on_screen": "one word"
-},
-"share": {
-"who": "best friend -> best friend with a difficult boyfriend or boss",
-"says": "say no to him once and watch",
-"why": "us",
-"at": 22.2
-},
-"watch": {
-"question": "Same word, two people: who attacks and who says thank you?",
-"pays": 48.6
-},
-"notes": [
-{
-"in": "caption",
-"text": "About 6 in 100 US adults had narcissistic personality disorder at some point in life (34,653 people asked)",
-"src": "Grant et al., Journal of Clinical Psychiatry 2008, https://pubmed.ncbi.nlm.nih.gov/18557663/"
-}
-],
-"music": {
-"mood": "drive",
-"track": "hitman",
-"stop": [
-11.72,
-0.45
-],
-"lift": 12.18,
-"stops": [
-[
-3.68,
-0.72
-]
-]
-},
-"sfx": [],
-"post": {
-"episode": "FO503",
-"source": "Raj Shamani, Figuring Out FO503 with Mark Manson (YouTube ig1VtIEFkcI), 2896-2928",
-"caption": "A narcissist can't handle one word: no.\nMark Manson, author: tell them no and watch. They belittle you, argue, call you stupid. A confident person thanks you for it.\nIt is a test for daily life, not a diagnosis. Good to know: about 6 in 100 US adults had narcissistic personality disorder at some point in life (survey of 34,653 people, 2008).\nIf you are scared to say no to someone, that is already your answer.\nWho can't handle your no?\n\nMark Manson on Figuring Out with Raj Shamani (episode 503)\n#narcissist #toxicrelationships #boundaries #psychology",
-"our_fact": [
-"lifetime prevalence of narcissistic personality disorder in US adults 6.2%, 34,653 adults interviewed (Stinson, Grant et al., J Clin Psychiatry 2008, https://pubmed.ncbi.nlm.nih.gov/18557663/)"
-],
-"dum": {
-"line": "They're gonna belittle you, they're gonna argue with you, they're gonna tell you you're stupid. Tell them no.",
-"feel": "that is exactly him: a cold shiver of recognising somebody",
-"retell": "Say no to a person once. A narcissist attacks you, a confident person says thank you.",
-"person": "the ex, the boss or the mother-in-law who never accepts a no"
-},
-"spectacle": "he speaks with lowered lids, face large in the picture"
-},
-"shots": [
-[
-29.9,
-30.98,
-"mid"
-],
-[
-30.98,
-31.93,
-"close",
-{
-"bottom": 862
-}
-],
-[
-31.93,
-32.98,
-"mid",
-{
-"bottom": 862
-}
-],
-[
-32.98,
-33.7,
-"close",
-{
-"bottom": 862
-}
-],
-[
-21.8,
-22.6,
-"wide"
-],
-[
-27.4,
-29.3,
-"close"
-],
-[
-35.9,
-38.5,
-"mid"
-],
-[
-39.1,
-40.6,
-"close"
-],
-[
-43.5,
-45.5,
-"mid"
-],
-[
-45.6,
-46.6,
-"mid"
-],
-[
-47.8,
-50.7,
-"close"
-],
-[
-51.4,
-54,
-"mid"
-]
-],
-"size": 104,
-"frame": {
-"topic": "how to tell a narcissist from a confident person",
-"why_now": "the word is used for everybody, few know a simple test",
-"who": "people with a partner, boss or relative who never accepts a no",
-"knows": "narcissists seem confident",
-"question": "How does a person react when I say no?"
-},
-"story": {
-"kind": "knowledge",
-"beats": [
-{
-"t": "00.0-03.7",
-"beat": "hook",
-"what": "they belittle you, argue, call you stupid"
-},
-{
-"t": "03.7-06.3",
-"beat": "context",
-"what": "the word is no, a narcissist does not tolerate it"
-},
-{
-"t": "06.3-09.3",
-"beat": "proof 1",
-"what": "a confident person: okay, let us talk"
-},
-{
-"t": "09.3-11.1",
-"beat": "proof 2",
-"what": "a confident person admits he is wrong"
-},
-{
-"t": "14.7-16.2",
-"beat": "meaning",
-"what": "a narcissist does none of that"
-}
-],
-"reveal": "a confident person thanks you"
-},
-"ledger": [
-{
-"id": "C1",
-"claim": "Tell them no. A narcissist will not tolerate it: they belittle you, argue, tell you you are stupid",
-"type": "quote",
-"status": "verified",
-"tier": "T1",
-"sources": [
-"https://www.youtube.com/watch?v=ig1VtIEFkcI"
-],
-"safe": "Mark Manson: tell them no and watch",
-"note": "heard in the footage, 2896-2928 s; order changed, meaning the same"
-},
-{
-"id": "C2",
-"claim": "A confident person thanks you, a narcissist does none of that",
-"type": "opinion",
-"status": "verified",
-"tier": "T1",
-"sources": [
-"https://www.youtube.com/watch?v=ig1VtIEFkcI"
-],
-"safe": "his view, a test for daily life, not a diagnosis",
-"note": "opinion of an author, no study claimed"
-},
-{
-"id": "C3",
-"claim": "About 6 in 100 US adults (6.2%) had narcissistic personality disorder at some point in life",
-"type": "number",
-"status": "verified",
-"tier": "T1",
-"sources": [
-"https://pubmed.ncbi.nlm.nih.gov/18557663/"
-],
-"safe": "About 6 in 100 US adults had narcissistic personality disorder at some point in life (survey of 34,653 people, 2008)",
-"note": "page opened 27 Dec 2026: J Clin Psychiatry 2008, 34,653 adults, 7.7% of men and 4.8% of women; other studies found less"
-},
-{
-"id": "C4",
-"claim": "Mark Manson is an author",
-"type": "name",
-"status": "verified",
-"tier": "T1",
-"sources": [
-"https://www.youtube.com/watch?v=ig1VtIEFkcI"
-],
-"safe": "author",
-"note": "introduced at 15 s as New York Times bestselling author"
-}
-]
+ "pause": 0.55,
+ "credit": "Mark Manson, author\\NFiguring Out with Raj Shamani",
+ "credit_len": 3.2,
+ "hold": 1.7,
+ "src": "man.mp4",
+ "audio": "man.f32",
+ "words": "man2.words.json",
+ "ranges": [
+  [
+   29.93,
+   30.6,
+   "keep"
+  ],
+  [
+   30.6,
+   31.3,
+   "keep",
+   9.05
+  ],
+  [
+   31.3,
+   31.95,
+   "keep"
+  ],
+  [
+   31.95,
+   32.78,
+   "keep",
+   10.05
+  ],
+  [
+   32.78,
+   33.66,
+   "keep"
+  ],
+  [
+   21.84,
+   22.56,
+   "keep"
+  ],
+  [
+   27.43,
+   29.26,
+   "keep"
+  ],
+  [
+   36.03,
+   37.8,
+   "keep"
+  ],
+  [
+   39.17,
+   40.46,
+   "keep"
+  ],
+  [
+   43.61,
+   45.38,
+   "keep"
+  ],
+  [
+   45.74,
+   46.52,
+   "keep"
+  ],
+  [
+   47.84,
+   50.6,
+   "keep"
+  ],
+  [
+   51.5,
+   53.08,
+   "keep"
+  ]
+ ],
+ "hook": "A narcissist can't handle *one word*",
+ "hook_end": 3.72,
+ "end": "Who can't handle *your no*?",
+ "gold": [
+  "belittle",
+  "stupid,",
+  "no.",
+  "narcissist",
+  "confident",
+  "wrong.",
+  "thank"
+ ],
+ "fix": {},
+ "value": {
+  "takeaway": "Say no to one small thing and watch what happens: a confident person stays calm, a narcissist attacks",
+  "said_at": 22.2,
+  "on_screen": "one word"
+ },
+ "share": {
+  "who": "best friend -> best friend with a difficult boyfriend or boss",
+  "says": "say no to him once and watch",
+  "why": "us",
+  "at": 22.2
+ },
+ "watch": {
+  "question": "Same word, two people: who attacks and who says thank you?",
+  "pays": 48.6
+ },
+ "notes": [
+  {
+   "in": "caption",
+   "text": "About 6 in 100 US adults had narcissistic personality disorder at some point in life (34,653 people asked)",
+   "src": "Grant et al., Journal of Clinical Psychiatry 2008, https://pubmed.ncbi.nlm.nih.gov/18557663/"
+  }
+ ],
+ "music": {
+  "mood": "drive",
+  "track": "hitman",
+  "stop": [
+   11.72,
+   0.45
+  ],
+  "lift": 12.18,
+  "stops": [
+   [
+    3.68,
+    0.72
+   ]
+  ]
+ },
+ "sfx": [],
+ "post": {
+  "episode": "FO503",
+  "source": "Raj Shamani, Figuring Out FO503 with Mark Manson (YouTube ig1VtIEFkcI), 2896-2928",
+  "caption": "A narcissist can't handle one word: no.\nMark Manson, author: tell them no and watch. They belittle you, argue, call you stupid. A confident person thanks you for it.\nIt is a test for daily life, not a diagnosis. Good to know: about 6 in 100 US adults had narcissistic personality disorder at some point in life (survey of 34,653 people, 2008).\nWho can't handle your no?\n\nMark Manson on Figuring Out with Raj Shamani (episode 503)\n#narcissist #toxicrelationships #boundaries #psychology",
+  "our_fact": [
+   "lifetime prevalence of narcissistic personality disorder in US adults 6.2%, 34,653 adults interviewed (Stinson, Grant et al., J Clin Psychiatry 2008, https://pubmed.ncbi.nlm.nih.gov/18557663/)"
+  ],
+  "dum": {
+   "line": "They're gonna belittle you, they're gonna argue with you, they're gonna tell you you're stupid. Tell them no.",
+   "feel": "that is exactly him: a cold shiver of recognising somebody",
+   "retell": "Say no to a person once. A narcissist attacks you, a confident person says thank you.",
+   "person": "the ex, the boss or the mother-in-law who never accepts a no"
+  },
+  "spectacle": "he speaks with lowered lids, face large in the picture"
+ },
+ "shots": [
+  [
+   29.9,
+   30.7,
+   980,
+   {
+    "cy": 960
+   }
+  ],
+  [
+   8.9,
+   9.95,
+   "mid",
+   "L"
+  ],
+  [
+   31.2,
+   32.0,
+   980,
+   {
+    "bottom": 862,
+    "cy": 960
+   }
+  ],
+  [
+   9.96,
+   11.1,
+   "close",
+   "L"
+  ],
+  [
+   32.7,
+   33.7,
+   980,
+   {
+    "bottom": 862,
+    "cy": 960
+   }
+  ],
+  [
+   21.8,
+   22.6,
+   "wide"
+  ],
+  [
+   27.4,
+   29.3,
+   "close"
+  ],
+  [
+   35.9,
+   38.5,
+   "mid"
+  ],
+  [
+   39.1,
+   40.6,
+   "close"
+  ],
+  [
+   43.5,
+   45.5,
+   "mid"
+  ],
+  [
+   45.6,
+   46.6,
+   "mid"
+  ],
+  [
+   47.8,
+   50.7,
+   "close"
+  ],
+  [
+   51.4,
+   54,
+   "mid"
+  ]
+ ],
+ "size": 104,
+ "frame": {
+  "topic": "how to tell a narcissist from a confident person",
+  "why_now": "the word is used for everybody, few know a simple test",
+  "who": "people with a partner, boss or relative who never accepts a no",
+  "knows": "narcissists seem confident",
+  "question": "How does a person react when I say no?"
+ },
+ "story": {
+  "kind": "knowledge",
+  "beats": [
+   {
+    "t": "00.0-03.7",
+    "beat": "hook",
+    "what": "they belittle you, argue, call you stupid"
+   },
+   {
+    "t": "03.7-06.3",
+    "beat": "context",
+    "what": "the word is no, a narcissist does not tolerate it"
+   },
+   {
+    "t": "06.3-09.3",
+    "beat": "proof 1",
+    "what": "a confident person: okay, let us talk"
+   },
+   {
+    "t": "09.3-11.1",
+    "beat": "proof 2",
+    "what": "a confident person admits he is wrong"
+   },
+   {
+    "t": "14.7-16.2",
+    "beat": "meaning",
+    "what": "a narcissist does none of that"
+   }
+  ],
+  "reveal": "a confident person thanks you"
+ },
+ "ledger": [
+  {
+   "id": "C1",
+   "claim": "Tell them no. A narcissist will not tolerate it: they belittle you, argue, tell you you are stupid",
+   "type": "quote",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=ig1VtIEFkcI"
+   ],
+   "safe": "Mark Manson: tell them no and watch",
+   "note": "heard in the footage, 2896-2928 s; order changed, meaning the same"
+  },
+  {
+   "id": "C2",
+   "claim": "A confident person thanks you, a narcissist does none of that",
+   "type": "opinion",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=ig1VtIEFkcI"
+   ],
+   "safe": "his view, a test for daily life, not a diagnosis",
+   "note": "opinion of an author, no study claimed"
+  },
+  {
+   "id": "C3",
+   "claim": "About 6 in 100 US adults (6.2%) had narcissistic personality disorder at some point in life",
+   "type": "number",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/18557663/"
+   ],
+   "safe": "About 6 in 100 US adults had narcissistic personality disorder at some point in life (survey of 34,653 people, 2008)",
+   "note": "page opened 27 Dec 2026: J Clin Psychiatry 2008, 34,653 adults, 7.7% of men and 4.8% of women; other studies found less"
+  },
+  {
+   "id": "C4",
+   "claim": "Mark Manson is an author",
+   "type": "name",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=ig1VtIEFkcI"
+   ],
+   "safe": "author",
+   "note": "introduced at 15 s as New York Times bestselling author"
+  }
+ ],
+ "checked": {
+  "mute_hook": "title 'A narcissist can't handle one word' complete in the first picture; which word it is stays open until 4.2 s",
+  "synced": "second listener: middle difference 0.02 s; 'will' after the silence measured at 12.2 s by loudness, the caption is right there; 'going to' is written as he says it: gonna",
+  "thumbnail": "first picture: big face, mouth speaking, title in two lines in the safe zone",
+  "faces": "20 stills looked at: skin the same in all shots, no pop-up and no logo of the show visible, the listener looks calm and natural",
+  "names": "Mark Manson, author, episode 503; 6 in 100 with the size of the survey and the year in the caption",
+  "fair": "no person is called a narcissist, the listener is only shown listening; the caption says: a test for daily life, not a diagnosis"
+ }
 }
