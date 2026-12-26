@@ -77,7 +77,8 @@ def look(rgb, wall, sat=1.03):
 
 
 def auto_crops(P, src_size=(1920, 1080)):
-    """"shots": [[from, to, "wide" | "mid" | "close", side], ...] in seconds of the source -> [[from, to, zoom, x0, y0, {...}], ...] from the real face. side: "L" / "R" when two people are in the picture, a number = pixels sideways, {"bottom": y} = hide what lies lower in the source, {"sat": .85} = this camera is too colourful next to the others.
+    """"shots": [[from, to, "wide" | "mid" | "close", side], ...] in seconds of the source -> [[from, to, zoom, x0, y0, {...}], ...] from the real face. side: "L" / "R" when two people are in the picture, a number = pixels sideways, {"bottom": y} = hide what lies lower in the source, {"sat": .85} = this camera is too colourful next to the others,
+    {"cy": 960} = face centre lower and with a size of up to 980 px really big: only in shots that run completely under the title, where no caption stands (the strong jump of the first 3 seconds).
     The face centre lands at y 850, so that head and chin stay between title and captions. The colour look of every shot comes from the real skin."""
     C, K = [], []
     for s in P["shots"]:
@@ -88,7 +89,7 @@ def auto_crops(P, src_size=(1920, 1080)):
             if f[0] not in best or f[3] * f[4] > best[f[0]][3] * best[f[0]][4]: best[f[0]] = f
         if not best: sys.exit("no face found between %.2f and %.2f" % (a, b))
         cx, cy, h = (float(np.median([v(f) for f in best.values()])) for v in (lambda f: f[1] + f[3] / 2, lambda f: f[2] + f[4] / 2, lambda f: f[4])); z = (SIZE[k] if isinstance(k, str) else k) / h; z = min(max(z, 1.12), 3.4)      # never smaller than 1.12: the picture stays big
-        w = 1080 / z; x0 = min(max(cx - w / 2 + dx, 0), src_size[0] - w); y0 = cy - (850 - HEAD) / z; c, wall = skin(P["src"], best[sorted(best)[len(best) // 2]]); K.append((c, wall, h)); C.append([a, b, round(z, 3), round(x0), round(y0), dict(next((v for v in s[3:] if isinstance(v, dict)), {}))])
+        w = 1080 / z; x0 = min(max(cx - w / 2 + dx, 0), src_size[0] - w); cfg = next((v for v in s[3:] if isinstance(v, dict)), {}); y0 = cy - (cfg.get("cy", 850) - HEAD) / z; c, wall = skin(P["src"], best[sorted(best)[len(best) // 2]]); K.append((c, wall, h)); C.append([a, b, round(z, 3), round(x0), round(y0), {k_: v for k_, v in cfg.items() if k_ != "cy"}])
     done = []                                                         # shots of the same camera get exactly the same colour
     for i, (c, wall, h) in enumerate(K):
         m = [j for j, (d, _, hh) in enumerate(K) if abs(d[1] / d[0] - c[1] / c[0]) < .05 and abs(d[2] / d[0] - c[2] / c[0]) < .07 and abs(d[0] - c[0]) < .06]; C[i][5]["eq"] = look(np.mean([K[j][0] for j in m], 0), float(np.mean([K[j][1] for j in m])), C[i][5].pop("sat", 1.03))

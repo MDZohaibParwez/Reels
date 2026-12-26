@@ -145,7 +145,10 @@ def main():
     words, t0, cuts, voice = [], 0.0, [0.0], []
     for i, p in enumerate(S["pieces"]):
         p["n"] = round((p["e"] - p["s"]) * FPS); d = p["n"] / FPS; a = sound(p["src"], max(p["s"] - p.get("t0", 0), 0), d + .05)[: int(d * SR)]; a = np.vstack([a, np.zeros((int(d * SR) - len(a), 2), np.float32)]) if len(a) < int(d * SR) else a
-        f = int(.008 * SR); a[:f] *= np.linspace(0, 1, f)[:, None]; a[-f:] *= np.linspace(1, 0, f)[:, None]; voice.append(a)
+        f = int(.008 * SR); z = S["pieces"]; same = lambda x, y: x["src"] == y["src"] and abs(x["s"] + round((x["e"] - x["s"]) * FPS) / FPS - y["s"]) < .0004      # the voice runs on under a new picture: no fade there
+        if not (i and same(z[i - 1], p)): a[:f] *= np.linspace(0, 1, f)[:, None]
+        if not (i + 1 < len(z) and same(p, z[i + 1])): a[-f:] *= np.linspace(1, 0, f)[:, None]
+        voice.append(a)
         for q in S["words"]:
             if p["s"] - .06 <= q["s"] < p["e"] - .04: words.append({"w": q["w"], "s": t0 + max(q["s"] - p["s"], 0), "e": t0 + min(q["e"], p["e"]) - p["s"], "p": i})
         t0 += d; cuts.append(round(t0, 3))
