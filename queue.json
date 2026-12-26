@@ -4103,7 +4103,12 @@
       ],
       "ai_voice": true,
       "ai_label": "mark in the file",
-      "slot": "2026-12-26 05:52 IST"
+      "slot": "2026-12-26 05:52 IST",
+      "fb_done": true,
+      "fb_video_id": "2303058901089014",
+      "fb_posted_at": "2026-12-26 05:54 IST",
+      "posted": true,
+      "posted_at": "2026-12-26T00:24:40Z"
     }
   ],
   "auto_submit": true,
