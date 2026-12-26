@@ -2815,8 +2815,9 @@
       "fb_reactions": 0,
       "fb_reactions_checked_at": "2026-12-24T19:58:00Z",
       "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139",
-      "fb_views": 481,
-      "fb_views_at": "2026-12-26 09:01"
+      "fb_views": 1005,
+      "fb_views_at": "2026-12-26 18:46",
+      "fb_views_small": 482
     },
     {
       "id": "2026-12-17_mypip_art_student",
@@ -2947,10 +2948,11 @@
       "platforms": [
         "facebook"
       ],
-      "fb_views": 22,
-      "fb_views_at": "2026-12-26 09:01",
+      "fb_views": 80,
+      "fb_views_at": "2026-12-26 18:46",
       "fb_done": true,
-      "fb_posted_at": "2026-12-22 17:58 IST"
+      "fb_posted_at": "2026-12-22 17:58 IST",
+      "fb_views_small": 22
     },
     {
       "id": "2026-12-23_airrack_7_cents",
@@ -3176,8 +3178,9 @@
       "fb_reactions": 4,
       "fb_reactions_checked_at": "2026-12-24T19:58:00Z",
       "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139",
-      "fb_views": 405,
-      "fb_views_at": "2026-12-26 09:01"
+      "fb_views": 868,
+      "fb_views_at": "2026-12-26 18:46",
+      "fb_views_small": 406
     },
     {
       "id": "2026-12-24_elon_18_years",
@@ -3344,8 +3347,9 @@
       "fb_reactions": 0,
       "fb_reactions_checked_at": "2026-12-24T19:58:00Z",
       "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139",
-      "fb_views": 5,
-      "fb_views_at": "2026-12-26 09:01"
+      "fb_views": 37,
+      "fb_views_at": "2026-12-26 18:46",
+      "fb_views_small": 7
     },
     {
       "id": "2026-12-24_elon_10_percent",
@@ -3392,8 +3396,9 @@
       "fb_reactions": 15,
       "fb_reactions_checked_at": "2026-12-24T19:58:00Z",
       "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139",
-      "fb_views": 438,
-      "fb_views_at": "2026-12-26 09:01"
+      "fb_views": 1029,
+      "fb_views_at": "2026-12-26 18:46",
+      "fb_views_small": 439
     },
     {
       "id": "2026-12-24_elon_joke",
@@ -3448,8 +3453,9 @@
       "fb_posted_at": "2026-12-25 08:54 IST",
       "posted": true,
       "posted_at": "2026-12-25T03:24:35Z",
-      "fb_views": 3918,
-      "fb_views_at": "2026-12-26 09:01"
+      "fb_views": 6113,
+      "fb_views_at": "2026-12-26 18:46",
+      "fb_views_small": 3925
     },
     {
       "id": "2026-12-25_evy_lie",
@@ -3464,12 +3470,14 @@
       "platforms": [
         "facebook"
       ],
-      "approved": true,
+      "approved": false,
       "edit": "tools/podcast.py + clean.py",
       "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'",
       "nakli_skip": 32.3,
       "cutaway": "the host asks the question; she (the hook person) is frame 0 and comes back at 1.9 s",
-      "ab_test": "host"
+      "ab_test": "host",
+      "reserve": true,
+      "hold_note": "RESERVE (RULE 54, one podcast = one clip): no dum test in the entry (dum: line, feel, retell, person)"
     },
     {
       "id": "2026-12-25_michelle_full_pay",
@@ -3494,8 +3502,9 @@
       "fb_posted_at": "2026-12-25 12:55 IST",
       "posted": true,
       "posted_at": "2026-12-25T07:25:00Z",
-      "fb_views": 161,
-      "fb_views_at": "2026-12-26 09:01"
+      "fb_views": 339,
+      "fb_views_at": "2026-12-26 18:46",
+      "fb_views_small": 164
     },
     {
       "id": "2026-12-25_evy_choice",
@@ -3510,12 +3519,14 @@
       "platforms": [
         "facebook"
       ],
-      "approved": true,
+      "approved": false,
       "edit": "tools/podcast.py + clean.py",
       "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'",
       "nakli_skip": 29.6,
       "cutaway": "both sit in frame from frame 0; 0.8 s of the host listening while her voice goes on",
-      "ab_test": "host"
+      "ab_test": "host",
+      "reserve": true,
+      "hold_note": "RESERVE (RULE 54, one podcast = one clip): no dum test in the entry (dum: line, feel, retell, person)"
     },
     {
       "id": "2026-12-25_evy_two_words",
@@ -3530,12 +3541,14 @@
       "platforms": [
         "facebook"
       ],
-      "approved": true,
+      "approved": false,
       "edit": "tools/podcast.py + clean.py",
       "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'",
       "nakli_skip": 33.5,
       "cutaway": "0.8 s of the host listening while her voice goes on; she is frame 0",
-      "ab_test": "host"
+      "ab_test": "host",
+      "reserve": true,
+      "hold_note": "RESERVE (RULE 54, one podcast = one clip): no dum test in the entry (dum: line, feel, retell, person)"
     },
     {
       "id": "2026-12-25_evy_voice",
@@ -3550,11 +3563,13 @@
       "platforms": [
         "facebook"
       ],
-      "approved": true,
+      "approved": false,
       "edit": "tools/podcast.py + clean.py",
       "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'",
       "nakli_skip": 39.2,
-      "ab_test": "own"
+      "ab_test": "own",
+      "reserve": true,
+      "hold_note": "RESERVE (RULE 54, one podcast = one clip): no dum test in the entry (dum: line, feel, retell, person)"
     },
     {
       "id": "2026-12-25_evy_thief",
@@ -3569,11 +3584,13 @@
       "platforms": [
         "facebook"
       ],
-      "approved": true,
+      "approved": false,
       "edit": "tools/podcast.py + clean.py",
       "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'",
       "nakli_skip": 38.9,
-      "ab_test": "own"
+      "ab_test": "own",
+      "reserve": true,
+      "hold_note": "RESERVE (RULE 54, one podcast = one clip): no dum test in the entry (dum: line, feel, retell, person)"
     },
     {
       "id": "2026-12-25_mel_husband",
@@ -3597,9 +3614,10 @@
       "fb_posted_at": "2026-12-25 05:54 IST",
       "posted": true,
       "posted_at": "2026-12-25T00:24:51Z",
-      "fb_views": 26090,
-      "fb_views_at": "2026-12-26 09:01",
-      "fb_verdict": "DOUBLE (26 Dec 09:00): 26,090 views @27 h, 840 @19 h. Next: same person, same theme (husband / control)."
+      "fb_views": 53503,
+      "fb_views_at": "2026-12-26 18:46",
+      "fb_verdict": "DOUBLE (26 Dec 09:00): 26,090 views @27 h, 840 @19 h. Next: same person, same theme (husband / control).",
+      "fb_views_small": 27493
     },
     {
       "id": "2026-12-25_mel_debt",
@@ -3614,10 +3632,12 @@
       "platforms": [
         "facebook"
       ],
-      "approved": true,
+      "approved": false,
       "edit": "tools/podcast.py + clean.py",
       "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'",
-      "nakli_skip": 39.0
+      "nakli_skip": 39.0,
+      "reserve": true,
+      "hold_note": "RESERVE (RULE 54, one podcast = one clip): no dum test in the entry (dum: line, feel, retell, person)"
     },
     {
       "id": "2026-12-25_mel_tuesday",
@@ -3632,10 +3652,12 @@
       "platforms": [
         "facebook"
       ],
-      "approved": true,
+      "approved": false,
       "edit": "tools/podcast.py + clean.py",
       "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'",
-      "nakli_skip": 39.1
+      "nakli_skip": 39.1,
+      "reserve": true,
+      "hold_note": "RESERVE (RULE 54, one podcast = one clip): no dum test in the entry (dum: line, feel, retell, person)"
     },
     {
       "id": "2026-12-25_mel_casket",
@@ -3650,10 +3672,12 @@
       "platforms": [
         "facebook"
       ],
-      "approved": true,
+      "approved": false,
       "edit": "tools/podcast.py + clean.py",
       "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'",
-      "nakli_skip": 40.2
+      "nakli_skip": 40.2,
+      "reserve": true,
+      "hold_note": "RESERVE (RULE 54, one podcast = one clip): no dum test in the entry (dum: line, feel, retell, person)"
     },
     {
       "id": "2026-12-25_mel_adult",
@@ -3668,10 +3692,12 @@
       "platforms": [
         "facebook"
       ],
-      "approved": true,
+      "approved": false,
       "edit": "tools/podcast.py + clean.py",
       "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'",
-      "nakli_skip": 39.6
+      "nakli_skip": 39.6,
+      "reserve": true,
+      "hold_note": "RESERVE (RULE 54, one podcast = one clip): no dum test in the entry (dum: line, feel, retell, person)"
     },
     {
       "id": "2026-12-25_dhar_first_dollar",
@@ -3701,7 +3727,7 @@
       "platforms": [
         "facebook"
       ],
-      "approved": true,
+      "approved": false,
       "approved_by": "night maker 2026-12-25 (RULE 42)",
       "posted": false,
       "edit": "tools/talk.py + clean.py (RULE 46/47)",
@@ -3713,7 +3739,9 @@
           "adds our own context (>= 3 sourced notes, >= 6 s; IG originality rule, M114)  (0 notes, 0.0 s -> add scenes.json \"context\" facts the clip does not say and re-render (RULE 26))"
         ],
         "by": "tools/lane_gate.py (M138)"
-      }
+      },
+      "reserve": true,
+      "hold_note": "RESERVE (RULE 54, one podcast = one clip): no dum test in the entry (dum: line, feel, retell, person)"
     },
     {
       "id": "2026-12-25_suni_286_days",
@@ -3743,7 +3771,7 @@
       "platforms": [
         "facebook"
       ],
-      "approved": true,
+      "approved": false,
       "approved_by": "night maker 2026-12-25 (RULE 42)",
       "posted": false,
       "edit": "tools/talk.py + clean.py (RULE 46/47)",
@@ -3756,7 +3784,9 @@
           "adds our own context (>= 3 sourced notes, >= 6 s; IG originality rule, M114)  (0 notes, 0.0 s -> add scenes.json \"context\" facts the clip does not say and re-render (RULE 26))"
         ],
         "by": "tools/lane_gate.py (M138)"
-      }
+      },
+      "reserve": true,
+      "hold_note": "RESERVE (RULE 54, one podcast = one clip): no dum test in the entry (dum: line, feel, retell, person)"
     },
     {
       "id": "2026-12-25_trahan_30_days",
@@ -3780,10 +3810,12 @@
       "platforms": [
         "facebook"
       ],
-      "approved": true,
+      "approved": false,
       "approved_by": "night maker 2026-12-25 (RULE 42)",
       "posted": false,
-      "edit": "tools/talk.py + clean.py (RULE 46/47)"
+      "edit": "tools/talk.py + clean.py (RULE 46/47)",
+      "reserve": true,
+      "hold_note": "RESERVE (RULE 54, one podcast = one clip): no dum test in the entry (dum: line, feel, retell, person)"
     },
     {
       "id": "2026-12-25_evy_binoculars",
@@ -3822,8 +3854,9 @@
       "fb_posted_at": "2026-12-25 17:55 IST",
       "posted": true,
       "posted_at": "2026-12-25T12:25:18Z",
-      "fb_views": 1033,
-      "fb_views_at": "2026-12-26 09:01"
+      "fb_views": 1696,
+      "fb_views_at": "2026-12-26 18:46",
+      "fb_views_small": 1041
     },
     {
       "id": "2026-12-25_yousef_phone",
@@ -3861,8 +3894,9 @@
       "fb_posted_at": "2026-12-25 23:54 IST",
       "posted": true,
       "posted_at": "2026-12-25T18:24:18Z",
-      "fb_views": 274,
-      "fb_views_at": "2026-12-26 09:01"
+      "fb_views": 616,
+      "fb_views_at": "2026-12-26 18:46",
+      "fb_views_small": 386
     },
     {
       "id": "2026-12-25_yousef_night_owl",
@@ -3877,7 +3911,7 @@
       "platforms": [
         "facebook"
       ],
-      "approved": true,
+      "approved": false,
       "edit": "tools/podcast.py + clean.py",
       "approved_by": "owner 25 Dec 12:25 'next reel se apply karenge jaao jo karna hai karo'",
       "share": {
@@ -3894,7 +3928,9 @@
         "Only 27% are true\\nearly birds (UK Biobank study, 2018)"
       ],
       "nakli_skip": 46.5,
-      "ab_test": "own"
+      "ab_test": "own",
+      "reserve": true,
+      "hold_note": "RESERVE (RULE 54, one podcast = one clip): no dum test in the entry (dum: line, feel, retell, person)"
     },
     {
       "id": "2026-12-25_yousef_multitask",
@@ -3909,7 +3945,7 @@
       "platforms": [
         "facebook"
       ],
-      "approved": true,
+      "approved": false,
       "edit": "tools/podcast.py + clean.py",
       "approved_by": "owner 25 Dec 12:25 'next reel se apply karenge jaao jo karna hai karo'",
       "share": {
@@ -3932,7 +3968,9 @@
       "crisp": {
         "length": 22.1,
         "first_sentence": 2.0
-      }
+      },
+      "reserve": true,
+      "hold_note": "RESERVE (RULE 54, one podcast = one clip): no dum test in the entry (dum: line, feel, retell, person)"
     },
     {
       "id": "2026-12-25_evy_spat_at",
@@ -3969,7 +4007,10 @@
       "fb_video_id": "1529248069337982",
       "fb_posted_at": "2026-12-26T08:54:14+05:30",
       "posted": true,
-      "posted_at": "2026-12-26T03:24:14Z"
+      "posted_at": "2026-12-26T03:24:14Z",
+      "fb_views": 234,
+      "fb_views_at": "2026-12-26 18:46",
+      "fb_views_small": 113
     },
     {
       "id": "2026-12-25_evy_phone_rang",
@@ -4006,7 +4047,10 @@
       "fb_video_id": "2614072502449267",
       "fb_posted_at": "2026-12-26T17:55:12+05:30",
       "posted": true,
-      "posted_at": "2026-12-26T12:25:12Z"
+      "posted_at": "2026-12-26T12:25:12Z",
+      "fb_views": 37,
+      "fb_views_at": "2026-12-26 18:46",
+      "fb_views_small": 3
     },
     {
       "id": "2026-12-25_own_unused_gift_cards",
@@ -4050,8 +4094,9 @@
       "fb_posted_at": "2026-12-25 20:54 IST",
       "posted": true,
       "posted_at": "2026-12-25T15:24:19Z",
-      "fb_views": 14,
-      "fb_views_at": "2026-12-26 09:01"
+      "fb_views": 235,
+      "fb_views_at": "2026-12-26 18:46",
+      "fb_views_small": 15
     },
     {
       "id": "2026-12-26_own_everyone_saw_it",
@@ -4067,7 +4112,7 @@
       "platforms": [
         "facebook"
       ],
-      "approved": true,
+      "approved": false,
       "approved_by": "owner 25 Dec 2026 14:17 'roz ek reel khud banake upload karo ai voice ke sath'",
       "edit": "tools/explain",
       "share": {
@@ -4085,7 +4130,9 @@
       ],
       "ai_voice": true,
       "ai_label": "mark in the file",
-      "slot": "2026-12-27 23:52 IST"
+      "slot": "2026-12-27 23:52 IST",
+      "reserve": true,
+      "hold_note": "RESERVE (RULE 54): test audience 42.7, pass is 33.7. Needs a stronger first 3 seconds and the new music before it may go out."
     },
     {
       "id": "2026-12-26_own_last_week",
@@ -4126,8 +4173,9 @@
       "fb_posted_at": "2026-12-26 05:54 IST",
       "posted": true,
       "posted_at": "2026-12-26T00:24:40Z",
-      "fb_views": 40,
-      "fb_views_at": "2026-12-26 09:01"
+      "fb_views": 286,
+      "fb_views_at": "2026-12-26 18:46",
+      "fb_views_small": 52
     },
     {
       "id": "2026-12-26_mel_regret",
@@ -4173,7 +4221,10 @@
       },
       "fb_video_id": "1531145725590756",
       "fb_posted_at": "2026-12-26 12:55 IST",
-      "posted_at": "2026-12-26T07:25:03Z"
+      "posted_at": "2026-12-26T07:25:03Z",
+      "fb_views": 198,
+      "fb_views_at": "2026-12-26 18:46",
+      "fb_views_small": 85
     },
     {
       "id": "2026-12-26_mel_kids_marriage",
@@ -4188,7 +4239,7 @@
       "platforms": [
         "facebook"
       ],
-      "approved": true,
+      "approved": false,
       "edit": "tools/podcast.py + clean.py",
       "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'",
       "nakli_skip": 33.4,
@@ -4216,7 +4267,9 @@
         "words_per_second": 4.17,
         "longest_hole": 0,
         "holes": 0
-      }
+      },
+      "reserve": true,
+      "hold_note": "RESERVE (RULE 54, one podcast = one clip): no dum test in the entry (dum: line, feel, retell, person)"
     },
     {
       "id": "2026-12-26_mel_control",
@@ -4231,7 +4284,7 @@
       "platforms": [
         "facebook"
       ],
-      "approved": true,
+      "approved": false,
       "fb_done": false,
       "edit": "tools/podcast.py (crops from the original file) + clean.py",
       "approved_by": "owner 26 Dec 11:16 (more marriage moments from this show; interesting and crisp, RULE 53)",
@@ -4256,7 +4309,9 @@
         "longest_hole": 0,
         "holes": 0
       },
-      "ab_test": null
+      "ab_test": null,
+      "reserve": true,
+      "hold_note": "RESERVE (RULE 54, one podcast = one clip): no dum test in the entry (dum: line, feel, retell, person)"
     },
     {
       "id": "2026-12-26_mel_resent",
@@ -4271,7 +4326,7 @@
       "platforms": [
         "facebook"
       ],
-      "approved": true,
+      "approved": false,
       "fb_done": false,
       "edit": "tools/podcast.py (crops from the original file) + clean.py",
       "approved_by": "owner 26 Dec 11:16 (more marriage moments from this show; interesting and crisp, RULE 53)",
@@ -4296,14 +4351,64 @@
         "longest_hole": 0,
         "holes": 0
       },
-      "ab_test": null
+      "ab_test": null,
+      "reserve": true,
+      "hold_note": "RESERVE (RULE 54, one podcast = one clip): no dum test in the entry (dum: line, feel, retell, person)"
+    },
+    {
+      "id": "2026-12-26_drk_divorce",
+      "hook": "Ask a man what he [loses in divorce]",
+      "order": 11,
+      "caption": "Ask a man what he loses in a divorce. 💔\nDr. K, psychiatrist: ask a woman and she says \"a relationship\". Ask a man and he says \"a life\". The home, the garage, the workshop, the kids.\nGood to know: in a US study women started 69% of the divorces (Stanford University, 2015).\nWould he say the same?\n\nDr. K on Figuring Out with Raj Shamani (episode 541)\nMusic: \"Wounded\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#divorce #marriage #menshealth #relationships",
+      "source": "Raj Shamani, Figuring Out FO541 with Dr. K (YouTube t8sS6Lk3cYo), 4329-4400 and 4278-4285",
+      "episode": "FO541",
+      "file": "clips/2026-12-26_drk_divorce.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-26_drk_divorce.mp4",
+      "lane": "own page, Facebook views target",
+      "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
+      "platforms": [
+        "facebook"
+      ],
+      "approved": true,
+      "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'; chosen by RULE 54",
+      "edit": "tools/podcast.py + clean.py, BGM RULE 55",
+      "bgm": "wounded",
+      "nakli_skip": 33.3,
+      "dum": {
+        "line": "If you ask a man, what are you losing with a divorce? They say, I'm losing a life.",
+        "feel": "a lump in the throat; men: finally somebody says it",
+        "retell": "Ask a woman what she loses in a divorce: a relationship. Ask a man: his life.",
+        "person": "the husband, or a divorced brother or friend"
+      },
+      "share": {
+        "who": "wife -> husband (or sister -> brother after his divorce)",
+        "says": "would you say this too?",
+        "why": "us",
+        "at": 8.2,
+        "line": "They say, I'm losing a life."
+      },
+      "watch": {
+        "question": "What does a man lose in a divorce?",
+        "pays": 8.2
+      },
+      "our_fact": [
+        "women initiated 69% of divorces in a national US survey (Michael Rosenfeld, Stanford University, 2015, https://www.asanet.org/?p=9366)"
+      ],
+      "fb_done": false,
+      "posted": false,
+      "crisp": {
+        "length": 22.6,
+        "first_sentence": 2.4,
+        "words_per_second": 3.51,
+        "longest_hole": 0.9
+      }
     },
     {
       "id": "2026-12-26_own_sorry_wrong",
       "own": true,
       "hook": "You're saying [sorry] wrong",
       "order": 12,
-      "caption": "You're saying sorry wrong. 💔\n1. \"I'm sorry, but...\" takes it back.\n2. \"I'm sorry you feel that way\" puts the blame on them.\n3. \"Fine. Sorry!\" only ends the talk.\n\nWhat works: \"I was wrong. I hurt you. I'll make it right.\" In a study with 755 people, owning the mistake mattered most and offering to repair it came second (Ohio State University, 2016).\nWhich of the three do you hear most?\n\nOur own film. Voice: AI.\n#relationships #marriage #apology #love",
+      "caption": "You're saying sorry wrong. 💔\n1. \"I'm sorry, but...\" takes it back.\n2. \"I'm sorry you feel that way\" puts the blame on them.\n3. \"Fine. Sorry!\" only ends the talk.\n\nWhat works: \"I was wrong. I hurt you. I'll make it right.\" In a study with 755 people, owning the mistake mattered most and offering to repair it came second (Ohio State University, 2016).\nWhich of the three do you hear most?\n\nOur own film. Voice: AI.\nMusic: \"Rains Will Fall\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#relationships #marriage #apology #love",
       "source": "our own film: script, 3D pictures, music and sounds made here; sources in own/2026-12-26_sorry_wrong/plan.json",
       "file": "clips/2026-12-26_own_sorry_wrong.mp4",
       "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-26_own_sorry_wrong.mp4",
@@ -4325,6 +4430,7 @@
         "question": "What is wrong with my sorry, and which one works?",
         "pays": 18.2
       },
+      "bgm": "rains",
       "our_fact": [
         "owning the mistake matters most in an apology, offering to repair it comes second"
       ],

@@ -166,7 +166,7 @@
   "mood": "tender",
   "lift": "L9",
   "stop": 0.8,
-  "end": 25.13
+  "track": "rains"
  },
  "share": {
   "who": "wife -> husband who always says 'sorry you feel that way'",
@@ -187,7 +187,6 @@
   }
  ],
  "caption": "You're saying sorry wrong. 💔\n1. \"I'm sorry, but...\" takes it back.\n2. \"I'm sorry you feel that way\" puts the blame on them.\n3. \"Fine. Sorry!\" only ends the talk.\n\nWhat works: \"I was wrong. I hurt you. I'll make it right.\" In a study with 755 people, owning the mistake mattered most and offering to repair it came second (Ohio State University, 2016).\nWhich of the three do you hear most?\n\nOur own film. Voice: AI.\n#relationships #marriage #apology #love",
- "duck": -20,
  "crf": 18,
  "end_hold": 0.1
 }

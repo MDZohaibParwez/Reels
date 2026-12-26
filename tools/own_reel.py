@@ -74,7 +74,7 @@ def add(d, f, slot):
     path = "clips/%s.mp4" % i; shutil.copyfile(f, path)
     if not mark(path): os.remove(path); sys.exit("NOT ADDED: the \"made with AI\" mark could not be written into the file (exiftool missing?)")
     hook = " ".join(P["hook"]).replace("*", ""); e = dict(id=i, own=True, hook=P.get("title_marked", hook), order=0, caption=c, source="our own film: script, 3D pictures, music and sounds made here; sources in %s/plan.json" % d, file=path, url=RAW + path, lane="own explainer, one a day (RULE 52)", rights="own work; voice Qwen3-TTS (Apache 2.0); map shapes US Census (public domain)",
-        platforms=["facebook"], approved=True, approved_by="owner 25 Dec 2026 14:17 'roz ek reel khud banake upload karo ai voice ke sath'", edit="tools/explain", share=P["share"], watch=P["watch"], our_fact=[x["say"] for x in P["facts"]], ai_voice=True, ai_label="mark in the file", slot=slot + " IST")
+        platforms=["facebook"], approved=True, approved_by="owner 25 Dec 2026 14:17 'roz ek reel khud banake upload karo ai voice ke sath'", edit="tools/explain", share=P["share"], watch=P["watch"], bgm=(json.loads(open(cues).read().strip().splitlines()[-1]).get("music") or {}).get("track"), our_fact=[x["say"] for x in P["facts"]], ai_voice=True, ai_label="mark in the file", slot=slot + " IST")
     q["reels"] = [r for r in q["reels"] if r["id"] != i] + [e]; k = place(q, e, want)
     if len(W) < k: print("careful: only %d reels are waiting, it will go out earlier than %s" % (len(W), slot))
     save(q); print("added", i, "%.1f s, %.1f MB" % (dur, mb)); line(q)

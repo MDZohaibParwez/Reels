@@ -84,22 +84,28 @@ def mix(voice, dur, S, cues):
     b = SR // 100; e = np.sqrt((v[: n // b * b].reshape(-1, b, 2) ** 2).mean((1, 2))) + 1e-7; db = 20 * np.log10(e); sp = np.percentile(db, 90); talk = db > sp - 21; k = np.convolve(talk, np.ones(5), "same") >= 2; on = np.nonzero(k)[0]; act = np.zeros(len(k), bool)
     for i, j in zip(on, on[1:]):
         if j - i <= 34: act[i:j + 1] = True                                     # gaps under 0.34 s are not pauses
-    duck, swell, free = S.get("duck", -21), S.get("swell", -9), S.get("free", -7)
+    duck, swell, free = S.get("duck"), S.get("swell"), S.get("free")
+    duck = -11 if duck is None or duck < -16 else duck; swell = -5 if swell is None or swell < -7 else swell; free = -3 if free is None or free < -5 else free      # RULE 55 (owner, 26 Dec 2026): the music must be HEARD. Old plans with -20 and less get the new level by themselves
     tgt = np.where(act, duck, swell).astype(float); last = on[-1] if len(on) else 0; tgt[last + 12:] = free; first = on[0] if len(on) else 0; tgt[:first] = swell
     look = 14; tgt = np.minimum.reduce([np.roll(tgt, -s) for s in range(look)]) if len(tgt) > look else tgt; tgt[-look:] = free if last + 12 < len(tgt) - look else tgt[-look:]    # music goes down BEFORE the word
     g = np.empty_like(tgt); cur = tgt[0]
     for i, x in enumerate(tgt): cur += (x - cur) * (.22 if x < cur else .075); g[i] = cur
-    m = compose(dur, M["mood"], M["lift"], M.get("build"), tuple(M["stop"]) if M.get("stop") else None, M.get("end"), M.get("seed", 7))[:n]; m = np.vstack([m, np.zeros((n - len(m), 2), np.float32)])
+    import bgm; m, key = (None, None) if M.get("own_notes") else bgm.piece(dur, M["mood"], M["lift"], M.get("stop"), M.get("end"), M.get("track"), M.get("a"), M.get("b"))
+    if m is None: m = compose(dur, M["mood"], M["lift"], M.get("build"), tuple(M["stop"]) if M.get("stop") else None, M.get("end"), M.get("seed", 7))[:n]
+    m = m[:n]; m = np.vstack([m, np.zeros((n - len(m), 2), np.float32)])
     # even out: the dark part may be softer than the lift, but only by about 5 dB
     w = SR; L = np.array([20 * np.log10(np.sqrt((m[max(0, i - w):i + w] ** 2).mean()) + 1e-6) for i in range(0, n, SR // 4)]); ref = np.percentile(L, 85); want = np.clip(ref - (ref - L) * .42, ref - 6, ref + 1); gain = np.where(L < ref - 45, 0, np.clip(want - L, -6, 16)); gain = np.convolve(np.pad(gain, 4, mode="edge"), np.ones(9) / 9, "valid"); m *= 10 ** (np.interp(np.arange(n), np.arange(len(gain)) * (SR // 4), gain) / 20)[:, None]
     if M.get("stop"): i0, i1 = (int(x * SR) for x in (M["stop"][0], sum(M["stop"]))); r = int(.15 * SR); m[i0:i0 + r] *= np.linspace(1, 0, r)[:, None]; m[i0 + r:i1] = 0
-    m = Pedalboard([PeakFilter(2300, -3.5, .7)])(m.T, SR).T.copy()                   # room for the consonants of the voice
-    A = np.repeat(act, b); A = np.pad(A, (0, n - len(A))); vs, ms = met.integrated_loudness(v[A]), met.integrated_loudness(m[A]); m *= 10 ** ((vs - ms) / 20)       # 0 dB = as loud as the voice; the curve does the rest
+    from pedalboard import LowShelfFilter; from scipy.signal import butter, sosfilt
+    lm = met.integrated_loudness(m); m = m * 10 ** ((-20 - lm) / 20) if np.isfinite(lm) else m
+    m = Pedalboard([HighpassFilter(55), LowShelfFilter(180, -3), PeakFilter(2600, -2.5, .8), Compressor(-27, 3, 18, 240)])(m.astype(np.float32).T, SR).T.copy()      # room for the consonants of the voice, no mud
+    hp = butter(2, 350, "hp", fs=SR, output="sos"); phone = lambda x: sosfilt(hp, x, axis=0).astype(np.float32)      # a phone speaker plays nothing below about 350 Hz: levels are measured the way a phone sounds
+    A = np.repeat(act, b); A = np.pad(A, (0, n - len(A))); vs = met.integrated_loudness(v[A]); vp, ms = met.integrated_loudness(phone(v)[A]), met.integrated_loudness(phone(m)[A]); m *= 10 ** ((vp - ms) / 20)       # 0 dB = as loud as the voice; the curve does the rest
     m *= 10 ** (np.interp(np.arange(n), np.arange(len(g)) * b, g) / 20)[:, None]
     li = int(M["lift"] * SR); T = np.arange(n) < li
-    for mask, want in ((T, duck - .8), (~T, duck + .8)):                              # both halves sit where they should under the voice: tension a bit lower, lift a bit higher
+    for mask, want in ((T, duck - 1.2), (~T, duck + 1.3)):                            # both halves sit where they should under the voice: tension a bit lower, lift clearly higher
         q = A & mask
-        if q.sum() > SR and np.abs(m[q]).max() > 1e-4: m[mask] *= 10 ** ((want - (met.integrated_loudness(m[q]) - vs)) / 20)
+        if q.sum() > SR and np.abs(m[q]).max() > 1e-4: m[mask] *= 10 ** ((want - (met.integrated_loudness(phone(m)[q]) - vp)) / 20)
     fx = np.zeros((n + 4 * SR, 2), np.float32)
     for q in cues:
         x = q["x"] if "x" in q else load_sfx(q["f"]); x = x * 10 ** (q.get("db", -14) / 20); i = int((q["t"] - (len(x) / SR if q.get("f") == "riser" else 0)) * SR)
@@ -109,10 +115,11 @@ def mix(voice, dur, S, cues):
     def loud(x, mask): return float(met.integrated_loudness(x[mask])) if mask.sum() > SR * .5 else float("nan")
     # the planned silence (music stop) does not count as a weak pause
     pause = ~A & (np.arange(n) < (last + 12) * b); st = M.get("stop") or [0, 0]; pause &= ~((np.arange(n) >= (st[0] - .05) * SR) & (np.arange(n) < (st[0] + st[1] + .05) * SR)); tail = np.arange(n) >= (last + 25) * b; half = np.arange(n) < M["lift"] * SR
-    R = {"voice_lufs": round(vs, 1), "music_under_voice_db": round(loud(m, A) - vs, 1), "music_under_voice_before_lift_db": round(loud(m, A & half) - vs, 1), "music_under_voice_after_lift_db": round(loud(m, A & ~half) - vs, 1),
-         "music_in_pauses_db": round(loud(m, pause) - vs, 1), "music_at_end_db": round(loud(m, tail) - vs, 1), "final_lufs": round(met.integrated_loudness(out), 1), "peak_db": round(20 * np.log10(np.abs(out).max()), 1), "music": M}
+    mp = phone(m); M = dict(M, track=key) if key else M
+    R = {"voice_lufs": round(vs, 1), "music_under_voice_db": round(loud(mp, A) - vp, 1), "music_under_voice_before_lift_db": round(loud(mp, A & half) - vp, 1), "music_under_voice_after_lift_db": round(loud(mp, A & ~half) - vp, 1),
+         "music_in_pauses_db": round(loud(mp, pause) - vp, 1), "music_at_end_db": round(loud(mp, tail) - vp, 1), "music_under_voice_full_band_db": round(loud(m, A) - vs, 1), "final_lufs": round(met.integrated_loudness(out), 1), "peak_db": round(20 * np.log10(np.abs(out).max()), 1), "music": M}
     R = {k: float(round(float(v), 1)) if k != "music" else v for k, v in R.items()}
-    R["ok"] = bool(-25 <= R["music_under_voice_db"] <= -18 and R["peak_db"] <= -.8 and -16 <= R["final_lufs"] <= -12.5 and (np.isnan(R["music_in_pauses_db"]) or R["music_in_pauses_db"] - R["music_under_voice_db"] >= 4)); return out.astype(np.float32), R
+    R["ok"] = bool(-14 <= R["music_under_voice_db"] <= -8 and R["peak_db"] <= -.8 and -16 <= R["final_lufs"] <= -12.5 and (np.isnan(R["music_in_pauses_db"]) or R["music_in_pauses_db"] - R["music_under_voice_db"] >= 2.5)); return out.astype(np.float32), R
 
 
 def main():

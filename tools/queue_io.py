@@ -69,8 +69,42 @@ def load(path=QUEUE):
     return json.load(open(path))
 
 
+def episode(r):
+    """The podcast episode a reel was cut from (RULE 54): FO541, a YouTube id, or the source itself. None = our own film or a paid campaign."""
+    if r.get("own") or r.get("campaign"): return None
+    t = "%s %s" % (r.get("episode") or "", r.get("source") or ""); m = re.search(r"\bFO\s?(\d{2,4})\b", t) or re.search(r"(?:youtube|youtu\.be/|v=)\s?([A-Za-z0-9_-]{11})\b", t, re.I)
+    return m.group(1) if m else (t.strip()[:45].lower() or None)
+
+
+WIN = 5000                                                      # app views that allow ONE more reel from the same episode
+
+
+def one_per_podcast(q):
+    """RULE 54 (owner, 26 Dec 2026): never all clips from one podcast, only the one that has "dum". Holds every waiting Facebook reel that is the second
+    of its episode (exception: the first one passed WIN views, then exactly one more), and every podcast reel without the written dum test. Returns the ids it held."""
+    R = q.get("reels", []); fb = lambda r: "facebook" in (r.get("platforms") or []); done, kept, held = {}, {}, []
+    for r in R + q.get("archive", []):
+        if r.get("fb_done") and episode(r): done.setdefault(episode(r), []).append(r)
+    for r in sorted([r for r in R if r.get("approved") and fb(r) and not r.get("fb_done") and not r.get("posted")], key=lambda r: r.get("order", 999)):
+        k = episode(r)
+        if not k: continue
+        n = len(done.get(k, [])) + len(kept.get(k, [])); best = max([x.get("fb_views") or 0 for x in done.get(k, [])] + [0]); d = r.get("dum") or {}
+        why = "no dum test in the entry (dum: line, feel, retell, person)" if not all(d.get(x) for x in ("line", "feel", "retell", "person")) else "" if n == 0 or (n == 1 and best >= WIN) else "%d reel(s) of the same episode already, best %d views" % (n, best)
+        if why: r["approved"] = False; r["reserve"] = True; r["hold_note"] = "RESERVE (RULE 54, one podcast = one clip): " + why; held.append(r["id"])
+        else: kept.setdefault(k, []).append(r)
+    return held
+
+
 def save(q, path=QUEUE):
     normalize(q)
+    h = one_per_podcast(q)
+    if h: print("RULE 54, held back:", ", ".join(h))
+    try:                                                     # RULE 55: music under CC BY 4.0 needs its credit line in the caption
+        import bgm
+        for r in q.get("reels", []):
+            if r.get("bgm") in bgm.LIB and not r.get("posted") and not r.get("fb_done") and "incompetech" not in (r.get("caption") or ""):
+                c = r["caption"].rstrip().split("\n"); i = next((i for i in range(len(c) - 1, -1, -1) if not c[i].startswith("#")), len(c) - 1) + 1; r["caption"] = "\n".join(c[:i] + [bgm.credit(r["bgm"])] + c[i:])
+    except ImportError: pass
     ind = _indent(path)
     with open(path, "w") as f:
         json.dump(q, f, indent=ind, ensure_ascii=False)
