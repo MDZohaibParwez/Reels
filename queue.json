@@ -4437,6 +4437,100 @@
       "ai_voice": true,
       "ai_label": "mark in the file",
       "slot": "2026-12-26 23:52 IST"
+    },
+    {
+      "id": "2026-12-26_bryson_father",
+      "hook": "His dad died before he could [say this]",
+      "order": 13,
+      "caption": "His dad died before he could say this. 🕊️\nBryson DeChambeau, two-time US Open champion, on the talk he never had with his father: how much he had hurt him, and that he forgives him.\nGood to know: 27% of American adults have cut off contact with a family member (Cornell University, 2020).\nWho do you need to call today?\n\nBryson DeChambeau on Figuring Out with Raj Shamani (episode 582)\nMusic: \"Bittersweet\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#forgiveness #family #fatherandson #grudges",
+      "source": "Raj Shamani, Figuring Out FO582 with Bryson DeChambeau (YouTube 67AUqNeRf6U), 7811-8027",
+      "episode": "FO582",
+      "file": "clips/2026-12-26_bryson_father.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-26_bryson_father.mp4",
+      "lane": "own page, Facebook views target",
+      "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
+      "platforms": [
+        "facebook"
+      ],
+      "approved": true,
+      "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'; chosen by RULE 54",
+      "edit": "tools/podcast.py + clean.py, BGM RULE 55",
+      "bgm": "bittersweet",
+      "nakli_skip": 33.0,
+      "dum": {
+        "line": "To anybody that's holding grudges, just forgive them. You got one life.",
+        "feel": "a lump in the throat: a big champion covers his face and cries over his father",
+        "retell": "His father died, and only then he told him: you hurt me, and I forgive you. Now he tells everybody, do it while they live.",
+        "person": "the father, brother or sister you do not talk to any more"
+      },
+      "share": {
+        "who": "brother -> brother who does not talk to dad any more",
+        "says": "call dad today",
+        "why": "us",
+        "at": 221.9
+      },
+      "watch": {
+        "question": "What did he never get to say to his dad?",
+        "pays": 203.8
+      },
+      "our_fact": [
+        "27% of Americans 18 and older had cut off contact with a family member (Karl Pillemer, Cornell University, 2020, https://news.cornell.edu/node/319960)"
+      ],
+      "fb_done": false,
+      "posted": false,
+      "crisp": {
+        "length": 25.3,
+        "first_sentence": 1.3,
+        "words_per_second": 4.24,
+        "longest_hole": 0.78
+      }
+    },
+    {
+      "id": "2026-12-26_manson_no",
+      "hook": "A narcissist can't handle [one word]",
+      "order": 14,
+      "caption": "A narcissist can't handle one word: no.\nMark Manson, author: tell them no and watch. They belittle you, argue, call you stupid. A confident person thanks you for it.\nGood to know: about 6 in 100 US adults had narcissistic personality disorder at some point in life (survey of 34,653 people, 2008). Only a professional can diagnose it.\nIf you are scared to say no to someone, that is already your answer.\nWho can't handle your no?\n\nMark Manson on Figuring Out with Raj Shamani (episode 503)\nMusic: \"Hitman\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#narcissist #toxicrelationships #boundaries #psychology",
+      "source": "Raj Shamani, Figuring Out FO503 with Mark Manson (YouTube ig1VtIEFkcI), 2896-2928",
+      "episode": "FO503",
+      "file": "clips/2026-12-26_manson_no.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-26_manson_no.mp4",
+      "lane": "own page, Facebook views target",
+      "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
+      "platforms": [
+        "facebook"
+      ],
+      "approved": true,
+      "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'; chosen by RULE 54",
+      "edit": "tools/podcast.py + clean.py, BGM RULE 55",
+      "bgm": "hitman",
+      "nakli_skip": 33.4,
+      "dum": {
+        "line": "They're gonna belittle you, they're gonna argue with you, they're gonna tell you you're stupid. Tell them no.",
+        "feel": "that is exactly him: a cold shiver of recognising somebody",
+        "retell": "Say no to a person once. A narcissist attacks you, a confident person says thank you.",
+        "person": "the ex, the boss or the mother-in-law who never accepts a no"
+      },
+      "share": {
+        "who": "best friend -> best friend with a difficult boyfriend or boss",
+        "says": "say no to him once and watch",
+        "why": "us",
+        "at": 22.2
+      },
+      "watch": {
+        "question": "Same word, two people: who attacks and who says thank you?",
+        "pays": 48.6
+      },
+      "our_fact": [
+        "lifetime prevalence of narcissistic personality disorder in US adults 6.2%, 34,653 adults interviewed (Stinson, Grant et al., J Clin Psychiatry 2008, https://pubmed.ncbi.nlm.nih.gov/18557663/)"
+      ],
+      "fb_done": false,
+      "posted": false,
+      "crisp": {
+        "length": 17.6,
+        "first_sentence": 1.0,
+        "words_per_second": 4.43,
+        "longest_hole": 0
+      }
     }
   ],
   "auto_submit": true,

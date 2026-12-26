@@ -211,7 +211,7 @@ def main():
     def frames(want=None):
         k = 0; last = None; cy = head + 120
         for i, p in enumerate(S["pieces"]):
-            pr = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(max(p["s"] - p.get("t0", 0), 0)), "-i", p["src"], "-an", "-vf", f"crop={p['crop']},scale={W}:{H}:flags=lanczos,fps={FPS},{eq}", "-frames:v", str(p["n"]), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
+            pr = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(max(p.get("look", p["s"]) - p.get("t0", 0), 0)), "-i", p["src"], "-an", "-vf", f"crop={p['crop']},scale={W}:{H}:flags=lanczos,fps={FPS},{eq}", "-frames:v", str(p["n"]), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
             for q in range(p["n"]):
                 raw = pr.stdout.read(W * H * 3)
                 if len(raw) == W * H * 3: last = np.frombuffer(raw, np.uint8).reshape(H, W, 3)

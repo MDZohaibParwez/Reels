@@ -118,7 +118,7 @@ def make(plan, out, rest):
     import talk, value_gate, share_gate; P = json.load(open(plan)); value_gate.enforce(P) if not P.get("fun") else None; share_gate.enforce(P)
     a = np.fromfile(P["audio"], np.float32); A = json.load(open(P["words"])); base = os.path.splitext(out)[0]; S = dict(hold=1.6, end_len=1.8, headroom=330, black_top=True, y=300, push=.045); pieces, ws = [], []
     for r in P["ranges"]:
-        s, e = r[:2]; q = [(s, e)] if len(r) > 2 and r[2] == "keep" else talk.tighten(a, s, e, max(P.get("pause", .9), .55), keep=.16); pieces += [dict(src=P["src"], t0=0, s=u, e=v, crop="1080:1920:0:0", part=len(pieces)) for u, v in q]
+        s, e = r[:2]; q = [(s, e)] if len(r) > 2 and r[2] == "keep" else talk.tighten(a, s, e, max(P.get("pause", .9), .55), keep=.16); pieces += [dict(src=P["src"], t0=0, s=u, e=v, crop="1080:1920:0:0", part=len(pieces), **(dict(look=round(r[3] + u - s, 3)) if len(r) > 3 else {})) for u, v in q]      # r[3] = "look": the sound of s-e, the PICTURE from another second (tears, a hand before the face, the silent listener)
         for x in A:
             if s - .1 <= x["s"] < e: x = dict(x); x["s"] = max(x["s"], q[0][0]); ws.append(x)
     if P.get("swap") and "--timeline" not in rest:
@@ -130,13 +130,13 @@ def make(plan, out, rest):
     if P.get("crops"):                                          # [[from, to, zoom, x0, y0], ...] in seconds and pixels of the ORIGINAL file: no upright copy of the whole talk needed (minutes and 400 MB saved); a border inside a sentence = a punch-in
         Q, SHS = [], {}
         for p in pieces:
-            u = p["s"]
+            u = p["s"]; off = p.get("look", u) - u
             while u < p["e"] - .02:
-                c = next((c for c in P["crops"] if c[0] - 1e-6 <= u < c[1] - 1e-6), None)
-                if c is None: sys.exit("no crop for second %.2f" % u)
-                v = min(p["e"], c[1]); w_, h_ = round(W / c[2] / 2) * 2, round(H / c[2] / 2) * 2; sh = SHS.setdefault(p["src"], int(cv2.VideoCapture(p["src"]).get(4)))
+                c = next((c for c in P["crops"] if c[0] - 1e-6 <= u + off < c[1] - 1e-6), None)
+                if c is None: sys.exit("no crop for second %.2f" % (u + off))
+                v = min(p["e"], c[1] - off); w_, h_ = round(W / c[2] / 2) * 2, round(H / c[2] / 2) * 2; sh = SHS.setdefault(p["src"], int(cv2.VideoCapture(p["src"]).get(4)))
                 cr = "%d:%d:%d:%d" % (w_, h_, c[3], c[4]) if c[4] + h_ <= sh else "%d:%d:%d:%d,pad=%d:%d:0:0:black" % (w_, sh - c[4], c[3], c[4], w_, h_)      # a zoom below 1.78 is higher than the 1080p picture: black underneath (it lies below the visible part)
-                Q.append(dict(p, s=round(u, 3), e=round(v, 3), part=len(Q), crop=cr)); u = v
+                Q.append(dict(p, s=round(u, 3), e=round(v, 3), part=len(Q), crop=cr, **(dict(look=round(u + off, 3)) if off else {}))); u = v
         pieces = Q
     S.update({k: v for k, v in P.items() if k not in ("crops", "swap", "src", "srcs", "audio", "words", "ranges", "pause", "fun")}); S["notes"] = [n for n in S.get("notes", []) if n.get("in") != "caption"]; S.update(pieces=pieces, words=ws); json.dump(S, open(base + ".spec.json", "w"), indent=1); print(len(pieces), "pieces", round(sum(p["e"] - p["s"] for p in pieces), 1), "s")
     if "--timeline" in rest:
