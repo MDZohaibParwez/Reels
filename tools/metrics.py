@@ -133,8 +133,15 @@ def account_alarm(rows_by_reel, status_file, now, dry, last=8, low=50, min_age=1
         msgs.append("ACCOUNT DISTRIBUTION ALARM: " + st["account"]["reason"] +
                     " -> owner checks IG Account status (recommendations) before more reels are posted")
     elif st.get("account", {}).get("status") == "check":
-        st["account"].update(status="ok", cleared=now.strftime("%Y-%m-%dT%H:%MZ"))
-        msgs.append("account distribution back to normal (alarm cleared)")
+        # M145 (27 Dec 2026): the alarm was "cleared" on a run with NO Instagram rows and no IG post for 60 h - only old reels were left to count.
+        # Clear only when at least one reel posted AFTER the alarm started is in the count.
+        try: since_h = (now - datetime.strptime(st["account"].get("since") or "", "%Y-%m-%d").replace(tzinfo=timezone.utc)).total_seconds() / 3600
+        except Exception: since_h = 0
+        if any(h < since_h for _, _, h in recent):
+            st["account"].update(status="ok", cleared=now.strftime("%Y-%m-%dT%H:%MZ"))
+            msgs.append("account distribution back to normal (alarm cleared)")
+        else:
+            msgs.append(f"account alarm KEPT: no reel posted since {st['account'].get('since')} is in the count yet (M145)")
     if msgs and not dry:
         save_status(st, status_file)
     return msgs
@@ -288,6 +295,11 @@ def process_misses(q, now):
             continue
         pa = pat(r)
         no_campaign = str(r.get("campaign") or "none").lower().startswith("none")   # M128: FB quality posts have nothing to submit
+        # M138: a campaign reel posted only where the campaign does not pay (jre_catacombs: FB post, pays IG) has nothing to submit
+        posted_on = {p.lower() for p in (r.get("platforms") or ["instagram"])}
+        pays = {p.lower() for p in (r.get("pays_on") or [])}
+        if pays and not (posted_on & pays):
+            no_campaign = True
         if not no_campaign and not r.get("submitted") and (now - pa).total_seconds() > 1800 and (now - pa).days < 10:
             out.append(f"SUBMIT MISSED: {r['id']} posted {r['posted_at']} - not submitted within 30 min (payout lost)")
         m = re.match(r"(\d{4}-\d{2}-\d{2}) (\d{2}):(\d{2}) IST", r.get("slot") or "")
@@ -474,6 +486,18 @@ def main():
     alerts += context_table(q, os.path.dirname(os.path.abspath(a.queue)))
     alerts += look_table(q, os.path.dirname(os.path.abspath(a.queue)))
     alerts += process_misses(q, now)
+    # M139 (2026-12-25): RULE 49's kill/double decision needs Facebook views 24 h after each FB post, but Metricool only has
+    # Instagram connected (FBRE rows = 0) and the public reel page shows reactions only. Say it every day until fixed.
+    try:
+        import fb_views; print("Facebook views read for", fb_views.fill(q), "reels")      # 25 Dec: the public reel page gives them (needs: pip install yt-dlp)
+        print("\n".join(fb_views.hold_report(q)))                                       # M144: own films lose viewers in the first seconds
+    except Exception as e: print("fb_views:", str(e)[:80])
+    for r in q["reels"]:
+        fpa = parse_ts(r.get("fb_posted_at"))
+        if r.get("fb_done") and fpa and 24 <= (now - fpa).total_seconds() / 3600 < 96 and r.get("fb_views") is None and not r.get("fb_verdict"):
+            alerts.append(f"FB VIEWS UNKNOWN (M139): {r['id']} posted on FB {r['fb_posted_at']} - RULE 49 kill/double cannot run "
+                          f"(reactions {r.get('fb_reactions', '?')}). Fix: owner connects the Facebook page in Metricool "
+                          f"(app.metricool.com/brands/connections?blogId=8249015), then read FBRE10 views here.")
     for al in alerts:
         print(al)
     if not a.dry:
@@ -482,6 +506,9 @@ def main():
         ind = len(re.match(r'\{\n( *)', raw).group(1)) if re.match(r'\{\n( *)', raw) else 2
         open(a.queue, "w").write(json.dumps(q, indent=ind, ensure_ascii=False) + "\n")
         print("queue.json updated")
+        # M138 (2026-12-25): approved reels that FAIL precheck (Instagram mode) leave the Instagram lane; Facebook untouched.
+        if os.path.abspath(a.queue) == os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "queue.json")):
+            subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lane_gate.py")])
 
 
 if __name__ == "__main__":

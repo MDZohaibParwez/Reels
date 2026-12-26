@@ -57,12 +57,24 @@ def hook_checks(hook, spectacle=None):
     bad = [x for x in LABEL if re.search(x, plain, flags=re.I if not x.startswith("^[A-Z]") else 0)]
     yield "hook is not a topic label", not bad, (bad[0] if bad else "")
     nxt = [w.lower().strip("\"',.:") for w in words[1:4]]
-    thing = (first in BRAND_OPENERS) or (first in THING_OPENERS and not any(w in PERSON_NOUNS for w in nxt))
-    if spectacle and thing:
+    brand = first in BRAND_OPENERS
+    thing = brand or (first in THING_OPENERS and not any(w in PERSON_NOUNS for w in nxt))
+    # M141 (26 Dec 2026): "Starbucks made $222 million from coffee it never served" PASSED this gate - the brand list only knew our old
+    # campaigns. Any well-known company as the subject (share_gate.BRANDS) is thing-led too.
+    try:
+        import share_gate as _sg
+        lead = " ".join(words[:2])
+        if _sg.BRANDS.match(lead):          # (company-money titles of own films: share_gate.own_topic; "Kevin made $10M" stays person-led)
+            thing = brand = True
+    except ImportError:
+        pass
+    if spectacle and thing and not brand:      # a spectacle may open on a thing, never on a company (M141: own film = spectacle, "Starbucks made...")
         yield "hook led by a person (thing-led allowed: declared spectacle)", True, f"{plain!r}; spectacle: {spectacle}"
     else:
         yield ("hook led by a PERSON, not a thing/brand (M88: thing-led median skip 56 % vs person-led 37 %) - "
                "rewrite e.g. 'This offer had a $10 catch' -> 'Kevin wanted a [$10] cut'"), not thing, plain
+    # M141: a COMPANY as the subject fails on every platform and for spectacles/own films too (the name has no IG-only words on purpose)
+    yield "subject of the hook is not a COMPANY (M141: Starbucks own film 14 FB views in 4 h vs 136-3,913 for person-led clips that day)", not brand, plain
 
 
 FACE_MODEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "face_detection_yunet_2023mar.onnx")
@@ -435,7 +447,9 @@ def main():
     p.add_argument("--seated", help="low-motion (seated talking head) reel on purpose: say why (max 2/day, M52)")
     p.add_argument("--cutaway", help="a different person on screen inside 0-3 s on purpose: say why (M125)")
     p.add_argument("--fb", action="store_true", help="Facebook-only reel (RULE 42): Instagram-only gates print WARN instead of FAIL")
+    p.add_argument("--own", action="store_true", help="our own 3D explainer (RULE 52): no face, 15-60 s, title up to 10 words")
     a = p.parse_args()
+    if a.own or "_own_" in os.path.basename(a.file): a.own = a.fb = True; a.spectacle = a.spectacle or "own 3D film"
     try:
         reels = json.load(open(a.queue))["reels"]
     except Exception:
@@ -458,7 +472,7 @@ def main():
     dur = float(d["format"]["duration"]); size = int(d["format"]["size"]) / 1e6
     check("1080x1920", (v["width"], v["height"]) == (1080, 1920), f'{v["width"]}x{v["height"]}')
     check("30fps", v["r_frame_rate"] in ("30/1", "30000/1001"), v["r_frame_rate"])
-    check("length 15-35s", 15 <= dur <= 35, f"{dur:.1f}s")
+    check("length 15-60s (own film)" if a.own else "length 15-35s", 15 <= dur <= (60 if a.own else 35), f"{dur:.1f}s")
     check("size < 30 MB", size < 30, f"{size:.1f} MB")
     has_a = any(s["codec_type"] == "audio" for s in d["streams"])
     check("has audio", has_a)
@@ -523,6 +537,7 @@ def main():
         check("hook given (--hook or queue 'hook')", False, "missing")
     else:
         for name, ok, info in hook_checks(hook, a.spectacle or (own or {}).get("spectacle")):
+            if a.own and name.startswith("hook <= 8"): name, ok = "hook <= 10 words (own film, three lines)", len(hook.split()) <= 10
             check(name, ok, info)
 
     # Campaign gate (2026-12-04, M44): campaigns whose reels IG does not distribute are paused in campaign_status.json.

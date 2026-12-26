@@ -1,0 +1,123 @@
+{
+ "src": "table2.up.mp4",
+ "audio": "table.f32",
+ "words": "table.words.json",
+ "pause": 0.55,
+ "credit": "Dr Sahar Yousef, brain scientist, UC Berkeley\\NFiguring Out with Raj Shamani",
+ "credit_y": 1690,
+ "credit_len": 2.9,
+ "grade": {
+  "gamma": 1.13,
+  "contrast": 1.06,
+  "sat": 1.08,
+  "bright": 0.0
+ },
+ "ranges": [
+  [
+   24.88,
+   25.8
+  ],
+  [
+   26.78,
+   28.98
+  ],
+  [
+   30.66,
+   32.5
+  ],
+  [
+   33.98,
+   35.35
+  ],
+  [
+   37.4,
+   41.42
+  ],
+  [
+   42.15,
+   45.12
+  ],
+  [
+   46.4,
+   47.9
+  ],
+  [
+   48.5,
+   50.95
+  ],
+  [
+   51.2,
+   53.5
+  ],
+  [
+   70.42,
+   80.75,
+   "keep"
+  ],
+  [
+   80.8,
+   82.42,
+   "keep"
+  ],
+  [
+   83.12,
+   84.15,
+   "keep"
+  ]
+ ],
+ "value": {
+  "takeaway": "Put the phone out of sight before you sit down with someone",
+  "said_at": 40.9,
+  "on_screen": "phones away"
+ },
+ "share": {
+  "who": "wife -> husband",
+  "says": "dinner tonight. phones away. deal?",
+  "why": "us",
+  "at": 48.9
+ },
+ "watch": {
+  "question": "What does a phone on the table tell people?",
+  "pays": 49.2
+ },
+ "hook": "Your phone tells her *she doesn't matter*",
+ "end": "Dinner tonight: *phones away*",
+ "notes": [
+  {
+   "t": 22.5,
+   "d": 2.65,
+   "text": "*46%* feel snubbed by\\Ntheir partner's phone",
+   "src": "Baylor University, 2015"
+  }
+ ],
+ "gold": [
+  "trustworthy",
+  "capable",
+  "intelligent",
+  "important",
+  "lowering",
+  "married",
+  "dating"
+ ],
+ "hold": 1.2,
+ "end_len": 1.6,
+ "fix": {
+  "rates": "date"
+ },
+ "music": {
+  "mood": "playful",
+  "stop": [
+   15.15,
+   0.45
+  ],
+  "lift": 18.0
+ },
+ "swap": [
+  [
+   27.28,
+   0.64,
+   53.05,
+   1.0
+  ]
+ ]
+}

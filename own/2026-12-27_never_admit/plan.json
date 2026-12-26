@@ -1,0 +1,177 @@
+{
+ "name": "never_admit",
+ "kind": "relate",
+ "voice": "Aiden",
+ "tempo": 1.06,
+ "max_pause": 0.24,
+ "tail": 0.9,
+ "lead": 0.62,
+ "hook": [
+  "You do all 6",
+  "*and never admit it*"
+ ],
+ "title": "You do all 6 and never admit it",
+ "title_marked": "You do all 6 and [never admit it]",
+ "lines": [
+  {
+   "show": [
+    [
+     "You typed haha with this face.",
+     ""
+    ]
+   ]
+  },
+  {
+   "gap": 0.3,
+   "show": [
+    [
+     "Five minutes away, you said.",
+     "#2|\"5 minutes away\""
+    ],
+    [
+     "In bed.",
+     "in *bed*"
+    ]
+   ]
+  },
+  {
+   "gap": 0.3,
+   "show": [
+    [
+     "You won that argument.",
+     "#3|You won that argument"
+    ],
+    [
+     "In the shower.",
+     "in the *shower*"
+    ],
+    [
+     "Two days later.",
+     "*2 days* later"
+    ]
+   ]
+  },
+  {
+   "gap": 0.3,
+   "show": [
+    [
+     "You opened the fridge again.",
+     "#4|You opened the fridge again"
+    ],
+    [
+     "Nothing new moved in.",
+     "*Nothing new*\nmoved in"
+    ]
+   ]
+  },
+  {
+   "gap": 0.3,
+   "show": [
+    [
+     "You waved back.",
+     "#5|You waved back"
+    ],
+    [
+     "She meant the guy behind you.",
+     "She meant the guy\n*behind you*"
+    ]
+   ]
+  },
+  {
+   "gap": 0.3,
+   "show": [
+    [
+     "And you said, last video.",
+     "#6|You said \"last video\""
+    ],
+    [
+     "That was an hour ago.",
+     "That was\n*an hour ago*"
+    ]
+   ]
+  },
+  {
+   "gap": 0.55,
+   "show": [
+    [
+     "Relax.",
+     "*Relax*"
+    ],
+    [
+     "So does everybody else.",
+     "So does\n*everybody else*"
+    ]
+   ]
+  },
+  {
+   "gap": 0.32,
+   "show": [
+    [
+     "Nobody is normal.",
+     "Nobody is *normal*"
+    ],
+    [
+     "We just hide it well.",
+     "We just *hide it well*"
+    ]
+   ]
+  },
+  {
+   "gap": 0.42,
+   "show": [
+    [
+     "And you know exactly",
+     "And you know exactly"
+    ],
+    [
+     "who is always five minutes away.",
+     "who's always\n*5 minutes away*"
+    ]
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "lines": [
+    0,
+    5
+   ],
+   "how": "Speak like a close friend who caught you: dry, amused, quick, a small smirk in the voice, the last words of every sentence land like a punchline. Natural and relaxed. Never sound like an advert."
+  },
+  {
+   "lines": [
+    6,
+    8
+   ],
+   "how": "Speak like a close friend who caught you, now warm and smiling, relaxed, a little slower, the last sentence is teasing. Never sound like an advert."
+  }
+ ],
+ "music": {
+  "mood": "playful",
+  "lift": "L6",
+  "stop": 0.5,
+  "track": "carefree"
+ },
+ "share": {
+  "who": "friend -> the friend who is always late and says 'five minutes away' from bed",
+  "says": "number 2. that's you. every time.",
+  "why": "us",
+  "at": 4.7
+ },
+ "watch": {
+  "question": "Which of the six do I do, and what is number six?",
+  "pays": 17.6
+ },
+ "facts": [
+  {
+   "say": "laughter was 30 times more frequent in social than in solitary situations (student diaries, media excluded)",
+   "source": "Robert Provine (University of Maryland, Baltimore County), The Science of Laughter, Psychology Today, November 2000: the researcher's own article",
+   "url": "https://www.psychologytoday.com/us/articles/200011/the-science-of-laughter",
+   "checked": "2026-12-27",
+   "in": "caption",
+   "note": "only in the caption. The script itself has no number that needs proof (5 minutes, 2 days, an hour are part of the jokes)."
+  }
+ ],
+ "caption": "You do all 6 and never admit it 😅\n1. \"haha\" with a straight face\n2. \"5 minutes away\" (from bed)\n3. winning the argument in the shower, 2 days late\n4. checking the same fridge again\n5. waving back at a wave that wasn't for you\n6. \"last video\"\n\nAnd number 1 is normal: in student diaries people laughed 30 times more often with others than alone (laughter researcher Robert Provine, 2000).\nWhich number are you?\n\nOur own film. Voice: AI.\n#relatable #funny #friends #sotrue",
+ "crf": 18
+}
