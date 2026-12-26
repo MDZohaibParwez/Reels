@@ -54,4 +54,4 @@ if __name__ == "__main__":
         for r in q["reels"] + q.get("archive", []):
             n = got.get(r.get("fb_video_id"), (None, None))[0]
             if n is not None: r["fb_views"], r["fb_views_at"] = n, at
-        json.dump(q, open(Q, "w"), indent=1, ensure_ascii=False)
+        import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from queue_io import save; save(q)      # keeps the indent of the file (M86): indent=1 here made a 9,396-line diff on 26 Dec

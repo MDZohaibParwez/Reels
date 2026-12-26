@@ -2816,7 +2816,7 @@
       "fb_reactions_checked_at": "2026-12-24T19:58:00Z",
       "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139",
       "fb_views": 481,
-      "fb_views_at": "2026-12-26 01:22"
+      "fb_views_at": "2026-12-26 09:01"
     },
     {
       "id": "2026-12-17_mypip_art_student",
@@ -2947,8 +2947,8 @@
       "platforms": [
         "facebook"
       ],
-      "fb_views": 20,
-      "fb_views_at": "2026-12-26 01:22",
+      "fb_views": 22,
+      "fb_views_at": "2026-12-26 09:01",
       "fb_done": true,
       "fb_posted_at": "2026-12-22 17:58 IST"
     },
@@ -3176,8 +3176,8 @@
       "fb_reactions": 4,
       "fb_reactions_checked_at": "2026-12-24T19:58:00Z",
       "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139",
-      "fb_views": 404,
-      "fb_views_at": "2026-12-26 01:22"
+      "fb_views": 405,
+      "fb_views_at": "2026-12-26 09:01"
     },
     {
       "id": "2026-12-24_elon_18_years",
@@ -3344,8 +3344,8 @@
       "fb_reactions": 0,
       "fb_reactions_checked_at": "2026-12-24T19:58:00Z",
       "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139",
-      "fb_views": 2,
-      "fb_views_at": "2026-12-26 01:22"
+      "fb_views": 5,
+      "fb_views_at": "2026-12-26 09:01"
     },
     {
       "id": "2026-12-24_elon_10_percent",
@@ -3392,8 +3392,8 @@
       "fb_reactions": 15,
       "fb_reactions_checked_at": "2026-12-24T19:58:00Z",
       "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139",
-      "fb_views": 427,
-      "fb_views_at": "2026-12-26 01:22"
+      "fb_views": 438,
+      "fb_views_at": "2026-12-26 09:01"
     },
     {
       "id": "2026-12-24_elon_joke",
@@ -3448,8 +3448,8 @@
       "fb_posted_at": "2026-12-25 08:54 IST",
       "posted": true,
       "posted_at": "2026-12-25T03:24:35Z",
-      "fb_views": 3913,
-      "fb_views_at": "2026-12-26 01:22"
+      "fb_views": 3918,
+      "fb_views_at": "2026-12-26 09:01"
     },
     {
       "id": "2026-12-25_evy_lie",
@@ -3494,8 +3494,8 @@
       "fb_posted_at": "2026-12-25 12:55 IST",
       "posted": true,
       "posted_at": "2026-12-25T07:25:00Z",
-      "fb_views": 146,
-      "fb_views_at": "2026-12-26 01:22"
+      "fb_views": 161,
+      "fb_views_at": "2026-12-26 09:01"
     },
     {
       "id": "2026-12-25_evy_choice",
@@ -3597,8 +3597,9 @@
       "fb_posted_at": "2026-12-25 05:54 IST",
       "posted": true,
       "posted_at": "2026-12-25T00:24:51Z",
-      "fb_views": 840,
-      "fb_views_at": "2026-12-26 01:22"
+      "fb_views": 26090,
+      "fb_views_at": "2026-12-26 09:01",
+      "fb_verdict": "DOUBLE (26 Dec 09:00): 26,090 views @27 h, 840 @19 h. Next: same person, same theme (husband / control)."
     },
     {
       "id": "2026-12-25_mel_debt",
@@ -3821,8 +3822,8 @@
       "fb_posted_at": "2026-12-25 17:55 IST",
       "posted": true,
       "posted_at": "2026-12-25T12:25:18Z",
-      "fb_views": 936,
-      "fb_views_at": "2026-12-26 01:22"
+      "fb_views": 1033,
+      "fb_views_at": "2026-12-26 09:01"
     },
     {
       "id": "2026-12-25_yousef_phone",
@@ -3860,8 +3861,8 @@
       "fb_posted_at": "2026-12-25 23:54 IST",
       "posted": true,
       "posted_at": "2026-12-25T18:24:18Z",
-      "fb_views": 136,
-      "fb_views_at": "2026-12-26 01:22"
+      "fb_views": 274,
+      "fb_views_at": "2026-12-26 09:01"
     },
     {
       "id": "2026-12-25_yousef_night_owl",
@@ -4039,7 +4040,7 @@
       "posted": true,
       "posted_at": "2026-12-25T15:24:19Z",
       "fb_views": 14,
-      "fb_views_at": "2026-12-26 01:22"
+      "fb_views_at": "2026-12-26 09:01"
     },
     {
       "id": "2026-12-26_own_everyone_saw_it",
@@ -4113,7 +4114,9 @@
       "fb_video_id": "2303058901089014",
       "fb_posted_at": "2026-12-26 05:54 IST",
       "posted": true,
-      "posted_at": "2026-12-26T00:24:40Z"
+      "posted_at": "2026-12-26T00:24:40Z",
+      "fb_views": 40,
+      "fb_views_at": "2026-12-26 09:01"
     }
   ],
   "auto_submit": true,
