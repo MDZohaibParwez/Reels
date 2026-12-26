@@ -4150,8 +4150,8 @@
         "31% of adults with partners say money is a major source of conflict (APA Stress in America 2014, https://www.apa.org/topics/money-conflict)"
       ],
       "double_of": "2026-12-25_mel_husband (26,090 views @27 h)",
-      "fb_done": false,
-      "posted": false,
+      "fb_done": true,
+      "posted": true,
       "version": "v2 crisp (RULE 53): 29.0 s instead of 32.3, starts with \"how mean and angry I was at my husband\", no silence for a fact, whole last sentence",
       "crisp": {
         "length": 29.0,
@@ -4159,7 +4159,10 @@
         "words_per_second": 3.35,
         "longest_hole": 0.6,
         "holes": 0.6
-      }
+      },
+      "fb_video_id": "1531145725590756",
+      "fb_posted_at": "2026-12-26 12:55 IST",
+      "posted_at": "2026-12-26T07:25:03Z"
     },
     {
       "id": "2026-12-26_mel_kids_marriage",
