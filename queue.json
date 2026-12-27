@@ -4838,14 +4838,17 @@
       "our_fact": [
         "32 of 62 evaluations: performance fell with years in practice on all outcomes (Choudhry et al., Annals of Internal Medicine 2005, https://pubmed.ncbi.nlm.nih.gov/15710959/)"
       ],
-      "fb_done": false,
-      "posted": false,
+      "fb_done": true,
+      "posted": true,
       "crisp": {
         "length": 17.9,
         "first_sentence": 4.0,
         "words_per_second": 4.39,
         "longest_hole": 0.66
-      }
+      },
+      "fb_video_id": "3051835281847631",
+      "fb_posted_at": "2026-12-28 02:45 IST",
+      "posted_at": "2026-12-27T21:15:51Z"
     },
     {
       "id": "2026-12-28_altman_early",
