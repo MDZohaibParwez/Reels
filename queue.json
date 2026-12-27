@@ -4757,14 +4757,18 @@
       "our_fact": [
         "63% of US fathers say they spend too little time with their children, 62% of them name work obligations as the main reason (Pew Research Center, survey Aug-Sep 2017, published 8 Jan 2018, https://www.pewresearch.org/short-reads/2018/01/08/most-dads-say-they-spend-too-little-time-with-their-children-about-a-quarter-live-apart-from-them/)"
       ],
-      "fb_done": false,
-      "posted": false,
+      "fb_done": true,
+      "posted": true,
       "crisp": {
         "length": 22.6,
         "first_sentence": 2.5,
         "words_per_second": 3.81,
         "longest_hole": 0.84
-      }
+      },
+      "fb_video_id": "2001232464183008",
+      "fb_post_url": "https://www.facebook.com/reel/2001232464183008/",
+      "fb_posted_at": "2026-12-27 20:53 IST",
+      "posted_at": "2026-12-27T15:23:46Z"
     }
   ],
   "auto_submit": true,
