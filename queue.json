@@ -4870,6 +4870,44 @@
       },
       "owner_second": "28 Dec 00:06, for this video: 'chahe ek do ho chalega but sirf valuable clips'",
       "slot": "2026-12-28 17:52 IST"
+    },
+    {
+      "id": "2026-12-28_own_start_not_stop",
+      "own": true,
+      "hook": "You're writing your [resolution] wrong",
+      "order": 13,
+      "caption": "You're writing your resolution wrong. Turn one line around.\n\nNot \"no more phone in bed\". A book on the pillow.\n\nResearchers followed about 1,000 people in Sweden for a year. Goals about starting something worked for 59%, goals about stopping something for 47%. After a year, 55% of those who still answered said they had made it.\nTo be fair: people judged themselves and picked their own goals, so it is a link, not proof. And the famous line that everyone quits by February? We looked and found no study behind it.\nSource: Oscarsson et al., PLOS ONE, 2020.\n\nWhat are you starting?\n\nOur own film. Voice: AI.\nMusic: \"Windswept\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#newyear #resolutions #motivation #habits",
+      "source": "our own film: script, 3D pictures, music and sounds made here; sources in own/2026-12-28_start_not_stop/plan.json",
+      "file": "clips/2026-12-28_own_start_not_stop.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-28_own_start_not_stop.mp4",
+      "lane": "own explainer, one a day (RULE 52)",
+      "rights": "own work; voice Qwen3-TTS (Apache 2.0); map shapes US Census (public domain)",
+      "platforms": [
+        "facebook"
+      ],
+      "approved": true,
+      "approved_by": "owner 25 Dec 2026 14:17 'roz ek reel khud banake upload karo ai voice ke sath'",
+      "edit": "tools/explain",
+      "share": {
+        "who": "friend -> the friend who writes the same resolution every January",
+        "says": "bro this is your list. every single year.",
+        "why": "us",
+        "at": 4.0
+      },
+      "watch": {
+        "question": "What is wrong with the way I write my resolution?",
+        "pays": 27.5
+      },
+      "own_variant": "first person view of your own fridge: a hand slaps the note on the door from frame 0, no toy figure and no symbol in the hook",
+      "bgm": "windswept",
+      "our_fact": [
+        "about 1,000 people (1,062 analysed) who made New Year's resolutions were followed for one year",
+        "goals about starting or doing something were successful more often than goals about stopping or avoiding something: 58.9 % against 47.1 %, self-reported",
+        "after one year 55 % of those who answered considered themselves successful"
+      ],
+      "ai_voice": true,
+      "ai_label": "mark in the file",
+      "slot": "2026-12-28 23:52 IST"
     }
   ],
   "auto_submit": true,

@@ -6,7 +6,7 @@ Points 1-5 each: impact, newness, specificity, attention, explainable. They only
 
 | date | topic | field | I | N | S | A | E | sum | status |
 |---|---|---|---|---|---|---|---|---|---|
-| 27 Dec | New Year: people who START something keep it more often than people who STOP something | habits | 5 | 3 | 5 | 5 | 5 | 23 | **film for 28-31 Dec, dossier ready: research/2026-12-28_start_not_stop.md** |
+| 27 Dec | New Year: people who START something keep it more often than people who STOP something | habits | 5 | 3 | 5 | 5 | 5 | 23 | **MADE: own/2026-12-28_start_not_stop, slot 28 Dec 23:52** |
 | 27 Dec | The message to an old friend that you typed and deleted | friendship | 5 | 2 | 4 | 5 | 5 | 21 | **film for 30-31 Dec** (New Year's Eve is the excuse to send it); publisher's page opened, numbers of the paper itself still to be read |
 | 27 Dec | Phones at dinner: it is the parents, not the kids | family | 5 | 4 | 5 | 4 | 5 | 23 | film for January; two newsrooms agree (357 families, June 2026), primary page (JAMA Pediatrics) still to be opened |
 | 27 Dec | You always order the same dish: the brain repeats what it did before | habits | 4 | 4 | 3 | 3 | 5 | 19 | idea; primary paper (Communications Psychology 2026) not opened |
@@ -17,3 +17,8 @@ Points 1-5 each: impact, newness, specificity, attention, explainable. They only
 
 **Two reel ideas:** 1. "Everyone says you will quit by February" (start, not stop). 2. "You typed it. Then you deleted it." (the old friend).
 **Podcast angle:** why grown children lose touch with a father and who makes the first call (fits drk_divorce, bryson_father, galloway_cars: family moments are our strongest clips).
+
+## Found while working (28 Dec 2026)
+| date | topic | field | I | N | S | A | E | sum | status |
+|---|---|---|---|---|---|---|---|---|---|
+| 28 Dec | Saying it beats only wanting it: of the people who made a resolution 46 % were still at it after six months, of those with the same wish who made none 4 % | habits | 5 | 2 | 5 | 5 | 5 | 22 | idea for 30 Dec - 5 Jan; seen in the introduction of https://pmc.ncbi.nlm.nih.gov/articles/PMC7725288 (Norcross, Mrykalo, Blagys); the paper's own page (PubMed 11920693) answered with a bot check: next step = a university copy or the APA Monitor page of January 2004 |
