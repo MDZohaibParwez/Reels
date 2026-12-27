@@ -4685,14 +4685,17 @@
    "our_fact": [
     "the AAP advises to avoid bed sharing with a baby under any circumstances and to share the room for at least the first 6 months (page of 11 Sep 2026, https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx)"
    ],
-   "fb_done": false,
-   "posted": false,
+   "fb_done": true,
+   "posted": true,
    "crisp": {
     "length": 15.0,
     "first_sentence": 1.4,
     "words_per_second": 5.22,
     "longest_hole": 0.66
-   }
+   },
+   "fb_video_id": "2224888271436744",
+   "fb_posted_at": "2026-12-27 05:54 IST",
+   "posted_at": "2026-12-27T00:24:02Z"
   },
   {
    "id": "2026-12-27_giang_father",
