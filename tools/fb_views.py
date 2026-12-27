@@ -63,6 +63,45 @@ def hold_report(q):
     return out
 
 
+DOUBLE_AT, KILL_AT, VERDICT_AGE, VERDICT_FINAL, PAUSE_DAYS = 5000, 500, 24, 96, 7      # RULE 49 kill / double, by machine (M146)
+
+
+def guest(r_or_source):
+    """'Raj Shamani, Figuring Out FO541 with Dr. K (YouTube ...)' -> 'Dr. K'; None for anything else"""
+    s = r_or_source.get("source") if isinstance(r_or_source, dict) else r_or_source
+    m = re.search(r" with (.+?) \(", str(s or "")); return m.group(1).strip() if m else None
+
+
+def verdicts(q, stamp):
+    """M146 (28 Dec 2026): RULE 49 says 'write the decision into the entry (fb_verdict)' 24 h after each FB post. From 26 Dec to
+    28 Dec nobody did (drk_divorce 19,633 @28 h had no DOUBLE, mel_regret 409 @36 h no KILL), so the night maker had no signal.
+    Now the machine writes it on every views reading: clips only (own films follow RULE 52 + the M144 hold gate, the owner's order),
+    first verdict at >= 24 h, it may still change until 96 h (reels sleep and wake: mel_husband 840 @19 h -> 26,090 @27 h),
+    a DOUBLE is never taken back. Returns lines for the report."""
+    out = []
+    for r in q["reels"] + q.get("archive", []):
+        if r.get("own") or not r.get("fb_video_id"): continue
+        h, n = age_h(r), r.get("fb_views")
+        if h is None or n is None or h < VERDICT_AGE or h > 7 * 24: continue
+        old = str(r.get("fb_verdict") or ""); v = "DOUBLE" if n > DOUBLE_AT else "KILL" if n < KILL_AT else "KEEP"
+        if old.startswith("DOUBLE") or (old and h > VERDICT_FINAL) or old.split(" ")[0] == v: continue
+        g = guest(r) or "this person / format"
+        why = {"DOUBLE": f"next night: the same kind of lesson ({g}); another talk on the same theme first, a 2nd clip of the same talk never reached a third of the first (LESSONS 2137)",
+               "KILL": f"{g} pauses {PAUSE_DAYS} days (put_clip.py stops a new clip of this guest)", "KEEP": "nothing to do"}[v]
+        r["fb_verdict"] = f"{v} (auto {stamp}): {n:,} views @{h:.0f} h. {why}"; out.append(f"FB VERDICT {r['id']}: {r['fb_verdict']}")
+    return out
+
+
+def paused(q, name):
+    """put_clip.py: the guest's latest clip with a verdict is a KILL posted less than PAUSE_DAYS ago -> the reason, else None"""
+    if not name: return None
+    from queue_io import parse_ts; from datetime import datetime, timezone
+    L = [r for r in q["reels"] + q.get("archive", []) if guest(r) == name and r.get("fb_verdict") and parse_ts(r.get("posted_at"))]
+    if not L: return None
+    r = max(L, key=lambda r: parse_ts(r["posted_at"])); d = (datetime.now(timezone.utc) - parse_ts(r["posted_at"])).days
+    return f"{name}: {r['id']} {r['fb_verdict'][:60]} ({d} days ago, pause {PAUSE_DAYS})" if r["fb_verdict"].startswith("KILL") and d < PAUSE_DAYS else None
+
+
 def fill(q):
     """For metrics.py: puts fb_views into the queue that is open in memory. Returns how many were read; never stops the caller."""
     n = 0
@@ -106,4 +145,6 @@ if __name__ == "__main__":
         q = json.load(open(Q)); at = time.strftime("%Y-%m-%d %H:%M")
         for r in q["reels"] + q.get("archive", []):
             if r.get("fb_video_id") in got: put(r, got[r["fb_video_id"]], at)
-        import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from queue_io import save; save(q)      # keeps the indent of the file (M86): indent=1 here made a 9,396-line diff on 26 Dec
+        import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from queue_io import save
+        for x in verdicts(q, at): print(x)                                                                   # M146
+        save(q)      # keeps the indent of the file (M86): indent=1 here made a 9,396-line diff on 26 Dec

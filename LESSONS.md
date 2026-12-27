@@ -294,33 +294,39 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
 
 ## RULE 37 (CODE, M125) — the hook person owns 0-3 s: precheck FAILS a different person on screen >= 0.5 s inside 0-3 s (`--cutaway` to declare). Reactions after 3 s.
 
-## METRICS (Facebook app view counts + HOLD via tools/fb_views.py, Instagram via Metricool, Content Rewards; read 2026-12-27 01:30 IST. CR: 77 submissions - 74 "tracking", 0 approved, 0 paid, 3 REJECTED (the known 2nd Opinion ones, M79; no new ones; no CR submission since 22 Dec - every post is Facebook-only podcast / own lane, no campaign). IG: no post since 24 Dec (60 h). **Facebook is the main number (RULE 49). New since 27 Dec: HOLD = small counter / app counter (M144), the Facebook stand-in for the skip rate; only read at >= 12 h.**)
+## METRICS (Facebook app view counts + HOLD via tools/fb_views.py, Instagram via Metricool, Content Rewards; read 2026-12-28 01:30 IST. CR: 77 submissions - 74 "tracking", 0 approved, 0 paid, 3 REJECTED (the known 2nd Opinion ones, M79; no new ones; no CR submission since 22 Dec - every post is Facebook-only podcast / own lane, no campaign). IG: no post since 24 Dec (85 h). **Facebook is the main number (RULE 49). New since 27 Dec: HOLD = small counter / app counter (M144), the Facebook stand-in for the skip rate; only read at >= 12 h.**)
 CR view counts == Instagram views (re-checked 4 Dec). **Main number = SKIP RATE** (% who swipe away in the first 3 s):
 r = -0.84 vs views (Measured, 27 reels). Reach is ~100-130 for almost every reel (IG's first test batch); a high skip
 rate cuts that batch short (< 70 reach), a low one fills it - but nothing has earned a 2nd batch yet (best 203).
 Refresh: Metricool calls in `tools/metrics.py` docstring + `tools/cr_read.py` → `python3 tools/metrics.py rows.json --page page.json --cr cr.json`
 (updates queue.json, auto-pauses non-distributed campaigns). **Always pass --cr: Metricool lists a reel up to a day late (M122).**
-**FACEBOOK VIEWS (number the app shows, 27 Dec 01:30 IST; HOLD = small / app counter, trusted only at >= 12 h and >= 100 plays, M144; the small counter lags: evy_phone_rang 0.08 @1 h -> 0.45 @7 h):**
-| reel | lane | slot (IST) | age h | FB app views | HOLD |
-|---|---|---|---|---|---|
-| **mel_husband** | podcast | 25 Dec 05:52 | 43 | **54,760** | 0.51 |
-| **evy_school_buses** | podcast | 25 Dec 08:52 | 40 | **6,121** | **0.64** |
-| evy_binoculars | podcast | 25 Dec 17:52 | 31 | 1,706 | 0.61 |
-| elon_10_percent | clean.py (NASA) | 24 Dec 12:54 | 60 | 1,038 | 0.43 |
-| jre_catacombs | old premium | 24 Dec 06:43 | 67 | 1,010 | 0.48 |
-| jre_ozempic | old premium | 24 Dec 07:54 | 65 | 874 | 0.47 |
-| drk_divorce | podcast, RULE 54/55 | 26 Dec 20:52 | 5 | 678 | (0.45 young) |
-| yousef_phone | podcast | 25 Dec 23:52 | 25 | 627 | 0.62 |
-| michelle_full_pay | clean.py (White House) | 25 Dec 12:52 | 36 | 346 | 0.48 |
-| evy_spat_at | podcast (2nd+ of a talk) | 26 Dec 08:52 | 16 | 301 | 0.50 |
-| own_last_week | **own film** (motivation, AI label) | 26 Dec 05:52 | 20 | 292 | **0.18** |
-| mel_regret | podcast (double of mel_husband) | 26 Dec 12:52 | 12 | 273 | 0.42 |
-| evy_phone_rang | podcast (4th of a talk) | 26 Dec 17:52 | 8 | 257 | (0.45 young) |
-| own_unused_gift_cards | **own film** (company + money) | 25 Dec 20:52 | 29 | 244 | **0.07** |
-| own_sorry_wrong | **own film** (relate, 1-2-3) | 26 Dec 23:52 | 2 | 148 | (0.05 young) |
-| jw_snap_600k | vault | 22 Dec 17:58 | 103 | 82 | 0.27 |
-| michelle_too_high | clean.py (White House) | 24 Dec 17:52 | 55 | 39 | 0.21 |
-Medians (Measured): **HOLD clips 0.48-0.49 (n=10) vs own films 0.12 (n=2)** - at the SAME number of plays (~250-350: michelle_full_pay 0.48, evy_spat_at 0.50, mel_regret 0.42 vs own 0.07 / 0.18). Facebook shows our own films to as many people as a middling clip; they leave in the first seconds. Views: podcast clips >= 12 h median 1,167 (n=6) vs own films 268 (n=2). Total page: 68,706 app views (17 reels).
+**FACEBOOK VIEWS (number the app shows, 28 Dec 01:30 IST via fb_views.py --write; HOLD = small / app counter, trusted only at >= 12 h and >= 100 plays, M144; VERDICT = RULE 49, written by machine since 28 Dec, M146):**
+| reel | lane | slot (IST) | age h | FB app views | HOLD | verdict |
+|---|---|---|---|---|---|---|
+| **mel_husband** | podcast (marriage) | 25 Dec 05:52 | 67 | **56,062** | 0.51 | DOUBLE (26 Dec) |
+| **drk_divorce** | podcast, RULE 54/55 (marriage) | 26 Dec 20:52 | 28 | **19,633** | 0.48 | **DOUBLE** |
+| **evy_school_buses** | podcast | 25 Dec 08:52 | 64 | **6,133** | **0.64** | DOUBLE |
+| evy_binoculars | podcast | 25 Dec 17:52 | 55 | 1,717 | 0.61 | KEEP |
+| elon_10_percent | clean.py (NASA) | 24 Dec 12:54 | 84 | 1,047 | 0.42 | KEEP |
+| jre_catacombs | old premium | 24 Dec 06:43 | 91 | 1,011 | 0.48 | KEEP |
+| jre_ozempic | old premium | 24 Dec 07:54 | 89 | 876 | 0.47 | KEEP |
+| evy_phone_rang | podcast (4th of a talk) | 26 Dec 17:52 | 31 | 827 | 0.46 | KEEP |
+| yousef_phone | podcast | 25 Dec 23:52 | 49 | 641 | 0.62 | KEEP |
+| galloway_cars | RULE 56 layout (father/son) | 27 Dec 05:52 | 19 | 511 | 0.38 | (< 24 h) |
+| manson_no | RULE 56 layout | 27 Dec 12:52 | 12 | 428 | 0.44 | (< 24 h) |
+| mel_regret | podcast (2nd clip of mel_husband's talk) | 26 Dec 12:52 | 36 | 409 | 0.44 | **KILL** (Mel pauses to 2 Jan) |
+| evy_spat_at | podcast (2nd+ of a talk) | 26 Dec 08:52 | 40 | 376 | 0.49 | KILL |
+| michelle_full_pay | clean.py (White House) | 25 Dec 12:52 | 60 | 352 | 0.47 | KILL |
+| grant_half | RULE 56 layout | 27 Dec 17:52 | 7 | 341 | (0.45 young) | |
+| own_last_week | **own film** (motivation) | 26 Dec 05:52 | 43 | 303 | **0.17** | own (M144) |
+| bryson_father | RULE 56 layout (father) | 27 Dec 08:52 | 16 | 261 | 0.46 | (< 24 h) |
+| own_unused_gift_cards | **own film** (company + money) | 25 Dec 20:52 | 52 | 248 | **0.06** | own |
+| own_never_admit | **own film**, first M144 variant (toy face from 0 s) | 27 Dec 23:52 | 1 | 248 | (0.12 young) | own |
+| own_sorry_wrong | **own film** (relate, object first) | 26 Dec 23:52 | 25 | 245 | **0.16** | own |
+| giang_father | RULE 56 layout (father/family) | 27 Dec 20:52 | 4 | 230 | (0.37 young) | |
+| jw_snap_600k | vault | 22 Dec 17:58 | 127 | 82 | 0.27 | KILL |
+| michelle_too_high | clean.py (White House) | 24 Dec 17:52 | 79 | 44 | 0.20 | KILL |
+Medians (Measured, 28 Dec): clips >= 24 h **852 views** (n=12) vs own films **248** (n=3); HOLD clips **0.47** (n=15) vs own films **0.16** (n=3: 0.06 / 0.17 / 0.16, all three measured < 0.25). HOLD does NOT separate a hit from a middling clip (hits 0.48-0.64, middling 0.42-0.62): what makes a hit happens after the first seconds (shares / topic), HOLD only catches a broken opening. Total page: 92,025 app views (23 reels).
 
 | group | n | median views | median skip |
 |---|---|---|---|
@@ -2185,3 +2191,18 @@ CAM scores (profile 4/15 for all): mel_husband **73** (hook 18: confession + her
 - A side offset ("shots" with -120) in a split screen shows the seam at the edge: never move a small shot sideways there.
 - The speaker looks down on the first word? Take the seconds in which he sits SILENT and looks into the camera as picture for the first 0.8 s (range with a fourth value).
 - put_clip.py: "cutaway" in post = same person from another camera before 3 s; the test audience only warns up to 1 point above its line (his order of 24 Dec: no number holds a reel).
+
+### 2026-12-28 — daily self-review (01:30 IST). CR unchanged: 77 submissions, 74 tracking, 3 known rejections (M79), 0 approved, 0 paid, nothing new since 22 Dec (FB-only lanes). IG: no post since 24 Dec (85 h, known M114/M138). FB 27 Dec: 6 of 6 slots posted on time (05:54, 08:53, 12:53, 17:53, 20:53, 23:54), no failed render in the log.
+Audited (frames 0/1/3/mid/last + precheck, all PASS): **best = drk_divorce (19,633 app views @28 h, HOLD 0.48)**, **worst mature = own_sorry_wrong (245 @25 h, HOLD 0.16)**, plus own_never_admit (248 @1 h, first M144 variant).
+CAM scores (profile 4/15 for all): drk_divorce **74** (hook 18: his face fills the frame from frame 0, "Ask a man what he loses in divorce" = man vs woman in 8 words; retention 16: 22.6 s, one line, no hole; edit 14: one framing, yellow keyword, clean; story 14; caption 8) · own_sorry_wrong **62** (hook 11: a plate, no face, AI voice; retention 12; edit 16; story 11; caption 8) · own_never_admit **65** (unchanged; Observed: on frame 0 the toy stands small in the middle, face 0.28 of the width, and the red "HA" is cut off at the left edge - the "face fills the frame" variant is weaker than its plan said).
+- **Observed:** best vs worst is again the first second (real face + real feeling vs an object) AND the topic. The two biggest reels of the page are both MARRIAGE told as man vs woman (mel_husband 56,062, drk_divorce 19,633).
+- **Measured:** HOLD of the hits (0.48 / 0.51 / 0.64) is the same as of middling clips (0.42-0.62): HOLD catches a broken opening (own films 0.06 / 0.17 / 0.16, n=3, all < 0.25) but does not explain a hit. Clips >= 24 h median 852 views (n=12), own films 248 (n=3).
+- **Hypothesis (Medium):** after drk_divorce the 27 Dec note widened the theme to "marriage, divorce, parent, child, last words" and the makers then filled 27 Dec with THREE father / family-regret clips (galloway 511 @19 h, bryson 261 @16 h, giang 230 @4 h) - the three lowest clips of the day. The hit variable is the couple (husband / wife, man vs woman), not "family".
+- **RULE 56 layout, partial (verdict stays 29 Dec evening):** new layout at 12-19 h median 428 (galloway 511, manson 428, bryson 261) vs old layout at about the same age ~315 (evy_phone_rang 298 @11 h, mel_regret 295 @16 h, evy_spat_at 332 @20 h); HOLD 0.38-0.46 vs 0.43-0.49. No loss, no win: the theme decides.
+- **M146 High (CODE) - RULE 49 kill / double was not done for 2 days.** RULE 49 says: 24 h after each FB post write "fb_verdict" (> 5,000 = DOUBLE, < 500 = KILL: that person pauses 7 days). Evidence: only mel_husband ever got one (by hand, 26 Dec); drk_divorce passed 12,446 @20 h with no DOUBLE, mel_regret 409 @36 h / evy_spat_at 376 / michelle_full_pay 352 had no KILL, so the night makers had no written signal. A written rule did not get done -> fix in code:
+  -> `fb_views.py verdicts()` writes fb_verdict on every views reading (`--write` and `metrics.py`): clips only (own films follow the owner's RULE 52 + the M144 hold gate), first at >= 24 h, may change until 96 h (reels wake late), a DOUBLE is never taken back. First run wrote 13: DOUBLE drk_divorce, evy_school_buses; KILL mel_regret, evy_spat_at, michelle_full_pay, michelle_too_high, jw_snap_600k_fb; KEEP 6.
+  -> `put_clip.py` STOPS a new clip whose guest's latest verdict is a KILL less than 7 days old (`fb_views.paused`). Tested: a plan with "with Mel Robbins" -> "Mel Robbins: mel_regret KILL ... pause 7"; the real altman_twenty plan -> no stop.
+  How we'll know: every clip >= 24 h in queue.json carries fb_verdict, and no KILLed guest comes back before the 7 days are over.
+- **M147 Medium (RULE) - theme:** for the night makers, in this order: (1) **a couple: husband / wife, man vs woman, marriage, divorce** - DOUBLE of drk_divorce, from another talk first (FO481 Dr. K is read by machine, not searched yet); (2) a stranger's brave act for others (evy_school_buses 6,133); (3) everything else. **At most ONE father / parent-regret clip a day**, never two of the same feeling in one day. How we'll know: the next 3 couple clips vs the 27 Dec father clips at 24 h.
+- **Experiments:** own film OBJECT vs FACE in the first second: never_admit is 1 h old (0.12 young) - read at >= 12 h on the 29 Dec review together with own_start_not_stop (2nd variant: a hand on your own fridge from frame 0). M144 end condition unchanged: if 3 changed films all stay < 0.25, the owner decides about the 3D-toy format. **Next one-variable test (clips): couple theme vs not, same layout, judged by views at 24 h.**
+- Line for 28 Dec: 05:52 altman_twenty, 17:52 altman_early, 23:52 own_start_not_stop; 08:52 / 12:52 / 20:52 empty unless the night maker fills them (RULE 54 allows it; RULE 49: the strongest reel belongs on 05:52 / 08:52).

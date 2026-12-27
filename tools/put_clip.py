@@ -58,6 +58,8 @@ def main(plan, f, ident, test=False):
     P = json.load(open(plan)); N = P["post"]; bad = []; hook = re.sub(r"\*(.+?)\*", r"[\1]", P["hook"].replace("\\N", " ")); plain = re.sub(r"[\[\]]", "", hook)
     d = N.get("dum") or {}; miss = [k for k in ("line", "feel", "retell", "person") if not str(d.get(k, "")).strip()]
     if miss: bad.append("dum test not complete: " + ", ".join(miss))
+    import fb_views; why = fb_views.paused(queue_io.load(), fb_views.guest(N.get("source")))          # M146: RULE 49 KILL = this guest pauses 7 days
+    if why: bad.append("guest paused by RULE 49 KILL: " + why)
     r = subprocess.run([sys.executable, os.path.join(HERE, "precheck.py"), f, "--fb", "--hook", hook] + (["--spectacle", N["spectacle"]] if N.get("spectacle") else []) + (["--cutaway", N["cutaway"]] if N.get("cutaway") else []), capture_output=True, text=True).stdout
     if "RESULT: PASS" not in r: bad.append("precheck: " + " | ".join(x[:160] for x in r.splitlines() if x.startswith("FAIL")))
     a = audience.ask({k: float(v) for k, v in measure(f, plain).items()})

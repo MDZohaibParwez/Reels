@@ -2815,10 +2815,11 @@
       "fb_reactions": 0,
       "fb_reactions_checked_at": "2026-12-24T19:58:00Z",
       "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139",
-      "fb_views": 1010,
-      "fb_views_at": "2026-12-27 17:08",
-      "fb_views_small": 484,
-      "fb_hold": 0.48
+      "fb_views": 1011,
+      "fb_views_at": "2026-12-28 01:22",
+      "fb_views_small": 485,
+      "fb_hold": 0.48,
+      "fb_verdict": "KEEP (auto 2026-12-28 01:45 IST): 1,011 views @91 h. nothing to do"
     },
     {
       "id": "2026-12-17_mypip_art_student",
@@ -2950,11 +2951,12 @@
         "facebook"
       ],
       "fb_views": 82,
-      "fb_views_at": "2026-12-27 17:08",
+      "fb_views_at": "2026-12-28 01:22",
       "fb_done": true,
       "fb_posted_at": "2026-12-22 17:58 IST",
       "fb_views_small": 22,
-      "fb_hold": 0.27
+      "fb_hold": 0.27,
+      "fb_verdict": "KILL (auto 2026-12-28 01:45 IST): 82 views @127 h. this person / format pauses 7 days (put_clip.py stops a new clip of this guest)"
     },
     {
       "id": "2026-12-23_airrack_7_cents",
@@ -3181,9 +3183,10 @@
       "fb_reactions_checked_at": "2026-12-24T19:58:00Z",
       "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139",
       "fb_views": 876,
-      "fb_views_at": "2026-12-27 17:08",
+      "fb_views_at": "2026-12-28 01:22",
       "fb_views_small": 408,
-      "fb_hold": 0.47
+      "fb_hold": 0.47,
+      "fb_verdict": "KEEP (auto 2026-12-28 01:45 IST): 876 views @90 h. nothing to do"
     },
     {
       "id": "2026-12-24_elon_18_years",
@@ -3350,10 +3353,11 @@
       "fb_reactions": 0,
       "fb_reactions_checked_at": "2026-12-24T19:58:00Z",
       "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139",
-      "fb_views": 42,
-      "fb_views_at": "2026-12-27 17:08",
-      "fb_views_small": 8,
-      "fb_hold": 0.19
+      "fb_views": 44,
+      "fb_views_at": "2026-12-28 01:22",
+      "fb_views_small": 9,
+      "fb_hold": 0.2,
+      "fb_verdict": "KILL (auto 2026-12-28 01:45 IST): 44 views @80 h. this person / format pauses 7 days (put_clip.py stops a new clip of this guest)"
     },
     {
       "id": "2026-12-24_elon_10_percent",
@@ -3400,10 +3404,11 @@
       "fb_reactions": 15,
       "fb_reactions_checked_at": "2026-12-24T19:58:00Z",
       "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139",
-      "fb_views": 1044,
-      "fb_views_at": "2026-12-27 17:08",
-      "fb_views_small": 443,
-      "fb_hold": 0.42
+      "fb_views": 1047,
+      "fb_views_at": "2026-12-28 01:22",
+      "fb_views_small": 444,
+      "fb_hold": 0.42,
+      "fb_verdict": "KEEP (auto 2026-12-28 01:45 IST): 1,047 views @84 h. nothing to do"
     },
     {
       "id": "2026-12-24_elon_joke",
@@ -3458,10 +3463,11 @@
       "fb_posted_at": "2026-12-25 08:54 IST",
       "posted": true,
       "posted_at": "2026-12-25T03:24:35Z",
-      "fb_views": 6129,
-      "fb_views_at": "2026-12-27 17:08",
-      "fb_views_small": 3928,
-      "fb_hold": 0.64
+      "fb_views": 6133,
+      "fb_views_at": "2026-12-28 01:22",
+      "fb_views_small": 3930,
+      "fb_hold": 0.64,
+      "fb_verdict": "DOUBLE (auto 2026-12-28 01:45 IST): 6,133 views @65 h. next night: the same kind of lesson (Evy Poumpouras); another talk on the same theme first, a 2nd clip of the same talk never reached a third of the first (LESSONS 2137)"
     },
     {
       "id": "2026-12-25_evy_lie",
@@ -3508,10 +3514,11 @@
       "fb_posted_at": "2026-12-25 12:55 IST",
       "posted": true,
       "posted_at": "2026-12-25T07:25:00Z",
-      "fb_views": 350,
-      "fb_views_at": "2026-12-27 17:08",
-      "fb_views_small": 165,
-      "fb_hold": 0.47
+      "fb_views": 352,
+      "fb_views_at": "2026-12-28 01:22",
+      "fb_views_small": 166,
+      "fb_hold": 0.47,
+      "fb_verdict": "KILL (auto 2026-12-28 01:45 IST): 352 views @61 h. this person / format pauses 7 days (put_clip.py stops a new clip of this guest)"
     },
     {
       "id": "2026-12-25_evy_choice",
@@ -3621,10 +3628,10 @@
       "fb_posted_at": "2026-12-25 05:54 IST",
       "posted": true,
       "posted_at": "2026-12-25T00:24:51Z",
-      "fb_views": 55811,
-      "fb_views_at": "2026-12-27 17:08",
+      "fb_views": 56062,
+      "fb_views_at": "2026-12-28 01:22",
       "fb_verdict": "DOUBLE (26 Dec 09:00): 26,090 views @27 h, 840 @19 h. Next: same person, same theme (husband / control).",
-      "fb_views_small": 28631,
+      "fb_views_small": 28752,
       "fb_hold": 0.51
     },
     {
@@ -3862,10 +3869,11 @@
       "fb_posted_at": "2026-12-25 17:55 IST",
       "posted": true,
       "posted_at": "2026-12-25T12:25:18Z",
-      "fb_views": 1713,
-      "fb_views_at": "2026-12-27 17:08",
-      "fb_views_small": 1047,
-      "fb_hold": 0.61
+      "fb_views": 1717,
+      "fb_views_at": "2026-12-28 01:22",
+      "fb_views_small": 1048,
+      "fb_hold": 0.61,
+      "fb_verdict": "KEEP (auto 2026-12-28 01:45 IST): 1,717 views @56 h. nothing to do"
     },
     {
       "id": "2026-12-25_yousef_phone",
@@ -3903,10 +3911,11 @@
       "fb_posted_at": "2026-12-25 23:54 IST",
       "posted": true,
       "posted_at": "2026-12-25T18:24:18Z",
-      "fb_views": 638,
-      "fb_views_at": "2026-12-27 17:08",
-      "fb_views_small": 392,
-      "fb_hold": 0.61
+      "fb_views": 641,
+      "fb_views_at": "2026-12-28 01:22",
+      "fb_views_small": 395,
+      "fb_hold": 0.62,
+      "fb_verdict": "KEEP (auto 2026-12-28 01:45 IST): 641 views @50 h. nothing to do"
     },
     {
       "id": "2026-12-25_yousef_night_owl",
@@ -4018,10 +4027,11 @@
       "fb_posted_at": "2026-12-26T08:54:14+05:30",
       "posted": true,
       "posted_at": "2026-12-26T03:24:14Z",
-      "fb_views": 372,
-      "fb_views_at": "2026-12-27 17:08",
-      "fb_views_small": 183,
-      "fb_hold": 0.49
+      "fb_views": 376,
+      "fb_views_at": "2026-12-28 01:22",
+      "fb_views_small": 184,
+      "fb_hold": 0.49,
+      "fb_verdict": "KILL (auto 2026-12-28 01:45 IST): 376 views @41 h. Evy Poumpouras pauses 7 days (put_clip.py stops a new clip of this guest)"
     },
     {
       "id": "2026-12-25_evy_phone_rang",
@@ -4059,10 +4069,11 @@
       "fb_posted_at": "2026-12-26T17:55:12+05:30",
       "posted": true,
       "posted_at": "2026-12-26T12:25:12Z",
-      "fb_views": 821,
-      "fb_views_at": "2026-12-27 17:08",
-      "fb_views_small": 381,
-      "fb_hold": 0.46
+      "fb_views": 827,
+      "fb_views_at": "2026-12-28 01:22",
+      "fb_views_small": 384,
+      "fb_hold": 0.46,
+      "fb_verdict": "KEEP (auto 2026-12-28 01:45 IST): 827 views @32 h. nothing to do"
     },
     {
       "id": "2026-12-25_own_unused_gift_cards",
@@ -4106,8 +4117,8 @@
       "fb_posted_at": "2026-12-25 20:54 IST",
       "posted": true,
       "posted_at": "2026-12-25T15:24:19Z",
-      "fb_views": 247,
-      "fb_views_at": "2026-12-27 17:08",
+      "fb_views": 248,
+      "fb_views_at": "2026-12-28 01:22",
       "fb_views_small": 16,
       "fb_hold": 0.06
     },
@@ -4186,9 +4197,9 @@
       "fb_posted_at": "2026-12-26 05:54 IST",
       "posted": true,
       "posted_at": "2026-12-26T00:24:40Z",
-      "fb_views": 300,
-      "fb_views_at": "2026-12-27 17:08",
-      "fb_views_small": 52,
+      "fb_views": 303,
+      "fb_views_at": "2026-12-28 01:22",
+      "fb_views_small": 53,
       "fb_hold": 0.17
     },
     {
@@ -4236,10 +4247,11 @@
       "fb_video_id": "1531145725590756",
       "fb_posted_at": "2026-12-26 12:55 IST",
       "posted_at": "2026-12-26T07:25:03Z",
-      "fb_views": 397,
-      "fb_views_at": "2026-12-27 17:08",
-      "fb_views_small": 176,
-      "fb_hold": 0.44
+      "fb_views": 409,
+      "fb_views_at": "2026-12-28 01:22",
+      "fb_views_small": 180,
+      "fb_hold": 0.44,
+      "fb_verdict": "KILL (auto 2026-12-28 01:45 IST): 409 views @37 h. Mel Robbins pauses 7 days (put_clip.py stops a new clip of this guest)"
     },
     {
       "id": "2026-12-26_mel_kids_marriage",
@@ -4420,10 +4432,11 @@
       "fb_video_id": "1188045883944121",
       "fb_posted_at": "2026-12-26T20:56:01+05:30",
       "posted_at": "2026-12-26T15:26:01Z",
-      "fb_views": 12461,
-      "fb_views_at": "2026-12-27 17:08",
-      "fb_views_small": 5949,
-      "fb_hold": 0.48
+      "fb_views": 19633,
+      "fb_views_at": "2026-12-28 01:22",
+      "fb_views_small": 9427,
+      "fb_hold": 0.48,
+      "fb_verdict": "DOUBLE (auto 2026-12-28 01:45 IST): 19,633 views @28 h. next night: the same kind of lesson (Dr. K); another talk on the same theme first, a 2nd clip of the same talk never reached a third of the first (LESSONS 2137)"
     },
     {
       "id": "2026-12-26_own_sorry_wrong",
@@ -4465,10 +4478,10 @@
       "fb_posted_at": "2026-12-26T23:55 IST",
       "posted": true,
       "posted_at": "2026-12-26T18:26:40Z",
-      "fb_views": 222,
-      "fb_views_at": "2026-12-27 17:08",
-      "fb_views_small": 34,
-      "fb_hold": 0.15
+      "fb_views": 245,
+      "fb_views_at": "2026-12-28 01:22",
+      "fb_views_small": 38,
+      "fb_hold": 0.16
     },
     {
       "id": "2026-12-26_bryson_father",
@@ -4519,10 +4532,10 @@
       "fb_video_id": "1164040579948493",
       "fb_posted_at": "2026-12-27 08:53 IST",
       "posted_at": "2026-12-27T03:23:29Z",
-      "fb_views": 220,
-      "fb_views_at": "2026-12-27 17:08",
-      "fb_views_small": 104,
-      "fb_hold": 0.47
+      "fb_views": 261,
+      "fb_views_at": "2026-12-28 01:22",
+      "fb_views_small": 121,
+      "fb_hold": 0.46
     },
     {
       "id": "2026-12-26_manson_no",
@@ -4574,9 +4587,9 @@
       "fb_post_url": "https://www.facebook.com/reel/1872485343872417/",
       "fb_posted_at": "2026-12-27 12:53 IST",
       "posted_at": "2026-12-27T07:23:44Z",
-      "fb_views": 393,
-      "fb_views_at": "2026-12-27 17:08",
-      "fb_views_small": 173,
+      "fb_views": 428,
+      "fb_views_at": "2026-12-28 01:22",
+      "fb_views_small": 188,
       "fb_hold": 0.44
     },
     {
@@ -4618,7 +4631,11 @@
       "fb_video_id": "1237551681928959",
       "fb_posted_at": "2026-12-27 23:54 IST",
       "posted": true,
-      "posted_at": "2026-12-27T18:24:00Z"
+      "posted_at": "2026-12-27T18:24:00Z",
+      "fb_views": 248,
+      "fb_views_at": "2026-12-28 01:22",
+      "fb_views_small": 29,
+      "fb_hold": 0.12
     },
     {
       "id": "2026-12-27_grant_half",
@@ -4668,7 +4685,11 @@
       },
       "fb_video_id": "1973411790690699",
       "fb_posted_at": "2026-12-27 17:53 IST",
-      "posted_at": "2026-12-27T12:23:34Z"
+      "posted_at": "2026-12-27T12:23:34Z",
+      "fb_views": 341,
+      "fb_views_at": "2026-12-28 01:22",
+      "fb_views_small": 153,
+      "fb_hold": 0.45
     },
     {
       "id": "2026-12-27_galloway_cars",
@@ -4719,9 +4740,9 @@
       "fb_video_id": "2224888271436744",
       "fb_posted_at": "2026-12-27 05:54 IST",
       "posted_at": "2026-12-27T00:24:02Z",
-      "fb_views": 290,
-      "fb_views_at": "2026-12-27 17:08",
-      "fb_views_small": 111,
+      "fb_views": 511,
+      "fb_views_at": "2026-12-28 01:22",
+      "fb_views_small": 194,
       "fb_hold": 0.38
     },
     {
@@ -4773,7 +4794,11 @@
       "fb_video_id": "2001232464183008",
       "fb_post_url": "https://www.facebook.com/reel/2001232464183008/",
       "fb_posted_at": "2026-12-27 20:53 IST",
-      "posted_at": "2026-12-27T15:23:46Z"
+      "posted_at": "2026-12-27T15:23:46Z",
+      "fb_views": 230,
+      "fb_views_at": "2026-12-28 01:22",
+      "fb_views_small": 85,
+      "fb_hold": 0.37
     },
     {
       "id": "2026-12-28_altman_twenty",
