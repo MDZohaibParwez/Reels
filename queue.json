@@ -4653,14 +4653,17 @@
       "our_fact": [
         "94% of friendship ties were expected to be mutual, 53% were (Almaatouq, Radaelli, Pentland, Shmueli, PLOS ONE 2016, 84 students, https://pmc.ncbi.nlm.nih.gov/articles/PMC4803335)"
       ],
-      "fb_done": false,
-      "posted": false,
+      "fb_done": true,
+      "posted": true,
       "crisp": {
         "length": 19.8,
         "first_sentence": 3.7,
         "words_per_second": 4.15,
         "longest_hole": 0.56
-      }
+      },
+      "fb_video_id": "1973411790690699",
+      "fb_posted_at": "2026-12-27 17:53 IST",
+      "posted_at": "2026-12-27T12:23:34Z"
     },
     {
       "id": "2026-12-27_galloway_cars",
