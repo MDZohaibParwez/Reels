@@ -4774,6 +4774,102 @@
       "fb_post_url": "https://www.facebook.com/reel/2001232464183008/",
       "fb_posted_at": "2026-12-27 20:53 IST",
       "posted_at": "2026-12-27T15:23:46Z"
+    },
+    {
+      "id": "2026-12-28_altman_twenty",
+      "hook": "You don't have [20 years of experience]",
+      "order": 11,
+      "caption": "20 years of experience, or 1 year, 20 times? 🫣\nSam Altman: a career only grows if you keep doing uncomfortable, new things. Many people stop very early.\nGood to know: in 32 of 62 evaluations, doctors with more years in practice did worse on everything that was measured (Annals of Internal Medicine, 2005).\nWhat did you do this year for the first time?\n\nSam Altman on Figuring Out with Raj Shamani (episode 583)\nMusic: \"The Descent\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#samaltman #career #motivation #work",
+      "source": "Raj Shamani, Figuring Out FO583 with Sam Altman (YouTube TjPPIf-M6KE), 3516-3537",
+      "episode": "FO583",
+      "file": "clips/mictalkclips_altman-twenty_2026-12-28_v1.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/mictalkclips_altman-twenty_2026-12-28_v1.mp4",
+      "lane": "own page, Facebook views target",
+      "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
+      "platforms": [
+        "facebook"
+      ],
+      "approved": true,
+      "approved_by": "owner 28 Dec 00:06",
+      "edit": "tools/podcast.py + clean.py, BGM RULE 55",
+      "bgm": "descent",
+      "nakli_skip": 34.0,
+      "dum": {
+        "line": "I'm sure you have 20 years of experience, but you have 20 times the same one year of experience.",
+        "feel": "a sting: you count your own years at once",
+        "retell": "Some people don't have 20 years of experience, they have one year, 20 times.",
+        "person": "the friend who has complained about the same job for years"
+      },
+      "share": {
+        "who": "friend -> friend who has done the same job for years",
+        "says": "are we repeating the same year?",
+        "why": "us",
+        "at": 126.2
+      },
+      "watch": {
+        "question": "If not 20 years of experience, what do I have?",
+        "pays": 136.0
+      },
+      "our_fact": [
+        "32 of 62 evaluations: performance fell with years in practice on all outcomes (Choudhry et al., Annals of Internal Medicine 2005, https://pubmed.ncbi.nlm.nih.gov/15710959/)"
+      ],
+      "fb_done": false,
+      "posted": false,
+      "crisp": {
+        "length": 17.9,
+        "first_sentence": 4.0,
+        "words_per_second": 4.39,
+        "longest_hole": 0.66
+      }
+    },
+    {
+      "id": "2026-12-28_altman_early",
+      "hook": "Only 5% stayed. [He launched ChatGPT anyway]",
+      "order": 12,
+      "caption": "Only about 5% kept using the early, internal ChatGPT. He launched it anyway. 🚀\nSam Altman: a few people who really love it matter more than a lot of people who like it a little.\nWhat happened next: 1 million users within five days (HISTORY.com).\nWhat have you made that nobody has seen yet?\n\nSam Altman on Figuring Out with Raj Shamani (episode 583)\nMusic: \"Undaunted\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#samaltman #chatgpt #startup #motivation",
+      "source": "Raj Shamani, Figuring Out FO583 with Sam Altman (YouTube TjPPIf-M6KE), 1673-1754",
+      "episode": "FO583",
+      "file": "clips/mictalkclips_altman-early_2026-12-28_v1.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/mictalkclips_altman-early_2026-12-28_v1.mp4",
+      "lane": "own page, Facebook views target",
+      "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
+      "platforms": [
+        "facebook"
+      ],
+      "approved": true,
+      "approved_by": "owner 28 Dec 00:06",
+      "edit": "tools/podcast.py + clean.py, BGM RULE 55",
+      "bgm": "undaunted",
+      "nakli_skip": 34.0,
+      "dum": {
+        "line": "If you're not a little embarrassed of your first version, you're waiting too long to launch.",
+        "feel": "caught: you think of the thing you have been hiding for months",
+        "retell": "Almost nobody kept using early ChatGPT, and he launched it anyway because a few people loved it.",
+        "person": "the friend who has been working on his app or page for months and shows nobody"
+      },
+      "share": {
+        "who": "friend -> friend who has been working on an app or a page for months and shows nobody",
+        "says": "launch it already",
+        "why": "us",
+        "at": 69.0
+      },
+      "watch": {
+        "question": "Why did he launch it with 5 percent?",
+        "pays": 120.0
+      },
+      "our_fact": [
+        "ChatGPT reached 1 million users within five days (HISTORY.com, https://www.history.com/this-day-in-history/november-30/chatgpt-released-openai)"
+      ],
+      "fb_done": false,
+      "posted": false,
+      "crisp": {
+        "length": 20.8,
+        "first_sentence": 2.2,
+        "words_per_second": 4.98,
+        "longest_hole": 0
+      },
+      "owner_second": "28 Dec 00:06, for this video: 'chahe ek do ho chalega but sirf valuable clips'",
+      "slot": "2026-12-28 17:52 IST"
     }
   ],
   "auto_submit": true,

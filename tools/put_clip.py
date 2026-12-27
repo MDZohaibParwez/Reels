@@ -10,7 +10,7 @@ PLAN.json is the plan of tools/podcast.py plus these keys:
  "checked": {"mute_hook": "...", "synced": "...", "thumbnail": "...", "faces": "...", "names": "...", "fair": "..."}      what the maker LOOKED at, one short note each
  "post": {"caption": "...", "episode": "FO582", "source": "Raj Shamani, Figuring Out FO582 with ... (YouTube 67AUqNeRf6U), 7812-8026", "our_fact": ["... (source, https://...)"],
           "dum": {"line": the one sentence that hits a stranger, "feel": what the body does, "retell": told to a friend in one sentence, "person": the one person he thinks of},
-          "spectacle": "why frame 0 has no open eyes" (only if true), "lane": optional}
+          "spectacle": "why frame 0 has no open eyes" (only if true), "cutaway": "who else is seen before 3 s and why, or: the same person from the side" (only if true), "lane": optional}
 Checks: dum | story map | ledger | cuts | captions (2-3 words, place, readable) | sounds of the recipe | loudness, format | precheck | test audience | CRISP | caption with a question, no begging.
 Writes edits/ID.md (the nine-part edit sheet with the ticked checklist). Afterwards: git add, commit, push, then the raw address must answer 200 with the same size."""
 import json, os, re, shutil, subprocess, sys
@@ -58,10 +58,11 @@ def main(plan, f, ident, test=False):
     P = json.load(open(plan)); N = P["post"]; bad = []; hook = re.sub(r"\*(.+?)\*", r"[\1]", P["hook"].replace("\\N", " ")); plain = re.sub(r"[\[\]]", "", hook)
     d = N.get("dum") or {}; miss = [k for k in ("line", "feel", "retell", "person") if not str(d.get(k, "")).strip()]
     if miss: bad.append("dum test not complete: " + ", ".join(miss))
-    r = subprocess.run([sys.executable, os.path.join(HERE, "precheck.py"), f, "--fb", "--hook", hook] + (["--spectacle", N["spectacle"]] if N.get("spectacle") else []), capture_output=True, text=True).stdout
+    r = subprocess.run([sys.executable, os.path.join(HERE, "precheck.py"), f, "--fb", "--hook", hook] + (["--spectacle", N["spectacle"]] if N.get("spectacle") else []) + (["--cutaway", N["cutaway"]] if N.get("cutaway") else []), capture_output=True, text=True).stdout
     if "RESULT: PASS" not in r: bad.append("precheck: " + " | ".join(x[:160] for x in r.splitlines() if x.startswith("FAIL")))
     a = audience.ask({k: float(v) for k, v in measure(f, plain).items()})
-    if a["skip"] > audience.PASS: bad.append("test audience: %.1f of 100 skip (at most %.1f) - %s" % (a["skip"], audience.PASS, "; ".join(a["fix"])))
+    if audience.PASS < a["skip"] <= audience.PASS + 1: print("NOTE test audience %.1f (pass %.1f): close to the line, a number never holds back a reel (owner, 24 Dec)" % (a["skip"], audience.PASS))
+    if a["skip"] > audience.PASS + 1: bad.append("test audience: %.1f of 100 skip (at most %.1f) - %s" % (a["skip"], audience.PASS, "; ".join(a["fix"])))
     c = crisp.look(f)
     if not c["crisp"]: bad.append("not crisp: " + json.dumps(c["why"]))
     m = re.findall(r"^MEASURED (\{.*\})", open(f + ".cues.txt").read(), re.M); s = json.loads(m[-1]) if m else {}

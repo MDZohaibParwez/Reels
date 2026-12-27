@@ -90,6 +90,7 @@ def one_per_podcast(q):
         if not k: continue
         n = len(done.get(k, [])) + len(kept.get(k, [])); best = max([x.get("fb_views") or 0 for x in done.get(k, [])] + [0]); d = r.get("dum") or {}
         why = "no dum test in the entry (dum: line, feel, retell, person)" if not all(d.get(x) for x in ("line", "feel", "retell", "person")) else "" if n == 0 or (n == 1 and best >= WIN) else "%d reel(s) of the same episode already, best %d views" % (n, best)
+        if r.get("owner_second") and "same episode" in why: why = ""        # he allowed a second clip of this one episode himself (his words stand in the field)
         if why: r["approved"] = False; r["reserve"] = True; r["hold_note"] = "RESERVE (RULE 54, one podcast = one clip): " + why; held.append(r["id"])
         else: kept.setdefault(k, []).append(r)
     return held
