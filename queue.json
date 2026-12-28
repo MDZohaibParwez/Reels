@@ -4995,6 +4995,53 @@
       "fb_video_id": "2104536903448665",
       "fb_posted_at": "2026-12-28 05:54 IST",
       "posted_at": "2026-12-28T00:24:19Z"
+    },
+    {
+      "id": "2026-12-29_roza_disappears",
+      "hook": "First love. Then silence. Then [a lie]",
+      "order": 11,
+      "caption": "First so much love. Then silence. Then \"sorry, I lost my phone\". 💔\nAliia Roza, who says she was trained as a Russian spy, calls it what it is: a strategy.\nWhy it hurts so much: in a 2010 study of 15 people who had just been left, seeing a photo of the ex lit up brain regions linked to craving (Journal of Neurophysiology).\nNot every silence is a game. But when it happens again and again, look at the pattern, not at the excuse.\nWhat was the worst excuse you ever got?\n\nAliia Roza on Figuring Out with Raj Shamani (episode 523)\nMusic: \"Heartbreaking\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#heartbreak #breakup #love #relationships",
+      "source": "Raj Shamani, Figuring Out FO523 with Aliia Roza (YouTube NGV5S9j_oL4), 1081-1137",
+      "episode": "FO523",
+      "file": "clips/mictalkclips_roza-disappears_2026-12-29_v2.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/mictalkclips_roza-disappears_2026-12-29_v2.mp4",
+      "lane": "own page, Facebook views target",
+      "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
+      "platforms": [
+        "facebook"
+      ],
+      "approved": true,
+      "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'; chosen by RULE 54",
+      "edit": "tools/podcast.py + clean.py, BGM RULE 55",
+      "bgm": "heartbreaking",
+      "nakli_skip": 31.1,
+      "dum": {
+        "line": "You get used to it, then the person just disappears.",
+        "feel": "a stab: you see one name before you",
+        "retell": "They flood you with love, vanish, come back with 'I lost my phone', and it is a strategy.",
+        "person": "the friend who still waits for that one message"
+      },
+      "share": {
+        "who": "friend -> the friend who waits for a message again",
+        "says": "this is exactly him",
+        "why": "us",
+        "at": 91.9
+      },
+      "watch": {
+        "question": "Where did the person go?",
+        "pays": 95.6
+      },
+      "our_fact": [
+        "15 people recently rejected in love, fMRI, regions of craving active (Fisher et al., J Neurophysiol 2010, https://pubmed.ncbi.nlm.nih.gov/20445032)"
+      ],
+      "fb_done": false,
+      "posted": false,
+      "crisp": {
+        "length": 16.7,
+        "first_sentence": 3.1,
+        "words_per_second": 3.64,
+        "longest_hole": 0
+      }
     }
   ],
   "auto_submit": true,
