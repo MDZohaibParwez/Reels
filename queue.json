@@ -5104,6 +5104,53 @@
         "longest_hole": 0
       },
       "slot": "2026-12-29 07:52 IST"
+    },
+    {
+      "id": "2026-12-29_shefali_loved_more",
+      "hook": "One loves more. [Don't be that one]",
+      "order": 13,
+      "caption": "\"In a relationship, one person always loves more. It's never equal.\" 💔\nActress Shefali Shah says she was always that person, and she always felt let down. What she would tell her children is the opposite: be the one who gets loved more.\nSociologists call it the principle of least interest. In a 2006 study of dating couples (Journal of Family Issues), unequal love was common, and the partner who cared less felt more in control of the relationship.\nWhich one are you?\n\nShefali Shah on Figuring Out with Raj Shamani (episode 205)\nMusic: \"Wounded\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#heartbreak #love #relationships #breakup",
+      "source": "Raj Shamani, Figuring Out FO205 with Shefali Shah (YouTube OEIsO9HlmUQ), 1404-1438",
+      "episode": "FO205",
+      "file": "clips/mictalkclips_shefali-loved-more_2026-12-29_v1.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/mictalkclips_shefali-loved-more_2026-12-29_v1.mp4",
+      "lane": "own page, Facebook views target",
+      "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
+      "platforms": [
+        "facebook"
+      ],
+      "approved": true,
+      "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'; chosen by RULE 54",
+      "edit": "tools/podcast.py + clean.py, BGM RULE 55",
+      "bgm": "wounded",
+      "nakli_skip": 27.5,
+      "dum": {
+        "line": "One person always loves more than the other. And I would always be the one who loved more.",
+        "feel": "a lump: you know exactly which one you were",
+        "retell": "Shefali Shah says she always loved more and felt let down, so she would tell her kids: be the one who gets loved.",
+        "person": "the friend who always gives more than she gets back"
+      },
+      "share": {
+        "who": "friend -> the friend who always gives more in love",
+        "says": "this is you",
+        "why": "us",
+        "at": 43.4
+      },
+      "watch": {
+        "question": "What does she tell her children?",
+        "pays": 49.8
+      },
+      "our_fact": [
+        "2006 study of dating couples: unequal emotional involvement common, less involved partner felt more control (Sprecher, Schmeeckle, Felmlee, Journal of Family Issues 27(9), https://pure.psu.edu/en/publications/the-principle-of-least-interest-inequality-in-emotional-involveme/)"
+      ],
+      "fb_done": false,
+      "posted": false,
+      "crisp": {
+        "length": 17.8,
+        "first_sentence": 3.4,
+        "words_per_second": 3.01,
+        "longest_hole": 0.96
+      }
     }
   ],
   "auto_submit": true,

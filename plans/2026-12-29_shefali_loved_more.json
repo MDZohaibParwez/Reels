@@ -1,0 +1,521 @@
+{
+ "pause": 0.55,
+ "credit": "Shefali Shah, actress\\NFiguring Out with Raj Shamani",
+ "credit_len": 3.2,
+ "hold": 1.7,
+ "sfx": [],
+ "src": "sh_q.mp4",
+ "audio": "she.f32",
+ "words": "she.words.json",
+ "ranges": [
+  [
+   34.08,
+   37.5,
+   "keep"
+  ],
+  [
+   38.16,
+   39.44,
+   "keep"
+  ],
+  [
+   40.58,
+   44.8,
+   "keep"
+  ],
+  [
+   67.2,
+   68.5,
+   "keep"
+  ],
+  [
+   45.22,
+   51.06,
+   "keep"
+  ]
+ ],
+ "hook": "One loves more. *Don't be that one*",
+ "hook_end": 3.4,
+ "end": "Which one are *you?*",
+ "gold": [
+  "more",
+  "equal.",
+  "down.",
+  "children,",
+  "loved"
+ ],
+ "value": {
+  "takeaway": "If you are always the one who loves more, ask whether you are loved back the same",
+  "said_at": 49.8,
+  "on_screen": "which one are you"
+ },
+ "share": {
+  "who": "friend -> the friend who always gives more in love",
+  "says": "this is you",
+  "why": "us",
+  "at": 43.4
+ },
+ "watch": {
+  "question": "What does she tell her children?",
+  "pays": 49.8
+ },
+ "notes": [
+  {
+   "in": "caption",
+   "text": "Unequal love is common; the one who cares less feels more in control",
+   "src": "Journal of Family Issues 2006, https://pure.psu.edu/en/publications/the-principle-of-least-interest-inequality-in-emotional-involveme/"
+  }
+ ],
+ "shots": [
+  [
+   34.0,
+   34.7,
+   980,
+   {
+    "cy": 960
+   }
+  ],
+  [
+   34.7,
+   35.4,
+   505,
+   {
+    "cy": 1030
+   }
+  ],
+  [
+   35.4,
+   36.1,
+   980,
+   {
+    "cy": 960
+   }
+  ],
+  [
+   36.1,
+   36.8,
+   505,
+   {
+    "cy": 1030
+   }
+  ],
+  [
+   36.8,
+   37.6,
+   980,
+   {
+    "cy": 960
+   }
+  ],
+  [
+   38.1,
+   39.5,
+   "close",
+   {}
+  ],
+  [
+   40.5,
+   42.5,
+   505,
+   {
+    "cy": 1030
+   }
+  ],
+  [
+   42.5,
+   44.9,
+   "close",
+   {}
+  ],
+  [
+   67.1,
+   68.6,
+   "close",
+   {}
+  ],
+  [
+   45.1,
+   47.6,
+   "close",
+   {}
+  ],
+  [
+   47.6,
+   49.3,
+   505,
+   {
+    "cy": 1030
+   }
+  ],
+  [
+   49.3,
+   51.2,
+   "close",
+   {}
+  ]
+ ],
+ "music": {
+  "mood": "tender",
+  "track": "wounded",
+  "stop": [
+   12.2,
+   0.45
+  ],
+  "lift": 12.68
+ },
+ "size": 104,
+ "std": 56,
+ "frame": {
+  "topic": "loving more than you are loved back",
+  "why_now": "year end, people look back at who they gave the most to",
+  "who": "everybody who was always the one who loved more",
+  "knows": "that love should be equal",
+  "question": "Is love ever equal, and what does the one who loves more learn?"
+ },
+ "story": {
+  "kind": "storytelling",
+  "beats": [
+   {
+    "t": "00.0-03.4",
+    "beat": "hook",
+    "what": "in a relationship one person always loves more than the other"
+   },
+   {
+    "t": "03.4-04.7",
+    "beat": "context",
+    "what": "it's never equal"
+   },
+   {
+    "t": "04.7-08.9",
+    "beat": "proof 1",
+    "what": "I would always be the one who loved more"
+   },
+   {
+    "t": "08.9-10.2",
+    "beat": "proof 2",
+    "what": "I always felt let down"
+   },
+   {
+    "t": "10.2-12.7",
+    "beat": "proof 3",
+    "what": "if I had to tell my children"
+   },
+   {
+    "t": "12.7-16.1",
+    "beat": "meaning",
+    "what": "be the one who gets loved more"
+   }
+  ],
+  "reveal": "be the one who gets loved more"
+ },
+ "ledger": [
+  {
+   "id": "C1",
+   "claim": "In a relationship one person always loves more; she was always the one who loved more; she would tell her children to be the one who gets loved more",
+   "type": "quote",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=OEIsO9HlmUQ"
+   ],
+   "safe": "Shefali Shah says she was always the one who loved more",
+   "note": "FO205, 1403-1421 s and 1437 s ('I always felt let down', said right after, about the same point); her own view and story"
+  },
+  {
+   "id": "C2",
+   "claim": "Shefali Shah is an actress, guest of Figuring Out episode 205",
+   "type": "name",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=OEIsO9HlmUQ"
+   ],
+   "safe": "actress Shefali Shah on Figuring Out (episode 205)",
+   "note": "episode title on YouTube names her and FO205"
+  },
+  {
+   "id": "C3",
+   "claim": "Sociologists call unequal involvement in love the principle of least interest",
+   "type": "name",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://pure.psu.edu/en/publications/the-principle-of-least-interest-inequality-in-emotional-involveme/"
+   ],
+   "safe": "sociologists call it the principle of least interest",
+   "note": "title of the 2006 paper; term older (Waller 1938, Wikipedia, not used on screen)"
+  },
+  {
+   "id": "C4",
+   "claim": "A 2006 study of dating couples found unequal emotional involvement common, and the less involved partner felt more control over whether the relationship continued",
+   "type": "event",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://pure.psu.edu/en/publications/the-principle-of-least-interest-inequality-in-emotional-involveme/"
+   ],
+   "safe": "in a 2006 study of dating couples, unequal love was common, and the partner who cared less felt more in control",
+   "note": "Journal of Family Issues 27(9):1255-1280, Sprecher, Schmeeckle, Felmlee; longitudinal sample of dating couples, size not in the abstract; equal involvement went with more satisfaction and stability"
+  }
+ ],
+ "post": {
+  "episode": "FO205",
+  "source": "Raj Shamani, Figuring Out FO205 with Shefali Shah (YouTube OEIsO9HlmUQ), 1404-1438",
+  "caption": "\"In a relationship, one person always loves more. It's never equal.\" 💔\nActress Shefali Shah says she was always that person, and she always felt let down. What she would tell her children is the opposite: be the one who gets loved more.\nSociologists call it the principle of least interest. In a 2006 study of dating couples (Journal of Family Issues), unequal love was common, and the partner who cared less felt more in control of the relationship.\nWhich one are you?\n\nShefali Shah on Figuring Out with Raj Shamani (episode 205)\n#heartbreak #love #relationships #breakup",
+  "our_fact": [
+   "2006 study of dating couples: unequal emotional involvement common, less involved partner felt more control (Sprecher, Schmeeckle, Felmlee, Journal of Family Issues 27(9), https://pure.psu.edu/en/publications/the-principle-of-least-interest-inequality-in-emotional-involveme/)"
+  ],
+  "dum": {
+   "line": "One person always loves more than the other. And I would always be the one who loved more.",
+   "feel": "a lump: you know exactly which one you were",
+   "retell": "Shefali Shah says she always loved more and felt let down, so she would tell her kids: be the one who gets loved.",
+   "person": "the friend who always gives more than she gets back"
+  }
+ },
+ "checked": {
+  "mute_hook": "title 'One loves more. Don't be that one' complete in the first picture over her big face",
+  "synced": "words from the sound; second listener found 'gets' 0.4 s late on the picture, word time corrected by hand, film made again",
+  "thumbnail": "first picture: her face big, pink shirt, title in two lines, eyes visible",
+  "faces": "stills of every shot looked at: her face in 11 of 12 shots, the host listening once at 4.7 s; no pop-up, no sponsor; the host's own book on the shelf in some wide shots",
+  "names": "Shefali Shah, actress, episode 205 (YouTube title); the 2006 paper opened on the Penn State page (journal, volume, abstract)",
+  "fair": "her words in her order except 'I always felt let down', which she says 20 s later about the same point; the friendship story after it is left out, so nothing about friends is put into love; caption says it is her view"
+ },
+ "words_used": [
+  {
+   "w": "in",
+   "s": 34.08,
+   "e": 34.32
+  },
+  {
+   "w": "a",
+   "s": 34.32,
+   "e": 34.44
+  },
+  {
+   "w": "relationship",
+   "s": 34.44,
+   "e": 34.86
+  },
+  {
+   "w": "one",
+   "s": 34.86,
+   "e": 35.26
+  },
+  {
+   "w": "person",
+   "s": 35.26,
+   "e": 35.58
+  },
+  {
+   "w": "always",
+   "s": 35.58,
+   "e": 36.02
+  },
+  {
+   "w": "loves",
+   "s": 36.02,
+   "e": 36.36
+  },
+  {
+   "w": "more",
+   "s": 36.36,
+   "e": 36.66
+  },
+  {
+   "w": "than",
+   "s": 36.66,
+   "e": 36.84
+  },
+  {
+   "w": "the",
+   "s": 36.84,
+   "e": 36.98
+  },
+  {
+   "w": "other",
+   "s": 36.98,
+   "e": 37.1
+  },
+  {
+   "w": "person.",
+   "s": 37.1,
+   "e": 37.5
+  },
+  {
+   "w": "It's",
+   "s": 38.16,
+   "e": 38.56
+  },
+  {
+   "w": "never",
+   "s": 38.56,
+   "e": 39.0
+  },
+  {
+   "w": "equal.",
+   "s": 39.0,
+   "e": 39.44
+  },
+  {
+   "w": "And",
+   "s": 40.58,
+   "e": 40.82
+  },
+  {
+   "w": "I",
+   "s": 40.82,
+   "e": 41.32
+  },
+  {
+   "w": "would",
+   "s": 41.32,
+   "e": 42.1
+  },
+  {
+   "w": "always",
+   "s": 42.1,
+   "e": 42.6
+  },
+  {
+   "w": "be",
+   "s": 42.6,
+   "e": 42.92
+  },
+  {
+   "w": "the",
+   "s": 42.92,
+   "e": 43.06
+  },
+  {
+   "w": "one",
+   "s": 43.06,
+   "e": 43.22
+  },
+  {
+   "w": "who",
+   "s": 43.22,
+   "e": 43.42
+  },
+  {
+   "w": "loved",
+   "s": 43.42,
+   "e": 43.66
+  },
+  {
+   "w": "more.",
+   "s": 43.66,
+   "e": 44.1
+  },
+  {
+   "w": "if",
+   "s": 45.22,
+   "e": 45.56
+  },
+  {
+   "w": "I",
+   "s": 45.56,
+   "e": 45.74
+  },
+  {
+   "w": "had",
+   "s": 45.74,
+   "e": 45.96
+  },
+  {
+   "w": "to",
+   "s": 45.96,
+   "e": 46.1
+  },
+  {
+   "w": "tell",
+   "s": 46.1,
+   "e": 46.32
+  },
+  {
+   "w": "my",
+   "s": 46.32,
+   "e": 46.62
+  },
+  {
+   "w": "children,",
+   "s": 46.62,
+   "e": 46.9
+  },
+  {
+   "w": "I",
+   "s": 47.2,
+   "e": 47.22
+  },
+  {
+   "w": "would",
+   "s": 47.22,
+   "e": 47.36
+  },
+  {
+   "w": "say,",
+   "s": 47.36,
+   "e": 47.58
+  },
+  {
+   "w": "be",
+   "s": 47.66,
+   "e": 48.0
+  },
+  {
+   "w": "the",
+   "s": 48.0,
+   "e": 48.22
+  },
+  {
+   "w": "one",
+   "s": 48.22,
+   "e": 48.46
+  },
+  {
+   "w": "who",
+   "s": 48.46,
+   "e": 48.84
+  },
+  {
+   "w": "gets",
+   "s": 48.86,
+   "e": 49.8
+  },
+  {
+   "w": "loved",
+   "s": 49.8,
+   "e": 50.22
+  },
+  {
+   "w": "more.",
+   "s": 50.22,
+   "e": 51.06
+  },
+  {
+   "w": "I",
+   "s": 67.2,
+   "e": 67.4
+  },
+  {
+   "w": "always",
+   "s": 67.4,
+   "e": 67.7
+  },
+  {
+   "w": "felt",
+   "s": 67.7,
+   "e": 68.0
+  },
+  {
+   "w": "let",
+   "s": 68.0,
+   "e": 68.22
+  },
+  {
+   "w": "down.",
+   "s": 68.22,
+   "e": 68.5
+  }
+ ],
+ "again": "1. bring the piece of the talk named in post.source with vps_jobs.json (same start second, so that the times fit)  2. save words_used as the file named in words  3. podcast.py make THIS.json OUT.mp4 --clean"
+}
