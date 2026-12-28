@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE); os.chdir(ROOT)
 from queue_io import load, save
-IST = timezone(timedelta(hours=5, minutes=30)); SLOTS = ["05:52", "08:52", "12:52", "17:52", "20:52", "23:52"]; RAW = "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/"
+IST = timezone(timedelta(hours=5, minutes=30)); SLOTS = ["00:52", "02:52", "05:52", "07:52", "20:52", "22:52"]; RAW = "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/"
 wait = lambda q: sorted([r for r in q["reels"] if r.get("approved") and "facebook" in r.get("platforms", []) and not r.get("fb_done")], key=lambda r: r.get("order", 999))
 
 
