@@ -294,39 +294,42 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
 
 ## RULE 37 (CODE, M125) — the hook person owns 0-3 s: precheck FAILS a different person on screen >= 0.5 s inside 0-3 s (`--cutaway` to declare). Reactions after 3 s.
 
-## METRICS (Facebook app view counts + HOLD via tools/fb_views.py, Instagram via Metricool, Content Rewards; read 2026-12-28 01:30 IST. CR: 77 submissions - 74 "tracking", 0 approved, 0 paid, 3 REJECTED (the known 2nd Opinion ones, M79; no new ones; no CR submission since 22 Dec - every post is Facebook-only podcast / own lane, no campaign). IG: no post since 24 Dec (85 h). **Facebook is the main number (RULE 49). New since 27 Dec: HOLD = small counter / app counter (M144), the Facebook stand-in for the skip rate; only read at >= 12 h.**)
+## METRICS (Facebook app view counts + HOLD via tools/fb_views.py, Instagram via Metricool, Content Rewards; read 2026-12-29 01:22 IST. CR: 77 submissions - 74 "tracking", 0 approved, 0 paid, 3 REJECTED (the known 2nd Opinion ones, M79; no new ones; newest CR submission 18 Dec - every post since is Facebook-only). IG: no post since 24 Dec (109 h). **Facebook is the main number (RULE 49). HOLD = small counter / app counter (M144), only read at >= 12 h.**)
 CR view counts == Instagram views (re-checked 4 Dec). **Main number = SKIP RATE** (% who swipe away in the first 3 s):
 r = -0.84 vs views (Measured, 27 reels). Reach is ~100-130 for almost every reel (IG's first test batch); a high skip
 rate cuts that batch short (< 70 reach), a low one fills it - but nothing has earned a 2nd batch yet (best 203).
 Refresh: Metricool calls in `tools/metrics.py` docstring + `tools/cr_read.py` → `python3 tools/metrics.py rows.json --page page.json --cr cr.json`
 (updates queue.json, auto-pauses non-distributed campaigns). **Always pass --cr: Metricool lists a reel up to a day late (M122).**
-**FACEBOOK VIEWS (number the app shows, 28 Dec 01:30 IST via fb_views.py --write; HOLD = small / app counter, trusted only at >= 12 h and >= 100 plays, M144; VERDICT = RULE 49, written by machine since 28 Dec, M146):**
+**FACEBOOK VIEWS (number the app shows, 29 Dec 01:22 IST via fb_views.py --write; HOLD = small / app counter, trusted only at >= 12 h and >= 100 plays, M144; VERDICT = RULE 49, written by machine, M146):**
 | reel | lane | slot (IST) | age h | FB app views | HOLD | verdict |
 |---|---|---|---|---|---|---|
-| **mel_husband** | podcast (marriage) | 25 Dec 05:52 | 67 | **56,062** | 0.51 | DOUBLE (26 Dec) |
-| **drk_divorce** | podcast, RULE 54/55 (marriage) | 26 Dec 20:52 | 28 | **19,633** | 0.48 | **DOUBLE** |
-| **evy_school_buses** | podcast | 25 Dec 08:52 | 64 | **6,133** | **0.64** | DOUBLE |
-| evy_binoculars | podcast | 25 Dec 17:52 | 55 | 1,717 | 0.61 | KEEP |
-| elon_10_percent | clean.py (NASA) | 24 Dec 12:54 | 84 | 1,047 | 0.42 | KEEP |
-| jre_catacombs | old premium | 24 Dec 06:43 | 91 | 1,011 | 0.48 | KEEP |
-| jre_ozempic | old premium | 24 Dec 07:54 | 89 | 876 | 0.47 | KEEP |
-| evy_phone_rang | podcast (4th of a talk) | 26 Dec 17:52 | 31 | 827 | 0.46 | KEEP |
-| yousef_phone | podcast | 25 Dec 23:52 | 49 | 641 | 0.62 | KEEP |
-| galloway_cars | RULE 56 layout (father/son) | 27 Dec 05:52 | 19 | 511 | 0.38 | (< 24 h) |
-| manson_no | RULE 56 layout | 27 Dec 12:52 | 12 | 428 | 0.44 | (< 24 h) |
-| mel_regret | podcast (2nd clip of mel_husband's talk) | 26 Dec 12:52 | 36 | 409 | 0.44 | **KILL** (Mel pauses to 2 Jan) |
-| evy_spat_at | podcast (2nd+ of a talk) | 26 Dec 08:52 | 40 | 376 | 0.49 | KILL |
-| michelle_full_pay | clean.py (White House) | 25 Dec 12:52 | 60 | 352 | 0.47 | KILL |
-| grant_half | RULE 56 layout | 27 Dec 17:52 | 7 | 341 | (0.45 young) | |
-| own_last_week | **own film** (motivation) | 26 Dec 05:52 | 43 | 303 | **0.17** | own (M144) |
-| bryson_father | RULE 56 layout (father) | 27 Dec 08:52 | 16 | 261 | 0.46 | (< 24 h) |
-| own_unused_gift_cards | **own film** (company + money) | 25 Dec 20:52 | 52 | 248 | **0.06** | own |
-| own_never_admit | **own film**, first M144 variant (toy face from 0 s) | 27 Dec 23:52 | 1 | 248 | (0.12 young) | own |
-| own_sorry_wrong | **own film** (relate, object first) | 26 Dec 23:52 | 25 | 245 | **0.16** | own |
-| giang_father | RULE 56 layout (father/family) | 27 Dec 20:52 | 4 | 230 | (0.37 young) | |
-| jw_snap_600k | vault | 22 Dec 17:58 | 127 | 82 | 0.27 | KILL |
-| michelle_too_high | clean.py (White House) | 24 Dec 17:52 | 79 | 44 | 0.20 | KILL |
-Medians (Measured, 28 Dec): clips >= 24 h **852 views** (n=12) vs own films **248** (n=3); HOLD clips **0.47** (n=15) vs own films **0.16** (n=3: 0.06 / 0.17 / 0.16, all three measured < 0.25). HOLD does NOT separate a hit from a middling clip (hits 0.48-0.64, middling 0.42-0.62): what makes a hit happens after the first seconds (shares / topic), HOLD only catches a broken opening. Total page: 92,025 app views (23 reels).
+| **mel_husband** | podcast (marriage) | 25 Dec 05:52 | 91 | **56,446** | 0.51 | DOUBLE |
+| **drk_divorce** | podcast, RULE 54/55 (marriage) | 26 Dec 20:52 | 52 | **27,850** | 0.48 | DOUBLE |
+| **evy_school_buses** | podcast | 25 Dec 08:52 | 88 | **6,136** | **0.64** | DOUBLE |
+| evy_binoculars | podcast | 25 Dec 17:52 | 79 | 1,718 | 0.61 | KEEP |
+| **grant_half** | RULE 56 layout (friendship) | 27 Dec 17:52 | 31 | **1,576** (341 @7 h -> woke late) | 0.47 | KEEP |
+| elon_10_percent | clean.py (NASA) | 24 Dec 12:54 | 108 | 1,050 | 0.42 | KEEP |
+| jre_catacombs | old premium | 24 Dec 06:43 | 115 | 1,012 | 0.48 | KEEP |
+| jre_ozempic | old premium | 24 Dec 07:54 | 113 | 883 | 0.47 | KEEP |
+| evy_phone_rang | podcast (4th of a talk) | 26 Dec 17:52 | 55 | 833 | 0.46 | KEEP |
+| altman_early | RULE 56 layout (career) | 28 Dec 17:52 | 7 | 683 | (0.55 young) | |
+| yousef_phone | podcast | 25 Dec 23:52 | 73 | 643 | 0.61 | KEEP |
+| galloway_cars | RULE 56 layout (father/son) | 27 Dec 05:52 | 43 | 540 | 0.37 | KEEP |
+| manson_no | RULE 56 layout | 27 Dec 12:52 | 36 | 471 | 0.43 | **KILL** |
+| mel_regret | podcast (2nd clip of a talk) | 26 Dec 12:52 | 60 | 413 | 0.44 | KILL |
+| evy_spat_at | podcast (2nd+ of a talk) | 26 Dec 08:52 | 64 | 379 | 0.49 | KILL |
+| bryson_father | RULE 56 layout (father) | 27 Dec 08:52 | 40 | 360 | 0.45 | **KILL** |
+| michelle_full_pay | clean.py (White House) | 25 Dec 12:52 | 84 | 353 | 0.47 | KILL |
+| butcher_regret | RULE 56 layout (death/regret) | 28 Dec 05:54 | 19 | 314 | 0.46 | (< 24 h) |
+| own_last_week | own film (motivation) | 26 Dec 05:52 | 67 | 308 | **0.17** | own |
+| altman_twenty | RULE 56 layout (career) | 28 Dec 02:45 | 23 | 277 | 0.40 | (< 24 h) |
+| giang_father | RULE 56 layout (father), **black floor 83 % of the time (M148)** | 27 Dec 20:52 | 28 | 272 | 0.38 | **KILL** |
+| own_never_admit | own film, toy FACE from 0 s (M144 variant) | 27 Dec 23:52 | 25 | 268 | **0.12** | own |
+| own_sorry_wrong | own film (relate, object first) | 26 Dec 23:52 | 49 | 267 | **0.15** | own |
+| own_unused_gift_cards | own film (company + money) | 25 Dec 20:52 | 76 | 249 | **0.06** | own |
+| jw_snap_600k | vault | 22 Dec 17:58 | 151 | 82 | 0.27 | KILL |
+| michelle_too_high | clean.py (White House) | 24 Dec 17:52 | 103 | 44 | 0.20 | KILL |
+Medians (Measured, 29 Dec): clips >= 24 h **643 views** (n=19) vs own films **268** (n=4); HOLD clips **0.47** (n=19) vs own films **0.13** (n=4: 0.06 / 0.12 / 0.15 / 0.17, all < 0.25). RULE 56 layout clips >= 24 h median **471** (n=5: 1,576 / 540 / 471 / 360 / 272) vs old-layout podcast clips 25-26 Dec median **1,276** (n=8; without the 3 hits 643, n=5). Total page: 103,427 app views (26 reels).
 
 | group | n | median views | median skip |
 |---|---|---|---|
@@ -2180,7 +2183,7 @@ CAM scores (profile 4/15 for all): mel_husband **73** (hook 18: confession + her
 3. Not taken over, on purpose: dark stroke or light box behind words (his orders of 22 and 24 Dec), trending songs inside the file (they belong to labels, the automatic upload cannot add them), points as a reason to hold a finished reel (24 Dec).
 4. The guides call for something we do not have yet: 10 pieces of music per mood (now 15 in all). Every Sunday one or two more. Clean versions: plans/ID.json makes them again at any time.
 5. **The first four clips in the standard (27 Dec, night) - what the first try got wrong.** The new frames looked calmer, but the test audience left earlier: 41.2 (narcissist), 34.6 (father), 34.3 (friends) against 33.0-33.7 in the old layout. Reason: smaller faces and small zoom steps in a dark picture are not noticed as a change, so the first 3 seconds stood still. Repair: as long as only the title stands there the face is really big (960-980 px, "cy" 950-960) and alternates with the listener's face or with a medium shot that stands low and fills the frame (520 px, "cy" 1030): 32.6 / 31.9 / 31.9, toy cars 32.8. `tools/pretest.py` shows the number before the film is made (25 seconds instead of two minutes).
-6. A pop-up of the show in the source ("subscribe" bar) is not hidden by leaving the lower third black: take the listener, a closer shot or another second.
+6. A pop-up of the show in the source ("subscribe" bar) is not hidden by leaving the lower third black: take the listener, a closer shot or another second. **CODE since 29 Dec (M148): precheck FAILS a black floor (> 20 % of y 440-1670 empty for > 25 % of the reel).**
 7. The second listener (`tools/sync_check.py`) found a word 0.35 s too early that nobody had seen on the stills. It runs on every finished film.
 8. When only the picture changes inside a sentence, the voice runs through without a gap (borders on whole frames, no fade): built into podcast.py and clean.py.
 10. The daily review (01:17), the CEO runs and the makers all work inside this standard: they measure, write the results here and propose changes with a reason. No score system, nothing finished is held back because of a number, no second set of rules.
@@ -2224,3 +2227,14 @@ CAM scores (profile 4/15 for all): drk_divorce **74** (hook 18: his face fills t
 - **DONE 29 Dec 01:00: kiara_marry (FO507) is in the line for 07:52, test audience 30.9. Do NOT make FO507 or FO523 again.** Start with the unread women instead: FO597 Walder, FO478 Ghoshal, FO354 Madhumati Singh, FO591 van Zeller, FO581 Jacobsen, FO559 Yousef.
 - Read 29 Dec: Janhvi Kapoor (FO492 stands twice in the feed: listen_episode reads the diplomat; take the entry by title) - nothing about a breakup, mostly Hindi.
 - This show has few women who speak English about love. Other shows: On Purpose (Jay Shetty) is exclusive to Netflix and Spotify since May 2026 = do not cut. Next source to check: podcasts that openly allow clips (campaign pages on Content Rewards) with a woman and a heartbreak topic.
+
+### 2026-12-29 — daily self-review (01:20 IST). CR unchanged: 77 submissions, 74 tracking, 3 known rejections (M79), 0 approved, 0 paid, newest submission 18 Dec (FB-only lanes since). IG: no post since 24 Dec (known M114/M138). FB 28 Dec: 3 posts (02:45 altman_twenty, 05:54 butcher_regret, 17:53 altman_early); own_start_not_stop held back (owner switched own films off); new US times from 29 Dec: 00:52 and 02:52 empty tonight, 05:52 roza_disappears, 07:52 kiara_marry.
+Audited (frames 0/1/3/mid/last + precheck --fb): **best 48 h = grant_half (1,576 app views @31 h, HOLD 0.47; it was 341 @7 h = woke late)**, **worst 48 h = giang_father (272 @28 h, HOLD 0.38, KILL)**, plus tonight's roza_disappears and kiara_marry (pre-post, frames only). No new rejection.
+CAM scores (profile 4/15 for all): grant_half **72** (hook 16: his face fills the frame from frame 0, "Half your friends don't see you as one" is about the VIEWER and his friends = a share trigger; retention 16: 19.8 s, one idea, ends on "Which half am I in?"; edit 15: picture fills the frame, keyword yellow, clean; story 13; caption 8) · giang_father **56** (hook 13: face on frame 0, but the hook is about his WIFE who never appears, and at 1 s he is a small figure turned away; retention 12: 22.6 s; edit 9: **black empty floor under the picture in 83 % of the reel, up to 47 % of the face zone**; story 11: someone else's family regret; caption 7).
+- **Observed:** best vs worst = (a) topic aimed at "you" (your friends) vs a stranger's family regret; (b) a full frame vs a picture that ends at y ~1290 with black below. Tonight's two reels have (b) too: kiara_marry black floor 58 % of the time (picture ends at y ~1425 from 3 s on), roza_disappears milder (ends ~1485, below the caption line, passes).
+- **Measured:** RULE 56 layout clips >= 24 h median 471 (n=5) vs old-layout podcast non-hits 643 (n=5); HOLD 0.37-0.47 vs 0.44-0.61. Black floor (share of time with > 20 % of y 440-1670 empty black): hits mel_husband 0 %, drk_divorce 0 %, evy_school_buses 22 %; giang 83 %, galloway 38 %, kiara 58 %. n is small and the topic is mixed in: the look alone is NOT proven to cost views (Hypothesis, Low).
+- **Hypothesis (Medium):** grant_half shows a second door next to the owner's woman / breakup gate: a line about the VIEWER's own people ("your friends") travels (1,576, best since drk_divorce) while lines about the guest's own life (father, career, death) stop at 270-540.
+- **M148 High (CODE) - repeat of RULE 56.6 (27 Dec, written: "a show pop-up is not hidden by leaving the lower third black") and of rule 7 (25 Nov: black bands = our old mistake).** Evidence: giang_father (27 Dec), kiara_marry (29 Dec) were rendered with "bottom" / a "mid" shot too wide for the 16:9 source, so a third of the face zone stays black; precheck passed both. A written rule was broken twice -> code: `precheck.py fill_checks` FAILS a reel when > 20 % of y 440-1670 is empty black for > 25 % of its time (every reel except own 3D films; put_clip.py already refuses a clip without precheck PASS). Tested on 13 real clips: FAIL giang 83 %, kiara 58 %, galloway 38 %; PASS mel_husband 0 %, drk_divorce 0 %, evy_school_buses 22 %, grant 0 %, roza 0 %. kiara_marry was already approved and rendered on the VPS (source not on this machine), so it goes out at 07:52 as it is; the next renders cannot. How we'll know: no clip from 30 Dec on shows a black floor on the review frames, and the gate never has to be bypassed.
+- **M149 Low (CODE):** tonight `fb_views.py` crashed (no yt-dlp on a fresh cloud machine) = a review without Facebook numbers. Fix: `need_ytdlp()` installs it once, or stops with a clear line. Tested: install + read altman_early (691 / 381).
+- **Process:** empty slots 27 Dec (2), 28 Dec (3), 29 Dec 00:52 + 02:52 - the owner's 00:44 order ("time khaali kyu, banao na ... acchi se acchi") is new, so this is watched, not yet a repeat: if a slot is empty again on the 30 Dec review WITHOUT a written reason in the night maker log, it gets a code alarm.
+- **Experiments:** RULE 56 layout (48 h verdict) -> **ITERATE**: no win in views or HOLD vs the old layout, the topic decides; keep the standard (owner's order) but with M148 (full frame). Own film OBJECT vs FACE -> **STOP**: the face variant held 0.12 (object 0.15 / 0.17); own films are off on the owner's word. **Next one-variable test: the owner's woman + breakup topic (roza_disappears, kiara_marry) vs the RULE 56 clips median 471 at 24 h, same layout - read on the 30 and 31 Dec reviews.**

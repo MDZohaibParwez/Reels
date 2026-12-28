@@ -12,10 +12,21 @@ import glob, json, re, subprocess, sys, tempfile, time
 Q = "queue.json"
 
 
+def need_ytdlp():
+    """M149 (29 Dec 2026): a fresh cloud machine has no yt-dlp -> the daily review crashed with FileNotFoundError and had no Facebook
+    numbers. Install it once instead of crashing."""
+    import shutil
+    if shutil.which("yt-dlp"): return
+    print("yt-dlp missing -> pip install", flush=True)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "yt-dlp"], check=False)
+    if not shutil.which("yt-dlp"): sys.exit("yt-dlp could not be installed: no Facebook views this run (say so in the review)")
+
+
 def read(vid):
     """-> (the number the Facebook app shows = plays, time of the post, the smaller number = "video_view_count").
     26 Dec 2026: the owner saw 52,000 on mel_husband while we reported 26,402. Facebook keeps two counters and the app shows the bigger one ("play_count").
     The page also carries the counters of OTHER reels, so the number is only taken when it stands behind the id of this video."""
+    need_ytdlp()
     with tempfile.TemporaryDirectory() as d:
         r = subprocess.run(["yt-dlp", "-J", "--write-pages", "--no-warnings", f"https://www.facebook.com/reel/{vid}"], capture_output=True, text=True, timeout=90, cwd=d)
         page = "".join(open(f, errors="ignore").read() for f in glob.glob(d + "/*.dump"))
