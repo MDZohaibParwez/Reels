@@ -5043,6 +5043,54 @@
         "longest_hole": 0
       },
       "slot": "2026-12-29 05:52 IST"
+    },
+    {
+      "id": "2026-12-29_kiara_marry",
+      "hook": "I thought I'd marry him. [I was wrong]",
+      "order": 12,
+      "caption": "Every time, she thought: this is the one I'll marry. 💔\nActress Kiara Advani grew up with parents who were each other's first love. So she thought love has to work like that. It didn't. And today she says thank God.\nShe is not alone: in a YouGov poll of nearly 15,000 US adults, 60% said they believe in soulmates.\nWho were you sure about, and wrong?\n\nKiara Advani on Figuring Out with Raj Shamani (episode 507)\nMusic: \"Bittersweet\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#heartbreak #breakup #love #relationships",
+      "source": "Raj Shamani, Figuring Out FO507 with Kiara Advani (YouTube 3otrmTL24OA), 4800-4982",
+      "episode": "FO507",
+      "file": "clips/mictalkclips_kiara-marry_2026-12-29_v2.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/mictalkclips_kiara-marry_2026-12-29_v2.mp4",
+      "lane": "own page, Facebook views target",
+      "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
+      "platforms": [
+        "facebook"
+      ],
+      "approved": true,
+      "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'; chosen by RULE 54",
+      "edit": "tools/podcast.py + clean.py, BGM RULE 55",
+      "bgm": "bittersweet",
+      "nakli_skip": 30.9,
+      "dum": {
+        "line": "Everyone I dated, I felt, I'm going to get married to this person.",
+        "feel": "caught: you planned that wedding in your head too",
+        "retell": "She thought she would marry every man she dated, and now she thanks God she didn't.",
+        "person": "the friend who still thinks about the one that got away"
+      },
+      "share": {
+        "who": "friend -> the friend who still talks about the one that got away",
+        "says": "thank God you didn't marry him",
+        "why": "us",
+        "at": 219.2
+      },
+      "watch": {
+        "question": "She was wrong about them all, so what happened?",
+        "pays": 219.2
+      },
+      "our_fact": [
+        "60% of nearly 15,000 US adults believe in soulmates (YouGov 2021, https://yougov.com/en-us/articles/34094-soulmates-poll-survey-data)"
+      ],
+      "fb_done": false,
+      "posted": false,
+      "crisp": {
+        "length": 18.5,
+        "first_sentence": 2.8,
+        "words_per_second": 4.14,
+        "longest_hole": 0
+      },
+      "slot": "2026-12-29 07:52 IST"
     }
   ],
   "auto_submit": true,

@@ -1,0 +1,640 @@
+{
+ "pause": 0.55,
+ "credit": "Kiara Advani, actress\\NFiguring Out with Raj Shamani",
+ "credit_len": 3.2,
+ "hold": 1.7,
+ "sfx": [],
+ "src": "kiara_q.mp4",
+ "audio": "kia.f32",
+ "words": "kia.words.json",
+ "ranges": [
+  [
+   213.12,
+   215.98,
+   "keep"
+  ],
+  [
+   216.76,
+   218.34,
+   "keep"
+  ],
+  [
+   195.12,
+   197.25,
+   "keep"
+  ],
+  [
+   197.8,
+   200.1,
+   "keep"
+  ],
+  [
+   203.3,
+   205.69,
+   "keep"
+  ],
+  [
+   39.82,
+   41.32,
+   "keep"
+  ],
+  [
+   218.4,
+   219.86,
+   "keep"
+  ],
+  [
+   220.0,
+   222.5,
+   "keep"
+  ]
+ ],
+ "hook": "I thought I'd marry him. *I was wrong*",
+ "hook_end": 4.3,
+ "end": "Who did you *almost marry?*",
+ "gold": [
+  "married",
+  "crying",
+  "Thank",
+  "God",
+  "happy"
+ ],
+ "value": {
+  "takeaway": "Stop measuring a love by whether it ended in marriage; ask instead what it taught you",
+  "said_at": 219.2,
+  "on_screen": "almost marry"
+ },
+ "share": {
+  "who": "friend -> the friend who still talks about the one that got away",
+  "says": "thank God you didn't marry him",
+  "why": "us",
+  "at": 219.2
+ },
+ "watch": {
+  "question": "She was wrong about them all, so what happened?",
+  "pays": 219.2
+ },
+ "notes": [
+  {
+   "in": "caption",
+   "text": "60% of Americans believe in soulmates",
+   "src": "YouGov 2021, https://yougov.com/en-us/articles/34094-soulmates-poll-survey-data"
+  }
+ ],
+ "shots": [
+  [
+   213.0,
+   213.75,
+   980,
+   "L",
+   {
+    "cy": 980
+   }
+  ],
+  [
+   213.75,
+   214.5,
+   505,
+   "L",
+   {}
+  ],
+  [
+   214.5,
+   215.25,
+   980,
+   "L",
+   {
+    "cy": 980
+   }
+  ],
+  [
+   215.25,
+   216.1,
+   505,
+   "L",
+   {}
+  ],
+  [
+   216.7,
+   217.5,
+   980,
+   "L",
+   {
+    "cy": 980
+   }
+  ],
+  [
+   217.5,
+   218.38,
+   505,
+   "L",
+   {}
+  ],
+  [
+   195.0,
+   197.3,
+   "mid",
+   {
+    "bottom": 701
+   }
+  ],
+  [
+   197.7,
+   200.2,
+   "close",
+   {
+    "bottom": 631
+   }
+  ],
+  [
+   203.2,
+   205.95,
+   "mid",
+   {
+    "bottom": 696
+   }
+  ],
+  [
+   39.7,
+   41.5,
+   "close",
+   {
+    "bottom": 616
+   }
+  ],
+  [
+   218.38,
+   219.98,
+   "mid",
+   "L",
+   {
+    "bottom": 721
+   }
+  ],
+  [
+   219.98,
+   222.7,
+   "close",
+   "L",
+   {
+    "bottom": 606
+   }
+  ]
+ ],
+ "music": {
+  "mood": "tender",
+  "track": "bittersweet",
+  "stop": [
+   12.31,
+   0.4
+  ],
+  "lift": 12.76
+ },
+ "size": 104,
+ "frame": {
+  "topic": "everybody you date feels like the one",
+  "why_now": "wedding season; her words started a debate in May",
+  "who": "everybody who was sure about somebody and lost them",
+  "knows": "they were meant to be the one",
+  "question": "Was it a waste, or did it lead me somewhere?"
+ },
+ "story": {
+  "kind": "knowledge",
+  "beats": [
+   {
+    "t": "00.0-04.4",
+    "beat": "hook",
+    "what": "everyone I dated, I felt I'm going to get married to this person; life doesn't turn out like that"
+   },
+   {
+    "t": "04.4-08.9",
+    "beat": "context",
+    "what": "her mum and dad were each other's first"
+   },
+   {
+    "t": "08.9-11.5",
+    "beat": "proof 1",
+    "what": "she thought it has to be like that"
+   },
+   {
+    "t": "11.5-13.0",
+    "beat": "proof 2",
+    "what": "sitting in my room and crying"
+   },
+   {
+    "t": "13.0-17.2",
+    "beat": "meaning",
+    "what": "thank God it didn't turn out like that"
+   }
+  ],
+  "reveal": "Thank God it didn't turn out like that"
+ },
+ "ledger": [
+  {
+   "id": "C1",
+   "claim": "Kiara Advani felt she would marry everyone she dated",
+   "type": "quote",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=3otrmTL24OA"
+   ],
+   "safe": "everyone I dated, I felt, I'm going to get married to this person",
+   "note": "4973-4976 s"
+  },
+  {
+   "id": "C2",
+   "claim": "Her parents were each other's first boyfriend and girlfriend",
+   "type": "quote",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=3otrmTL24OA"
+   ],
+   "safe": "They were each other's first boyfriend and girlfriend",
+   "note": "4957-4960 s"
+  },
+  {
+   "id": "C3",
+   "claim": "60% of Americans believe in soulmates",
+   "type": "number",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://yougov.com/en-us/articles/34094-soulmates-poll-survey-data"
+   ],
+   "safe": "In a YouGov poll of nearly 15,000 US adults, 60% said they believe in soulmates",
+   "note": "2021; an older YouGov poll of January 2020 had 56%"
+  }
+ ],
+ "post": {
+  "episode": "FO507",
+  "source": "Raj Shamani, Figuring Out FO507 with Kiara Advani (YouTube 3otrmTL24OA), 4800-4982",
+  "caption": "Every time, she thought: this is the one I'll marry. 💔\nActress Kiara Advani grew up with parents who were each other's first love. So she thought love has to work like that. It didn't. And today she says thank God.\nShe is not alone: in a YouGov poll of nearly 15,000 US adults, 60% said they believe in soulmates.\nWho were you sure about, and wrong?\n\nKiara Advani on Figuring Out with Raj Shamani (episode 507)\n#heartbreak #breakup #love #relationships",
+  "our_fact": [
+   "60% of nearly 15,000 US adults believe in soulmates (YouGov 2021, https://yougov.com/en-us/articles/34094-soulmates-poll-survey-data)"
+  ],
+  "dum": {
+   "line": "Everyone I dated, I felt, I'm going to get married to this person.",
+   "feel": "caught: you planned that wedding in your head too",
+   "retell": "She thought she would marry every man she dated, and now she thanks God she didn't.",
+   "person": "the friend who still thinks about the one that got away"
+  }
+ },
+ "checked": {
+  "mute_hook": "title 'I thought I'd marry him. I was wrong' complete in the first picture over her big face",
+  "synced": "words from the sound, second listener",
+  "thumbnail": "first picture: her face big, title in two lines",
+  "faces": "stills of every shot looked at: only her, no logo, no pop-up",
+  "names": "Kiara Advani, actress, episode 507; YouGov page seen in the search and named with size",
+  "fair": "the crying line comes from the same talk two minutes earlier, about how she deals with a heartbreak; the end is her own thanks for her husband"
+ },
+ "grade": {
+  "gamma": 1.05,
+  "sat": 1.0
+ },
+ "whoosh": [],
+ "words_used": [
+  {
+   "w": "I'm",
+   "s": 39.86,
+   "e": 40.04
+  },
+  {
+   "w": "sitting",
+   "s": 40.04,
+   "e": 40.24
+  },
+  {
+   "w": "in",
+   "s": 40.24,
+   "e": 40.42
+  },
+  {
+   "w": "my",
+   "s": 40.42,
+   "e": 40.58
+  },
+  {
+   "w": "room",
+   "s": 40.58,
+   "e": 40.8
+  },
+  {
+   "w": "and",
+   "s": 40.8,
+   "e": 40.98
+  },
+  {
+   "w": "crying",
+   "s": 40.98,
+   "e": 41.28
+  },
+  {
+   "w": "I",
+   "s": 195.12,
+   "e": 195.4
+  },
+  {
+   "w": "grew",
+   "s": 195.4,
+   "e": 195.62
+  },
+  {
+   "w": "up",
+   "s": 195.62,
+   "e": 195.9
+  },
+  {
+   "w": "seeing",
+   "s": 195.9,
+   "e": 196.1
+  },
+  {
+   "w": "my",
+   "s": 196.1,
+   "e": 196.32
+  },
+  {
+   "w": "mum",
+   "s": 196.32,
+   "e": 196.44
+  },
+  {
+   "w": "and",
+   "s": 196.44,
+   "e": 196.64
+  },
+  {
+   "w": "dad",
+   "s": 196.64,
+   "e": 196.74
+  },
+  {
+   "w": "together.",
+   "s": 196.74,
+   "e": 197.16
+  },
+  {
+   "w": "They",
+   "s": 197.86,
+   "e": 198.12
+  },
+  {
+   "w": "were",
+   "s": 198.12,
+   "e": 198.24
+  },
+  {
+   "w": "each",
+   "s": 198.24,
+   "e": 198.42
+  },
+  {
+   "w": "other's",
+   "s": 198.42,
+   "e": 198.68
+  },
+  {
+   "w": "first",
+   "s": 198.68,
+   "e": 198.9
+  },
+  {
+   "w": "boyfriend",
+   "s": 198.9,
+   "e": 199.26
+  },
+  {
+   "w": "and",
+   "s": 199.26,
+   "e": 199.54
+  },
+  {
+   "w": "girlfriend.",
+   "s": 199.54,
+   "e": 200.0
+  },
+  {
+   "w": "I",
+   "s": 203.34,
+   "e": 203.54
+  },
+  {
+   "w": "felt",
+   "s": 203.54,
+   "e": 203.76
+  },
+  {
+   "w": "like",
+   "s": 203.76,
+   "e": 204.2
+  },
+  {
+   "w": "that",
+   "s": 204.2,
+   "e": 204.84
+  },
+  {
+   "w": "is",
+   "s": 204.84,
+   "e": 205.02
+  },
+  {
+   "w": "how",
+   "s": 205.02,
+   "e": 205.2
+  },
+  {
+   "w": "it",
+   "s": 205.2,
+   "e": 205.32
+  },
+  {
+   "w": "has",
+   "s": 205.32,
+   "e": 205.46
+  },
+  {
+   "w": "to",
+   "s": 205.46,
+   "e": 205.64
+  },
+  {
+   "w": "be.",
+   "s": 205.64,
+   "e": 205.96
+  },
+  {
+   "w": "everyone",
+   "s": 213.26,
+   "e": 213.5
+  },
+  {
+   "w": "I",
+   "s": 213.5,
+   "e": 213.72
+  },
+  {
+   "w": "dated,",
+   "s": 213.72,
+   "e": 213.9
+  },
+  {
+   "w": "I",
+   "s": 213.92,
+   "e": 214.12
+  },
+  {
+   "w": "felt,",
+   "s": 214.12,
+   "e": 214.34
+  },
+  {
+   "w": "I'm",
+   "s": 214.78,
+   "e": 214.98
+  },
+  {
+   "w": "going",
+   "s": 214.98,
+   "e": 215.08
+  },
+  {
+   "w": "to",
+   "s": 215.08,
+   "e": 215.1
+  },
+  {
+   "w": "get",
+   "s": 215.1,
+   "e": 215.18
+  },
+  {
+   "w": "married",
+   "s": 215.18,
+   "e": 215.38
+  },
+  {
+   "w": "to",
+   "s": 215.38,
+   "e": 215.52
+  },
+  {
+   "w": "this",
+   "s": 215.52,
+   "e": 215.68
+  },
+  {
+   "w": "person.",
+   "s": 215.68,
+   "e": 215.88
+  },
+  {
+   "w": "Life",
+   "s": 216.84,
+   "e": 217.1
+  },
+  {
+   "w": "doesn't",
+   "s": 217.1,
+   "e": 217.42
+  },
+  {
+   "w": "turn",
+   "s": 217.42,
+   "e": 217.52
+  },
+  {
+   "w": "out",
+   "s": 217.52,
+   "e": 217.74
+  },
+  {
+   "w": "like",
+   "s": 217.74,
+   "e": 217.92
+  },
+  {
+   "w": "that.",
+   "s": 217.92,
+   "e": 218.24
+  },
+  {
+   "w": "Thank",
+   "s": 218.44,
+   "e": 218.7
+  },
+  {
+   "w": "God",
+   "s": 218.7,
+   "e": 218.92
+  },
+  {
+   "w": "it",
+   "s": 218.92,
+   "e": 219.08
+  },
+  {
+   "w": "didn't",
+   "s": 219.08,
+   "e": 219.24
+  },
+  {
+   "w": "turn",
+   "s": 219.24,
+   "e": 219.38
+  },
+  {
+   "w": "out",
+   "s": 219.38,
+   "e": 219.58
+  },
+  {
+   "w": "like",
+   "s": 219.58,
+   "e": 219.7
+  },
+  {
+   "w": "that",
+   "s": 219.7,
+   "e": 219.84
+  },
+  {
+   "w": "I'm",
+   "s": 220.0,
+   "e": 220.12
+  },
+  {
+   "w": "being",
+   "s": 220.12,
+   "e": 220.24
+  },
+  {
+   "w": "happy",
+   "s": 220.24,
+   "e": 220.5
+  },
+  {
+   "w": "with",
+   "s": 220.5,
+   "e": 220.72
+  },
+  {
+   "w": "who",
+   "s": 220.72,
+   "e": 221.34
+  },
+  {
+   "w": "God",
+   "s": 221.34,
+   "e": 222.24
+  },
+  {
+   "w": "chose",
+   "s": 222.24,
+   "e": 222.5
+  }
+ ],
+ "again": "1. bring the piece of the talk named in post.source with vps_jobs.json (same start second, so that the times fit)  2. save words_used as the file named in words  3. podcast.py make THIS.json OUT.mp4 --clean"
+}
