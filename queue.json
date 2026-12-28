@@ -4892,8 +4892,8 @@
       "our_fact": [
         "ChatGPT reached 1 million users within five days (HISTORY.com, https://www.history.com/this-day-in-history/november-30/chatgpt-released-openai)"
       ],
-      "fb_done": false,
-      "posted": false,
+      "fb_done": true,
+      "posted": true,
       "crisp": {
         "length": 20.8,
         "first_sentence": 2.2,
@@ -4901,7 +4901,10 @@
         "longest_hole": 0
       },
       "owner_second": "28 Dec 00:06, for this video: 'chahe ek do ho chalega but sirf valuable clips'",
-      "slot": "2026-12-28 17:52 IST"
+      "slot": "2026-12-28 17:52 IST",
+      "fb_video_id": "4674404366158634",
+      "fb_posted_at": "2026-12-28 17:53 IST",
+      "posted_at": "2026-12-28T12:23:53Z"
     },
     {
       "id": "2026-12-28_own_start_not_stop",
