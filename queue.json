@@ -4979,14 +4979,17 @@
       "our_fact": [
         "Bronnie Ware, palliative nurse, blog 'Regrets of the Dying' (2009): 'I wish I hadn't worked so hard' among the five most common regrets (https://en.wikipedia.org/wiki/The_Top_Five_Regrets_of_the_Dying, https://www.mindful.org/no-regrets/)"
       ],
-      "fb_done": false,
-      "posted": false,
+      "fb_done": true,
+      "posted": true,
       "crisp": {
         "length": 24.9,
         "first_sentence": 2.4,
         "words_per_second": 3.73,
         "longest_hole": 0.6
-      }
+      },
+      "fb_video_id": "2104536903448665",
+      "fb_posted_at": "2026-12-28 05:54 IST",
+      "posted_at": "2026-12-28T00:24:19Z"
     }
   ],
   "auto_submit": true,
