@@ -5151,6 +5151,53 @@
         "words_per_second": 3.01,
         "longest_hole": 0.96
       }
+    },
+    {
+      "id": "2026-12-29_vandana_750",
+      "hook": "Married rich. [Left with only 750 rupees]",
+      "order": 14,
+      "caption": "An educated, super rich husband. And she restarted her life with 750 rupees. 💔\nDivorce lawyer Vandana Shah calls her first marriage heavily abusive. By her own account, her divorce case then took almost 10 years, and she studied law because of it. Today she helps other women leave.\nA big house is not the same as a safe home.\nCould you start again with nothing?\n\nVandana Shah on Figuring Out with Raj Shamani (episode 76)\nMusic: \"Immersed\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#marriage #heartbreak #divorce #relationships",
+      "source": "Raj Shamani, Figuring Out FO76 with Vandana Shah (YouTube LXEQKl0SCAs), 601-649",
+      "episode": "FO76",
+      "file": "clips/mictalkclips_vandana-750_2026-12-29_v1.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/mictalkclips_vandana-750_2026-12-29_v1.mp4",
+      "lane": "own page, Facebook views target",
+      "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
+      "platforms": [
+        "facebook"
+      ],
+      "approved": true,
+      "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'; chosen by RULE 54",
+      "edit": "tools/podcast.py + clean.py, BGM RULE 55",
+      "bgm": "immersed",
+      "nakli_skip": 33.0,
+      "dum": {
+        "line": "I was married to an educated man, super rich, super wealthy. I restarted my life with just 750 rupees.",
+        "feel": "a punch: everything you thought was safe, gone",
+        "retell": "She married into a rich family of doctors and came out with 750 rupees.",
+        "person": "the friend who stays in a bad marriage because she would have nothing"
+      },
+      "share": {
+        "who": "friend -> the friend who is afraid to leave because she would have nothing",
+        "says": "she started with 750 rupees",
+        "why": "us",
+        "at": 66.2
+      },
+      "watch": {
+        "question": "What happened to the woman who married into money?",
+        "pays": 66.2
+      },
+      "our_fact": [
+        "by her own account the divorce case took almost 10 years and she studied law because of it (The Logical Indian 2019, https://thelogicalindian.com/my-story/vandana-shah-divorce-lawyer)"
+      ],
+      "fb_done": false,
+      "posted": false,
+      "crisp": {
+        "length": 17.9,
+        "first_sentence": 1.7,
+        "words_per_second": 3.05,
+        "longest_hole": 0
+      }
     }
   ],
   "auto_submit": true,
