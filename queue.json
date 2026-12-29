@@ -5160,14 +5160,17 @@
       "our_fact": [
         "2006 study of dating couples: unequal emotional involvement common, less involved partner felt more control (Sprecher, Schmeeckle, Felmlee, Journal of Family Issues 27(9), https://pure.psu.edu/en/publications/the-principle-of-least-interest-inequality-in-emotional-involveme/)"
       ],
-      "fb_done": false,
-      "posted": false,
+      "fb_done": true,
+      "posted": true,
       "crisp": {
         "length": 17.8,
         "first_sentence": 3.4,
         "words_per_second": 3.01,
         "longest_hole": 0.96
-      }
+      },
+      "fb_video_id": "2234461310481833",
+      "fb_posted_at": "2026-12-29 20:54 IST",
+      "posted_at": "2026-12-29T15:24:11Z"
     },
     {
       "id": "2026-12-29_vandana_750",
