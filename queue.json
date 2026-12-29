@@ -5210,14 +5210,18 @@
       "our_fact": [
         "by her own account the divorce case took almost 10 years and she studied law because of it (The Logical Indian 2019, https://thelogicalindian.com/my-story/vandana-shah-divorce-lawyer)"
       ],
-      "fb_done": false,
-      "posted": false,
+      "fb_done": true,
+      "posted": true,
       "crisp": {
         "length": 17.9,
         "first_sentence": 1.7,
         "words_per_second": 3.05,
         "longest_hole": 0
-      }
+      },
+      "fb_video_id": "1515665760707156",
+      "fb_post_id": "1515665760707156",
+      "fb_posted_at": "2026-12-29 22:53 IST",
+      "posted_at": "2026-12-29T17:24:09Z"
     }
   ],
   "auto_submit": true,
