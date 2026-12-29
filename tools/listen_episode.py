@@ -1,6 +1,7 @@
 """RULE 54: read WHOLE episodes before anything is cut. One hour of talk in about 2.5 minutes (faster-whisper tiny.en, straight from the show's podcast feed).
 python3 tools/listen_episode.py list [N]            newest N episodes with number, date, guest (English guests from abroad first choice)
 python3 tools/listen_episode.py read FO582 FO503    -> work/ep/FO582.txt : every line starts with its second (same clock as the YouTube video when both lengths agree)
+python3 tools/listen_episode.py read FO233:Saloni    two episodes with one number in the feed: a word of the title picks the right one (file work/ep/FO233.txt)
 python3 tools/listen_episode.py find FO582 "dad|father|died|cry|wife|divorce|friend|ashamed"      lines that touch people
 python3 tools/listen_episode.py show FO582 7780 7940                                             the passage in one piece
 Never commit the texts (the repo is public, the words belong to the show): work/ is ignored by git."""
@@ -20,7 +21,10 @@ def feed():
 def read(ids):
     from faster_whisper import WhisperModel; import soundfile as sf
     R = {r["n"]: r for r in feed()}; M = WhisperModel("tiny.en", device="cpu", compute_type="int8", cpu_threads=2)
+    F = feed()
     for k in ids:
+        k, _, word = k.partition(":")
+        if word: R[k] = next(r for r in F if r["n"] == k and word.lower() in r["t"].lower())
         o = os.path.join(W, k + ".txt")
         if os.path.exists(o): print(k, "is already read"); continue
         mp, wv = os.path.join(W, k + ".mp3"), os.path.join(W, k + ".wav"); subprocess.run(["curl", "-sL", "-m", "900", "-o", mp, R[k]["mp3"]], check=True)
