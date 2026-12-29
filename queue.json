@@ -5048,15 +5048,18 @@
       "our_fact": [
         "15 people recently rejected in love, fMRI, regions of craving active (Fisher et al., J Neurophysiol 2010, https://pubmed.ncbi.nlm.nih.gov/20445032)"
       ],
-      "fb_done": false,
-      "posted": false,
+      "fb_done": true,
+      "posted": true,
       "crisp": {
         "length": 16.7,
         "first_sentence": 3.1,
         "words_per_second": 3.64,
         "longest_hole": 0
       },
-      "slot": "2026-12-29 05:52 IST"
+      "slot": "2026-12-29 05:52 IST",
+      "fb_video_id": "1190218793740151",
+      "fb_posted_at": "2026-12-29 05:53 IST",
+      "posted_at": "2026-12-29T00:23:50Z"
     },
     {
       "id": "2026-12-29_kiara_marry",
