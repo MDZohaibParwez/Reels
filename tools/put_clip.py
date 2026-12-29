@@ -10,8 +10,10 @@ PLAN.json is the plan of tools/podcast.py plus these keys:
  "checked": {"mute_hook": "...", "synced": "...", "thumbnail": "...", "faces": "...", "names": "...", "fair": "..."}      what the maker LOOKED at, one short note each
  "post": {"caption": "...", "episode": "FO582", "source": "Raj Shamani, Figuring Out FO582 with ... (YouTube 67AUqNeRf6U), 7812-8026", "our_fact": ["... (source, https://...)"],
           "dum": {"line": the one sentence that hits a stranger, "feel": what the body does, "retell": told to a friend in one sentence, "person": the one person he thinks of},
+          "topic_gate": {"speaker": "woman", "theme": "breakup|heartbreak|being_left|lied_to|cheated_on|divorce|marriage_that_hurts|loving_more|toxic_partner", "english": true}
+          or {"second": "danger_courage", "why": "..."} (once a day) - M150, owner 28 Dec; "owner_topic": "<his words>" only for an episode he asked for himself,
           "spectacle": "why frame 0 has no open eyes" (only if true), "cutaway": "who else is seen before 3 s and why, or: the same person from the side" (only if true), "lane": optional}
-Checks: dum | story map | ledger | cuts | captions (2-3 words, place, readable) | sounds of the recipe | loudness, format | precheck | test audience | CRISP | caption with a question, no begging.
+Checks: dum | TOPIC GATE (M150) | story map | ledger | cuts | captions (2-3 words, place, readable) | sounds of the recipe | loudness, format | precheck | test audience | CRISP | caption with a question, no begging.
 Writes edits/ID.md (the nine-part edit sheet with the ticked checklist). Afterwards: git add, commit, push, then the raw address must answer 200 with the same size."""
 import json, os, re, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
@@ -39,6 +41,34 @@ def standard(P, N, f, s, bad):
     return T
 
 
+THEMES = {"breakup", "heartbreak", "being_left", "lied_to", "cheated_on", "divorce", "marriage_that_hurts", "loving_more", "toxic_partner"}
+BANNED = (r"\b(career|start-?ups?|founders?|AI|ChatGPT|artificial intelligence|success(ful)?|resolutions?|grief|death|deaths|dying|died|biograph\w*|business\w*|"
+          r"entrepreneur\w*|CEO|investors?|launch\w*|job|jobs|experience|father|dad|son|daughter|kids?|parents?|forgiv\w*)\b")      # checked in frame.topic + title only
+
+
+def topic_gate(N, P, ident, L):
+    """M150 (30 Dec 2026, CODE) - the owner's topic order of 28 Dec 23:39 / 23:55 ("video mai ladki kaha hai, topic bhi girl breakup ya heart
+    breaking hi hona chahiye"). It was only written (and the 27 Dec "couples first" note M147 before it was broken the same night -> the owner
+    had to complain). The numbers since: 4 of 4 gate clips 1,708-2,455 views at 2-19 h vs 272-1,699 for every other clip of the layout at 31-67 h.
+    post.topic_gate = {"speaker": "woman", "theme": one of THEMES, "english": true}          first choice, every slot
+                   or {"second": "danger_courage", "why": "..."}                              a true scene with danger or courage, at most ONE a day
+    post.owner_topic = "<his own words>" lets one clip through that he asked for himself (FO583 Altman, 28 Dec). -> list of reasons, empty = pass"""
+    g, out = N.get("topic_gate") or {}, []
+    if str(N.get("owner_topic", "")).strip():
+        return out
+    text = " ".join(str(x) for x in ((P.get("frame") or {}).get("topic", ""), P.get("hook", "")))      # not the spoken line: "my father said" can stand in a breakup story
+    hit = re.search(BANNED, text, re.I)
+    if hit: out.append("topic gate: banned subject %r in frame.topic / title (owner 28 Dec: no career, start-up, AI, success, resolutions, parents' regret, death, grief, biography)" % hit.group(0))
+    if g.get("second") == "danger_courage":
+        day = ident.split("_", 1)[0]; same = [x["id"] for x in L if x["id"] != ident and x["id"].startswith(day) and (x.get("topic_gate") or {}).get("second")]
+        if len(str(g.get("why", "")).strip()) < 8: out.append('topic gate: second choice needs "why" (the danger / the brave act in one line)')
+        if same: out.append("topic gate: second choice (danger / courage) already used today by %s - at most one a day" % same)
+    elif not (g.get("speaker") == "woman" and g.get("theme") in THEMES and g.get("english") is True):
+        out.append('topic gate: post.topic_gate must be {"speaker": "woman", "theme": one of %s, "english": true} - a woman on screen speaks herself about '
+                   "breakup / heartbreak (men only as the listening host); or {\"second\": \"danger_courage\", \"why\"} once a day. No fit = empty slot, read the next episode." % sorted(THEMES))
+    return out
+
+
 def write_sheet(P, f, ident, tick):
     d = os.path.join(ROOT, "edits"); os.makedirs(d, exist_ok=True); g = f + ".sheet.md"
     if not os.path.exists(g): return
@@ -58,6 +88,7 @@ def main(plan, f, ident, test=False):
     P = json.load(open(plan)); N = P["post"]; bad = []; hook = re.sub(r"\*(.+?)\*", r"[\1]", P["hook"].replace("\\N", " ")); plain = re.sub(r"[\[\]]", "", hook)
     d = N.get("dum") or {}; miss = [k for k in ("line", "feel", "retell", "person") if not str(d.get(k, "")).strip()]
     if miss: bad.append("dum test not complete: " + ", ".join(miss))
+    q0 = queue_io.load(); bad += topic_gate(N, P, ident, q0 if isinstance(q0, list) else next(v for v in q0.values() if isinstance(v, list)))      # M150
     import fb_views; why = fb_views.paused(queue_io.load(), fb_views.guest(N.get("source")))          # M146: RULE 49 KILL = this guest pauses 7 days
     if why: bad.append("guest paused by RULE 49 KILL: " + why)
     r = subprocess.run([sys.executable, os.path.join(HERE, "precheck.py"), f, "--fb", "--hook", hook] + (["--spectacle", N["spectacle"]] if N.get("spectacle") else []) + (["--cutaway", N["cutaway"]] if N.get("cutaway") else []), capture_output=True, text=True).stdout
@@ -81,7 +112,7 @@ def main(plan, f, ident, test=False):
              url="https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/" + rel, lane=N.get("lane", "own page, Facebook views target"),
              rights="podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
              platforms=["facebook"], approved=True, approved_by="owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'; chosen by RULE 54", edit="tools/podcast.py + clean.py, BGM RULE 55", bgm=(P.get("music") or {}).get("track"), nakli_skip=a["skip"], dum=d,
-             share=P["share"], watch=P["watch"], our_fact=N.get("our_fact", []), fb_done=False, posted=False, crisp=dict(length=c["length"], first_sentence=c["first_sentence"], words_per_second=c["wps"], longest_hole=c["hole"]))
+             share=P["share"], watch=P["watch"], our_fact=N.get("our_fact", []), topic_gate=N.get("topic_gate") or {"owner_topic": N.get("owner_topic")}, fb_done=False, posted=False, crisp=dict(length=c["length"], first_sentence=c["first_sentence"], words_per_second=c["wps"], longest_hole=c["hole"]))
     if old: L[L.index(old)] = e
     else: L.append(e)
     queue_io.save(q); e = next(x for x in (lambda z: z if isinstance(z, list) else next(v for v in z.values() if isinstance(v, list)))(queue_io.load()) if x["id"] == ident)
