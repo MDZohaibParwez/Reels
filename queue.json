@@ -5230,6 +5230,58 @@
       "fb_views_at": "2026-12-30 03:41",
       "fb_views_small": 2138,
       "fb_hold": 0.5
+    },
+    {
+      "id": "2026-12-30_zeller_bonjovi",
+      "hook": "She fell for Bon Jovi. [It wasn't him]",
+      "order": 11,
+      "caption": "She thought she had been with Jon Bon Jovi for almost a year. It was never him. 💔\nNat Geo journalist Mariana van Zeller met Leslie while making her film on romance scams: a page that looked verified, months of sweet messages, then a \"meet and greet\" that needed money. She almost lost her house.\nAmericans reported losing $1.14 billion to romance scams in 2023, a median of $2,000 per person (FTC).\nA real star never asks a fan for money to meet him.\nWould you pay for a meet and greet?\n\nMariana van Zeller on Figuring Out with Raj Shamani (episode 591)\nMusic: \"Rains Will Fall\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#heartbreak #love #romancescam #relationships",
+      "source": "Raj Shamani, Figuring Out FO591 with Mariana van Zeller (YouTube 8C32XBcvfh8), 6500-6579",
+      "episode": "FO591",
+      "file": "clips/mictalkclips_zeller-bonjovi_2026-12-30_v1.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/mictalkclips_zeller-bonjovi_2026-12-30_v1.mp4",
+      "lane": "own page, Facebook views target",
+      "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
+      "platforms": [
+        "facebook"
+      ],
+      "approved": true,
+      "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'; chosen by RULE 54",
+      "edit": "tools/podcast.py + clean.py, BGM RULE 55",
+      "bgm": "rains",
+      "nakli_skip": 32.3,
+      "dum": {
+        "line": "She believed she was in a relationship with Jon Bon Jovi for almost a year.",
+        "feel": "a gasp, then a cold feeling: this could be my mother",
+        "retell": "A fan chatted with a fake Bon Jovi for almost a year, paid for a meet and greet and almost lost her house.",
+        "person": "the mother or aunt who chats with a perfect stranger online"
+      },
+      "share": {
+        "who": "mother / aunt -> the woman in your family who chats with strangers online",
+        "says": "this is how they do it",
+        "why": "useful",
+        "at": 94.0
+      },
+      "watch": {
+        "question": "How does a fan believe she is dating Bon Jovi?",
+        "pays": 98.2
+      },
+      "our_fact": [
+        "Americans reported losing $1.14 billion to romance scams in 2023, median $2,000 (FTC, https://www.ftc.gov/business-guidance/blog/2024/02/love-stinks-when-scammer-involved)"
+      ],
+      "topic_gate": {
+        "speaker": "woman",
+        "theme": "lied_to",
+        "english": true
+      },
+      "fb_done": false,
+      "posted": false,
+      "crisp": {
+        "length": 22.5,
+        "first_sentence": 3.7,
+        "words_per_second": 4.23,
+        "longest_hole": 0
+      }
     }
   ],
   "auto_submit": true,

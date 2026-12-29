@@ -1,0 +1,750 @@
+{
+ "pause": 0.55,
+ "credit": "Mariana van Zeller, Nat Geo journalist\\NFiguring Out with Raj Shamani",
+ "credit_len": 3.2,
+ "hold": 1.7,
+ "sfx": [],
+ "src": "zel_q.mp4",
+ "audio": "zel.f32",
+ "words": "zel.words.json",
+ "std": 56,
+ "size": 104,
+ "ranges": [
+  [
+   20.04,
+   24.98,
+   "keep"
+  ],
+  [
+   52.44,
+   55.08,
+   "keep"
+  ],
+  [
+   72.06,
+   73.78,
+   "keep"
+  ],
+  [
+   75.92,
+   78.38,
+   "keep"
+  ],
+  [
+   78.7,
+   82.08,
+   "keep"
+  ],
+  [
+   92.92,
+   95.76,
+   "keep"
+  ],
+  [
+   96.22,
+   99.1,
+   "keep"
+  ]
+ ],
+ "hook": "She fell for Bon\\hJovi. *It wasn't him*",
+ "hook_end": 3.2,
+ "end": "Would you pay for *a meet and greet?*",
+ "gold": [
+  "Jovi.",
+  "year,",
+  "DMing",
+  "concert",
+  "ticket.",
+  "more",
+  "house"
+ ],
+ "value": {
+  "takeaway": "Never pay money to an online love who asks for a meet and greet",
+  "said_at": 80.9,
+  "on_screen": "meet and greet"
+ },
+ "share": {
+  "who": "mother / aunt -> the woman in your family who chats with strangers online",
+  "says": "this is how they do it",
+  "why": "useful",
+  "at": 94.0
+ },
+ "watch": {
+  "question": "How does a fan believe she is dating Bon Jovi?",
+  "pays": 98.2
+ },
+ "notes": [
+  {
+   "in": "caption",
+   "text": "Americans reported losing $1.14 billion to romance scams in 2023",
+   "src": "FTC, Consumer Sentinel data, https://www.ftc.gov/business-guidance/blog/2024/02/love-stinks-when-scammer-involved"
+  }
+ ],
+ "shots": [
+  [
+   20.0,
+   20.7,
+   980,
+   {
+    "cy": 980
+   }
+  ],
+  [
+   20.7,
+   21.4,
+   505,
+   {
+    "cy": 1030
+   }
+  ],
+  [
+   21.4,
+   22.1,
+   980,
+   {
+    "cy": 980
+   }
+  ],
+  [
+   22.1,
+   22.9,
+   505,
+   {
+    "cy": 1030
+   }
+  ],
+  [
+   22.88,
+   25.0,
+   "close",
+   {}
+  ],
+  [
+   52.4,
+   55.1,
+   "close",
+   "R",
+   {}
+  ],
+  [
+   72.0,
+   73.8,
+   "close",
+   {}
+  ],
+  [
+   75.85,
+   78.4,
+   "close",
+   {}
+  ],
+  [
+   78.65,
+   82.1,
+   "mid",
+   {}
+  ],
+  [
+   92.9,
+   95.8,
+   "close",
+   "R",
+   {}
+  ],
+  [
+   96.15,
+   99.2,
+   860,
+   "R",
+   {
+    "cy": 920
+   }
+  ]
+ ],
+ "music": {
+  "mood": "tender",
+  "track": "rains",
+  "stop": [
+   17.5,
+   0.45
+  ],
+  "lift": 17.95
+ },
+ "frame": {
+  "topic": "romance scam: a fan believed a celebrity loved her",
+  "why_now": "Nat Geo's romance scam special aired in October; year-end loneliness",
+  "who": "women who chat with a famous or perfect stranger online, and their families",
+  "knows": "that a verified page means it is really him",
+  "question": "How does a fan end up almost losing her house to a fake Bon Jovi?"
+ },
+ "story": {
+  "kind": "storytelling",
+  "beats": [
+   {
+    "t": "00.0-02.9",
+    "beat": "hook",
+    "what": "she believed she was in a relationship with Jon Bon Jovi"
+   },
+   {
+    "t": "02.9-04.9",
+    "beat": "context",
+    "what": "for almost a year she had been in touch with this guy"
+   },
+   {
+    "t": "04.9-07.6",
+    "beat": "proof 1",
+    "what": "what looked like Jon Bon Jovi started DMing her"
+   },
+   {
+    "t": "07.6-11.8",
+    "beat": "proof 2",
+    "what": "months of messages, then she could not afford a concert"
+   },
+   {
+    "t": "11.8-15.1",
+    "beat": "proof 3",
+    "what": "don't pay for a ticket, do a meet and greet"
+   },
+   {
+    "t": "15.1-17.9",
+    "beat": "proof 4",
+    "what": "she paid some money, then more, and more"
+   },
+   {
+    "t": "17.95-20.6",
+    "beat": "meaning",
+    "what": "eventually she almost lost her house"
+   }
+  ],
+  "reveal": "she almost lost her house"
+ },
+ "ledger": [
+  {
+   "id": "C1",
+   "claim": "Leslie, a Louisiana fan, believed for almost a year that she was in a relationship with Jon Bon Jovi; an impostor asked for money for a meet and greet and she almost lost her house",
+   "type": "quote",
+   "status": "verified",
+   "tier": "T2",
+   "sources": [
+    "https://www.youtube.com/watch?v=8C32XBcvfh8",
+    "https://abc7.com/post/journalist-mariana-van-zeller-goes-undercover-explore-dark-side-romance-scams-nat-geo-documentary-super-scam/19941710/",
+    "https://www.ibtimes.co.uk/louisiana-woman-ai-jon-bon-jovi-scam-1827701"
+   ],
+   "safe": "Leslie believed she was with Jon Bon Jovi for almost a year and almost lost her house",
+   "note": "FO591 6484-6580 s; ABC7 16 Oct 2026: Leslie Pickett, contributor to Super Scam Me, 'talked to my scammer for 10 months'; IBTimes 26 Oct 2026: more than $10,000, home faced foreclosure, meet-and-greet through his 'management'"
+  },
+  {
+   "id": "C2",
+   "claim": "Mariana van Zeller is a National Geographic journalist; her romance scam special is Super Scam Me",
+   "type": "name",
+   "status": "verified",
+   "tier": "T2",
+   "sources": [
+    "https://abc7.com/post/journalist-mariana-van-zeller-goes-undercover-explore-dark-side-romance-scams-nat-geo-documentary-super-scam/19941710/",
+    "https://www.ibtimes.co.uk/louisiana-woman-ai-jon-bon-jovi-scam-1827701"
+   ],
+   "safe": "Nat Geo journalist Mariana van Zeller",
+   "note": "both articles; aired 17 Oct 2026 on National Geographic"
+  },
+  {
+   "id": "C3",
+   "claim": "Americans reported losing 1.14 billion dollars to romance scams in 2023, median loss 2,000 dollars",
+   "type": "number",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.ftc.gov/business-guidance/blog/2024/02/love-stinks-when-scammer-involved"
+   ],
+   "safe": "Americans reported losing $1.14 billion to romance scams in 2023 (FTC)",
+   "note": "FTC Consumer Sentinel, 64,003 reports; reported losses only, real losses are higher; ABC7 gives 'more than $1 billion' for 2025 without a source, not used"
+  },
+  {
+   "id": "C4",
+   "claim": "The man was not Jon Bon Jovi but an impostor",
+   "type": "event",
+   "status": "verified",
+   "tier": "T2",
+   "sources": [
+    "https://abc7.com/post/journalist-mariana-van-zeller-goes-undercover-explore-dark-side-romance-scams-nat-geo-documentary-super-scam/19941710/",
+    "https://www.ibtimes.co.uk/louisiana-woman-ai-jon-bon-jovi-scam-1827701"
+   ],
+   "safe": "It was never him",
+   "note": "IBTimes: the account had no verification badge, traced to Lagos; Bon Jovi himself is a victim of impersonation, nothing said against him"
+  }
+ ],
+ "post": {
+  "episode": "FO591",
+  "source": "Raj Shamani, Figuring Out FO591 with Mariana van Zeller (YouTube 8C32XBcvfh8), 6500-6579",
+  "caption": "She thought she had been with Jon Bon Jovi for almost a year. It was never him. 💔\nNat Geo journalist Mariana van Zeller met Leslie while making her film on romance scams: a page that looked verified, months of sweet messages, then a \"meet and greet\" that needed money. She almost lost her house.\nAmericans reported losing $1.14 billion to romance scams in 2023, a median of $2,000 per person (FTC).\nA real star never asks a fan for money to meet him.\nWould you pay for a meet and greet?\n\nMariana van Zeller on Figuring Out with Raj Shamani (episode 591)\n#heartbreak #love #romancescam #relationships",
+  "our_fact": [
+   "Americans reported losing $1.14 billion to romance scams in 2023, median $2,000 (FTC, https://www.ftc.gov/business-guidance/blog/2024/02/love-stinks-when-scammer-involved)"
+  ],
+  "dum": {
+   "line": "She believed she was in a relationship with Jon Bon Jovi for almost a year.",
+   "feel": "a gasp, then a cold feeling: this could be my mother",
+   "retell": "A fan chatted with a fake Bon Jovi for almost a year, paid for a meet and greet and almost lost her house.",
+   "person": "the mother or aunt who chats with a perfect stranger online"
+  },
+  "topic_gate": {
+   "speaker": "woman",
+   "theme": "lied_to",
+   "english": true
+  }
+ },
+ "checked": {
+  "mute_hook": "title 'She fell for Bon Jovi. It wasn't him' complete in the first picture over her big face, readable without sound",
+  "synced": "words from the sound; second listener: 85 of 88 the same; 'spend' corrected to 'spent', a stray 'it.' removed, the 'and' before 'then eventually' now shown; film made again",
+  "thumbnail": "first picture: her face fills the frame, eyes open, title in two lines, keyword line yellow",
+  "faces": "stills of every shot looked at: only her (front, side and two-shot camera, host cropped out), no celebrity photo of the show's pop-up (those stand at 0-10 s of the footage, not used), show logo cropped out, skin natural",
+  "names": "Mariana van Zeller, Nat Geo, episode 591; Leslie (first name, as in the talk and the Nat Geo film); Jon Bon Jovi only as the man who was impersonated; FTC 2023 figure opened on ftc.gov",
+  "fair": "her words in her order; the cut drops 'lonely old women' and keeps no line about women as a group; caption says the scammer was an impostor, nothing against Bon Jovi; the FTC number is called 'reported'"
+ },
+ "words_used": [
+  {
+   "w": "she",
+   "s": 20.08,
+   "e": 20.34
+  },
+  {
+   "w": "believed",
+   "s": 20.34,
+   "e": 20.68
+  },
+  {
+   "w": "she",
+   "s": 20.68,
+   "e": 21.04
+  },
+  {
+   "w": "was",
+   "s": 21.04,
+   "e": 21.22
+  },
+  {
+   "w": "in",
+   "s": 21.22,
+   "e": 21.5
+  },
+  {
+   "w": "a",
+   "s": 21.5,
+   "e": 21.58
+  },
+  {
+   "w": "relationship",
+   "s": 21.58,
+   "e": 21.98
+  },
+  {
+   "w": "with",
+   "s": 21.98,
+   "e": 22.18
+  },
+  {
+   "w": "John",
+   "s": 22.18,
+   "e": 22.36
+  },
+  {
+   "w": "Bon",
+   "s": 22.36,
+   "e": 22.54
+  },
+  {
+   "w": "Jovi.",
+   "s": 22.54,
+   "e": 22.78
+  },
+  {
+   "w": "For",
+   "s": 22.92,
+   "e": 23.08
+  },
+  {
+   "w": "almost",
+   "s": 23.08,
+   "e": 23.36
+  },
+  {
+   "w": "a",
+   "s": 23.36,
+   "e": 23.58
+  },
+  {
+   "w": "year,",
+   "s": 23.58,
+   "e": 23.72
+  },
+  {
+   "w": "she'd",
+   "s": 23.74,
+   "e": 24.0
+  },
+  {
+   "w": "been",
+   "s": 24.0,
+   "e": 24.12
+  },
+  {
+   "w": "in",
+   "s": 24.12,
+   "e": 24.26
+  },
+  {
+   "w": "touch",
+   "s": 24.26,
+   "e": 24.44
+  },
+  {
+   "w": "with",
+   "s": 24.44,
+   "e": 24.64
+  },
+  {
+   "w": "this",
+   "s": 24.64,
+   "e": 24.82
+  },
+  {
+   "w": "guy.",
+   "s": 24.82,
+   "e": 25.04
+  },
+  {
+   "w": "what",
+   "s": 52.48,
+   "e": 52.76
+  },
+  {
+   "w": "looked",
+   "s": 52.76,
+   "e": 53.04
+  },
+  {
+   "w": "like",
+   "s": 53.04,
+   "e": 53.28
+  },
+  {
+   "w": "John",
+   "s": 53.28,
+   "e": 53.5
+  },
+  {
+   "w": "Bon",
+   "s": 53.5,
+   "e": 53.68
+  },
+  {
+   "w": "Jovi",
+   "s": 53.68,
+   "e": 53.92
+  },
+  {
+   "w": "started",
+   "s": 53.92,
+   "e": 54.26
+  },
+  {
+   "w": "DMing",
+   "s": 54.26,
+   "e": 54.8
+  },
+  {
+   "w": "her",
+   "s": 54.8,
+   "e": 55.06
+  },
+  {
+   "w": "and",
+   "s": 55.06,
+   "e": 56.26
+  },
+  {
+   "w": "they",
+   "s": 72.08,
+   "e": 72.24
+  },
+  {
+   "w": "spent",
+   "s": 72.24,
+   "e": 72.48
+  },
+  {
+   "w": "months",
+   "s": 72.48,
+   "e": 72.78
+  },
+  {
+   "w": "and",
+   "s": 72.78,
+   "e": 72.92
+  },
+  {
+   "w": "months",
+   "s": 72.92,
+   "e": 73.14
+  },
+  {
+   "w": "communicating",
+   "s": 73.14,
+   "e": 73.74
+  },
+  {
+   "w": "she",
+   "s": 75.94,
+   "e": 76.22
+  },
+  {
+   "w": "wanted",
+   "s": 76.22,
+   "e": 76.42
+  },
+  {
+   "w": "to",
+   "s": 76.42,
+   "e": 76.62
+  },
+  {
+   "w": "go",
+   "s": 76.62,
+   "e": 76.72
+  },
+  {
+   "w": "to",
+   "s": 76.72,
+   "e": 76.84
+  },
+  {
+   "w": "a",
+   "s": 76.84,
+   "e": 76.9
+  },
+  {
+   "w": "concert",
+   "s": 76.9,
+   "e": 77.3
+  },
+  {
+   "w": "but",
+   "s": 77.3,
+   "e": 77.56
+  },
+  {
+   "w": "couldn't",
+   "s": 77.56,
+   "e": 77.76
+  },
+  {
+   "w": "afford",
+   "s": 77.76,
+   "e": 78.06
+  },
+  {
+   "w": "it.",
+   "s": 78.06,
+   "e": 78.34
+  },
+  {
+   "w": "And",
+   "s": 78.72,
+   "e": 78.8
+  },
+  {
+   "w": "he",
+   "s": 78.8,
+   "e": 78.94
+  },
+  {
+   "w": "said,",
+   "s": 78.94,
+   "e": 79.12
+  },
+  {
+   "w": "well,",
+   "s": 79.14,
+   "e": 79.36
+  },
+  {
+   "w": "don't",
+   "s": 79.62,
+   "e": 79.9
+  },
+  {
+   "w": "pay",
+   "s": 79.9,
+   "e": 80.02
+  },
+  {
+   "w": "for",
+   "s": 80.02,
+   "e": 80.22
+  },
+  {
+   "w": "a",
+   "s": 80.22,
+   "e": 80.36
+  },
+  {
+   "w": "ticket.",
+   "s": 80.36,
+   "e": 80.66
+  },
+  {
+   "w": "Why",
+   "s": 80.9,
+   "e": 81.08
+  },
+  {
+   "w": "don't",
+   "s": 81.08,
+   "e": 81.18
+  },
+  {
+   "w": "you",
+   "s": 81.18,
+   "e": 81.32
+  },
+  {
+   "w": "do",
+   "s": 81.32,
+   "e": 81.46
+  },
+  {
+   "w": "a",
+   "s": 81.46,
+   "e": 81.58
+  },
+  {
+   "w": "meet",
+   "s": 81.58,
+   "e": 81.7
+  },
+  {
+   "w": "and",
+   "s": 81.7,
+   "e": 81.9
+  },
+  {
+   "w": "greet?",
+   "s": 81.9,
+   "e": 82.02
+  },
+  {
+   "w": "She",
+   "s": 92.94,
+   "e": 92.98
+  },
+  {
+   "w": "paid",
+   "s": 92.98,
+   "e": 93.14
+  },
+  {
+   "w": "some",
+   "s": 93.14,
+   "e": 93.38
+  },
+  {
+   "w": "money",
+   "s": 93.38,
+   "e": 93.7
+  },
+  {
+   "w": "and",
+   "s": 93.7,
+   "e": 93.88
+  },
+  {
+   "w": "then",
+   "s": 93.88,
+   "e": 94.02
+  },
+  {
+   "w": "she",
+   "s": 94.02,
+   "e": 94.18
+  },
+  {
+   "w": "needed",
+   "s": 94.18,
+   "e": 94.36
+  },
+  {
+   "w": "to",
+   "s": 94.36,
+   "e": 94.52
+  },
+  {
+   "w": "pay",
+   "s": 94.52,
+   "e": 94.62
+  },
+  {
+   "w": "more",
+   "s": 94.62,
+   "e": 94.82
+  },
+  {
+   "w": "money",
+   "s": 94.82,
+   "e": 95.08
+  },
+  {
+   "w": "and",
+   "s": 95.08,
+   "e": 95.22
+  },
+  {
+   "w": "more",
+   "s": 95.22,
+   "e": 95.38
+  },
+  {
+   "w": "money",
+   "s": 95.38,
+   "e": 95.74
+  },
+  {
+   "w": "and",
+   "s": 96.26,
+   "e": 96.54
+  },
+  {
+   "w": "then",
+   "s": 96.54,
+   "e": 96.74
+  },
+  {
+   "w": "eventually",
+   "s": 96.74,
+   "e": 97.18
+  },
+  {
+   "w": "she",
+   "s": 97.18,
+   "e": 97.54
+  },
+  {
+   "w": "almost",
+   "s": 97.54,
+   "e": 98.18
+  },
+  {
+   "w": "lost",
+   "s": 98.18,
+   "e": 98.54
+  },
+  {
+   "w": "her",
+   "s": 98.54,
+   "e": 98.8
+  },
+  {
+   "w": "house",
+   "s": 98.8,
+   "e": 99.12
+  }
+ ],
+ "again": "1. bring the piece of the talk named in post.source with vps_jobs.json (same start second, so that the times fit)  2. save words_used as the file named in words  3. podcast.py make THIS.json OUT.mp4 --clean"
+}
