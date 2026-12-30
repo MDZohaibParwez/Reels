@@ -2815,9 +2815,9 @@
       "fb_reactions": 0,
       "fb_reactions_checked_at": "2026-12-24T19:58:00Z",
       "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139",
-      "fb_views": 1023,
-      "fb_views_at": "2026-12-31 01:22",
-      "fb_views_small": 489,
+      "fb_views": 1037,
+      "fb_views_at": "2026-12-31 04:21",
+      "fb_views_small": 493,
       "fb_hold": 0.48,
       "fb_verdict": "KEEP (auto 2026-12-28 01:45 IST): 1,011 views @91 h. nothing to do"
     },
@@ -2951,7 +2951,7 @@
         "facebook"
       ],
       "fb_views": 87,
-      "fb_views_at": "2026-12-31 01:22",
+      "fb_views_at": "2026-12-31 04:21",
       "fb_done": true,
       "fb_posted_at": "2026-12-22 17:58 IST",
       "fb_views_small": 24,
@@ -3183,8 +3183,8 @@
       "fb_reactions_checked_at": "2026-12-24T19:58:00Z",
       "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139",
       "fb_views": 900,
-      "fb_views_at": "2026-12-31 01:22",
-      "fb_views_small": 416,
+      "fb_views_at": "2026-12-31 04:21",
+      "fb_views_small": 417,
       "fb_hold": 0.46,
       "fb_verdict": "KEEP (auto 2026-12-28 01:45 IST): 876 views @90 h. nothing to do"
     },
@@ -3354,7 +3354,7 @@
       "fb_reactions_checked_at": "2026-12-24T19:58:00Z",
       "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139",
       "fb_views": 51,
-      "fb_views_at": "2026-12-31 01:22",
+      "fb_views_at": "2026-12-31 04:21",
       "fb_views_small": 10,
       "fb_hold": 0.2,
       "fb_verdict": "KILL (auto 2026-12-28 01:45 IST): 44 views @80 h. this person / format pauses 7 days (put_clip.py stops a new clip of this guest)"
@@ -3404,9 +3404,9 @@
       "fb_reactions": 15,
       "fb_reactions_checked_at": "2026-12-24T19:58:00Z",
       "fb_reactions_note": "public reel page (logged out) shows reactions only, no views - M139",
-      "fb_views": 1064,
-      "fb_views_at": "2026-12-31 01:22",
-      "fb_views_small": 448,
+      "fb_views": 1065,
+      "fb_views_at": "2026-12-31 04:21",
+      "fb_views_small": 449,
       "fb_hold": 0.42,
       "fb_verdict": "KEEP (auto 2026-12-28 01:45 IST): 1,047 views @84 h. nothing to do"
     },
@@ -3464,7 +3464,7 @@
       "posted": true,
       "posted_at": "2026-12-25T03:24:35Z",
       "fb_views": 6144,
-      "fb_views_at": "2026-12-31 01:22",
+      "fb_views_at": "2026-12-31 04:21",
       "fb_views_small": 3934,
       "fb_hold": 0.64,
       "fb_verdict": "DOUBLE (auto 2026-12-28 01:45 IST): 6,133 views @65 h. next night: the same kind of lesson (Evy Poumpouras); another talk on the same theme first, a 2nd clip of the same talk never reached a third of the first (LESSONS 2137)"
@@ -3515,7 +3515,7 @@
       "posted": true,
       "posted_at": "2026-12-25T07:25:00Z",
       "fb_views": 362,
-      "fb_views_at": "2026-12-31 01:22",
+      "fb_views_at": "2026-12-31 04:21",
       "fb_views_small": 170,
       "fb_hold": 0.47,
       "fb_verdict": "KILL (auto 2026-12-28 01:45 IST): 352 views @61 h. this person / format pauses 7 days (put_clip.py stops a new clip of this guest)"
@@ -3628,10 +3628,10 @@
       "fb_posted_at": "2026-12-25 05:54 IST",
       "posted": true,
       "posted_at": "2026-12-25T00:24:51Z",
-      "fb_views": 56798,
-      "fb_views_at": "2026-12-31 01:22",
+      "fb_views": 56811,
+      "fb_views_at": "2026-12-31 04:21",
       "fb_verdict": "DOUBLE (26 Dec 09:00): 26,090 views @27 h, 840 @19 h. Next: same person, same theme (husband / control).",
-      "fb_views_small": 29097,
+      "fb_views_small": 29101,
       "fb_hold": 0.51
     },
     {
@@ -3870,7 +3870,7 @@
       "posted": true,
       "posted_at": "2026-12-25T12:25:18Z",
       "fb_views": 1728,
-      "fb_views_at": "2026-12-31 01:23",
+      "fb_views_at": "2026-12-31 04:21",
       "fb_views_small": 1053,
       "fb_hold": 0.61,
       "fb_verdict": "KEEP (auto 2026-12-28 01:45 IST): 1,717 views @56 h. nothing to do"
@@ -3912,7 +3912,7 @@
       "posted": true,
       "posted_at": "2026-12-25T18:24:18Z",
       "fb_views": 654,
-      "fb_views_at": "2026-12-31 01:23",
+      "fb_views_at": "2026-12-31 04:21",
       "fb_views_small": 399,
       "fb_hold": 0.61,
       "fb_verdict": "KEEP (auto 2026-12-28 01:45 IST): 641 views @50 h. nothing to do"
@@ -4028,7 +4028,7 @@
       "posted": true,
       "posted_at": "2026-12-26T03:24:14Z",
       "fb_views": 391,
-      "fb_views_at": "2026-12-31 01:23",
+      "fb_views_at": "2026-12-31 04:21",
       "fb_views_small": 191,
       "fb_hold": 0.49,
       "fb_verdict": "KILL (auto 2026-12-28 01:45 IST): 376 views @41 h. Evy Poumpouras pauses 7 days (put_clip.py stops a new clip of this guest)"
@@ -4070,7 +4070,7 @@
       "posted": true,
       "posted_at": "2026-12-26T12:25:12Z",
       "fb_views": 848,
-      "fb_views_at": "2026-12-31 01:23",
+      "fb_views_at": "2026-12-31 04:21",
       "fb_views_small": 392,
       "fb_hold": 0.46,
       "fb_verdict": "KEEP (auto 2026-12-28 01:45 IST): 827 views @32 h. nothing to do"
@@ -4118,7 +4118,7 @@
       "posted": true,
       "posted_at": "2026-12-25T15:24:19Z",
       "fb_views": 257,
-      "fb_views_at": "2026-12-31 01:23",
+      "fb_views_at": "2026-12-31 04:21",
       "fb_views_small": 17,
       "fb_hold": 0.07
     },
@@ -4197,8 +4197,8 @@
       "fb_posted_at": "2026-12-26 05:54 IST",
       "posted": true,
       "posted_at": "2026-12-26T00:24:40Z",
-      "fb_views": 316,
-      "fb_views_at": "2026-12-31 01:23",
+      "fb_views": 317,
+      "fb_views_at": "2026-12-31 04:21",
       "fb_views_small": 54,
       "fb_hold": 0.17
     },
@@ -4248,7 +4248,7 @@
       "fb_posted_at": "2026-12-26 12:55 IST",
       "posted_at": "2026-12-26T07:25:03Z",
       "fb_views": 429,
-      "fb_views_at": "2026-12-31 01:23",
+      "fb_views_at": "2026-12-31 04:21",
       "fb_views_small": 188,
       "fb_hold": 0.44,
       "fb_verdict": "KILL (auto 2026-12-28 01:45 IST): 409 views @37 h. Mel Robbins pauses 7 days (put_clip.py stops a new clip of this guest)"
@@ -4432,9 +4432,9 @@
       "fb_video_id": "1188045883944121",
       "fb_posted_at": "2026-12-26T20:56:01+05:30",
       "posted_at": "2026-12-26T15:26:01Z",
-      "fb_views": 34406,
-      "fb_views_at": "2026-12-31 01:23",
-      "fb_views_small": 16509,
+      "fb_views": 34420,
+      "fb_views_at": "2026-12-31 04:21",
+      "fb_views_small": 16526,
       "fb_hold": 0.48,
       "fb_verdict": "DOUBLE (auto 2026-12-28 01:45 IST): 19,633 views @28 h. next night: the same kind of lesson (Dr. K); another talk on the same theme first, a 2nd clip of the same talk never reached a third of the first (LESSONS 2137)"
     },
@@ -4479,7 +4479,7 @@
       "posted": true,
       "posted_at": "2026-12-26T18:26:40Z",
       "fb_views": 293,
-      "fb_views_at": "2026-12-31 01:23",
+      "fb_views_at": "2026-12-31 04:21",
       "fb_views_small": 44,
       "fb_hold": 0.15
     },
@@ -4533,7 +4533,7 @@
       "fb_posted_at": "2026-12-27 08:53 IST",
       "posted_at": "2026-12-27T03:23:29Z",
       "fb_views": 371,
-      "fb_views_at": "2026-12-31 01:23",
+      "fb_views_at": "2026-12-31 04:21",
       "fb_views_small": 167,
       "fb_hold": 0.45,
       "fb_verdict": "KILL (auto 2026-12-29 01:22): 360 views @40 h. Bryson DeChambeau pauses 7 days (put_clip.py stops a new clip of this guest)"
@@ -4589,7 +4589,7 @@
       "fb_posted_at": "2026-12-27 12:53 IST",
       "posted_at": "2026-12-27T07:23:44Z",
       "fb_views": 503,
-      "fb_views_at": "2026-12-31 01:23",
+      "fb_views_at": "2026-12-31 04:21",
       "fb_views_small": 211,
       "fb_hold": 0.42,
       "fb_verdict": "KEEP (auto 2026-12-31 01:20): 503 views @84 h. nothing to do"
@@ -4635,7 +4635,7 @@
       "posted": true,
       "posted_at": "2026-12-27T18:24:00Z",
       "fb_views": 291,
-      "fb_views_at": "2026-12-31 01:23",
+      "fb_views_at": "2026-12-31 04:21",
       "fb_views_small": 33,
       "fb_hold": 0.11
     },
@@ -4689,7 +4689,7 @@
       "fb_posted_at": "2026-12-27 17:53 IST",
       "posted_at": "2026-12-27T12:23:34Z",
       "fb_views": 1758,
-      "fb_views_at": "2026-12-31 01:23",
+      "fb_views_at": "2026-12-31 04:21",
       "fb_views_small": 830,
       "fb_hold": 0.47,
       "fb_verdict": "KEEP (auto 2026-12-29 01:22): 1,576 views @31 h. nothing to do"
@@ -4744,7 +4744,7 @@
       "fb_posted_at": "2026-12-27 05:54 IST",
       "posted_at": "2026-12-27T00:24:02Z",
       "fb_views": 554,
-      "fb_views_at": "2026-12-31 01:23",
+      "fb_views_at": "2026-12-31 04:21",
       "fb_views_small": 205,
       "fb_hold": 0.37,
       "fb_verdict": "KEEP (auto 2026-12-29 01:22): 540 views @43 h. nothing to do"
@@ -4800,7 +4800,7 @@
       "fb_posted_at": "2026-12-27 20:53 IST",
       "posted_at": "2026-12-27T15:23:46Z",
       "fb_views": 290,
-      "fb_views_at": "2026-12-31 01:23",
+      "fb_views_at": "2026-12-31 04:21",
       "fb_views_small": 111,
       "fb_hold": 0.38,
       "fb_verdict": "KILL (auto 2026-12-29 01:22): 272 views @28 h. Vinh Giang pauses 7 days (put_clip.py stops a new clip of this guest)"
@@ -4855,7 +4855,7 @@
       "fb_posted_at": "2026-12-28 02:45 IST",
       "posted_at": "2026-12-27T21:15:51Z",
       "fb_views": 306,
-      "fb_views_at": "2026-12-31 01:23",
+      "fb_views_at": "2026-12-31 04:21",
       "fb_views_small": 120,
       "fb_hold": 0.39,
       "fb_verdict": "KILL (auto 2026-12-29 04:14): 277 views @25 h. Sam Altman pauses 7 days (put_clip.py stops a new clip of this guest)"
@@ -4912,7 +4912,7 @@
       "fb_posted_at": "2026-12-28 17:53 IST",
       "posted_at": "2026-12-28T12:23:53Z",
       "fb_views": 1349,
-      "fb_views_at": "2026-12-31 01:23",
+      "fb_views_at": "2026-12-31 04:21",
       "fb_views_small": 706,
       "fb_hold": 0.52,
       "fb_verdict": "KEEP (auto 2026-12-29 18:07): 1,293 views @24 h. nothing to do"
@@ -5006,8 +5006,8 @@
       "fb_video_id": "2104536903448665",
       "fb_posted_at": "2026-12-28 05:54 IST",
       "posted_at": "2026-12-28T00:24:19Z",
-      "fb_views": 374,
-      "fb_views_at": "2026-12-31 01:23",
+      "fb_views": 375,
+      "fb_views_at": "2026-12-31 04:21",
       "fb_views_small": 168,
       "fb_hold": 0.45,
       "fb_verdict": "KILL (auto 2026-12-29 18:07): 333 views @36 h. Barbara Butcher pauses 7 days (put_clip.py stops a new clip of this guest)"
@@ -5063,7 +5063,7 @@
       "fb_posted_at": "2026-12-29 05:53 IST",
       "posted_at": "2026-12-29T00:23:50Z",
       "fb_views": 1796,
-      "fb_views_at": "2026-12-31 01:23",
+      "fb_views_at": "2026-12-31 04:21",
       "fb_views_small": 873,
       "fb_hold": 0.49,
       "fb_verdict": "KEEP (auto 2026-12-31 01:20): 1,796 views @43 h. nothing to do"
@@ -5118,9 +5118,9 @@
       "fb_video_id": "1721252173069542",
       "fb_posted_at": "2026-12-29 07:54 IST",
       "posted_at": "2026-12-29T02:24:00Z",
-      "fb_views": 2069,
-      "fb_views_at": "2026-12-31 01:23",
-      "fb_views_small": 1088,
+      "fb_views": 2076,
+      "fb_views_at": "2026-12-31 04:21",
+      "fb_views_small": 1092,
       "fb_hold": 0.53,
       "fb_verdict": "KEEP (auto 2026-12-31 01:20): 2,069 views @41 h. nothing to do"
     },
@@ -5173,10 +5173,10 @@
       "fb_video_id": "2234461310481833",
       "fb_posted_at": "2026-12-29 20:54 IST",
       "posted_at": "2026-12-29T15:24:11Z",
-      "fb_views": 20994,
-      "fb_views_at": "2026-12-31 01:23",
-      "fb_views_small": 10649,
-      "fb_hold": 0.51,
+      "fb_views": 21296,
+      "fb_views_at": "2026-12-31 04:21",
+      "fb_views_small": 10996,
+      "fb_hold": 0.52,
       "fb_verdict": "DOUBLE (auto 2026-12-31 01:20): 20,970 views @28 h. next night: the same kind of lesson (Shefali Shah); another talk on the same theme first, a 2nd clip of the same talk never reached a third of the first (LESSONS 2137)"
     },
     {
@@ -5229,9 +5229,9 @@
       "fb_post_id": "1515665760707156",
       "fb_posted_at": "2026-12-29 22:53 IST",
       "posted_at": "2026-12-29T17:24:09Z",
-      "fb_views": 41963,
-      "fb_views_at": "2026-12-31 01:23",
-      "fb_views_small": 22815,
+      "fb_views": 42052,
+      "fb_views_at": "2026-12-31 04:21",
+      "fb_views_small": 22863,
       "fb_hold": 0.54,
       "fb_verdict": "DOUBLE (auto 2026-12-31 01:20): 41,963 views @26 h. next night: the same kind of lesson (Vandana Shah); another talk on the same theme first, a 2nd clip of the same talk never reached a third of the first (LESSONS 2137)"
     },
@@ -5290,9 +5290,9 @@
       "fb_post_id": "1373322172540123_122116173255567539",
       "fb_posted_at": "2026-12-30 05:54 IST",
       "posted_at": "2026-12-30T00:24:00Z",
-      "fb_views": 385,
-      "fb_views_at": "2026-12-31 01:23",
-      "fb_views_small": 198,
+      "fb_views": 387,
+      "fb_views_at": "2026-12-31 04:21",
+      "fb_views_small": 199,
       "fb_hold": 0.51
     },
     {
