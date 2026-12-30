@@ -5274,14 +5274,18 @@
         "theme": "lied_to",
         "english": true
       },
-      "fb_done": false,
-      "posted": false,
+      "fb_done": true,
+      "posted": true,
       "crisp": {
         "length": 22.5,
         "first_sentence": 3.7,
         "words_per_second": 4.23,
         "longest_hole": 0
-      }
+      },
+      "fb_video_id": "2434158874021443",
+      "fb_post_id": "1373322172540123_122116173255567539",
+      "fb_posted_at": "2026-12-30 05:54 IST",
+      "posted_at": "2026-12-30T00:24:00Z"
     }
   ],
   "auto_submit": true,
