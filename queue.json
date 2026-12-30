@@ -5294,6 +5294,61 @@
       "fb_views_at": "2026-12-31 01:23",
       "fb_views_small": 198,
       "fb_hold": 0.51
+    },
+    {
+      "id": "2026-12-31_shefali_standard",
+      "hook": "He loved me. Then told me [to change]",
+      "order": 11,
+      "caption": "\"If my standard was so low, why did you fall in love with me?\" 💔\nActress Shefali Shah was once asked what curtains she wanted. Her answer got her told she was mad and needed to see a shrink. She was told she would look nice if she were thinner, when she was already very thin. And she started believing it.\nShe says it goes both ways, for men and women: if someone keeps telling you to become another person, the problem is not you.\nThe law takes it seriously too: since December 2015, repeated controlling or coercive behaviour towards a partner is a crime in England and Wales, with up to five years in prison (Serious Crime Act 2015, section 76).\nDid someone ever try to change you?\n\nShefali Shah on Figuring Out with Raj Shamani (episode 205)\nMusic: \"Bittersweet\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#heartbreak #toxicrelationship #love #relationships",
+      "source": "Raj Shamani, Figuring Out FO205 with Shefali Shah (YouTube OEIsO9HlmUQ), 2898-2956",
+      "episode": "FO205",
+      "file": "clips/mictalkclips_shefali-standard_2026-12-31_v1.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/mictalkclips_shefali-standard_2026-12-31_v1.mp4",
+      "lane": "own page, Facebook views target",
+      "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
+      "platforms": [
+        "facebook"
+      ],
+      "approved": true,
+      "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'; chosen by RULE 54",
+      "edit": "tools/podcast.py + clean.py, BGM RULE 55",
+      "bgm": "bittersweet",
+      "nakli_skip": 32.6,
+      "dum": {
+        "line": "If my standard was so low, why did you fall in love with me?",
+        "feel": "a jolt: you hear the sentence you never said to him",
+        "retell": "Shefali Shah was told she needed a shrink over a question about curtains, and she asks: if I was so wrong, why did you fall in love with me?",
+        "person": "the friend whose partner keeps telling her she is not enough"
+      },
+      "share": {
+        "who": "friend -> the friend whose partner keeps telling her she is not enough",
+        "says": "this is you, you are not the problem",
+        "why": "us",
+        "at": 95.0
+      },
+      "watch": {
+        "question": "Why was she told to see a shrink?",
+        "pays": 95.0
+      },
+      "our_fact": [
+        "Controlling or coercive behaviour in an intimate relationship is a crime in England and Wales since 29 Dec 2015, up to 5 years (Serious Crime Act 2015 s.76, https://legislation.gov.uk/ukpga/2015/9/section/76)"
+      ],
+      "topic_gate": {
+        "speaker": "woman",
+        "theme": "toxic_partner",
+        "english": true,
+        "whose": "her_own"
+      },
+      "slot": "2026-12-31 20:52 IST",
+      "slot_rule": "M152 prime 20:52/22:52 IST",
+      "fb_done": false,
+      "posted": false,
+      "crisp": {
+        "length": 18.2,
+        "first_sentence": 0.9,
+        "words_per_second": 4.53,
+        "longest_hole": 0.64
+      }
     }
   ],
   "auto_submit": true,
