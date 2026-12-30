@@ -10,8 +10,10 @@ PLAN.json is the plan of tools/podcast.py plus these keys:
  "checked": {"mute_hook": "...", "synced": "...", "thumbnail": "...", "faces": "...", "names": "...", "fair": "..."}      what the maker LOOKED at, one short note each
  "post": {"caption": "...", "episode": "FO582", "source": "Raj Shamani, Figuring Out FO582 with ... (YouTube 67AUqNeRf6U), 7812-8026", "our_fact": ["... (source, https://...)"],
           "dum": {"line": the one sentence that hits a stranger, "feel": what the body does, "retell": told to a friend in one sentence, "person": the one person he thinks of},
-          "topic_gate": {"speaker": "woman", "theme": "breakup|heartbreak|being_left|lied_to|cheated_on|divorce|marriage_that_hurts|loving_more|toxic_partner", "english": true}
+          "topic_gate": {"speaker": "woman", "theme": "breakup|heartbreak|being_left|lied_to|cheated_on|divorce|marriage_that_hurts|loving_more|toxic_partner", "english": true,
+                         "whose": "her_own" (her own heart / marriage) | "viewer" (said to the viewer: "that is me")}   M152: never a third person's story
           or {"second": "danger_courage", "why": "..."} (once a day) - M150, owner 28 Dec; "owner_topic": "<his words>" only for an episode he asked for himself,
+          "slot": "2026-12-31 20:52" (optional; default = M152 prime_slot: the next free 20:52 / 22:52 IST = US midday),
           "spectacle": "why frame 0 has no open eyes" (only if true), "cutaway": "who else is seen before 3 s and why, or: the same person from the side" (only if true), "lane": optional}
 Checks: dum | TOPIC GATE (M150) | story map | ledger | cuts | captions (2-3 words, place, readable) | sounds of the recipe | loudness, format | precheck | test audience | CRISP | caption with a question, no begging.
 Writes edits/ID.md (the nine-part edit sheet with the ticked checklist). Afterwards: git add, commit, push, then the raw address must answer 200 with the same size."""
@@ -64,9 +66,37 @@ def topic_gate(N, P, ident, L):
         if len(str(g.get("why", "")).strip()) < 8: out.append('topic gate: second choice needs "why" (the danger / the brave act in one line)')
         if same: out.append("topic gate: second choice (danger / courage) already used today by %s - at most one a day" % same)
     elif not (g.get("speaker") == "woman" and g.get("theme") in THEMES and g.get("english") is True):
-        out.append('topic gate: post.topic_gate must be {"speaker": "woman", "theme": one of %s, "english": true} - a woman on screen speaks herself about '
+        out.append('topic gate: post.topic_gate must be {"speaker": "woman", "theme": one of %s, "english": true, "whose": "her_own" | "viewer"} - a woman on screen speaks herself about '
                    "breakup / heartbreak (men only as the listening host); or {\"second\": \"danger_courage\", \"why\"} once a day. No fit = empty slot, read the next episode." % sorted(THEMES))
+    elif g.get("whose") not in WHOSE:
+        out.append('topic gate (M152): post.topic_gate.whose must be "her_own" (the woman on screen tells HER OWN heartbreak / marriage) or "viewer" (a line said to '
+                   'the viewer so one person thinks "that is me"). A third person\'s story told by her is not the gate: zeller_bonjovi (a journalist on a fan\'s scam) '
+                   '385 views @19 h vs her_own / viewer clips 1,796 - 41,963. Pick another passage.')
+    if g.get("whose") in WHOSE and re.match(r"\s*\W*(she|her)\b", re.sub(r"[\[\]*]", "", P.get("hook", "")), re.I):
+        out.append('topic gate (M152): the title starts with "she / her" ("%s"): the viewer takes the woman he sees for "she", and her own story would say "I". '
+                   'Write it in her own words ("I thought I\'d marry him", "Married rich ...") or pick her own passage.' % P.get("hook", "")[:40])
     return out
+
+
+WHOSE = {"her_own", "viewer"}
+PRIME = ("20:52", "22:52")                  # IST = 10:22 / 12:22 New York
+
+
+def prime_slot(L, want=None, now=None):
+    """M152 (31 Dec 2026, CODE). Where a new clip goes out. Measured on the page (app views, 31 Dec 01:20): love / marriage clips posted at
+    20:52-22:52 IST (US late morning) = drk_divorce 34,406, shefali_loved_more 20,970, vandana_750 41,963 (3 of 3 above 20,000); the same topic at
+    05:52 / 07:52 IST (US evening) = mel_husband 56,798, roza 1,796, kiara 2,069, zeller 385 (1 of 4). Before this the clip simply took the NEXT run
+    (zeller, made 03:00, went out 05:52) and 20:52 / 22:52 stayed empty because the night maker (02:45) had nothing left by evening (M151).
+    -> "YYYY-MM-DD HH:MM IST": `want` if given, else the first 20:52 / 22:52 in the next 24 h that no waiting clip holds, else the first free run."""
+    from datetime import datetime, timedelta, timezone
+    import own_reel
+    if want: return want if want.endswith("IST") else want + " IST"
+    IST = timezone(timedelta(hours=5, minutes=30)); now = now or datetime.now(IST)
+    held = {str(x.get("slot"))[:16] for x in L if x.get("approved") and not x.get("fb_done") and x.get("slot")}
+    S = [s for s in own_reel.slots(12) if s > now + timedelta(minutes=30) and s.strftime("%Y-%m-%d %H:%M") not in held]
+    day = [s for s in S if s <= now + timedelta(hours=24)]
+    best = next((s for s in day if s.strftime("%H:%M") in PRIME), None) or (S[0] if S else None)
+    return best.strftime("%Y-%m-%d %H:%M") + " IST" if best else None
 
 
 def write_sheet(P, f, ident, tick):
@@ -112,11 +142,11 @@ def main(plan, f, ident, test=False):
              url="https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/" + rel, lane=N.get("lane", "own page, Facebook views target"),
              rights="podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
              platforms=["facebook"], approved=True, approved_by="owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'; chosen by RULE 54", edit="tools/podcast.py + clean.py, BGM RULE 55", bgm=(P.get("music") or {}).get("track"), nakli_skip=a["skip"], dum=d,
-             share=P["share"], watch=P["watch"], our_fact=N.get("our_fact", []), topic_gate=N.get("topic_gate") or {"owner_topic": N.get("owner_topic")}, fb_done=False, posted=False, crisp=dict(length=c["length"], first_sentence=c["first_sentence"], words_per_second=c["wps"], longest_hole=c["hole"]))
+             share=P["share"], watch=P["watch"], our_fact=N.get("our_fact", []), topic_gate=N.get("topic_gate") or {"owner_topic": N.get("owner_topic")}, slot=(old or {}).get("slot") or prime_slot(L, N.get("slot")), slot_rule="M152 prime 20:52/22:52 IST", fb_done=False, posted=False, crisp=dict(length=c["length"], first_sentence=c["first_sentence"], words_per_second=c["wps"], longest_hole=c["hole"]))
     if old: L[L.index(old)] = e
     else: L.append(e)
     queue_io.save(q); e = next(x for x in (lambda z: z if isinstance(z, list) else next(v for v in z.values() if isinstance(v, list)))(queue_io.load()) if x["id"] == ident)
-    print("IN THE LINE: %s order %s approved %s %s" % (ident, e["order"], e["approved"], e.get("hold_note", "")), os.path.getsize(os.path.join(ROOT, rel)), "bytes"); return 0
+    print("IN THE LINE: %s order %s slot %s approved %s %s" % (ident, e["order"], e.get("slot"), e["approved"], e.get("hold_note", "")), os.path.getsize(os.path.join(ROOT, rel)), "bytes"); return 0
 
 
 if __name__ == "__main__":

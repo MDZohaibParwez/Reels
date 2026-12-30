@@ -294,46 +294,47 @@ every repeat of a mistake must get a STRONGER fix than the last one (code/check 
 
 ## RULE 37 (CODE, M125) — the hook person owns 0-3 s: precheck FAILS a different person on screen >= 0.5 s inside 0-3 s (`--cutaway` to declare). Reactions after 3 s.
 
-## METRICS (Facebook app view counts + HOLD via tools/fb_views.py, Instagram via Metricool, Content Rewards; read 2026-12-30 01:22 IST. CR: 77 submissions - 74 "tracking", 0 approved, 0 paid, 3 REJECTED (the known 2nd Opinion ones, M79; no new ones; newest CR submission 18 Dec - every post since is Facebook-only). IG: no post since 24 Dec (133 h). **Facebook is the main number (RULE 49). HOLD = small counter / app counter (M144), only read at >= 12 h.**)
+## METRICS (Facebook app view counts + HOLD via tools/fb_views.py, Instagram via Metricool, Content Rewards; read 2026-12-31 01:20 IST. CR: 77 submissions - 74 "tracking", 0 approved, 0 paid, 3 REJECTED (the known 2nd Opinion ones, M79; no new ones; newest CR submission 18 Dec - every post since is Facebook-only). IG: no post since 24 Dec (156 h). **Facebook is the main number (RULE 49). HOLD = small counter / app counter (M144), only read at >= 12 h.**)
 CR view counts == Instagram views (re-checked 4 Dec). **Main number = SKIP RATE** (% who swipe away in the first 3 s):
 r = -0.84 vs views (Measured, 27 reels). Reach is ~100-130 for almost every reel (IG's first test batch); a high skip
 rate cuts that batch short (< 70 reach), a low one fills it - but nothing has earned a 2nd batch yet (best 203).
 Refresh: Metricool calls in `tools/metrics.py` docstring + `tools/cr_read.py` → `python3 tools/metrics.py rows.json --page page.json --cr cr.json`
 (updates queue.json, auto-pauses non-distributed campaigns). **Always pass --cr: Metricool lists a reel up to a day late (M122).**
-**FACEBOOK VIEWS (number the app shows, 30 Dec 01:22 IST via fb_views.py --write; HOLD = small / app counter, trusted only at >= 12 h and >= 100 plays, M144; VERDICT = RULE 49, written by machine, M146):**
+**FACEBOOK VIEWS (number the app shows, 31 Dec 01:20 IST via fb_views.py --write; HOLD = small / app counter, trusted only at >= 12 h and >= 100 plays, M144; VERDICT = RULE 49, written by machine, M146):**
 | reel | lane | slot (IST) | age h | FB app views | HOLD | verdict |
 |---|---|---|---|---|---|---|
-| **mel_husband** | podcast (marriage) | 25 Dec 05:52 | 115 | **56,676** | 0.51 | DOUBLE |
-| **drk_divorce** | podcast, RULE 54/55 (marriage) | 26 Dec 20:52 | 76 | **29,797** | 0.48 | DOUBLE |
-| **evy_school_buses** | podcast | 25 Dec 08:52 | 112 | **6,138** | **0.64** | DOUBLE |
-| **vandana_750** | **woman + heartbreak gate** (abusive rich marriage) | 29 Dec 22:52 | **2** | **2,455** | (0.53 young) | |
-| **shefali_loved_more** | **woman + heartbreak gate** (one loves more) | 29 Dec 20:52 | **4** | **1,811** | (0.48 young) | |
-| **kiara_marry** | **woman + heartbreak gate** (black floor 58 %, M148) | 29 Dec 07:52 | 17 | **1,808** | 0.52 | (< 24 h) |
-| evy_binoculars | podcast | 25 Dec 17:52 | 103 | 1,719 | 0.61 | KEEP |
-| **roza_disappears** | **woman + heartbreak gate** | 29 Dec 05:52 | 19 | **1,708** | 0.49 | (< 24 h) |
-| grant_half | RULE 56 layout (friendship) | 27 Dec 17:52 | 55 | 1,699 | 0.48 | KEEP |
-| altman_early | RULE 56 layout (career, owner's episode) | 28 Dec 17:52 | 31 | 1,313 | 0.53 | KEEP |
-| elon_10_percent | clean.py (NASA) | 24 Dec 12:54 | 132 | 1,058 | 0.42 | KEEP |
-| jre_catacombs | old premium | 24 Dec 06:43 | 139 | 1,013 | 0.48 | KEEP |
-| jre_ozempic | old premium | 24 Dec 07:54 | 137 | 893 | 0.46 | KEEP |
-| evy_phone_rang | podcast (4th of a talk) | 26 Dec 17:52 | 79 | 836 | 0.46 | KEEP |
-| yousef_phone | podcast | 25 Dec 23:52 | 97 | 643 | 0.61 | KEEP |
-| galloway_cars | RULE 56 layout (father/son) | 27 Dec 05:52 | 67 | 542 | 0.37 | KEEP |
-| manson_no | RULE 56 layout | 27 Dec 12:52 | 60 | 475 | 0.43 | KILL |
-| mel_regret | podcast (2nd clip of a talk) | 26 Dec 12:52 | 84 | 417 | 0.44 | KILL |
-| evy_spat_at | podcast (2nd+ of a talk) | 26 Dec 08:52 | 88 | 382 | 0.49 | KILL |
-| bryson_father | RULE 56 layout (father) | 27 Dec 08:52 | 64 | 360 | 0.45 | KILL |
-| michelle_full_pay | clean.py (White House) | 25 Dec 12:52 | 108 | 356 | 0.47 | KILL |
-| butcher_regret | RULE 56 layout (death/regret) | 28 Dec 05:54 | 43 | 338 | 0.45 | KILL |
-| own_last_week | own film (motivation) | 26 Dec 05:52 | 91 | 309 | **0.17** | own |
-| altman_twenty | RULE 56 layout (career) | 28 Dec 02:45 | 47 | 283 | 0.39 | KILL |
-| own_sorry_wrong | own film (relate, object first) | 26 Dec 23:52 | 73 | 277 | **0.15** | own |
-| giang_father | RULE 56 layout (father), black floor 83 % (M148) | 27 Dec 20:52 | 52 | 272 | 0.38 | KILL |
-| own_never_admit | own film, toy FACE from 0 s | 27 Dec 23:52 | 49 | 270 | **0.11** | own |
-| own_unused_gift_cards | own film (company + money) | 25 Dec 20:52 | 100 | 250 | **0.06** | own |
-| jw_snap_600k | vault | 22 Dec 17:58 | 175 | 83 | 0.27 | KILL |
-| michelle_too_high | clean.py (White House) | 24 Dec 17:52 | 127 | 45 | 0.20 | KILL |
-Medians (Measured, 30 Dec): **owner's woman + heartbreak gate (28 Dec 23:55) n=4: 1,810 views at 2-19 h** (2,455 @2 h / 1,811 @4 h / 1,808 @17 h / 1,708 @19 h), HOLD 0.48-0.53 - every one of the four is above every non-hit clip of the RULE 56 layout at 31-67 h (median **418**, n=8: 1,699 / 1,313 / 542 / 475 / 360 / 338 / 283 / 272). Same age, other topics: drk_divorce 548 @4 h (later 29,797), altman_twenty 160 @1 h, giang 236 @7 h, manson 393 @4 h. Clips >= 24 h median **593** (n=22); own films 274 (n=4, off). Total page: **114,226** app views (30 reels; +10,799 in 24 h, of which 7,782 = the four gate clips).
+| **mel_husband** | podcast (marriage) | 25 Dec 05:52 | 139 | **56,798** | 0.51 | DOUBLE |
+| **vandana_750** | **woman + heartbreak gate** (abusive rich marriage) | 29 Dec 22:52 | 26 | **41,963** | 0.54 | DOUBLE |
+| **drk_divorce** | podcast, RULE 54/55 (marriage) | 26 Dec 20:52 | 100 | **34,406** | 0.48 | DOUBLE |
+| **shefali_loved_more** | **woman + heartbreak gate** (one loves more) | 29 Dec 20:52 | 28 | **20,994** | 0.51 | DOUBLE |
+| **evy_school_buses** | podcast | 25 Dec 08:52 | 136 | **6,144** | 0.64 | DOUBLE |
+| kiara_marry | **woman + heartbreak gate** (black floor 58 %, M148) | 29 Dec 07:52 | 41 | 2,069 | 0.53 | KEEP |
+| roza_disappears | **woman + heartbreak gate** | 29 Dec 05:52 | 43 | 1,796 | 0.49 | KEEP |
+| grant_half | RULE 56 layout (friendship) | 27 Dec 17:52 | 79 | 1,758 | 0.47 | KEEP |
+| evy_binoculars | podcast | 25 Dec 17:52 | 127 | 1,728 | 0.61 | KEEP |
+| altman_early | RULE 56 layout (career, owner's episode) | 28 Dec 17:52 | 55 | 1,349 | 0.52 | KEEP |
+| elon_10_percent | clean.py (NASA) | 24 Dec 12:54 | 156 | 1,064 | 0.42 | KEEP |
+| jre_catacombs | old premium | 24 Dec 06:43 | 162 | 1,023 | 0.48 | KEEP |
+| jre_ozempic | old premium | 24 Dec 07:54 | 161 | 900 | 0.46 | KEEP |
+| evy_phone_rang | podcast (4th of a talk) | 26 Dec 17:52 | 103 | 848 | 0.46 | KEEP |
+| yousef_phone | podcast | 25 Dec 23:52 | 121 | 654 | 0.61 | KEEP |
+| galloway_cars | RULE 56 layout (father/son) | 27 Dec 05:52 | 91 | 554 | 0.37 | KEEP |
+| manson_no | RULE 56 layout | 27 Dec 12:52 | 84 | 503 | 0.42 | KEEP |
+| mel_regret | podcast (2nd clip of a talk) | 26 Dec 12:52 | 108 | 429 | 0.44 | KILL |
+| evy_spat_at | podcast (2nd+ of a talk) | 26 Dec 08:52 | 112 | 391 | 0.49 | KILL |
+| zeller_bonjovi | **gate** (lied_to, a fan's scam told by a journalist = third person, M152) | 30 Dec 05:52 | 19 | 385 | 0.51 |  |
+| butcher_regret | RULE 56 layout (death/regret) | 28 Dec 05:54 | 67 | 374 | 0.45 | KILL |
+| bryson_father | RULE 56 layout (father) | 27 Dec 08:52 | 88 | 371 | 0.45 | KILL |
+| michelle_full_pay | clean.py (White House) | 25 Dec 12:52 | 132 | 362 | 0.47 | KILL |
+| own_last_week | own film (motivation) | 26 Dec 05:52 | 115 | 316 | 0.17 | own |
+| altman_twenty | RULE 56 layout (career) | 28 Dec 02:45 | 70 | 306 | 0.39 | KILL |
+| own_sorry_wrong | own film (relate, object first) | 26 Dec 23:52 | 97 | 293 | 0.15 | own |
+| own_never_admit | own film, toy FACE from 0 s | 27 Dec 23:52 | 73 | 291 | 0.11 | own |
+| giang_father | RULE 56 layout (father), black floor 83 % (M148) | 27 Dec 20:52 | 76 | 290 | 0.38 | KILL |
+| own_unused_gift_cards | own film (company + money) | 25 Dec 20:52 | 124 | 257 | 0.07 | own |
+| jw_snap_600k | vault | 22 Dec 17:58 | 199 | 87 | 0.28 | KILL |
+| michelle_too_high | clean.py (White House) | 24 Dec 17:52 | 151 | 51 | 0.2 | KILL |
+Medians (Measured, 31 Dec): **woman + heartbreak gate n=5: median 2,069** (41,963 / 20,994 / 2,069 / 1,796 / 385). **By posting hour, gate clips: 20:52 / 22:52 IST (US 10-12 am) 41,963 + 20,994 (n=2) vs 05:52 / 07:52 IST (US evening) 2,069 / 1,796 / 385 (n=3)**; all love / marriage clips: US late morning 3 of 3 above 20,000 (drk_divorce, shefali, vandana) vs US evening 1 of 4 (mel_husband). By whose story: her own / said to the viewer n=4 median 11,532 vs a third person told by her (zeller) 385 @19 h, n=1. RULE 56 layout non-gate clips median **439** (n=8). Own films 292 (n=4, off). Total page: **178,754** app views (31 reels; **+64,528 in 24 h**, of which ~61,000 = shefali + vandana).
 
 | group | n | median views | median skip |
 |---|---|---|---|
@@ -2280,3 +2281,16 @@ CAM scores (profile 4/15 for both): vandana_750 **74** (hook 18: her face fills 
   How we'll know: every clip from 30 Dec on carries topic_gate in queue.json, and the 24 h median of new clips stays >= 1,000 (old non-gate median 418).
 - **M151 Medium (PROCESS, needs the owner):** 00:52 and 02:52 IST were empty on 29 AND 30 Dec, and the line is EMPTY right now (0 approved clips waiting at 01:22). Cause is the schedule, not laziness: the night maker starts 02:45 IST, after 00:52 and 7 min before 02:52, and makes clips just in time with no buffer; women's English episodes are scarce. Fix needs a change of another scheduled task (not done by this review): start the night maker about 21:45 IST so its clips are ready for 00:52 / 02:52 / 05:52 / 07:52. Asked the owner. Until then: an empty slot with a written reason is allowed (his 00:44 order: never a weak filler).
 - **Experiments:** woman + heartbreak topic vs RULE 56 clips (median 471 at 24 h) -> **VERDICT: KEEP (clear win)** - 4 of 4 above 1,700 before 24 h. Now code (M150). **Next one-variable test, inside the gate topic: posting hour.** US evening (05:52 / 07:52 IST = 19:22 / 21:22 NY: roza 1,708 @19 h, kiara 1,808 @17 h) vs US midday (20:52 / 22:52 IST = 10:22 / 12:22 NY: shefali 1,811 @4 h, vandana 2,455 @2 h). Judge by app views at 24 h on the 31 Dec review (n=2 each); the next four gate clips fill both pairs again.
+
+### 2026-12-31 — daily self-review (01:20 IST). CR unchanged: 77 submissions, 74 tracking, 3 known rejections (M79), 0 approved, 0 paid, newest submission 18 Dec (FB-only lanes). IG: no post since 24 Dec (known M114/M138). FB 30 Dec: **1 post of 6 runs** (05:54 zeller_bonjovi); 07:52, 20:52, 22:52 empty with a written reason (night log: one passage passed the gate), 00:52 + 02:52 empty (M151). No failed render. Line now: 0 clips waiting. Page **178,754** app views, **+64,528 in 24 h**.
+Audited (frames 0/1/3/mid/last + precheck --fb, all PASS, no black floor): **best 48 h = vandana_750 (41,963 app views @26 h, HOLD 0.54)**, 2nd **shefali_loved_more (20,994 @28 h, HOLD 0.51)**, **worst 48 h = zeller_bonjovi (385 @19 h, HOLD 0.51)**. No rejection.
+CAM scores (profile 4/15 for all): vandana_750 **75** (hook 19: her face fills the frame, HER OWN marriage, "Married rich. Left with only 750 rupees" = clash + one small concrete number; retention 16: 17.9 s; edit 14; story 14; caption 8) · shefali_loved_more **75** (hook 18: "One loves more. Don't be that one" speaks to the viewer; retention 16: 17.8 s, ends "Which one are you?"; edit 14; story 15: everybody knows which one he is; caption 8) · zeller_bonjovi **58** (hook 11: "She fell for Bon Jovi" - the woman on screen is NOT "she", she is a journalist telling a fan's scam; eyes closed at 1 s; retention 13: 22.5 s; edit 13: very dark set; story 10: a stranger's scam, nobody to send it to; caption 7).
+- **Observed:** craft is the same in all three (same layout, full frame, keyword yellow, PASS). Two things differ: WHOSE story (her own / said to "you" vs a third person's) and the HOUR (the two hits went out 20:54 / 22:53 IST = 10:24 / 12:23 New York; zeller 05:54 IST = 19:24 NY).
+- **Measured:** gate clips by hour: 20:52 / 22:52 IST 41,963 + 20,994 (n=2) vs 05:52 / 07:52 IST 2,069 / 1,796 / 385 (n=3). All love / marriage clips since 25 Dec: US late morning 3 of 3 above 20,000 (drk_divorce 34,406 at 20:56 too) vs US evening 1 of 4 (mel_husband 56,798 at 05:54 = the counter-case). Exact test on 3/3 vs 1/4: p = 0.11 - a strong lean, no proof. HOLD is the same (0.49-0.54): people watch all of them; Facebook pushed the late-morning ones further.
+- **Hypothesis (Medium):** Facebook's first test audience at US late morning is bigger / more active than at US evening for this page; the topic is the entry ticket (gate), the hour decides how far it travels. Second (Medium-Low, n=1): a third person's story told by the woman on screen breaks the "that is me" of the gate.
+- **M152 High (CODE) - repeat of M151 (empty 20:52 / 22:52, written + asked the owner 30 Dec, nothing changed) and a leak in M150 (topic gate self-declared).** Evidence: 30 Dec had 5 empty runs while the two late-morning gate clips of 29 Dec made ~61,000 views; the only clip of the night (zeller) took the NEXT run (05:52) because put_clip gave it only an order, and it is a third person's story that the gate let through as "lied_to". Fix in `tools/put_clip.py` (stronger than the note + question of M151, needs no change of another scheduled task):
+  -> `prime_slot()`: every new clip gets a "slot" = the first 20:52 / 22:52 IST in the next 24 h that no waiting clip holds (else the first free run); `post.slot` overrides. The 02:45 night maker's clips now wait ~16 h for the evening instead of burning 05:52 / 07:52 - M151's buffer problem is solved by the slot, not by moving the maker. Entry gets slot_rule "M152".
+  -> `topic_gate()`: `whose` must be "her_own" or "viewer"; a title starting with "she / her" is refused (the viewer takes the woman he sees for "she"). Tested: zeller as filed STOP, zeller claiming "viewer" STOP on its title; vandana, shefali, kiara, roza, "He left. I had 750 rupees", owner_topic PASS. prime_slot tested at 03:10 -> 20:52, 22:52, then 05:52; at 21:00 -> 22:52, next 20:52, 00:52.
+  How we'll know: every clip from 31 Dec carries slot_rule M152 and a 20:52 / 22:52 slot first; gate clips at those slots keep a 24 h median >= 10,000 (now 2 of 2); no "she ..." third-person clip passes.
+- **Process:** RULE 54 allows exactly ONE more clip from an episode whose first passed 5,000: **FO76 Vandana Shah and FO205 Shefali Shah are now open** (queue_io already counts it). With women's English episodes nearly read out (M151 log), a second clip of a DOUBLE talk at a prime slot beats an empty prime slot - only with its own dum test, never a filler.
+- **Experiments:** posting hour (gate topic) -> **VERDICT: KEEP late-morning US (20:52 / 22:52 IST) first, now code (M152)**; 05:52 / 07:52 stay open for a third clip. **Next one-variable test (supply): second clip of a DOUBLE talk (FO76 / FO205) vs a clip from a new talk, both at a prime slot, judged by app views at 24 h.** Owner's source decision for after Figuring Out (Genius Bimbos waits for the show's word, M151) is still open.
