@@ -4380,7 +4380,7 @@
         "facebook"
       ],
       "approved": true,
-      "fb_done": false,
+      "fb_done": true,
       "edit": "tools/podcast.py (crops from the original file) + clean.py",
       "approved_by": "owner 26 Dec 11:16 (more marriage moments from this show; interesting and crisp, RULE 53)",
       "share": {
@@ -4426,7 +4426,11 @@
         "whose": "viewer"
       },
       "version": "v3: v2 picture unchanged, real music added (RULE 55)",
-      "slot_rule": "RULE 57: tonight filled"
+      "slot_rule": "RULE 57: tonight filled",
+      "fb_video_id": "2302411856982617",
+      "fb_posted_at": "2026-12-31 22:59 IST",
+      "posted": true,
+      "posted_at": "2026-12-31T17:29:56Z"
     },
     {
       "id": "2026-12-26_drk_divorce",
