@@ -5507,6 +5507,62 @@
         "longest_hole": 0
       },
       "licence": "CC BY: YES, listed under YouTube's Creative Commons filter"
+    },
+    {
+      "id": "2027-01-02_lysa_dinner",
+      "hook": "Divorced after 30 years. [Dinner by myself]",
+      "order": 15,
+      "caption": "\"Are you waiting on someone?\" \"No, I'm actually out to dinner by myself.\" 💔\nLysa TerKeurst was married for nearly 30 years. After her divorce it was the small things: taking the ring off, ticking 'divorced' on a form, a waiter asking who she was waiting for. And the honest part: she was not ready to take the ring off yet.\nIf that is you tonight: it is allowed to take time.\nGood to know: in 2023 the US counted 672,502 divorces, and that is only the 45 states that report them (CDC).\nWhat was the hardest moment after it ended?\n\nClip from: Proverbs 31 Ministries with Lysa TerKeurst, \"How to Accept a Future You Never Wanted | Therapy & Theology #lysaterkeurst #divorce\", YouTube, CC BY, edited\nMusic: \"Bittersweet\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#heartbreak #divorce #lettinggo #healing",
+      "source": "Proverbs 31 Ministries with Lysa TerKeurst, How to Accept a Future You Never Wanted (YouTube PXSWDelGNGM), 429-432 + 605-641",
+      "episode": "cc-lysafuture",
+      "file": "clips/mictalkclips_lysa-dinner_2027-01-02_v1.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/mictalkclips_lysa-dinner_2027-01-02_v1.mp4",
+      "lane": "own page, Facebook views target",
+      "rights": "Creative Commons CC BY talk: the uploader (Proverbs 31 Ministries with Lysa TerKeurst) chose YouTube's CC BY licence (cc_find.py proof, 31 Dec 2026); credit line in the caption, marked as edited",
+      "platforms": [
+        "facebook"
+      ],
+      "approved": true,
+      "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'; chosen by RULE 54",
+      "edit": "tools/podcast.py + clean.py, BGM RULE 55",
+      "bgm": "bittersweet",
+      "nakli_skip": 33.1,
+      "dum": {
+        "line": "Are you waiting on someone? No, I'm actually out to dinner by myself.",
+        "feel": "a lump in the throat: the table for one after 30 years",
+        "retell": "After 30 years of marriage she had to tell a waiter she was out to dinner by herself, and she still was not ready to take her ring off.",
+        "person": "the friend who just got divorced and still wears her ring"
+      },
+      "share": {
+        "who": "friend -> the friend who just went through a divorce and still wears the ring",
+        "says": "you are not the only one who is not ready",
+        "why": "us",
+        "at": 80.0
+      },
+      "watch": {
+        "question": "Why is she not ready to take her ring off?",
+        "pays": 70.0
+      },
+      "our_fact": [
+        "In 2023 the US recorded 672,502 divorces in the 45 reporting states and D.C. (CDC/NCHS FastStats, https://www.cdc.gov/nchs/fastats/marriage-divorce.htm)"
+      ],
+      "topic_gate": {
+        "speaker": "woman",
+        "theme": "divorce",
+        "english": true,
+        "whose": "her_own"
+      },
+      "slot": "2027-01-02 20:52 IST",
+      "slot_rule": "M152 prime 20:52/22:52 IST",
+      "fb_done": false,
+      "posted": false,
+      "crisp": {
+        "length": 24.2,
+        "first_sentence": 3.0,
+        "words_per_second": 2.91,
+        "longest_hole": 0
+      },
+      "licence": "CC BY: YES, listed under YouTube's Creative Commons filter"
     }
   ],
   "auto_submit": true,
