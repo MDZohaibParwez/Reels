@@ -2310,6 +2310,13 @@ CAM scores (profile 4/15 for all): vandana_750 **75** (hook 19: her face fills t
 His words: "kal raat mein videos kyu nahi upload hui", "50-50 thousand views aa rahe hain, phir tum beech mein video daalna chhod doge? hadd hai", "abhi post karo", "ye zimmedari tumhari hai, ye galti mere ko dobara nahi dikhni chahiye, ye last time".
 - What happened: 30 Dec 20:52 / 22:52 and 31 Dec 00:52 / 02:52 / 05:52 / 07:52 had no reel. Nothing broke; the line was empty. Causes: (1) one single source, read out; (2) the maker ran at 02:45, no reserve; (3) "empty on purpose" was written as no fault, so nobody was told.
 - RULE 57: the two best times, 20:52 and 22:52 IST, are always filled, and at least 4 finished clips wait in reserve. "Empty on purpose" is no longer an accepted end of a run: read more, take the second source. The gate (woman, own heartbreak, English, dum) stays: more supply, not weaker clips.
-- Second source: talks with YouTube's Creative Commons licence, tools/cc_find.py. First: Engineer Your Life with Lungelo KM (women tell their own divorce / betrayal in English; many episodes). put_clip.licence_gate checks proof and credit.
+- Second source: talks with YouTube's Creative Commons licence, tools/cc_find.py. (Engineer Your Life, South Africa, was named here first: dropped the same evening, see M154.) put_clip.licence_gate checks proof and credit.
 - NOT DONE YET (waits for the owner's yes, 31 Dec): moving the maker from 02:45 to 11:15 IST, and letting the CEO run at 14:20 / 18:20 restart it and warn him before the evening when fewer than 2 clips wait. Until then the maker still runs at 02:45.
 - shefali_standard went out 31 Dec 11:29 IST on his word (01:00 New York): do not judge the clip by its first hours.
+
+### 31 Dec 2026, 19:07 (owner, by voice): only AMERICAN women (M154, CODE)
+"Ye Indian logon ki reel kahan se banne lag gayi? Jab targeted USA audience hai ... thoda common sense bhi use kar liya karo."
+- Cause: the topic gate asked for woman + heartbreak + English, but never for the country; the only source was an Indian show, so its Indian guests came through (Shefali Shah, Vandana Shah, Kiara Advani).
+- Rule: the woman on screen is American. put_clip.usa_gate refuses everything else. Not Indian, not South African (Engineer Your Life falls out).
+- Sources: American women on Figuring Out (Mel Robbins FO584: first clip 56,811, one more allowed; Evy Poumpouras, Tracy Walder and others), American talks with the Creative Commons licence (Monique Samuels, The Mr Jay Hill Network, _O0E9PNCoAQ; Jada Bell; Renee Bauer), always with cc_find.py proof.
+- Honest numbers: the two Indian women reached 56,840 and 42,431 app views; Mel Robbins (US) 56,811, Dr. K (US) 34,420. In WHICH countries those views came is not readable from here. He decides by audience and pay, so this rule stands whatever the raw count says.

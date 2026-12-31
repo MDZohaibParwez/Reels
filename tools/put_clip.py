@@ -58,6 +58,13 @@ def licence_gate(N):
     return out
 
 
+def usa_gate(N):
+    """M154 (31 Dec 2026, owner by voice: "targeted USA audience hai toh Indian ki reels kahan se ban rahi hain"): the woman on screen is from the USA. post.usa = {"who": "American author ...", "proof": "https://..."}"""
+    u = N.get("usa") or {}
+    return [] if N.get("owner_topic") or (re.search(r"\bAmerican\b|\bUSA?\b|\bU\.S\.", str(u.get("who", ""))) and str(u.get("proof", "")).startswith("http")) else [
+        'usa gate: post.usa must be {"who": "American ... (who she is)", "proof": "https://..."} - the audience is the USA (owner 31 Dec): no Indian, no South African guests. Take another talk']
+
+
 def topic_gate(N, P, ident, L):
     """M150 (30 Dec 2026, CODE) - the owner's topic order of 28 Dec 23:39 / 23:55 ("video mai ladki kaha hai, topic bhi girl breakup ya heart
     breaking hi hona chahiye"). It was only written (and the 27 Dec "couples first" note M147 before it was broken the same night -> the owner
@@ -128,7 +135,7 @@ def main(plan, f, ident, test=False):
     P = json.load(open(plan)); N = P["post"]; bad = []; hook = re.sub(r"\*(.+?)\*", r"[\1]", P["hook"].replace("\\N", " ")); plain = re.sub(r"[\[\]]", "", hook)
     d = N.get("dum") or {}; miss = [k for k in ("line", "feel", "retell", "person") if not str(d.get(k, "")).strip()]
     if miss: bad.append("dum test not complete: " + ", ".join(miss))
-    q0 = queue_io.load(); bad += licence_gate(N); bad += topic_gate(N, P, ident, q0 if isinstance(q0, list) else next(v for v in q0.values() if isinstance(v, list)))      # M150
+    q0 = queue_io.load(); bad += licence_gate(N) + usa_gate(N); bad += topic_gate(N, P, ident, q0 if isinstance(q0, list) else next(v for v in q0.values() if isinstance(v, list)))      # M150
     import fb_views; why = fb_views.paused(queue_io.load(), fb_views.guest(N.get("source")))          # M146: RULE 49 KILL = this guest pauses 7 days
     if why: bad.append("guest paused by RULE 49 KILL: " + why)
     r = subprocess.run([sys.executable, os.path.join(HERE, "precheck.py"), f, "--fb", "--hook", hook] + (["--spectacle", N["spectacle"]] if N.get("spectacle") else []) + (["--cutaway", N["cutaway"]] if N.get("cutaway") else []), capture_output=True, text=True).stdout
