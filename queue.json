@@ -4285,8 +4285,8 @@
         "69% of the problems couples face are perpetual, never fully resolved (John Gottman's research, https://www.gottman.com/blog/when-the-fight-never-ends/)"
       ],
       "double_of": "2026-12-25_mel_husband (26,090 views @27 h)",
-      "fb_done": false,
-      "posted": false,
+      "fb_done": true,
+      "posted": true,
       "version": "v3: v2 picture unchanged, real music added (RULE 55)",
       "crisp": {
         "length": 21.5,
@@ -4315,7 +4315,10 @@
         "english": true,
         "whose": "viewer"
       },
-      "slot_rule": "RULE 57: tonight filled"
+      "slot_rule": "RULE 57: tonight filled",
+      "fb_video_id": "29504444025914589",
+      "fb_posted_at": "2026-12-31 20:54 IST",
+      "posted_at": "2026-12-31T15:24:00Z"
     },
     {
       "id": "2026-12-26_mel_control",
