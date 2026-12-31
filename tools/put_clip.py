@@ -136,6 +136,8 @@ def main(plan, f, ident, test=False):
     d = N.get("dum") or {}; miss = [k for k in ("line", "feel", "retell", "person") if not str(d.get(k, "")).strip()]
     if miss: bad.append("dum test not complete: " + ", ".join(miss))
     q0 = queue_io.load(); bad += licence_gate(N) + usa_gate(N); bad += topic_gate(N, P, ident, q0 if isinstance(q0, list) else next(v for v in q0.values() if isinstance(v, list)))      # M150
+    src0 = {"source": N.get("source"), "episode": N.get("episode")}; who = str(N.get("person") or queue_io.person(src0) or "").strip()      # M155
+    if not N.get("person") and who.lower() == str(queue_io.episode(src0) or "").lower(): bad.append('person: write post.person = the name of the woman on screen (M155: the same person never goes out twice in a row; the source line names nobody)')
     import fb_views; why = fb_views.paused(queue_io.load(), fb_views.guest(N.get("source")))          # M146: RULE 49 KILL = this guest pauses 7 days
     if why: bad.append("guest paused by RULE 49 KILL: " + why)
     r = subprocess.run([sys.executable, os.path.join(HERE, "precheck.py"), f, "--fb", "--hook", hook] + (["--spectacle", N["spectacle"]] if N.get("spectacle") else []) + (["--cutaway", N["cutaway"]] if N.get("cutaway") else []), capture_output=True, text=True).stdout
@@ -159,7 +161,7 @@ def main(plan, f, ident, test=False):
              url="https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/" + rel, lane=N.get("lane", "own page, Facebook views target"),
              rights="podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
              platforms=["facebook"], approved=True, approved_by="owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'; chosen by RULE 54", edit="tools/podcast.py + clean.py, BGM RULE 55", bgm=(P.get("music") or {}).get("track"), nakli_skip=a["skip"], dum=d,
-             share=P["share"], watch=P["watch"], our_fact=N.get("our_fact", []), topic_gate=N.get("topic_gate") or {"owner_topic": N.get("owner_topic")}, slot=(old or {}).get("slot") or prime_slot(L, N.get("slot")), slot_rule="M152 prime 20:52/22:52 IST", fb_done=False, posted=False, crisp=dict(length=c["length"], first_sentence=c["first_sentence"], words_per_second=c["wps"], longest_hole=c["hole"]))
+             share=P["share"], watch=P["watch"], our_fact=N.get("our_fact", []), topic_gate=N.get("topic_gate") or {"owner_topic": N.get("owner_topic")}, person=who, slot=(old or {}).get("slot") or prime_slot(L, N.get("slot")), slot_rule="M152 prime 20:52/22:52 IST", fb_done=False, posted=False, crisp=dict(length=c["length"], first_sentence=c["first_sentence"], words_per_second=c["wps"], longest_hole=c["hole"]))
     if old: L[L.index(old)] = e
     else: L.append(e)
     queue_io.save(q); e = next(x for x in (lambda z: z if isinstance(z, list) else next(v for v in z.values() if isinstance(v, list)))(queue_io.load()) if x["id"] == ident)
