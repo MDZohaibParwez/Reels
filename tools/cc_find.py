@@ -6,11 +6,12 @@ python3 tools/cc_find.py proof VIDEOID "exact title"                            
 python3 tools/cc_find.py jobs NAME VIDEOID SECONDS                               whole talk in 20 minute pieces into vps_jobs.json (then push)
 python3 tools/cc_find.py read NAME                                               pieces from the server -> work/ep/NAME.txt, seconds = YouTube clock; then listen_episode.py find / show NAME
 YouTube answers 403 now and then: the search is repeated a few times, nothing else (no bot-check tricks)."""
-import json, os, subprocess, sys, time, urllib.parse
+import json, os, re, subprocess, sys, time, urllib.parse
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); W = os.path.join(R, "work", "ep"); SRV = "http://191.215.55.9/clips/"
 
 
 def search(q, n=20):
+    q = " ".join(re.findall(r"[A-Za-z0-9']+", q))          # a dash or quote in a title is a search operator for YouTube
     u = "https://www.youtube.com/results?search_query=%s&sp=EgIwAQ%%3D%%3D" % urllib.parse.quote_plus(q)
     for t in range(6):
         p = subprocess.run(["yt-dlp", "--flat-playlist", "-I", "1:%d" % n, u, "--print", "%(id)s\t%(title)s\t%(channel)s\t%(duration)s\t%(view_count)s"], capture_output=True, text=True)
@@ -42,7 +43,9 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if not a: sys.exit(__doc__)
     if a[0] == "proof":
-        ok = any(r[0] == a[1] for r in search(a[2], 20)); print("CC BY: YES, listed under YouTube's Creative Commons filter" if ok else "NOT PROVED: do not use"); sys.exit(0 if ok else 1)
+        rs = search(a[2], 20); ok = any(r[0] == a[1] for r in rs)
+        if not rs: sys.exit("YouTube did not answer, try again in a few minutes")
+        print("CC BY: YES, listed under YouTube's Creative Commons filter" if ok else "NOT PROVED: do not use"); sys.exit(0 if ok else 1)
     if a[0] == "jobs":
         p = os.path.join(R, "vps_jobs.json"); J = json.load(open(p)); n, y, d = a[1].lower(), a[2], int(a[3])
         for s in range(0, d, 1200): J.append({"id": "cc-%s-%02d" % (n, s // 1200), "yt": y, "start": s, "end": min(d, s + 1200)})

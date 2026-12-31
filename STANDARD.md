@@ -100,3 +100,7 @@ every fact sourced | primary source opened | no invented quote, name or number |
 
 ## 13. What comes with every reel (A "how to respond")
 `OUT.sheet.md`: story map with times, cut list, caption plan, sound cue sheet, music, animation and effects, colour, export, checklist. It goes into edits/. In the chat he gets two or three plain sentences, not the sheet.
+
+
+## RULE 57 (owner, 31 Dec 2026)
+The page never runs dry: 20:52 and 22:52 IST always filled, 4 finished clips in reserve. Too few in Figuring Out = second source (tools/cc_find.py, Creative Commons talks). Same gate, same standard.

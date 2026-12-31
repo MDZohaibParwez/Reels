@@ -48,6 +48,16 @@ BANNED = (r"\b(career|start-?ups?|founders?|AI|ChatGPT|artificial intelligence|s
           r"entrepreneur\w*|CEO|investors?|launch\w*|job|jobs|experience|father|dad|son|daughter|kids?|parents?|forgiv\w*)\b")      # checked in frame.topic + title only
 
 
+def licence_gate(N):
+    """M153 (31 Dec 2026): a talk from another show than Figuring Out goes in only with its Creative Commons proof (tools/cc_find.py proof) and the credit in the caption."""
+    if re.search(r"\bFO\s?\d{2,4}\b", "%s %s" % (N.get("episode") or "", N.get("source") or "")): return []
+    out = []
+    if not str(N.get("licence", "")).startswith("CC BY: YES"): out.append('licence: post.licence must hold the line that tools/cc_find.py proof printed ("CC BY: YES, ...")')
+    if not re.search(r"(youtube|youtu\.be/|v=)\s?[A-Za-z0-9_-]{11}\b", str(N.get("source") or ""), re.I): out.append("licence: post.source must name the YouTube id")
+    if "CC BY" not in str(N.get("caption", "")).split("Music:")[0]: out.append('licence: the credit line of the talk is missing in the caption, before "Music:" (Clip from: SHOW, "TITLE", YouTube, CC BY, edited)')
+    return out
+
+
 def topic_gate(N, P, ident, L):
     """M150 (30 Dec 2026, CODE) - the owner's topic order of 28 Dec 23:39 / 23:55 ("video mai ladki kaha hai, topic bhi girl breakup ya heart
     breaking hi hona chahiye"). It was only written (and the 27 Dec "couples first" note M147 before it was broken the same night -> the owner
@@ -118,7 +128,7 @@ def main(plan, f, ident, test=False):
     P = json.load(open(plan)); N = P["post"]; bad = []; hook = re.sub(r"\*(.+?)\*", r"[\1]", P["hook"].replace("\\N", " ")); plain = re.sub(r"[\[\]]", "", hook)
     d = N.get("dum") or {}; miss = [k for k in ("line", "feel", "retell", "person") if not str(d.get(k, "")).strip()]
     if miss: bad.append("dum test not complete: " + ", ".join(miss))
-    q0 = queue_io.load(); bad += topic_gate(N, P, ident, q0 if isinstance(q0, list) else next(v for v in q0.values() if isinstance(v, list)))      # M150
+    q0 = queue_io.load(); bad += licence_gate(N); bad += topic_gate(N, P, ident, q0 if isinstance(q0, list) else next(v for v in q0.values() if isinstance(v, list)))      # M150
     import fb_views; why = fb_views.paused(queue_io.load(), fb_views.guest(N.get("source")))          # M146: RULE 49 KILL = this guest pauses 7 days
     if why: bad.append("guest paused by RULE 49 KILL: " + why)
     r = subprocess.run([sys.executable, os.path.join(HERE, "precheck.py"), f, "--fb", "--hook", hook] + (["--spectacle", N["spectacle"]] if N.get("spectacle") else []) + (["--cutaway", N["cutaway"]] if N.get("cutaway") else []), capture_output=True, text=True).stdout
