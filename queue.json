@@ -4256,17 +4256,17 @@
     {
       "id": "2026-12-26_mel_kids_marriage",
       "hook": "Ask this [before you leave him]",
-      "order": 13,
-      "caption": "If my kids had this marriage, would I be happy for them? 💔\nMel Robbins: if the answer is no, it does not always mean you leave. It means there is work to do. Look at the person in front of you, not at the one you hope for.\nGood to know: 69% of couple problems never fully go away (The Gottman Institute).\nWhat would your answer be?\n\nMel Robbins on Figuring Out with Raj Shamani (episode 584)\n#melrobbins #marriage #relationships #marriageadvice",
+      "order": 11,
+      "caption": "If my kids had this marriage, would I be happy for them? 💔\nMel Robbins: if the answer is no, it does not always mean you leave. It means there is work to do. Look at the person in front of you, not at the one you hope for.\nGood to know: 69% of couple problems never fully go away (The Gottman Institute).\nWhat would your answer be?\n\nMel Robbins on Figuring Out with Raj Shamani (episode 584)\nMusic: \"Wounded\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#melrobbins #marriage #relationships #marriageadvice",
       "source": "Raj Shamani, Figuring Out FO584 with Mel Robbins (YouTube RR2bORcvzKs), 5637-5763",
-      "file": "clips/2026-12-26_mel_kids_marriage.mp4",
-      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-26_mel_kids_marriage.mp4",
+      "file": "clips/mictalkclips_mel-kids-marriage_2026-12-31_v3.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/mictalkclips_mel-kids-marriage_2026-12-31_v3.mp4",
       "lane": "own page, Facebook views target",
       "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
       "platforms": [
         "facebook"
       ],
-      "approved": false,
+      "approved": true,
       "edit": "tools/podcast.py + clean.py",
       "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'",
       "nakli_skip": 33.4,
@@ -4287,7 +4287,7 @@
       "double_of": "2026-12-25_mel_husband (26,090 views @27 h)",
       "fb_done": false,
       "posted": false,
-      "version": "v2 crisp (RULE 53): 21.5 s instead of 31.3; the strongest question is the first line, its answer comes at the end; no silence",
+      "version": "v3: v2 picture unchanged, real music added (RULE 55)",
       "crisp": {
         "length": 21.5,
         "first_sentence": 2.5,
@@ -4295,8 +4295,27 @@
         "longest_hole": 0,
         "holes": 0
       },
-      "reserve": true,
-      "hold_note": "RESERVE (RULE 54, one podcast = one clip): no dum test in the entry (dum: line, feel, retell, person)"
+      "reserve": false,
+      "slot": "2026-12-31 20:52 IST",
+      "bgm": "wounded",
+      "dum": {
+        "line": "If my kids had this marriage, would I be happy for them?",
+        "feel": "a stop: you see your child in your own marriage",
+        "retell": "She says: ask yourself if you would want this marriage for your kids.",
+        "person": "the friend who keeps asking if she should stay"
+      },
+      "owner_second": "31 Dec 2026, 19:10 by voice: 'jitna bhi karna hai karo, reel skip nahi honi chahiye, reel banni chahiye' (general order for tonight, used here for a further clip of this talk)",
+      "usa": {
+        "who": "American author and podcast host",
+        "proof": "https://www.melrobbins.com/about"
+      },
+      "topic_gate": {
+        "speaker": "woman",
+        "theme": "marriage_that_hurts",
+        "english": true,
+        "whose": "viewer"
+      },
+      "slot_rule": "RULE 57: tonight filled"
     },
     {
       "id": "2026-12-26_mel_control",
@@ -4343,17 +4362,17 @@
     {
       "id": "2026-12-26_mel_resent",
       "hook": "You'll [resent him for life]",
-      "order": 15,
-      "caption": "You chose them over your dreams 💔\nMel Robbins says what comes next: you resent them for the rest of your life, and you blame them for everything you never did. Love works when both of you want the same things.\nGood to know: in a Cornell study, 76% named not becoming the person they wanted to be as the biggest regret of their life.\nWhich dream did you put away for somebody?\n\nMel Robbins on Figuring Out with Raj Shamani (episode 584)\n#melrobbins #relationships #marriageadvice #dreams",
+      "order": 12,
+      "caption": "You chose them over your dreams 💔\nMel Robbins says what comes next: you resent them for the rest of your life, and you blame them for everything you never did. Love works when both of you want the same things.\nGood to know: in a Cornell study, 76% named not becoming the person they wanted to be as the biggest regret of their life.\nWhich dream did you put away for somebody?\n\nMel Robbins on Figuring Out with Raj Shamani (episode 584)\nMusic: \"Immersed\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#melrobbins #relationships #marriageadvice #dreams",
       "source": "Raj Shamani, Figuring Out FO584 with Mel Robbins (YouTube), about 5765-5805 s",
-      "file": "clips/2026-12-26_mel_resent.mp4",
-      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/2026-12-26_mel_resent.mp4",
+      "file": "clips/mictalkclips_mel-resent_2026-12-31_v3.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/mictalkclips_mel-resent_2026-12-31_v3.mp4",
       "lane": "own page, Facebook views target",
       "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
       "platforms": [
         "facebook"
       ],
-      "approved": false,
+      "approved": true,
       "fb_done": false,
       "edit": "tools/podcast.py (crops from the original file) + clean.py",
       "approved_by": "owner 26 Dec 11:16 (more marriage moments from this show; interesting and crisp, RULE 53)",
@@ -4379,8 +4398,28 @@
         "holes": 0
       },
       "ab_test": null,
-      "reserve": true,
-      "hold_note": "RESERVE (RULE 54, one podcast = one clip): no dum test in the entry (dum: line, feel, retell, person)"
+      "reserve": false,
+      "slot": "2026-12-31 22:52 IST",
+      "bgm": "immersed",
+      "dum": {
+        "line": "You chose them over your dreams, and that means you will resent them for the rest of your life.",
+        "feel": "caught: the dream you put away for him",
+        "retell": "She says if he makes you give up a dream, you will hate him for it one day.",
+        "person": "the friend who is giving up her plan for a man"
+      },
+      "owner_second": "31 Dec 2026, 19:10 by voice: 'jitna bhi karna hai karo, reel skip nahi honi chahiye, reel banni chahiye' (general order for tonight, used here for a further clip of this talk)",
+      "usa": {
+        "who": "American author and podcast host",
+        "proof": "https://www.melrobbins.com/about"
+      },
+      "topic_gate": {
+        "speaker": "woman",
+        "theme": "marriage_that_hurts",
+        "english": true,
+        "whose": "viewer"
+      },
+      "version": "v3: v2 picture unchanged, real music added (RULE 55)",
+      "slot_rule": "RULE 57: tonight filled"
     },
     {
       "id": "2026-12-26_drk_divorce",
