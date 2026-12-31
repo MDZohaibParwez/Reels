@@ -5451,6 +5451,62 @@
         "longest_hole": 0
       },
       "licence": "CC BY: YES, listed under YouTube's Creative Commons filter"
+    },
+    {
+      "id": "2027-01-01_lysa_truth",
+      "hook": "Don't let the liar [define you]",
+      "order": 14,
+      "caption": "\"Why would you let the person who lied to you the most be a voice of truth in your life?\" 💔\nLysa TerKeurst ended her own marriage in 2022. After an unwanted divorce, one question keeps circling: why was I not good enough for him? Her answer to everyone who was betrayed, lied to over and over, gaslit: stop taking his words about you as the truth.\nGood to know: in 2023 the US counted 672,502 divorces, and that is only the 45 states that report them (CDC).\nWhose words still live in your head?\n\nClip from: Proverbs 31 Ministries with Lysa TerKeurst, \"Why Wasn't I Enough for My Spouse? | Therapy & Theology #divorce #gaslighting\", YouTube, CC BY, edited\nMusic: \"Rains Will Fall\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#heartbreak #divorce #betrayal #healing",
+      "source": "Proverbs 31 Ministries with Lysa TerKeurst, Why Wasn't I Enough for My Spouse? (YouTube lyf4K2iUkEE), 9-11 + 507-537",
+      "episode": "cc-lysaenough",
+      "file": "clips/mictalkclips_lysa-truth_2027-01-01_v1.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/mictalkclips_lysa-truth_2027-01-01_v1.mp4",
+      "lane": "own page, Facebook views target",
+      "rights": "Creative Commons CC BY talk: the uploader (Proverbs 31 Ministries with Lysa TerKeurst) chose YouTube's CC BY licence (cc_find.py proof, 31 Dec 2026); credit line in the caption, marked as edited",
+      "platforms": [
+        "facebook"
+      ],
+      "approved": true,
+      "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'; chosen by RULE 54",
+      "edit": "tools/podcast.py + clean.py, BGM RULE 55",
+      "bgm": "rains",
+      "nakli_skip": 33.0,
+      "dum": {
+        "line": "Why in the world would you let the very person who has probably lied to you the most be any kind of a voice of truth in your life?",
+        "feel": "a stop: you still repeat his sentence about you in your head",
+        "retell": "She asks: why do you still believe what the man who lied to you the most said about you?",
+        "person": "the friend who still says she was not enough for him"
+      },
+      "share": {
+        "who": "friend -> the friend who still repeats what her ex said about her",
+        "says": "stop believing the one who lied to you",
+        "why": "us",
+        "at": 71.0
+      },
+      "watch": {
+        "question": "Why was I not good enough for him?",
+        "pays": 71.0
+      },
+      "our_fact": [
+        "In 2023 the US recorded 672,502 divorces in the 45 reporting states and D.C. (CDC/NCHS FastStats, https://www.cdc.gov/nchs/fastats/marriage-divorce.htm)"
+      ],
+      "topic_gate": {
+        "speaker": "woman",
+        "theme": "lied_to",
+        "english": true,
+        "whose": "viewer"
+      },
+      "slot": "2027-01-01 22:52 IST",
+      "slot_rule": "M152 prime 20:52/22:52 IST",
+      "fb_done": false,
+      "posted": false,
+      "crisp": {
+        "length": 19.8,
+        "first_sentence": 1.5,
+        "words_per_second": 3.19,
+        "longest_hole": 0
+      },
+      "licence": "CC BY: YES, listed under YouTube's Creative Commons filter"
     }
   ],
   "auto_submit": true,
