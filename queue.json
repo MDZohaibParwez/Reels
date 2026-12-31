@@ -5339,16 +5339,20 @@
         "english": true,
         "whose": "her_own"
       },
-      "slot": "2026-12-31 20:52 IST",
-      "slot_rule": "M152 prime 20:52/22:52 IST",
-      "fb_done": false,
-      "posted": false,
+      "slot": "2026-12-31 11:29 IST",
+      "slot_rule": "owner 31 Dec 11:27 by voice: 'abhi post karo'",
+      "fb_done": true,
+      "posted": true,
       "crisp": {
         "length": 18.2,
         "first_sentence": 0.9,
         "words_per_second": 4.53,
         "longest_hole": 0.64
-      }
+      },
+      "fb_video_id": "4456023927874239",
+      "fb_post_id": "1373322172540123_122116534461567539",
+      "fb_posted_at": "2026-12-31 11:29 IST",
+      "posted_at": "2026-12-31T05:59:28Z"
     }
   ],
   "auto_submit": true,
