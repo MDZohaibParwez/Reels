@@ -28,5 +28,41 @@
   "yt": "_O0E9PNCoAQ",
   "start": 3600,
   "end": 4641
+ },
+ {
+  "id": "cc-lysaenough-00",
+  "yt": "lyf4K2iUkEE",
+  "start": 0,
+  "end": 1200
+ },
+ {
+  "id": "cc-lysaforgive-00",
+  "yt": "Ee6JR6-nUzA",
+  "start": 0,
+  "end": 1200
+ },
+ {
+  "id": "cc-lysafuture-00",
+  "yt": "PXSWDelGNGM",
+  "start": 0,
+  "end": 1200
+ },
+ {
+  "id": "cc-lysaenough-01",
+  "yt": "lyf4K2iUkEE",
+  "start": 1200,
+  "end": 1822
+ },
+ {
+  "id": "cc-lysaforgive-01",
+  "yt": "Ee6JR6-nUzA",
+  "start": 1200,
+  "end": 1533
+ },
+ {
+  "id": "cc-lysafuture-01",
+  "yt": "PXSWDelGNGM",
+  "start": 1200,
+  "end": 1949
  }
 ]
