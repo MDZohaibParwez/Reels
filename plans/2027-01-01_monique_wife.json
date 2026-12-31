@@ -1,0 +1,688 @@
+{
+ "pause": 0.55,
+ "credit": "Monique Samuels\\NMr Jay Hill Network (CC BY)",
+ "credit_len": 3.2,
+ "hold": 1.7,
+ "sfx": [],
+ "src": "src.mp4",
+ "audio": "mon.f32",
+ "words": "mon.words.json",
+ "std": 56,
+ "size": 104,
+ "ranges": [
+  [
+   47.25,
+   48.78
+  ],
+  [
+   49.12,
+   50.22
+  ],
+  [
+   50.72,
+   51.5
+  ],
+  [
+   42.15,
+   44.4
+  ],
+  [
+   25.0,
+   28.9
+  ],
+  [
+   31.45,
+   36.62
+  ],
+  [
+   65.45,
+   66.95,
+   "keep",
+   36.88
+  ],
+  [
+   66.95,
+   68.3,
+   "keep",
+   69.4
+  ]
+ ],
+ "hook": "Your wife, not a fan. *He didn't hear*",
+ "hook_end": 3.0,
+ "end": "Did you ever beg *to be heard?*",
+ "gold": [
+  "fans.",
+  "wife.",
+  "anymore.",
+  "begging",
+  "pleading",
+  "hear",
+  "aisle."
+ ],
+ "value": {
+  "takeaway": "If you have to beg to be heard, you are not being heard",
+  "said_at": 67.0,
+  "on_screen": "to be heard"
+ },
+ "share": {
+  "who": "friend -> the friend who keeps begging her partner to open up to her",
+  "says": "you are his wife, not his fan",
+  "why": "us",
+  "at": 67.0
+ },
+ "watch": {
+  "question": "Where did all that begging end?",
+  "pays": 67.0
+ },
+ "shots": [
+  [
+   47.1,
+   47.95,
+   980,
+   90,
+   {
+    "cy": 960
+   }
+  ],
+  [
+   47.95,
+   48.95,
+   505,
+   170,
+   {
+    "cy": 1030
+   }
+  ],
+  [
+   48.95,
+   49.85,
+   980,
+   90,
+   {
+    "cy": 960
+   }
+  ],
+  [
+   49.85,
+   51.9,
+   "close",
+   90,
+   {}
+  ],
+  [
+   41.9,
+   44.9,
+   "close",
+   90,
+   {}
+  ],
+  [
+   24.6,
+   29.3,
+   660,
+   130,
+   {}
+  ],
+  [
+   31.2,
+   33.0,
+   "close",
+   90,
+   {}
+  ],
+  [
+   33.0,
+   36.86,
+   660,
+   130,
+   {}
+  ],
+  [
+   36.88,
+   38.37,
+   "close",
+   {}
+  ],
+  [
+   69.38,
+   70.87,
+   "close",
+   90,
+   {}
+  ]
+ ],
+ "music": {
+  "mood": "tender",
+  "track": "heartbreaking",
+  "stop": [
+   15.25,
+   0.45
+  ],
+  "lift": 15.75
+ },
+ "notes": [
+  {
+   "in": "caption",
+   "text": "In 2023 the US recorded 672,502 divorces, counting only the 45 states that report them",
+   "src": "CDC / NCHS FastStats, https://www.cdc.gov/nchs/fastats/marriage-divorce.htm"
+  }
+ ],
+ "fix": {
+  "like,": "",
+  "And": ""
+ },
+ "frame": {
+  "topic": "begging your husband to open up and hear you",
+  "why_now": "year end, people look back at a marriage where they were never heard",
+  "who": "every wife who keeps pleading with a partner who only gives her the surface",
+  "knows": "that she should try harder and plead louder, as Monique did",
+  "question": "What happens when you have to beg your own husband to hear you?"
+ },
+ "story": {
+  "kind": "storytelling",
+  "beats": [
+   {
+    "t": "00.0-03.0",
+    "beat": "hook",
+    "what": "I'm not one of your fans, I'm your wife"
+   },
+   {
+    "t": "03.0-05.6",
+    "beat": "context",
+    "what": "I didn't really know who he was anymore"
+   },
+   {
+    "t": "05.6-09.6",
+    "beat": "proof 1",
+    "what": "I was desperately begging and pleading for something from him"
+   },
+   {
+    "t": "09.6-15.7",
+    "beat": "proof 2",
+    "what": "she told the producers she hoped the show would make him hear her"
+   },
+   {
+    "t": "15.7-17.2",
+    "beat": "turn",
+    "what": "if I could do it all over again"
+   },
+   {
+    "t": "17.2-18.5",
+    "beat": "meaning",
+    "what": "I wouldn't have walked down the aisle: years of begging to be heard end in that sentence"
+   },
+   {
+    "t": "18.5-20.2",
+    "beat": "question",
+    "what": "Did you ever beg to be heard?"
+   }
+  ],
+  "reveal": "if I could do it all over again, I wouldn't have walked down the aisle"
+ },
+ "ledger": [
+  {
+   "id": "C1",
+   "claim": "Monique Samuels says she told her husband over the years 'I'm not one of your fans, I'm your wife', that she no longer knew who he was, that she was desperately begging and pleading for something from him, that she told the producers of the show she hoped it would trigger something in him so he could hear her, and that if she could do it all over again she would not have walked down the aisle",
+   "type": "quote",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=_O0E9PNCoAQ"
+   ],
+   "safe": "Monique Samuels: 'I'm not one of your fans, I'm your wife ... if I could do it all over again, I wouldn't have walked down the aisle'",
+   "note": "Mr Jay Hill Network, YouTube _O0E9PNCoAQ, 767-813 s, her own marriage. Order in the reel: 792-796, 787-789, 769-774, 776-781, 810-813 (the hook line first, the turn last, as in the talk). Left out without changing the meaning: 'Like, you can be open and vulnerable with me, talk to me' and 'what they saw was me yelling, screaming, crying'. She also says he 'tried where he could' and 'it's definitely not one side' (598-610, 890): the caption says so"
+  },
+  {
+   "id": "C2",
+   "claim": "Monique Samuels is an American television personality, cast member of The Real Housewives of Potomac and of Love & Marriage: DC (2022, OWN), married to former NFL player Chris Samuels from 2012, divorced 2023, three children",
+   "type": "name",
+   "status": "partly",
+   "tier": "T2",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Monique_Samuels"
+   ],
+   "safe": "Monique Samuels, from Real Housewives of Potomac, on the end of her 11-year marriage",
+   "note": "Wikipedia page opened 31 Dec 2026 (infobox: born Atlantic City, New Jersey; m. 2012, div. 2023; 3 children; Love & Marriage: DC May 2022 on OWN). In the talk she says 'I was married for 11 years' (191 s), which fits 2012-2023. The page notes it relies on primary sources, so 'partly'"
+  },
+  {
+   "id": "C3",
+   "claim": "In 2023 the US recorded 672,502 divorces in the 45 reporting states and D.C. (provisional), a divorce rate of 2.4 per 1,000 population",
+   "type": "number",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.cdc.gov/nchs/fastats/marriage-divorce.htm"
+   ],
+   "safe": "in 2023 the US counted 672,502 divorces, and that is only the 45 states that report them",
+   "note": "CDC / NCHS FastStats page opened 31 Dec 2026 (data provisional 2023, last reviewed 17 Mar 2025). Opposite checked on the same page: California and some other states do not report, so the real number is higher, which is why the caption says 'only the 45 states that report them'"
+  }
+ ],
+ "post": {
+  "episode": "cc-monique",
+  "source": "Mr Jay Hill Network, Monique Samuels Talks Divorce (YouTube _O0E9PNCoAQ), 767-813",
+  "licence": "CC BY: YES, listed under YouTube's Creative Commons filter (cc_find.py proof _O0E9PNCoAQ, 31 Dec 2026)",
+  "caption": "\"I'm not one of your fans. I'm your wife.\" 💔\nMonique Samuels (Real Housewives of Potomac) on the end of her 11-year marriage: she no longer knew who he was, she begged and pleaded for him to open up, she even hoped a TV show would make him hear her. Her answer today: if she could do it all over again, she would not walk down that aisle.\nShe also says it was not one side: he tried where he could, they spoke two different languages.\nGood to know: in 2023 the US counted 672,502 divorces, and that is only the 45 states that report them (CDC).\nDid you ever have to beg to be heard?\n\nClip from: Mr Jay Hill Network, \"Monique Samuels Talks Divorce, Departure from Love and Marriage DC & Finding Self-Worth +More\", YouTube, CC BY, edited\n#heartbreak #divorce #marriage #relationships",
+  "our_fact": [
+   "In 2023 the US recorded 672,502 divorces in the 45 reporting states and D.C. (CDC/NCHS FastStats, https://www.cdc.gov/nchs/fastats/marriage-divorce.htm)"
+  ],
+  "dum": {
+   "line": "I'm not one of your fans. I'm your wife.",
+   "feel": "a lump: you hear yourself pleading with someone who only gives you the surface",
+   "retell": "Monique Samuels begged her husband for years to open up, even hoped a TV show would make him hear her, and now says she would never walk down that aisle again.",
+   "person": "the friend who keeps begging her husband to talk to her"
+  },
+  "topic_gate": {
+   "speaker": "woman",
+   "theme": "marriage_that_hurts",
+   "english": true,
+   "whose": "her_own"
+  },
+  "usa": {
+   "who": "American television personality (Real Housewives of Potomac), born in Atlantic City, New Jersey",
+   "proof": "https://en.wikipedia.org/wiki/Monique_Samuels"
+  },
+  "slot": "2027-01-01 20:52"
+ },
+ "checked": {
+  "mute_hook": "title 'Your wife, not a fan. He didn't hear' (three titles written: this one, 'I begged him. I didn't know him anymore', 'Not one of your fans. Your wife'; the first has the clash and stood best with the test audience, 33.1) complete from the first picture over her big face, keyword yellow; readable without sound",
+  "synced": "words from the sound, every cut point checked by a second model on the source (no 'And', no 'like', no 'where' left); second listener on the finished film: 77 of 78 the same, middle -0.03 s, the one difference is 'of' at a picture change inside 'one of your', heard as one word",
+  "thumbnail": "first picture: her face fills the frame, eyes open, mouth on the word, title above",
+  "faces": "14 stills looked at: only her close single camera, except 1.5 s of the listening host (silent) under 'if I could do it all over again' because the talk shows the wide set there (her body); her silent face carries 'I wouldn't have walked down the aisle' and the end; no show logo (JH corner logo is outside every crop), no pop-up; a small piece of the neon sign stays at the left edge in two medium shots",
+  "names": "Monique Samuels, Wikipedia page opened (American, Real Housewives of Potomac, Love & Marriage: DC 2022, married 2012-2023); CDC FastStats opened for the 2023 divorce count; licence proof by cc_find",
+  "fair": "her own marriage in her own words; nothing about any crime or the 2019 incident; she says it was not one side and that he tried where he could, the caption says so; the order of her sentences is changed (hook first) without changing what she means"
+ },
+ "grade": {
+  "bright": 0.0,
+  "contrast": 1.04,
+  "gamma": 1.08,
+  "sat": 1.02
+ },
+ "words_used": [
+  {
+   "w": "I",
+   "s": 24.98,
+   "e": 25.14
+  },
+  {
+   "w": "was",
+   "s": 25.14,
+   "e": 25.34
+  },
+  {
+   "w": "desperately",
+   "s": 25.34,
+   "e": 25.98
+  },
+  {
+   "w": "begging",
+   "s": 25.98,
+   "e": 26.74
+  },
+  {
+   "w": "and",
+   "s": 26.74,
+   "e": 27.1
+  },
+  {
+   "w": "pleading",
+   "s": 27.1,
+   "e": 27.48
+  },
+  {
+   "w": "for",
+   "s": 27.48,
+   "e": 27.94
+  },
+  {
+   "w": "something",
+   "s": 27.94,
+   "e": 28.32
+  },
+  {
+   "w": "from",
+   "s": 28.32,
+   "e": 28.62
+  },
+  {
+   "w": "him.",
+   "s": 28.62,
+   "e": 28.94
+  },
+  {
+   "w": "I",
+   "s": 31.48,
+   "e": 31.72
+  },
+  {
+   "w": "kept",
+   "s": 31.72,
+   "e": 31.86
+  },
+  {
+   "w": "telling",
+   "s": 31.86,
+   "e": 32.12
+  },
+  {
+   "w": "the",
+   "s": 32.12,
+   "e": 32.24
+  },
+  {
+   "w": "producers,",
+   "s": 32.24,
+   "e": 32.68
+  },
+  {
+   "w": "I",
+   "s": 33.04,
+   "e": 33.06
+  },
+  {
+   "w": "hope",
+   "s": 33.06,
+   "e": 33.32
+  },
+  {
+   "w": "that",
+   "s": 33.32,
+   "e": 33.56
+  },
+  {
+   "w": "this",
+   "s": 33.56,
+   "e": 33.76
+  },
+  {
+   "w": "show",
+   "s": 33.76,
+   "e": 34.12
+  },
+  {
+   "w": "will",
+   "s": 34.12,
+   "e": 34.48
+  },
+  {
+   "w": "trigger",
+   "s": 34.48,
+   "e": 34.86
+  },
+  {
+   "w": "something",
+   "s": 34.86,
+   "e": 35.14
+  },
+  {
+   "w": "in",
+   "s": 35.14,
+   "e": 35.4
+  },
+  {
+   "w": "him",
+   "s": 35.4,
+   "e": 35.6
+  },
+  {
+   "w": "so",
+   "s": 35.6,
+   "e": 35.72
+  },
+  {
+   "w": "that",
+   "s": 35.72,
+   "e": 35.84
+  },
+  {
+   "w": "he",
+   "s": 35.84,
+   "e": 35.98
+  },
+  {
+   "w": "can",
+   "s": 35.98,
+   "e": 36.16
+  },
+  {
+   "w": "hear",
+   "s": 36.16,
+   "e": 36.4
+  },
+  {
+   "w": "me,",
+   "s": 36.4,
+   "e": 36.88
+  },
+  {
+   "w": "I",
+   "s": 42.18,
+   "e": 42.28
+  },
+  {
+   "w": "felt",
+   "s": 42.28,
+   "e": 42.48
+  },
+  {
+   "w": "like",
+   "s": 42.48,
+   "e": 42.7
+  },
+  {
+   "w": "I",
+   "s": 42.7,
+   "e": 42.88
+  },
+  {
+   "w": "didn't",
+   "s": 42.88,
+   "e": 43.08
+  },
+  {
+   "w": "really",
+   "s": 43.08,
+   "e": 43.26
+  },
+  {
+   "w": "know",
+   "s": 43.26,
+   "e": 43.46
+  },
+  {
+   "w": "who",
+   "s": 43.46,
+   "e": 43.58
+  },
+  {
+   "w": "he",
+   "s": 43.58,
+   "e": 43.74
+  },
+  {
+   "w": "was",
+   "s": 43.74,
+   "e": 44.0
+  },
+  {
+   "w": "anymore.",
+   "s": 44.0,
+   "e": 44.26
+  },
+  {
+   "w": "And",
+   "s": 47.2,
+   "e": 47.26
+  },
+  {
+   "w": "I",
+   "s": 47.26,
+   "e": 47.36
+  },
+  {
+   "w": "would",
+   "s": 47.36,
+   "e": 47.48
+  },
+  {
+   "w": "tell",
+   "s": 47.48,
+   "e": 47.68
+  },
+  {
+   "w": "him",
+   "s": 47.68,
+   "e": 47.8
+  },
+  {
+   "w": "all",
+   "s": 47.8,
+   "e": 47.92
+  },
+  {
+   "w": "the",
+   "s": 47.92,
+   "e": 48.02
+  },
+  {
+   "w": "time",
+   "s": 48.02,
+   "e": 48.22
+  },
+  {
+   "w": "over",
+   "s": 48.22,
+   "e": 48.38
+  },
+  {
+   "w": "the",
+   "s": 48.38,
+   "e": 48.52
+  },
+  {
+   "w": "years,",
+   "s": 48.52,
+   "e": 48.76
+  },
+  {
+   "w": "I'm",
+   "s": 49.1,
+   "e": 49.28
+  },
+  {
+   "w": "not",
+   "s": 49.28,
+   "e": 49.42
+  },
+  {
+   "w": "one",
+   "s": 49.42,
+   "e": 49.56
+  },
+  {
+   "w": "of",
+   "s": 49.56,
+   "e": 49.62
+  },
+  {
+   "w": "your",
+   "s": 49.62,
+   "e": 49.76
+  },
+  {
+   "w": "fans.",
+   "s": 49.76,
+   "e": 50.14
+  },
+  {
+   "w": "I'm",
+   "s": 50.74,
+   "e": 51.06
+  },
+  {
+   "w": "your",
+   "s": 51.06,
+   "e": 51.16
+  },
+  {
+   "w": "wife.",
+   "s": 51.16,
+   "e": 51.4
+  },
+  {
+   "w": "if",
+   "s": 65.54,
+   "e": 65.76
+  },
+  {
+   "w": "I",
+   "s": 65.76,
+   "e": 65.88
+  },
+  {
+   "w": "could",
+   "s": 65.88,
+   "e": 66.02
+  },
+  {
+   "w": "do",
+   "s": 66.02,
+   "e": 66.16
+  },
+  {
+   "w": "it",
+   "s": 66.16,
+   "e": 66.26
+  },
+  {
+   "w": "all",
+   "s": 66.26,
+   "e": 66.38
+  },
+  {
+   "w": "over",
+   "s": 66.38,
+   "e": 66.62
+  },
+  {
+   "w": "again,",
+   "s": 66.62,
+   "e": 66.86
+  },
+  {
+   "w": "I",
+   "s": 66.98,
+   "e": 67.02
+  },
+  {
+   "w": "wouldn't",
+   "s": 67.02,
+   "e": 67.18
+  },
+  {
+   "w": "have",
+   "s": 67.18,
+   "e": 67.28
+  },
+  {
+   "w": "walked",
+   "s": 67.28,
+   "e": 67.48
+  },
+  {
+   "w": "down",
+   "s": 67.48,
+   "e": 67.68
+  },
+  {
+   "w": "the",
+   "s": 67.68,
+   "e": 67.78
+  },
+  {
+   "w": "aisle.",
+   "s": 67.78,
+   "e": 67.98
+  }
+ ],
+ "again": "1. bring the piece of the talk named in post.source with vps_jobs.json (same start second, so that the times fit)  2. save words_used as the file named in words  3. podcast.py make THIS.json OUT.mp4 --clean"
+}

@@ -5392,6 +5392,62 @@
       "fb_post_id": "1373322172540123_122116534461567539",
       "fb_posted_at": "2026-12-31 11:29 IST",
       "posted_at": "2026-12-31T05:59:28Z"
+    },
+    {
+      "id": "2027-01-01_monique_wife",
+      "hook": "Your wife, not a fan. [He didn't hear]",
+      "order": 13,
+      "caption": "\"I'm not one of your fans. I'm your wife.\" 💔\nMonique Samuels (Real Housewives of Potomac) on the end of her 11-year marriage: she no longer knew who he was, she begged and pleaded for him to open up, she even hoped a TV show would make him hear her. Her answer today: if she could do it all over again, she would not walk down that aisle.\nShe also says it was not one side: he tried where he could, they spoke two different languages.\nGood to know: in 2023 the US counted 672,502 divorces, and that is only the 45 states that report them (CDC).\nDid you ever have to beg to be heard?\n\nClip from: Mr Jay Hill Network, \"Monique Samuels Talks Divorce, Departure from Love and Marriage DC & Finding Self-Worth +More\", YouTube, CC BY, edited\nMusic: \"Heartbreaking\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#heartbreak #divorce #marriage #relationships",
+      "source": "Mr Jay Hill Network, Monique Samuels Talks Divorce (YouTube _O0E9PNCoAQ), 767-813",
+      "episode": "cc-monique",
+      "file": "clips/mictalkclips_monique-wife_2027-01-01_v1.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/mictalkclips_monique-wife_2027-01-01_v1.mp4",
+      "lane": "own page, Facebook views target",
+      "rights": "Creative Commons CC BY talk: the uploader (Mr Jay Hill Network) chose YouTube's CC BY licence (cc_find.py proof, 31 Dec 2026); credit line in the caption, marked as edited",
+      "platforms": [
+        "facebook"
+      ],
+      "approved": true,
+      "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'; chosen by RULE 54",
+      "edit": "tools/podcast.py + clean.py, BGM RULE 55",
+      "bgm": "heartbreaking",
+      "nakli_skip": 32.5,
+      "dum": {
+        "line": "I'm not one of your fans. I'm your wife.",
+        "feel": "a lump: you hear yourself pleading with someone who only gives you the surface",
+        "retell": "Monique Samuels begged her husband for years to open up, even hoped a TV show would make him hear her, and now says she would never walk down that aisle again.",
+        "person": "the friend who keeps begging her husband to talk to her"
+      },
+      "share": {
+        "who": "friend -> the friend who keeps begging her partner to open up to her",
+        "says": "you are his wife, not his fan",
+        "why": "us",
+        "at": 67.0
+      },
+      "watch": {
+        "question": "Where did all that begging end?",
+        "pays": 67.0
+      },
+      "our_fact": [
+        "In 2023 the US recorded 672,502 divorces in the 45 reporting states and D.C. (CDC/NCHS FastStats, https://www.cdc.gov/nchs/fastats/marriage-divorce.htm)"
+      ],
+      "topic_gate": {
+        "speaker": "woman",
+        "theme": "marriage_that_hurts",
+        "english": true,
+        "whose": "her_own"
+      },
+      "slot": "2027-01-01 20:52 IST",
+      "slot_rule": "M152 prime 20:52/22:52 IST (RULE 57: set by hand, prime_slot only looks 24 h ahead)",
+      "fb_done": false,
+      "posted": false,
+      "crisp": {
+        "length": 20.2,
+        "first_sentence": 3.7,
+        "words_per_second": 4.24,
+        "longest_hole": 0
+      },
+      "licence": "CC BY: YES, listed under YouTube's Creative Commons filter"
     }
   ],
   "auto_submit": true,
