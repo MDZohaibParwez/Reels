@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily health check + Instagram views (07:15 IST)
+
+[Timer]
+OnCalendar=*-*-* 07:15:00 Asia/Kolkata
+Persistent=true
+Unit=reelposter@health.service
+
+[Install]
+WantedBy=timers.target
