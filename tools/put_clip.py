@@ -48,6 +48,17 @@ BANNED = (r"\b(career|start-?ups?|founders?|AI|ChatGPT|artificial intelligence|s
           r"entrepreneur\w*|CEO|investors?|launch\w*|job|jobs|experience|father|dad|son|daughter|kids?|parents?|forgiv\w*)\b")      # checked in frame.topic + title only
 
 
+def credit_tags(cap):
+    """M156 (2 Jan 2027, CODE): a YouTube title copied into the credit line ('Clip from: SHOW, "TITLE #divorce #gaslighting"') brought its
+    own hashtags into OUR caption: lysa_truth went out with 6 hashtags (2 of them inside the quoted title) and lysa_dinner waited with 6,
+    because the door ran precheck WITHOUT the caption, so the caption gates never ran. The hashtags inside the quoted title are removed
+    here (the title stays, word for word); the caption then goes through precheck's caption gates."""
+    def one(line):
+        if not line.lstrip().startswith("Clip from:"): return line
+        return re.sub(r'"([^"]*)"', lambda m: '"%s"' % re.sub(r"\s*#\w+", "", m.group(1)).strip(), line)
+    return "\n".join(one(x) for x in cap.split("\n"))
+
+
 def licence_gate(N):
     """M153 (31 Dec 2026): a talk from another show than Figuring Out goes in only with its Creative Commons proof (tools/cc_find.py proof) and the credit in the caption."""
     if re.search(r"\bFO\s?\d{2,4}\b", "%s %s" % (N.get("episode") or "", N.get("source") or "")): return []
@@ -140,7 +151,8 @@ def main(plan, f, ident, test=False):
     if not N.get("person") and who.lower() == str(queue_io.episode(src0) or "").lower(): bad.append('person: write post.person = the name of the woman on screen (M155: the same person never goes out twice in a row; the source line names nobody)')
     import fb_views; why = fb_views.paused(queue_io.load(), fb_views.guest(N.get("source")))          # M146: RULE 49 KILL = this guest pauses 7 days
     if why: bad.append("guest paused by RULE 49 KILL: " + why)
-    r = subprocess.run([sys.executable, os.path.join(HERE, "precheck.py"), f, "--fb", "--hook", hook] + (["--spectacle", N["spectacle"]] if N.get("spectacle") else []) + (["--cutaway", N["cutaway"]] if N.get("cutaway") else []), capture_output=True, text=True).stdout
+    N["caption"] = credit_tags(N["caption"])      # M156: no hashtags from a YouTube title; the caption gates of precheck run at the door
+    r = subprocess.run([sys.executable, os.path.join(HERE, "precheck.py"), f, "--fb", "--hook", hook, "--caption", N["caption"]] + (["--spectacle", N["spectacle"]] if N.get("spectacle") else []) + (["--cutaway", N["cutaway"]] if N.get("cutaway") else []), capture_output=True, text=True).stdout
     if "RESULT: PASS" not in r: bad.append("precheck: " + " | ".join(x[:160] for x in r.splitlines() if x.startswith("FAIL")))
     a = audience.ask({k: float(v) for k, v in measure(f, plain).items()})
     if audience.PASS < a["skip"] <= audience.PASS + 1: print("NOTE test audience %.1f (pass %.1f): close to the line, a number never holds back a reel (owner, 24 Dec)" % (a["skip"], audience.PASS))
