@@ -75,11 +75,16 @@ else
   echo "Secrets pehle se hain. Dobara bharne ke liye: reelposter setup"
 fi
 
-say "6/6 Timers (Facebook 05:52 08:52 12:52 17:52 20:52 23:52, Instagram 08:50 12:50, gaming 18:30, har 5 min YouTube check, 07:15 health)"
+say "6/6 Timers (Facebook 20:52 22:52 00:52 02:52 05:52 07:52, Instagram 22:50 07:50, 07:15 health; gaming sirf GAMING=1 se)"
 cp "$BASE/repo/vps/systemd/"reelposter* /etc/systemd/system/
 systemctl daemon-reload
 systemctl disable --now reelposter-mictalk.timer >/dev/null 2>&1 || true
-systemctl enable --now reelposter-mictalk-fb.timer reelposter-mictalk-ig.timer reelposter-gaming.timer reelposter-ytwatch.timer reelposter-health.timer >/dev/null
+systemctl enable --now reelposter-mictalk-fb.timer reelposter-mictalk-ig.timer reelposter-health.timer >/dev/null
+if [ "${GAMING:-}" = 1 ]; then
+  systemctl enable --now reelposter-gaming.timer reelposter-ytwatch.timer >/dev/null
+else
+  systemctl disable --now reelposter-gaming.timer reelposter-ytwatch.timer >/dev/null 2>&1 || true
+fi
 
 reelposter test || true
 echo

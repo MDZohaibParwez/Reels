@@ -20,7 +20,7 @@ Send exactly ONE message per run with SendUserMessage (plus push). Keep this run
 
 WHO DOES WHAT
 - His VPS posts approved reels by itself (no Claude), LESSONS RULE 42: Facebook line (smallest "order" first) at
-  05:52/08:52/12:52/17:52/20:52/23:52 IST = 6 a day, Instagram line (smallest "ig_order") at 08:50/12:50 IST = 2 a
+  20:52/22:52/00:52/02:52/05:52/07:52 IST = 6 a day, Instagram line (smallest "ig_order") at 22:50/07:50 IST = 2 a
   day with the Content Rewards submit right after, gaming 18:30 (max 1/day). Health check at 07:15 IST writes
   vps/status/health.json (incl. Facebook views and how many reels are left in each line).
 - MAIN TARGET: 1,000,000 Facebook views on mictalkclips by 8 Jan 2027. Facebook views decide, not Instagram numbers.

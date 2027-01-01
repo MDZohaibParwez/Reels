@@ -5,8 +5,8 @@ Approved reels ab tumhare Hostinger VPS se post hote hain. Claude ki usage khata
 ## Kya karta hai
 | Kaam | Kab (IST) | Kaise |
 |---|---|---|
-| Facebook line (mictalkclips): 1 reel, sabse chhota `order` pehle | 05:52, 08:52, 12:52, 17:52, 20:52, 23:52 (din mein 6) | Meta Graph API, apne Page token se |
-| Instagram line: 1 reel, sabse chhota `ig_order` pehle, phir turant Content Rewards submit | 08:50, 12:50 (din mein 2) | Meta Graph API |
+| Facebook line (mictalkclips): 1 reel, sabse chhota `order` pehle | 20:52, 22:52, 00:52, 02:52, 05:52, 07:52 (din mein 6, USA ka din) | Meta Graph API, apne Page token se |
+| Instagram line: 1 reel, sabse chhota `ig_order` pehle, phir turant Content Rewards submit | 22:50, 07:50 (din mein 2) | Meta Graph API |
 | Gaming reel: YouTube Short + Facebook (scoped moments.14) | 18:30 (din mein max 1) | YouTube: Zapier Zap (RSS -> YouTube), Facebook: Graph API |
 | YouTube pe video aaya? link save + Content Rewards submit | har 5 min | YouTube ka public feed |
 | Health check + Instagram aur Facebook views queue.json mein, Facebook line 6 se kam ho to alert | 07:15 | `vps/status/health.json` (Content Dept Head yahi padhta hai) |
@@ -29,6 +29,18 @@ Script ye sab poochhega (sab tum khud type karoge, chat mein kabhi mat bhejna):
    - Graph API Explorer > apna app chuno > User Token > ye permissions: `instagram_basic, instagram_content_publish, instagram_manage_insights, pages_show_list, pages_read_engagement, pages_manage_posts, business_management, read_insights` > Generate > dono pages (mictalkclips, scoped moments.14) aur mictalkclips Instagram tick karo.
    - App ID, App secret aur ye token setup mein paste karo. Script khud kabhi expire na hone wale Page tokens bana lega.
 4. **YouTube channel ID** (Scopedmoments.14): YouTube Studio > Settings > Channel > Advanced settings.
+
+### Sirf phone se (Hostinger, laptop nahi chahiye)
+1. **PR merge:** phone pe GitHub app ya Chrome (Desktop site on) mein PR #1 kholo, "Merge pull request" dabao.
+2. **Terminal:** Chrome mein hpanel.hostinger.com > VPS > Manage > upar **Browser terminal**. Root se khulta hai.
+3. **Command:** upar wali ek line copy karke terminal mein lamba dabao > Paste > Enter.
+4. **Deploy key:** script jo `ssh-ed25519 ...` line dikhaye, use copy karo. Naye tab mein GitHub ka deploy key page kholo, Title `reel vps`, key paste, **Allow write access** tick, Add key. Terminal mein wapas aake Enter.
+5. **Gmail:** chaho to Enter daba ke skip karo (sirf alert email ke liye hai, Instagram abhi band hai). Bharna ho to app password pehle se bana ke rakho.
+6. **Meta:** App ID, App secret aur Graph API Explorer ka token ek-ek karke paste karo (password jaisa chhupa rehta hai, screen pe nahi dikhega).
+7. **YouTube:** Enter (gaming band hai).
+8. Aakhir mein `reelposter test` khud chalega. Sab hara aaye to bas itna bacha: Claude wala posting routine pause, phir `reelposter live on`.
+
+Pehle se ready rakho: GitHub login (phone pe), Meta developer app ka App ID + App secret (app **Live** mode mein), Graph API Explorer ka taaza token upar wali permissions ke saath. Docker VPS pe pehle se hai (QuantumEdgeX usi pe chalta hai), alag se kuch install nahi karna.
 
 Install ke baad sab **DRY RUN** mein hai: kuch post nahi hoga, sirf log mein likhega kya post karta.
 

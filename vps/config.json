@@ -24,14 +24,14 @@
           "done_field": "fb_done",
           "time_field": "fb_posted_at",
           "cap": 6,
-          "note": "Every slot (05:52 08:52 12:52 17:52 20:52 23:52 IST), one reel, smallest 'order' first. Target 1M FB views by 8 Jan 2027 (RULE 42)."
+          "note": "Every slot (20:52 22:52 00:52 02:52 05:52 07:52 IST, owner 29 Dec), one reel, smallest 'order' first; a reel with 'slot' waits for that time (RULE 57). Target 1M FB views by 8 Jan 2027."
         },
         "instagram": {
           "order_field": "ig_order",
           "done_field": "ig_done",
           "time_field": "posted_at",
           "cap": 2,
-          "note": "08:52 and 12:52 IST only, smallest 'ig_order' first, Content Rewards submit right after when the reel has a campaign link."
+          "note": "22:52 and 07:52 IST only, smallest 'ig_order' first, Content Rewards submit right after when the reel has a campaign link."
         }
       }
     },

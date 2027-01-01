@@ -68,7 +68,7 @@ def run():
                 print("   GALAT -", str(ex)[:200])
 
     # 3. YouTube
-    print("\n3) YOUTUBE (gaming Shorts). Upload Zapier ka ek Zap karega (RSS feed -> YouTube), VPS sirf video dhoondhta hai.")
+    print("\n3) YOUTUBE (gaming Shorts, abhi band hai: Enter daba ke aage badho).")
     sec["YT_CHANNEL_ID"] = ask("   Scopedmoments.14 ka channel ID (UC se shuru, YouTube Studio > Settings > Channel > Advanced)",
                                sec.get("YT_CHANNEL_ID", ""))
 
