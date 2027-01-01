@@ -1,0 +1,773 @@
+{
+ "pause": 0.55,
+ "credit": "Bryson DeChambeau, US Open champion\\NFiguring Out with Raj Shamani",
+ "credit_len": 3.2,
+ "hold": 1.7,
+ "src": "bry.mp4",
+ "audio": "bry.f32",
+ "words": "bry3.words.json",
+ "ranges": [
+  [
+   213.0,
+   214.32,
+   "keep",
+   216.66
+  ],
+  [
+   16.8,
+   19.94,
+   "keep"
+  ],
+  [
+   193.74,
+   196.02,
+   "keep"
+  ],
+  [
+   196.36,
+   197.92,
+   "keep"
+  ],
+  [
+   39.32,
+   42.28,
+   "keep"
+  ],
+  [
+   43.15,
+   44.22,
+   "keep"
+  ],
+  [
+   45.36,
+   46.22,
+   "keep"
+  ],
+  [
+   201.74,
+   204.38,
+   "keep"
+  ],
+  [
+   219.16,
+   219.9,
+   "keep"
+  ],
+  [
+   220.0,
+   220.72,
+   "keep"
+  ],
+  [
+   221.56,
+   222.38,
+   "keep"
+  ],
+  [
+   225.1,
+   226.2,
+   "keep"
+  ]
+ ],
+ "hook": "His dad died before he could *say this*",
+ "hook_end": 3.3,
+ "end": "Who do you need to *forgive*?",
+ "gold": [
+  "forgave",
+  "cry",
+  "loved",
+  "forgive",
+  "life.",
+  "grudges"
+ ],
+ "fix": {},
+ "value": {
+  "takeaway": "Call the person you hold a grudge against today and say one sentence: I forgive you",
+  "said_at": 221.9,
+  "on_screen": "need to forgive"
+ },
+ "share": {
+  "who": "brother -> brother who does not talk to dad any more",
+  "says": "call dad today",
+  "why": "us",
+  "at": 221.9
+ },
+ "watch": {
+  "question": "What did he never get to say to his dad?",
+  "pays": 203.8
+ },
+ "notes": [
+  {
+   "in": "caption",
+   "text": "27% of American adults have cut off contact with a family member",
+   "src": "Cornell University, 2020"
+  }
+ ],
+ "music": {
+  "mood": "tender",
+  "track": "bittersweet",
+  "stop": [
+   14.36,
+   0.52
+  ],
+  "lift": 14.89
+ },
+ "sfx": [],
+ "post": {
+  "episode": "FO582",
+  "source": "Raj Shamani, Figuring Out FO582 with Bryson DeChambeau (YouTube 67AUqNeRf6U), 7811-8027",
+  "caption": "His dad died before he could say this. 🕊️\nBryson DeChambeau, US Open champion, on the talk he never had with his father: how much he had hurt him, and that he forgives him.\nGood to know: 27% of American adults have cut off contact with a family member (Cornell University, 2020).\nWho do you need to call today?\n\nBryson DeChambeau on Figuring Out with Raj Shamani (episode 582)\n#forgiveness #family #fatherandson #grudges",
+  "our_fact": [
+   "27% of Americans 18 and older had cut off contact with a family member (Karl Pillemer, Cornell University, 2020, https://news.cornell.edu/node/319960)"
+  ],
+  "dum": {
+   "line": "To anybody that's holding grudges, just forgive them. You got one life.",
+   "feel": "a lump in the throat: a big champion covers his face and cries over his father",
+   "retell": "His father died, and only then he told him: you hurt me, and I forgive you. Now he tells everybody, do it while they live.",
+   "person": "the father, brother or sister you do not talk to any more"
+  }
+ },
+ "shots": [
+  [
+   216.5,
+   217.3,
+   "wide",
+   "R",
+   {
+    "bottom": 925
+   }
+  ],
+  [
+   217.3,
+   218.1,
+   900,
+   "R",
+   {
+    "bottom": 925,
+    "cy": 930
+   }
+  ],
+  [
+   16.7,
+   17.48,
+   "wide",
+   "R",
+   {
+    "sat": 0.86
+   }
+  ],
+  [
+   17.48,
+   18.28,
+   960,
+   "R",
+   {
+    "sat": 0.86,
+    "cy": 950
+   }
+  ],
+  [
+   18.28,
+   20.0,
+   "mid",
+   "R",
+   {
+    "sat": 0.86
+   }
+  ],
+  [
+   193.6,
+   196.1,
+   "mid",
+   {
+    "bottom": 925
+   }
+  ],
+  [
+   196.2,
+   198.1,
+   "close",
+   {
+    "bottom": 896
+   }
+  ],
+  [
+   39.2,
+   42.4,
+   "mid"
+  ],
+  [
+   43.0,
+   44.3,
+   "close"
+  ],
+  [
+   44.3,
+   46.7,
+   "close"
+  ],
+  [
+   201.6,
+   204.5,
+   "mid"
+  ],
+  [
+   219.1,
+   220.8,
+   "mid",
+   "R"
+  ],
+  [
+   221.5,
+   222.5,
+   "close",
+   "R"
+  ],
+  [
+   225.0,
+   226.3,
+   "mid",
+   "R"
+  ]
+ ],
+ "size": 104,
+ "frame": {
+  "topic": "forgiving a father too late",
+  "why_now": "after the holidays many families did not sit at one table",
+  "who": "everybody who does not speak with a parent, brother or sister",
+  "knows": "grudges hurt",
+  "question": "What do you wish you had said before it was too late?"
+ },
+ "story": {
+  "kind": "storytelling",
+  "beats": [
+   {
+    "t": "00.0-01.3",
+    "beat": "hook",
+    "what": "he covers his face: it makes me cry every time"
+   },
+   {
+    "t": "01.3-04.5",
+    "beat": "context",
+    "what": "things he could not tell his father in real life"
+   },
+   {
+    "t": "04.5-08.3",
+    "beat": "proof 1",
+    "what": "how badly his father had treated him"
+   },
+   {
+    "t": "08.3-13.2",
+    "beat": "proof 2",
+    "what": "they fought and still loved each other"
+   },
+   {
+    "t": "15.8-19.2",
+    "beat": "meaning",
+    "what": "anybody with a grudge: forgive them, you got one life"
+   }
+  ],
+  "reveal": "he forgave him"
+ },
+ "ledger": [
+  {
+   "id": "C1",
+   "claim": "He told his father, after he had died, how much he had hurt him and that he forgave him; it makes him cry every time",
+   "type": "quote",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=67AUqNeRf6U"
+   ],
+   "safe": "things I could not say to him in real life",
+   "note": "heard in the footage, 7811-8026 s; he speaks of an inner talk after the death, so never write \"last words\"; order changed, meaning the same"
+  },
+  {
+   "id": "C2",
+   "claim": "His father has died",
+   "type": "event",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=67AUqNeRf6U"
+   ],
+   "safe": "his dad died",
+   "note": "episode title \"Losing His Father\" and the talk itself"
+  },
+  {
+   "id": "C3",
+   "claim": "Bryson DeChambeau won the US Open",
+   "type": "name",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=67AUqNeRf6U"
+   ],
+   "safe": "US Open champion",
+   "note": "he says it himself at 116 s, episode title \"Winning US Open\"; the number of wins was not looked up, so it is not written"
+  },
+  {
+   "id": "C4",
+   "claim": "27% of Americans 18 and older had cut off contact with a family member",
+   "type": "number",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://news.cornell.edu/node/319960"
+   ],
+   "safe": "27% of American adults have cut off contact with a family member (Cornell University, 2020)",
+   "note": "page opened 27 Dec 2026: Cornell Chronicle 10 Sep 2020, first national survey, more than 1,300 people"
+  }
+ ],
+ "checked": {
+  "mute_hook": "title 'His dad died before he could say this' complete in the first picture; at 0.5 s he covers his face, then the same hand fills the picture: the pain is visible without sound",
+  "synced": "second listener: 84 of 88 words the same, middle difference 0.02 s; the places it heard differently (grudges, them) checked with a stronger model: the captions are right",
+  "thumbnail": "first picture: face with open eyes under the cap, title in two lines in the safe zone",
+  "faces": "20 stills looked at: skin the same in all shots, the too colourful camera calmed (sat .86), a pop-up line of the show at the lower edge at 7.0 s removed",
+  "names": "Bryson DeChambeau, US Open champion, episode 582; 27 % with Cornell University and 2020 in the caption",
+  "fair": "he speaks about his own father, the harsh word is only hinted at in his own words, nothing is added about the father"
+ },
+ "words_used": [
+  {
+   "w": "There",
+   "s": 16.81,
+   "e": 16.94
+  },
+  {
+   "w": "was",
+   "s": 16.97,
+   "e": 17.02
+  },
+  {
+   "w": "a",
+   "s": 17.05,
+   "e": 17.1
+  },
+  {
+   "w": "lot",
+   "s": 17.13,
+   "e": 17.24
+  },
+  {
+   "w": "of",
+   "s": 17.27,
+   "e": 17.32
+  },
+  {
+   "w": "things",
+   "s": 17.35,
+   "e": 17.48
+  },
+  {
+   "w": "I",
+   "s": 17.51,
+   "e": 17.62
+  },
+  {
+   "w": "wanted",
+   "s": 17.65,
+   "e": 17.76
+  },
+  {
+   "w": "to",
+   "s": 17.79,
+   "e": 17.94
+  },
+  {
+   "w": "say",
+   "s": 17.97,
+   "e": 18.06
+  },
+  {
+   "w": "to",
+   "s": 18.09,
+   "e": 18.16
+  },
+  {
+   "w": "him",
+   "s": 18.19,
+   "e": 18.24
+  },
+  {
+   "w": "that",
+   "s": 18.27,
+   "e": 18.4
+  },
+  {
+   "w": "I",
+   "s": 18.43,
+   "e": 18.47
+  },
+  {
+   "w": "couldn't",
+   "s": 18.49,
+   "e": 18.64
+  },
+  {
+   "w": "get",
+   "s": 18.67,
+   "e": 18.74
+  },
+  {
+   "w": "to",
+   "s": 18.77,
+   "e": 18.86
+  },
+  {
+   "w": "say",
+   "s": 18.89,
+   "e": 19.0
+  },
+  {
+   "w": "to",
+   "s": 19.03,
+   "e": 19.1
+  },
+  {
+   "w": "him",
+   "s": 19.13,
+   "e": 19.18
+  },
+  {
+   "w": "in",
+   "s": 19.21,
+   "e": 19.28
+  },
+  {
+   "w": "real",
+   "s": 19.31,
+   "e": 19.4
+  },
+  {
+   "w": "life.",
+   "s": 19.43,
+   "e": 19.74
+  },
+  {
+   "w": "I",
+   "s": 193.79,
+   "e": 193.94
+  },
+  {
+   "w": "told",
+   "s": 193.97,
+   "e": 194.36
+  },
+  {
+   "w": "him",
+   "s": 194.39,
+   "e": 194.58
+  },
+  {
+   "w": "how",
+   "s": 194.61,
+   "e": 194.84
+  },
+  {
+   "w": "much",
+   "s": 194.87,
+   "e": 194.96
+  },
+  {
+   "w": "of",
+   "s": 194.99,
+   "e": 195.1
+  },
+  {
+   "w": "a",
+   "s": 195.13,
+   "e": 195.18
+  },
+  {
+   "w": "piece",
+   "s": 195.21,
+   "e": 195.4
+  },
+  {
+   "w": "of",
+   "s": 195.43,
+   "e": 195.66
+  },
+  {
+   "w": "you",
+   "s": 196.44,
+   "e": 196.56
+  },
+  {
+   "w": "know",
+   "s": 196.57,
+   "e": 196.64
+  },
+  {
+   "w": "what",
+   "s": 196.71,
+   "e": 196.82
+  },
+  {
+   "w": "he",
+   "s": 196.85,
+   "e": 196.94
+  },
+  {
+   "w": "was",
+   "s": 196.97,
+   "e": 197.18
+  },
+  {
+   "w": "to",
+   "s": 197.21,
+   "e": 197.56
+  },
+  {
+   "w": "me.",
+   "s": 197.59,
+   "e": 197.78
+  },
+  {
+   "w": "And",
+   "s": 201.75,
+   "e": 202.18
+  },
+  {
+   "w": "that",
+   "s": 202.21,
+   "e": 202.58
+  },
+  {
+   "w": "I",
+   "s": 202.61,
+   "e": 203.46
+  },
+  {
+   "w": "forgave",
+   "s": 203.49,
+   "e": 203.8
+  },
+  {
+   "w": "him",
+   "s": 203.83,
+   "e": 203.9
+  },
+  {
+   "w": "for",
+   "s": 203.93,
+   "e": 204.08
+  },
+  {
+   "w": "that.",
+   "s": 204.11,
+   "e": 204.34
+  },
+  {
+   "w": "It",
+   "s": 213.02,
+   "e": 213.1
+  },
+  {
+   "w": "makes",
+   "s": 213.11,
+   "e": 213.16
+  },
+  {
+   "w": "me",
+   "s": 213.19,
+   "e": 213.34
+  },
+  {
+   "w": "cry",
+   "s": 213.37,
+   "e": 213.54
+  },
+  {
+   "w": "every",
+   "s": 213.57,
+   "e": 213.72
+  },
+  {
+   "w": "time",
+   "s": 213.75,
+   "e": 213.84
+  },
+  {
+   "w": "I",
+   "s": 213.87,
+   "e": 213.96
+  },
+  {
+   "w": "say",
+   "s": 213.99,
+   "e": 214.14
+  },
+  {
+   "w": "it.",
+   "s": 214.17,
+   "e": 39.38
+  },
+  {
+   "w": "As",
+   "s": 39.33,
+   "e": 39.4
+  },
+  {
+   "w": "much",
+   "s": 39.41,
+   "e": 39.56
+  },
+  {
+   "w": "as",
+   "s": 39.59,
+   "e": 39.74
+  },
+  {
+   "w": "we",
+   "s": 39.77,
+   "e": 39.94
+  },
+  {
+   "w": "fought",
+   "s": 39.97,
+   "e": 40.26
+  },
+  {
+   "w": "as",
+   "s": 40.29,
+   "e": 40.42
+  },
+  {
+   "w": "much",
+   "s": 40.45,
+   "e": 40.54
+  },
+  {
+   "w": "as",
+   "s": 40.57,
+   "e": 40.7
+  },
+  {
+   "w": "we",
+   "s": 40.73,
+   "e": 40.82
+  },
+  {
+   "w": "struggled",
+   "s": 40.85,
+   "e": 41.14
+  },
+  {
+   "w": "with",
+   "s": 41.17,
+   "e": 41.32
+  },
+  {
+   "w": "each",
+   "s": 41.35,
+   "e": 41.46
+  },
+  {
+   "w": "other,",
+   "s": 41.49,
+   "e": 41.7
+  },
+  {
+   "w": "we",
+   "s": 43.24,
+   "e": 43.28
+  },
+  {
+   "w": "still",
+   "s": 43.28,
+   "e": 43.45
+  },
+  {
+   "w": "loved",
+   "s": 43.48,
+   "e": 43.67
+  },
+  {
+   "w": "each",
+   "s": 43.7,
+   "e": 43.83
+  },
+  {
+   "w": "other.",
+   "s": 43.86,
+   "e": 44.09
+  },
+  {
+   "w": "like",
+   "s": 45.36,
+   "e": 45.49
+  },
+  {
+   "w": "nothing",
+   "s": 45.52,
+   "e": 45.73
+  },
+  {
+   "w": "else.",
+   "s": 45.76,
+   "e": 46.15
+  },
+  {
+   "w": "To",
+   "s": 219.28,
+   "e": 219.32
+  },
+  {
+   "w": "anybody",
+   "s": 219.34,
+   "e": 219.51
+  },
+  {
+   "w": "that's",
+   "s": 219.54,
+   "e": 219.87
+  },
+  {
+   "w": "holding",
+   "s": 220.0,
+   "e": 220.25
+  },
+  {
+   "w": "grudges",
+   "s": 220.28,
+   "e": 220.69
+  },
+  {
+   "w": "just",
+   "s": 221.57,
+   "e": 221.71
+  },
+  {
+   "w": "forgive",
+   "s": 221.74,
+   "e": 222.03
+  },
+  {
+   "w": "them.",
+   "s": 222.06,
+   "e": 222.29
+  },
+  {
+   "w": "You",
+   "s": 225.14,
+   "e": 225.25
+  },
+  {
+   "w": "got",
+   "s": 225.28,
+   "e": 225.41
+  },
+  {
+   "w": "one",
+   "s": 225.44,
+   "e": 225.61
+  },
+  {
+   "w": "life.",
+   "s": 225.64,
+   "e": 225.93
+  }
+ ],
+ "again": "1. bring the piece of the talk named in post.source with vps_jobs.json (same start second, so that the times fit)  2. save words_used as the file named in words  3. podcast.py make THIS.json OUT.mp4 --clean"
+}

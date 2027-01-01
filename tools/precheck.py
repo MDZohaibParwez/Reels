@@ -230,6 +230,31 @@ def card_cover_checks(f, upto=3.2, step=0.1, cover=0.40):
              "none" if hit is None else f"card covers the frame at {hit} s - start it >= 3.3 s")]
 
 
+def fill_checks(f, y0=440, y1=1670, band=0.20, share=0.25, fps=4):
+    """M148 (2026-12-29, CODE; repeat of RULE 56.6 of 27 Dec "a show pop-up is NOT hidden by leaving the lower third black" and of
+    rule 7 / 25 Nov "black bands = our old mistake"): FAIL when the picture leaves an empty black band in the face + caption zone
+    (y 440-1670 of 1920; the title sits above, Facebook's own text below) - more than 20 % of that zone empty black for more than
+    25 % of the reel. giang_father (272 views, KILL) 83 % of its time, kiara_marry 58 %, galloway_cars 38 %; the hits mel_husband 0 %,
+    drk_divorce 0 %, evy_school_buses 22 % (all measured 29 Dec). Cause: "bottom" / a "mid" shot too wide for a 16:9 source.
+    Fix in the plan: a closer shot, the listener, or another second - never a black floor."""
+    try:
+        import numpy as np
+        w, h = 270, 480
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-vf", f"fps={fps},scale={w}:{h},format=gray", "-f", "rawvideo", "-"],
+                             capture_output=True).stdout
+        a = np.frombuffer(raw, np.uint8).reshape(-1, h, w)[:, round(y0 * h / 1920):round(y1 * h / 1920), :]
+    except Exception as e:
+        print(f"WARN fill gate skipped ({str(e)[:60]})")
+        return []
+    if not len(a): return []
+    dark = (a.mean(axis=2) < 14) & (np.percentile(a, 95, axis=2) < 40)      # an empty black row (rows with caption letters are not empty)
+    frac = dark.mean(axis=1); bad = float((frac > band).mean())
+    worst = int(frac.argmax())
+    return [(f"picture fills the frame: no black floor in y {y0}-{y1} (M148, RULE 56.6)", bad <= share,
+             f"{bad:.0%} of the time > {band:.0%} empty black (max {frac.max():.0%} at {worst / fps:.1f} s)" +
+             ("" if bad <= share else " - use a closer shot / the listener / another second instead of \"bottom\""))]
+
+
 def same_person_checks(f, cutaway=None, t1=3.0, step=0.25):
     """2026-12-22 (M125): blind reviewers 2/2 marked jw_snap_600k down because the hook ('His parents thought HIS $600K...')
     sat over a cut to the INTERVIEWER at 1.3-3.8 s ('a viewer can easily take the wrong person as the 16-year-old').
@@ -487,6 +512,9 @@ def main():
         check(name, ok, info)
     for name, ok, info in motion_checks(a.file):
         check(name, ok, info)
+    if not a.own:                                  # own 3D films are drawn full-frame; the gate is for cut footage
+        for name, ok, info in fill_checks(a.file):
+            check(name, ok, info)
     if not a.spectacle and not (own or {}).get("spectacle"):
         for name, ok, info in same_person_checks(a.file, a.cutaway or (own or {}).get("cutaway")):
             check(name, ok, info)

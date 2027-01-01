@@ -1,0 +1,792 @@
+{
+ "pause": 0.55,
+ "credit": "Sam Altman, OpenAI CEO\\NFiguring Out with Raj Shamani",
+ "credit_len": 3.2,
+ "hold": 1.7,
+ "sfx": [],
+ "src": "embarrassed_q.mp4",
+ "audio": "emb.f32",
+ "words": "emb_w.json",
+ "ranges": [
+  [
+   100.68,
+   101.42,
+   "keep",
+   79.7
+  ],
+  [
+   101.42,
+   102.98,
+   "keep"
+  ],
+  [
+   43.52,
+   45.42,
+   "keep"
+  ],
+  [
+   48.52,
+   50.42,
+   "keep"
+  ],
+  [
+   107.66,
+   111.2,
+   "keep"
+  ],
+  [
+   117.68,
+   121.5,
+   "keep"
+  ],
+  [
+   121.66,
+   124.2,
+   "keep"
+  ],
+  [
+   66.64,
+   67.26,
+   "keep"
+  ],
+  [
+   67.56,
+   70.02,
+   "keep"
+  ]
+ ],
+ "hook": "Only 5% stayed. *He launched ChatGPT anyway*",
+ "hook_end": 2.36,
+ "end": "What are you *still hiding?*",
+ "gold": [
+  "terrible.",
+  "good",
+  "against",
+  "loved",
+  "small",
+  "embarrassed"
+ ],
+ "fix": {
+  "like": ""
+ },
+ "value": {
+  "takeaway": "Show the first version this week: look for the few who love it, not the many who like it",
+  "said_at": 68.0,
+  "on_screen": "launched ChatGPT anyway"
+ },
+ "share": {
+  "who": "friend -> friend who has been working on an app or a page for months and shows nobody",
+  "says": "launch it already",
+  "why": "us",
+  "at": 69.0
+ },
+ "watch": {
+  "question": "Why did he launch it with 5 percent?",
+  "pays": 120.0
+ },
+ "notes": [
+  {
+   "in": "caption",
+   "text": "1 million users five days after the launch",
+   "src": "HISTORY.com, https://www.history.com/this-day-in-history/november-30/chatgpt-released-openai"
+  }
+ ],
+ "shots": [
+  [
+   79.6,
+   80.6,
+   980,
+   {
+    "cy": 960
+   }
+  ],
+  [
+   101.35,
+   101.95,
+   440,
+   {
+    "cy": 1000,
+    "bottom": 895
+   }
+  ],
+  [
+   101.95,
+   103.05,
+   980,
+   {
+    "cy": 960
+   }
+  ],
+  [
+   43.45,
+   45.5,
+   "mid"
+  ],
+  [
+   48.45,
+   50.5,
+   "mid"
+  ],
+  [
+   107.6,
+   109.45,
+   "mid"
+  ],
+  [
+   109.45,
+   111.3,
+   "close"
+  ],
+  [
+   117.6,
+   119.6,
+   "mid",
+   {
+    "bottom": 885
+   }
+  ],
+  [
+   66.55,
+   67.3,
+   "mid"
+  ],
+  [
+   67.5,
+   70.1,
+   "close"
+  ],
+  [
+   119.6,
+   121.55,
+   "close",
+   {
+    "bottom": 885
+   }
+  ],
+  [
+   121.55,
+   124.3,
+   "mid",
+   {
+    "bottom": 885
+   }
+  ]
+ ],
+ "music": {
+  "mood": "rise",
+  "track": "undaunted",
+  "stop": [
+   15.56,
+   0.45
+  ],
+  "lift": 16.01
+ },
+ "whoosh": [
+  2.35
+ ],
+ "size": 104,
+ "frame": {
+  "topic": "launching before it is ready",
+  "why_now": "end of the year, everybody has something half finished",
+  "who": "people who build something and do not dare to show it",
+  "knows": "ChatGPT was a hit from the first day",
+  "question": "Why launch something that almost nobody keeps using?"
+ },
+ "story": {
+  "kind": "knowledge",
+  "beats": [
+   {
+    "t": "00.0-02.4",
+    "beat": "hook",
+    "what": "you cannot launch a product with 5% retention, that is terrible"
+   },
+   {
+    "t": "02.4-04.3",
+    "beat": "context",
+    "what": "most people at OpenAI thought it was too early and not good enough"
+   },
+   {
+    "t": "04.3-06.2",
+    "beat": "proof 1",
+    "what": "what made you go against all of them?"
+   },
+   {
+    "t": "06.2-09.7",
+    "beat": "proof 2",
+    "what": "some of those 5 percent really loved it"
+   },
+   {
+    "t": "09.7-15.3",
+    "beat": "proof 3",
+    "what": "few people who love it count more than many who like it a little"
+   },
+   {
+    "t": "15.8-18.8",
+    "beat": "meaning",
+    "what": "not a little embarrassed by the first version = waiting too long"
+   }
+  ],
+  "reveal": "if you are not embarrassed by your first version, you wait too long"
+ },
+ "ledger": [
+  {
+   "id": "C1",
+   "claim": "About 5% of the people who tried the early internal version of ChatGPT kept using it",
+   "type": "number",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=TjPPIf-M6KE"
+   ],
+   "safe": "Only 5% kept using early ChatGPT",
+   "note": "his own words, 1718-1723 s: 'like 5% or something', internal version; the caption says about 5% and internal"
+  },
+  {
+   "id": "C2",
+   "claim": "Most people thought it was too early and not good enough, he launched it anyway",
+   "type": "quote",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=TjPPIf-M6KE"
+   ],
+   "safe": "most people thought it was too early",
+   "note": "1668-1675 s; he speaks about the rest of the leadership team"
+  },
+  {
+   "id": "C3",
+   "claim": "ChatGPT had 1 million users within five days after its launch on 30 November 2022",
+   "type": "number",
+   "status": "verified",
+   "tier": "T2",
+   "sources": [
+    "https://www.history.com/this-day-in-history/november-30/chatgpt-released-openai",
+    "https://fortune.com/longform/chatgpt-openai-sam-altman-microsoft/"
+   ],
+   "safe": "1 million users in five days",
+   "note": "the number comes from Altman himself, reported by HISTORY.com and Fortune"
+  },
+  {
+   "id": "C4",
+   "claim": "Sam Altman is the CEO of OpenAI",
+   "type": "name",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=TjPPIf-M6KE",
+    "https://www.history.com/this-day-in-history/november-30/chatgpt-released-openai"
+   ],
+   "safe": "Sam Altman, OpenAI CEO",
+   "note": "episode 583"
+  },
+  {
+   "id": "C5",
+   "claim": "If you are not embarrassed by your first version, you wait too long",
+   "type": "opinion",
+   "status": "partly",
+   "tier": "T3",
+   "sources": [
+    "https://www.youtube.com/watch?v=TjPPIf-M6KE",
+    "https://mastersofscale.com/mark-zuckerberg-imperfect-is-perfect/"
+   ],
+   "safe": "his rule, known from Reid Hoffman",
+   "note": "advice, not a fact; Reid Hoffman says the same sentence"
+  }
+ ],
+ "post": {
+  "episode": "FO583",
+  "source": "Raj Shamani, Figuring Out FO583 with Sam Altman (YouTube TjPPIf-M6KE), 1673-1754",
+  "caption": "Only about 5% kept using the early, internal ChatGPT. He launched it anyway. 🚀\nSam Altman: a few people who really love it matter more than a lot of people who like it a little.\nWhat happened next: 1 million users within five days (HISTORY.com).\nWhat have you made that nobody has seen yet?\n\nSam Altman on Figuring Out with Raj Shamani (episode 583)\n#samaltman #chatgpt #startup #motivation",
+  "our_fact": [
+   "ChatGPT reached 1 million users within five days (HISTORY.com, https://www.history.com/this-day-in-history/november-30/chatgpt-released-openai)"
+  ],
+  "dum": {
+   "line": "If you're not a little embarrassed of your first version, you're waiting too long to launch.",
+   "feel": "caught: you think of the thing you have been hiding for months",
+   "retell": "Almost nobody kept using early ChatGPT, and he launched it anyway because a few people loved it.",
+   "person": "the friend who has been working on his app or page for months and shows nobody"
+  },
+  "cutaway": "the same person (Sam Altman) from the side camera at 2.3 s, not another person"
+ },
+ "checked": {
+  "mute_hook": "title 'Only 5% stayed. He launched ChatGPT anyway' complete in the first picture",
+  "synced": "second listener: 90 of 91 words the same in the first version, middle difference 0.02 s",
+  "thumbnail": "first picture: his silent face with open eyes, title readable",
+  "faces": "stills of every shot looked at: skin natural, the show's subscribe pop-ups lie outside the picture",
+  "names": "Sam Altman, OpenAI CEO, episode 583; about 5% heard twice; 1 million in five days opened at HISTORY.com",
+  "fair": "the caption says about 5% and internal version; that others thought it too early is his own account"
+ },
+ "words_used": [
+  {
+   "w": "but",
+   "s": 43.5,
+   "e": 43.6
+  },
+  {
+   "w": "most",
+   "s": 43.6,
+   "e": 43.76
+  },
+  {
+   "w": "people",
+   "s": 43.76,
+   "e": 43.92
+  },
+  {
+   "w": "thought",
+   "s": 43.92,
+   "e": 44.08
+  },
+  {
+   "w": "it",
+   "s": 44.08,
+   "e": 44.16
+  },
+  {
+   "w": "was",
+   "s": 44.16,
+   "e": 44.24
+  },
+  {
+   "w": "too",
+   "s": 44.24,
+   "e": 44.42
+  },
+  {
+   "w": "early",
+   "s": 44.42,
+   "e": 44.64
+  },
+  {
+   "w": "and",
+   "s": 44.64,
+   "e": 44.74
+  },
+  {
+   "w": "not",
+   "s": 44.74,
+   "e": 44.9
+  },
+  {
+   "w": "good",
+   "s": 44.9,
+   "e": 45.02
+  },
+  {
+   "w": "enough.",
+   "s": 45.02,
+   "e": 45.32
+  },
+  {
+   "w": "And",
+   "s": 48.58,
+   "e": 48.64
+  },
+  {
+   "w": "what",
+   "s": 48.64,
+   "e": 48.84
+  },
+  {
+   "w": "made",
+   "s": 48.84,
+   "e": 49.08
+  },
+  {
+   "w": "you",
+   "s": 49.08,
+   "e": 49.38
+  },
+  {
+   "w": "go",
+   "s": 49.38,
+   "e": 49.7
+  },
+  {
+   "w": "against",
+   "s": 49.7,
+   "e": 49.94
+  },
+  {
+   "w": "all",
+   "s": 49.94,
+   "e": 50.14
+  },
+  {
+   "w": "of",
+   "s": 50.14,
+   "e": 50.24
+  },
+  {
+   "w": "them",
+   "s": 50.24,
+   "e": 50.38
+  },
+  {
+   "w": "and",
+   "s": 50.38,
+   "e": 50.5
+  },
+  {
+   "w": "if",
+   "s": 66.68,
+   "e": 66.84
+  },
+  {
+   "w": "you're",
+   "s": 66.84,
+   "e": 67.0
+  },
+  {
+   "w": "not",
+   "s": 67.0,
+   "e": 67.22
+  },
+  {
+   "w": "a",
+   "s": 67.22,
+   "e": 67.66
+  },
+  {
+   "w": "little",
+   "s": 67.66,
+   "e": 67.84
+  },
+  {
+   "w": "embarrassed",
+   "s": 67.84,
+   "e": 68.26
+  },
+  {
+   "w": "of",
+   "s": 68.26,
+   "e": 68.48
+  },
+  {
+   "w": "your",
+   "s": 68.48,
+   "e": 68.58
+  },
+  {
+   "w": "first",
+   "s": 68.58,
+   "e": 68.78
+  },
+  {
+   "w": "version,",
+   "s": 68.78,
+   "e": 69.08
+  },
+  {
+   "w": "you're",
+   "s": 69.18,
+   "e": 69.24
+  },
+  {
+   "w": "waiting",
+   "s": 69.24,
+   "e": 69.38
+  },
+  {
+   "w": "too",
+   "s": 69.38,
+   "e": 69.56
+  },
+  {
+   "w": "long",
+   "s": 69.56,
+   "e": 69.72
+  },
+  {
+   "w": "to",
+   "s": 69.72,
+   "e": 69.84
+  },
+  {
+   "w": "launch",
+   "s": 69.84,
+   "e": 70.0
+  },
+  {
+   "w": "because",
+   "s": 70.0,
+   "e": 70.16
+  },
+  {
+   "w": "you",
+   "s": 100.68,
+   "e": 100.78
+  },
+  {
+   "w": "can't",
+   "s": 100.78,
+   "e": 101.02
+  },
+  {
+   "w": "launch",
+   "s": 101.02,
+   "e": 101.16
+  },
+  {
+   "w": "a",
+   "s": 101.16,
+   "e": 101.24
+  },
+  {
+   "w": "product",
+   "s": 101.24,
+   "e": 101.48
+  },
+  {
+   "w": "with",
+   "s": 101.48,
+   "e": 101.62
+  },
+  {
+   "w": "5%",
+   "s": 101.62,
+   "e": 102.02
+  },
+  {
+   "w": "retention.",
+   "s": 102.02,
+   "e": 102.32
+  },
+  {
+   "w": "That's",
+   "s": 102.38,
+   "e": 102.58
+  },
+  {
+   "w": "terrible.",
+   "s": 102.58,
+   "e": 102.88
+  },
+  {
+   "w": "but",
+   "s": 107.68,
+   "e": 107.7
+  },
+  {
+   "w": "then",
+   "s": 107.7,
+   "e": 107.84
+  },
+  {
+   "w": "you",
+   "s": 107.84,
+   "e": 107.94
+  },
+  {
+   "w": "would",
+   "s": 107.94,
+   "e": 108.04
+  },
+  {
+   "w": "talk",
+   "s": 108.04,
+   "e": 108.2
+  },
+  {
+   "w": "to",
+   "s": 108.2,
+   "e": 108.34
+  },
+  {
+   "w": "those",
+   "s": 108.34,
+   "e": 108.5
+  },
+  {
+   "w": "5%",
+   "s": 108.5,
+   "e": 108.9
+  },
+  {
+   "w": "of",
+   "s": 108.9,
+   "e": 109.0
+  },
+  {
+   "w": "users",
+   "s": 109.0,
+   "e": 109.18
+  },
+  {
+   "w": "and",
+   "s": 109.18,
+   "e": 109.38
+  },
+  {
+   "w": "some",
+   "s": 109.38,
+   "e": 109.58
+  },
+  {
+   "w": "of",
+   "s": 109.58,
+   "e": 109.68
+  },
+  {
+   "w": "them",
+   "s": 109.68,
+   "e": 109.76
+  },
+  {
+   "w": "like",
+   "s": 109.76,
+   "e": 109.98
+  },
+  {
+   "w": "really",
+   "s": 109.98,
+   "e": 110.36
+  },
+  {
+   "w": "loved",
+   "s": 110.36,
+   "e": 110.88
+  },
+  {
+   "w": "it.",
+   "s": 110.88,
+   "e": 111.48
+  },
+  {
+   "w": "more",
+   "s": 117.82,
+   "e": 118.06
+  },
+  {
+   "w": "important",
+   "s": 118.06,
+   "e": 118.4
+  },
+  {
+   "w": "thing",
+   "s": 118.4,
+   "e": 118.56
+  },
+  {
+   "w": "for",
+   "s": 118.56,
+   "e": 118.7
+  },
+  {
+   "w": "initial",
+   "s": 118.7,
+   "e": 118.92
+  },
+  {
+   "w": "project",
+   "s": 118.92,
+   "e": 119.28
+  },
+  {
+   "w": "is",
+   "s": 119.28,
+   "e": 119.48
+  },
+  {
+   "w": "a",
+   "s": 119.48,
+   "e": 119.62
+  },
+  {
+   "w": "small",
+   "s": 119.62,
+   "e": 119.92
+  },
+  {
+   "w": "number",
+   "s": 119.92,
+   "e": 120.1
+  },
+  {
+   "w": "of",
+   "s": 120.1,
+   "e": 120.2
+  },
+  {
+   "w": "people",
+   "s": 120.2,
+   "e": 120.36
+  },
+  {
+   "w": "that",
+   "s": 120.36,
+   "e": 120.48
+  },
+  {
+   "w": "really",
+   "s": 120.48,
+   "e": 120.76
+  },
+  {
+   "w": "love",
+   "s": 120.76,
+   "e": 121.0
+  },
+  {
+   "w": "something,",
+   "s": 121.0,
+   "e": 121.42
+  },
+  {
+   "w": "not",
+   "s": 121.64,
+   "e": 121.94
+  },
+  {
+   "w": "a",
+   "s": 121.94,
+   "e": 122.44
+  },
+  {
+   "w": "lot",
+   "s": 122.44,
+   "e": 122.6
+  },
+  {
+   "w": "of",
+   "s": 122.6,
+   "e": 122.68
+  },
+  {
+   "w": "people",
+   "s": 122.68,
+   "e": 122.84
+  },
+  {
+   "w": "that",
+   "s": 122.84,
+   "e": 123.0
+  },
+  {
+   "w": "like",
+   "s": 123.0,
+   "e": 123.16
+  },
+  {
+   "w": "it",
+   "s": 123.16,
+   "e": 123.28
+  },
+  {
+   "w": "a",
+   "s": 123.28,
+   "e": 123.38
+  },
+  {
+   "w": "little",
+   "s": 123.38,
+   "e": 123.5
+  },
+  {
+   "w": "bit.",
+   "s": 123.5,
+   "e": 123.72
+  }
+ ],
+ "again": "1. bring the piece of the talk named in post.source with vps_jobs.json (same start second, so that the times fit)  2. save words_used as the file named in words  3. podcast.py make THIS.json OUT.mp4 --clean"
+}

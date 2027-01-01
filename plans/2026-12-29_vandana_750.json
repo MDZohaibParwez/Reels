@@ -1,0 +1,534 @@
+{
+ "pause": 0.55,
+ "credit": "Vandana Shah, divorce lawyer\\NFiguring Out with Raj Shamani",
+ "credit_len": 3.2,
+ "hold": 1.7,
+ "sfx": [],
+ "src": "va_q.mp4",
+ "audio": "van.f32",
+ "words": "van.words.json",
+ "ranges": [
+  [
+   21.88,
+   23.54,
+   "keep"
+  ],
+  [
+   26.6,
+   27.98,
+   "keep"
+  ],
+  [
+   28.35,
+   31.56,
+   "keep"
+  ],
+  [
+   56.38,
+   58.6,
+   "keep"
+  ],
+  [
+   59.98,
+   62.22,
+   "keep"
+  ],
+  [
+   62.95,
+   67.42,
+   "keep"
+  ],
+  [
+   67.98,
+   68.98,
+   "keep"
+  ]
+ ],
+ "hook": "Married rich. *Left with only 750 rupees*",
+ "hook_end": 3.4,
+ "end": "Could you start again *with nothing?*",
+ "gold": [
+  "educated",
+  "doctors.",
+  "wealthy.",
+  "abusive",
+  "750",
+  "restarted"
+ ],
+ "value": {
+  "takeaway": "If a marriage hurts you, you can start again even with nothing",
+  "said_at": 64.0,
+  "on_screen": "start again"
+ },
+ "share": {
+  "who": "friend -> the friend who is afraid to leave because she would have nothing",
+  "says": "she started with 750 rupees",
+  "why": "us",
+  "at": 66.2
+ },
+ "watch": {
+  "question": "What happened to the woman who married into money?",
+  "pays": 66.2
+ },
+ "shots": [
+  [
+   21.8,
+   22.5,
+   980,
+   "R",
+   {
+    "cy": 980
+   }
+  ],
+  [
+   22.5,
+   23.6,
+   760,
+   "R",
+   {
+    "cy": 940
+   }
+  ],
+  [
+   26.4,
+   27.1,
+   980,
+   "R",
+   {
+    "cy": 980
+   }
+  ],
+  [
+   27.1,
+   28.05,
+   760,
+   "R",
+   {
+    "cy": 940
+   }
+  ],
+  [
+   28.05,
+   29.7,
+   900,
+   "R",
+   {
+    "cy": 900
+   }
+  ],
+  [
+   29.7,
+   31.6,
+   760,
+   "R",
+   {
+    "cy": 940
+   }
+  ],
+  [
+   56.3,
+   58.92,
+   860,
+   "R",
+   {
+    "cy": 900
+   }
+  ],
+  [
+   58.92,
+   62.3,
+   "close",
+   {}
+  ],
+  [
+   62.6,
+   65.2,
+   505,
+   {
+    "cy": 1030
+   }
+  ],
+  [
+   65.2,
+   67.5,
+   "close",
+   {}
+  ],
+  [
+   67.9,
+   69.0,
+   505,
+   {
+    "cy": 1030
+   }
+  ]
+ ],
+ "music": {
+  "mood": "tender",
+  "track": "immersed",
+  "stop": [
+   12.65,
+   0.45
+  ],
+  "lift": 13.1
+ },
+ "size": 104,
+ "std": 56,
+ "notes": [
+  {
+   "in": "caption",
+   "text": "Her divorce case took almost 10 years; she studied law because of it",
+   "src": "her own account, The Logical Indian 2019, https://thelogicalindian.com/my-story/vandana-shah-divorce-lawyer"
+  }
+ ],
+ "fix": {
+  "because": ""
+ },
+ "frame": {
+  "topic": "leaving a marriage that hurts, with nothing",
+  "why_now": "year end, many think about leaving",
+  "who": "women who stay because they fear having nothing",
+  "knows": "that a rich, educated family means a safe marriage",
+  "question": "Can you start again with nothing?"
+ },
+ "story": {
+  "kind": "storytelling",
+  "beats": [
+   {
+    "t": "00.0-03.1",
+    "beat": "hook",
+    "what": "I was married to an educated man, both his parents were doctors"
+   },
+   {
+    "t": "03.1-06.6",
+    "beat": "context",
+    "what": "he himself was an MBA, super rich, super wealthy"
+   },
+   {
+    "t": "06.6-08.8",
+    "beat": "proof 1",
+    "what": "that was a heavily abusive marriage"
+   },
+   {
+    "t": "08.8-11.4",
+    "beat": "proof 2",
+    "what": "eventually they pushed me out of the house"
+   },
+   {
+    "t": "11.4-17.1",
+    "beat": "meaning",
+    "what": "I restarted my life with just 750 rupees"
+   }
+  ],
+  "reveal": "with just 750 rupees"
+ },
+ "ledger": [
+  {
+   "id": "C1",
+   "claim": "She was married to an educated, very rich man (MBA, parents doctors); it was a heavily abusive marriage; she was pushed out and restarted her life with 750 rupees",
+   "type": "quote",
+   "status": "partly",
+   "tier": "T3",
+   "sources": [
+    "https://www.youtube.com/watch?v=LXEQKl0SCAs",
+    "https://thelogicalindian.com/my-story/vandana-shah-divorce-lawyer"
+   ],
+   "safe": "Vandana Shah says she restarted her life with 750 rupees",
+   "note": "FO76, 600-646 s; her own account in the talk and to The Logical Indian (2019: 'walked out of my husband's house with only Rs 750'); nobody named"
+  },
+  {
+   "id": "C2",
+   "claim": "Vandana Shah is a divorce lawyer, guest of Figuring Out episode 76",
+   "type": "name",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=LXEQKl0SCAs"
+   ],
+   "safe": "divorce lawyer Vandana Shah on Figuring Out (episode 76)",
+   "note": "episode title"
+  },
+  {
+   "id": "C3",
+   "claim": "Her husband filed for divorce in 2000 and the verdict took almost 10 years; she studied law because of her own case",
+   "type": "event",
+   "status": "partly",
+   "tier": "T3",
+   "sources": [
+    "https://thelogicalindian.com/my-story/vandana-shah-divorce-lawyer"
+   ],
+   "safe": "by her own account, her divorce case took almost 10 years",
+   "note": "first-person account to The Logical Indian, 27 Jun 2019; self-reported"
+  }
+ ],
+ "post": {
+  "episode": "FO76",
+  "source": "Raj Shamani, Figuring Out FO76 with Vandana Shah (YouTube LXEQKl0SCAs), 601-649",
+  "caption": "An educated, super rich husband. And she restarted her life with 750 rupees. 💔\nDivorce lawyer Vandana Shah calls her first marriage heavily abusive. By her own account, her divorce case then took almost 10 years, and she studied law because of it. Today she helps other women leave.\nA big house is not the same as a safe home.\nCould you start again with nothing?\n\nVandana Shah on Figuring Out with Raj Shamani (episode 76)\n#marriage #heartbreak #divorce #relationships",
+  "our_fact": [
+   "by her own account the divorce case took almost 10 years and she studied law because of it (The Logical Indian 2019, https://thelogicalindian.com/my-story/vandana-shah-divorce-lawyer)"
+  ],
+  "dum": {
+   "line": "I was married to an educated man, super rich, super wealthy. I restarted my life with just 750 rupees.",
+   "feel": "a punch: everything you thought was safe, gone",
+   "retell": "She married into a rich family of doctors and came out with 750 rupees.",
+   "person": "the friend who stays in a bad marriage because she would have nothing"
+  }
+ },
+ "checked": {
+  "mute_hook": "title 'Married rich. Left with only 750 rupees' complete in the first picture over her big face",
+  "synced": "words from the sound; second listener found 4 words 0.25-0.45 s early, starts corrected by hand and cut tighter, film made again",
+  "thumbnail": "first picture: her face big, red lips, title in two lines",
+  "faces": "stills of every shot looked at: only her, from the split screen and her own camera; no pop-up, no logo",
+  "names": "Vandana Shah, divorce lawyer, episode 76; her account of 750 rupees and the 10-year case opened on The Logical Indian",
+  "fair": "her words in her order; nobody named; 'pushed out' in the talk vs 'walked out' in the 2019 article, so the title says 'left with', the caption calls it her account"
+ },
+ "words_used": [
+  {
+   "w": "I",
+   "s": 21.88,
+   "e": 22.0
+  },
+  {
+   "w": "was",
+   "s": 22.0,
+   "e": 22.16
+  },
+  {
+   "w": "married",
+   "s": 22.16,
+   "e": 22.4
+  },
+  {
+   "w": "to",
+   "s": 22.4,
+   "e": 22.6
+  },
+  {
+   "w": "an",
+   "s": 22.6,
+   "e": 22.7
+  },
+  {
+   "w": "educated",
+   "s": 22.7,
+   "e": 23.06
+  },
+  {
+   "w": "man,",
+   "s": 23.06,
+   "e": 23.54
+  },
+  {
+   "w": "both",
+   "s": 26.72,
+   "e": 26.96
+  },
+  {
+   "w": "his",
+   "s": 26.96,
+   "e": 27.16
+  },
+  {
+   "w": "parents",
+   "s": 27.16,
+   "e": 27.44
+  },
+  {
+   "w": "were",
+   "s": 27.44,
+   "e": 27.62
+  },
+  {
+   "w": "doctors.",
+   "s": 27.62,
+   "e": 27.98
+  },
+  {
+   "w": "he",
+   "s": 28.45,
+   "e": 28.54
+  },
+  {
+   "w": "himself",
+   "s": 28.54,
+   "e": 28.92
+  },
+  {
+   "w": "was",
+   "s": 28.92,
+   "e": 29.14
+  },
+  {
+   "w": "an",
+   "s": 29.14,
+   "e": 29.28
+  },
+  {
+   "w": "MBA,",
+   "s": 29.28,
+   "e": 29.6
+  },
+  {
+   "w": "super",
+   "s": 30.16,
+   "e": 30.32
+  },
+  {
+   "w": "rich,",
+   "s": 30.32,
+   "e": 30.7
+  },
+  {
+   "w": "super",
+   "s": 30.98,
+   "e": 31.14
+  },
+  {
+   "w": "wealthy.",
+   "s": 31.14,
+   "e": 31.56
+  },
+  {
+   "w": "that",
+   "s": 56.38,
+   "e": 56.68
+  },
+  {
+   "w": "was",
+   "s": 56.68,
+   "e": 56.88
+  },
+  {
+   "w": "a",
+   "s": 56.88,
+   "e": 57.04
+  },
+  {
+   "w": "heavily",
+   "s": 57.04,
+   "e": 57.54
+  },
+  {
+   "w": "abusive",
+   "s": 57.54,
+   "e": 58.02
+  },
+  {
+   "w": "marriage",
+   "s": 58.02,
+   "e": 58.6
+  },
+  {
+   "w": "eventually",
+   "s": 60.1,
+   "e": 60.52
+  },
+  {
+   "w": "they",
+   "s": 60.52,
+   "e": 60.9
+  },
+  {
+   "w": "pushed",
+   "s": 60.9,
+   "e": 61.18
+  },
+  {
+   "w": "me",
+   "s": 61.18,
+   "e": 61.44
+  },
+  {
+   "w": "out",
+   "s": 61.44,
+   "e": 61.6
+  },
+  {
+   "w": "of",
+   "s": 61.6,
+   "e": 61.74
+  },
+  {
+   "w": "the",
+   "s": 61.74,
+   "e": 61.86
+  },
+  {
+   "w": "house",
+   "s": 61.86,
+   "e": 62.22
+  },
+  {
+   "w": "I",
+   "s": 63.05,
+   "e": 63.18
+  },
+  {
+   "w": "sort",
+   "s": 63.18,
+   "e": 63.56
+  },
+  {
+   "w": "of",
+   "s": 63.56,
+   "e": 63.78
+  },
+  {
+   "w": "restarted",
+   "s": 63.78,
+   "e": 64.5
+  },
+  {
+   "w": "my",
+   "s": 64.5,
+   "e": 64.64
+  },
+  {
+   "w": "life",
+   "s": 64.64,
+   "e": 65.0
+  },
+  {
+   "w": "with",
+   "s": 65.0,
+   "e": 65.32
+  },
+  {
+   "w": "just",
+   "s": 65.32,
+   "e": 66.18
+  },
+  {
+   "w": "750",
+   "s": 66.18,
+   "e": 66.76
+  },
+  {
+   "w": "rupees",
+   "s": 66.76,
+   "e": 67.42
+  },
+  {
+   "w": "in",
+   "s": 67.98,
+   "e": 68.22
+  },
+  {
+   "w": "my",
+   "s": 68.22,
+   "e": 68.38
+  },
+  {
+   "w": "bank",
+   "s": 68.38,
+   "e": 68.56
+  },
+  {
+   "w": "account",
+   "s": 68.56,
+   "e": 68.98
+  }
+ ],
+ "again": "1. bring the piece of the talk named in post.source with vps_jobs.json (same start second, so that the times fit)  2. save words_used as the file named in words  3. podcast.py make THIS.json OUT.mp4 --clean"
+}

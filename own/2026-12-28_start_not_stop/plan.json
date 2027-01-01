@@ -1,0 +1,295 @@
+{
+ "name": "start_not_stop",
+ "std": 56,
+ "kind": "motivation",
+ "voice": "Aiden",
+ "tempo": 1.06,
+ "max_pause": 0.28,
+ "tail": 0.85,
+ "lead": 0.62,
+ "hook": [
+  "You're writing your",
+  "*resolution wrong*"
+ ],
+ "title": "You're writing your resolution wrong",
+ "title_marked": "You're writing your [resolution] wrong",
+ "first3_change": "first person view of your own fridge: a hand slaps the note on the door from frame 0, no toy figure and no symbol in the hook",
+ "frame": {
+  "topic": "New Year's resolutions",
+  "why_now": "1 January is four days away and everybody is asked what theirs is",
+  "who": "everybody who wrote the same list last year and dropped it",
+  "knows": "most people quit by February",
+  "question": "Does it matter how you write a resolution?"
+ },
+ "value": {
+  "takeaway": "write what you start, not what you stop"
+ },
+ "story": {
+  "kind": "story",
+  "beats": [
+   {
+    "t": "00.0",
+    "beat": "hook",
+    "what": "a hand slaps three NO MORE notes on your fridge: you're writing your resolution wrong"
+   },
+   {
+    "t": "02.6",
+    "beat": "context",
+    "what": "the list everybody writes, and the saying that you will quit by February (we found no study behind it, C4)"
+   },
+   {
+    "t": "08.8",
+    "beat": "proof 0 (myth)",
+    "what": "we looked for the study behind that saying and found none (C4)"
+   },
+   {
+    "t": "11.6",
+    "beat": "proof 1",
+    "what": "about a thousand people were followed for a whole year (C2)"
+   },
+   {
+    "t": "16.0",
+    "beat": "proof 2",
+    "what": "plenty of them made it (C3)"
+   },
+   {
+    "t": "19.0",
+    "beat": "proof 3",
+    "what": "people who wrote what they stop: 47 percent (C1)"
+   },
+   {
+    "t": "28.5",
+    "beat": "meaning",
+    "what": "a small edge, no magic; turn one line around: no more phone in bed -> a book on the pillow"
+   },
+   {
+    "t": "34.5",
+    "beat": "question",
+    "what": "What are you starting?"
+   }
+  ],
+  "reveal": "people who wrote what they start: 59 percent (C1)"
+ },
+ "lines": [
+  {
+   "show": [
+    [
+     "You're writing your resolution wrong.",
+     ""
+    ]
+   ]
+  },
+  {
+   "gap": 0.34,
+   "show": [
+    [
+     "No more late nights.",
+     "No more *late nights*"
+    ],
+    [
+     "No more phone in bed.",
+     "No more *phone in bed*"
+    ],
+    [
+     "Stop being late.",
+     "Stop *being late*"
+    ]
+   ]
+  },
+  {
+   "gap": 0.36,
+   "show": [
+    [
+     "And everyone says",
+     "And everyone says"
+    ],
+    [
+     "you'll quit by February.",
+     "you'll quit *by February*"
+    ]
+   ]
+  },
+  {
+   "gap": 0.3,
+   "show": [
+    [
+     "We looked for the study behind that.",
+     "We looked for *the study*"
+    ],
+    [
+     "We found none.",
+     "We *found none*"
+    ]
+   ]
+  },
+  {
+   "gap": 0.36,
+   "show": [
+    [
+     "But researchers in Sweden",
+     "But researchers *in Sweden*"
+    ],
+    [
+     "followed about a thousand people,",
+     "followed *about 1,000* people"
+    ],
+    [
+     "for a whole year.",
+     "for a *whole year*"
+    ]
+   ]
+  },
+  {
+   "gap": 0.24,
+   "show": [
+    [
+     "And plenty of them made it.",
+     "And plenty *made it*"
+    ]
+   ]
+  },
+  {
+   "gap": 0.36,
+   "show": [
+    [
+     "Now look at how they wrote it.",
+     "Now look at\n*how they wrote it*"
+    ]
+   ]
+  },
+  {
+   "gap": 0.36,
+   "show": [
+    [
+     "The ones who wrote, I will stop.",
+     "\"I will *stop\"*"
+    ],
+    [
+     "Forty-seven percent made it.",
+     "#47%|said they made it"
+    ]
+   ]
+  },
+  {
+   "gap": 0.36,
+   "show": [
+    [
+     "Same year. Same questions.",
+     "Same year. *Same questions*"
+    ],
+    [
+     "The ones who wrote, I will start.",
+     "\"I will *start\"*"
+    ]
+   ]
+  },
+  {
+   "gap": 0.62,
+   "show": [
+    [
+     "Fifty-nine percent.",
+     "#59%|said they made it"
+    ]
+   ]
+  },
+  {
+   "gap": 0.36,
+   "show": [
+    [
+     "Not magic.",
+     "Not *magic*"
+    ],
+    [
+     "A small edge.",
+     "A *small edge*"
+    ]
+   ]
+  },
+  {
+   "gap": 0.28,
+   "show": [
+    [
+     "Turn one line around.",
+     "*Turn one line* around"
+    ]
+   ]
+  },
+  {
+   "gap": 0.28,
+   "show": [
+    [
+     "No more phone in bed?",
+     "No more phone in bed?"
+    ],
+    [
+     "Put a book on the pillow.",
+     "*A book* on the pillow"
+    ]
+   ]
+  },
+  {
+   "gap": 0.36,
+   "show": [
+    [
+     "What are you starting?",
+     "What are you *starting?*"
+    ]
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "lines": [
+    0,
+    8
+   ],
+   "how": "Speak like a close friend who has just found out something good and wants to tell you: warm, awake, quick, a small smirk on the list in the beginning, then honestly curious. Natural and relaxed. Never sound like an advert."
+  },
+  {
+   "lines": [
+    9,
+    13
+   ],
+   "how": "Speak like a close friend who has just found out something good and wants to tell you right now: warm, sure, smiling, quick and light, no long pauses. The last question is meant honestly. Never sound like an advert."
+  }
+ ],
+ "music": {
+  "mood": "rise",
+  "lift": "L9",
+  "stop": 0.5,
+  "track": "windswept"
+ },
+ "share": {
+  "who": "friend -> the friend who writes the same resolution every January",
+  "says": "bro this is your list. every single year.",
+  "why": "us",
+  "at": 4.0
+ },
+ "watch": {
+  "question": "What is wrong with the way I write my resolution?",
+  "pays": 27.5
+ },
+ "facts": [
+  {
+   "say": "about 1,000 people (1,062 analysed) who made New Year's resolutions were followed for one year",
+   "source": "Oscarsson, Carlbring, Andersson, Rozental, PLOS ONE 2020",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7725288",
+   "checked": "2026-12-28"
+  },
+  {
+   "say": "goals about starting or doing something were successful more often than goals about stopping or avoiding something: 58.9 % against 47.1 %, self-reported",
+   "source": "Oscarsson, Carlbring, Andersson, Rozental, PLOS ONE 2020",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7725288",
+   "checked": "2026-12-28"
+  },
+  {
+   "say": "after one year 55 % of those who answered considered themselves successful",
+   "source": "Oscarsson, Carlbring, Andersson, Rozental, PLOS ONE 2020",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7725288",
+   "checked": "2026-12-28",
+   "in": "caption"
+  }
+ ],
+ "caption": "You're writing your resolution wrong. Turn one line around.\n\nNot \"no more phone in bed\". A book on the pillow.\n\nResearchers followed about 1,000 people in Sweden for a year. Goals about starting something worked for 59%, goals about stopping something for 47%. After a year, 55% of those who still answered said they had made it.\nTo be fair: people judged themselves and picked their own goals, so it is a link, not proof. And the famous line that everyone quits by February? We looked and found no study behind it.\nSource: Oscarsson et al., PLOS ONE, 2020.\n\nWhat are you starting?\n\nOur own film. Voice: AI.\n#newyear #resolutions #motivation #habits",
+ "crf": 18
+}

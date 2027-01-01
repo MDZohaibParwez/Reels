@@ -1,0 +1,725 @@
+{
+ "pause": 0.55,
+ "credit": "Barbara Butcher, ex-NYC death investigator\\NFiguring Out with Raj Shamani",
+ "credit_len": 3.2,
+ "hold": 1.7,
+ "sfx": [],
+ "src": "bu_q.mp4",
+ "audio": "bu.f32",
+ "words": "bu.words.json",
+ "bottom": 925,
+ "ranges": [
+  [
+   40.46,
+   43.0,
+   "keep"
+  ],
+  [
+   45.1,
+   47.74,
+   "keep"
+  ],
+  [
+   48.78,
+   50.46,
+   "keep"
+  ],
+  [
+   56.96,
+   58.8,
+   "keep"
+  ],
+  [
+   59.12,
+   62.12,
+   "keep"
+  ],
+  [
+   62.26,
+   63.96,
+   "keep"
+  ],
+  [
+   64.72,
+   68.45,
+   "keep"
+  ],
+  [
+   75.8,
+   78.14,
+   "keep"
+  ],
+  [
+   79.1,
+   82.8,
+   "keep"
+  ]
+ ],
+ "hook": "She studied 5,500 deaths. *Their last regret*",
+ "hook_end": 2.5,
+ "end": "Who do you *owe more time*?",
+ "gold": [
+  "regret",
+  "children",
+  "yell",
+  "difference",
+  "ball",
+  "worked",
+  "love"
+ ],
+ "fix": {
+  "oh": ""
+ },
+ "value": {
+  "takeaway": "Stop fighting over the small things at home, spend the time with the people you love while you can",
+  "said_at": 80.6,
+  "on_screen": "owe more time"
+ },
+ "share": {
+  "who": "parent -> partner or own parent who is always busy or always scolding",
+  "says": "we should be outside throwing the ball",
+  "why": "us",
+  "at": 66.5
+ },
+ "watch": {
+  "question": "What is the regret the dying all have?",
+  "pays": 76.3
+ },
+ "notes": [
+  {
+   "in": "caption",
+   "text": "Bronnie Ware, palliative nurse: 'I wish I hadn't worked so hard' was one of the five regrets she heard most",
+   "src": "Bronnie Ware, Regrets of the Dying (blog 2009); Mindful interview, https://www.mindful.org/no-regrets/"
+  }
+ ],
+ "shots": [
+  [
+   40.4,
+   41.3,
+   980,
+   "R",
+   -75,
+   {
+    "cy": 960
+   }
+  ],
+  [
+   41.3,
+   42.2,
+   520,
+   "R",
+   {
+    "cy": 1030
+   }
+  ],
+  [
+   42.2,
+   43.1,
+   980,
+   "R",
+   {
+    "cy": 960
+   }
+  ],
+  [
+   45.0,
+   47.8,
+   "mid",
+   "R"
+  ],
+  [
+   48.75,
+   50.5,
+   "close"
+  ],
+  [
+   56.9,
+   58.9,
+   "close"
+  ],
+  [
+   59.0,
+   62.2,
+   "close"
+  ],
+  [
+   62.2,
+   64.0,
+   "mid"
+  ],
+  [
+   64.6,
+   68.5,
+   "close"
+  ],
+  [
+   75.7,
+   78.2,
+   900,
+   {
+    "cy": 930
+   }
+  ],
+  [
+   79.0,
+   81.0,
+   "close",
+   "R"
+  ],
+  [
+   81.0,
+   82.9,
+   "close",
+   "R"
+  ]
+ ],
+ "music": {
+  "mood": "tender",
+  "track": "wounded",
+  "stop": [
+   16.68,
+   0.47
+  ],
+  "lift": 17.15
+ },
+ "size": 104,
+ "std": 56,
+ "frame": {
+  "topic": "what people regret when they are dying",
+  "why_now": "last days of the year: holidays at home, everybody counts what the year was spent on",
+  "who": "every parent, every child of a busy or strict parent",
+  "knows": "work is not everything (a saying they have heard)",
+  "question": "What do people really regret in their last minutes?"
+ },
+ "story": {
+  "kind": "storytelling",
+  "beats": [
+   {
+    "t": "00.0-02.5",
+    "beat": "hook",
+    "what": "the dead know the moment of infinite regret, title: what the dying regret in the last minutes"
+   },
+   {
+    "t": "02.5-06.9",
+    "beat": "context",
+    "what": "if dying takes a few minutes you think: this is it"
+   },
+   {
+    "t": "06.9-08.7",
+    "beat": "proof 1",
+    "what": "why didn't I play with my children"
+   },
+   {
+    "t": "08.7-13.4",
+    "beat": "proof 2",
+    "what": "why did I yell at them to clean their rooms, what difference did it make"
+   },
+   {
+    "t": "13.4-17.1",
+    "beat": "proof 3",
+    "what": "we should have been outside throwing a ball"
+   },
+   {
+    "t": "17.1-19.5",
+    "beat": "turn",
+    "what": "nobody ever died wishing they had worked more"
+   },
+   {
+    "t": "19.5-23.2",
+    "beat": "meaning",
+    "what": "they wish they had spent more time with the people they love"
+   },
+   {
+    "t": "23.2-24.9",
+    "beat": "question",
+    "what": "who do you owe more time?"
+   }
+  ],
+  "reveal": "nobody ever died and said I wish I worked more"
+ },
+ "ledger": [
+  {
+   "id": "C1",
+   "claim": "Barbara Butcher says the dead know the moment of infinite regret: why didn't I play with my children, why did I yell at them to clean their rooms; nobody ever died and said I wish I worked more, they wish they had spent more time with people they love",
+   "type": "quote",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=lgBLqo8TwgE"
+   ],
+   "safe": "her own words, cut from 7417-7463 s, order kept",
+   "note": "heard in the footage 28 Dec 2026; it is her view from her work, not a survey, so the caption calls it what she says"
+  },
+  {
+   "id": "C2",
+   "claim": "Barbara Butcher worked death investigations for the New York City Office of Chief Medical Examiner (1992-2015) and looked into some 5,500 deaths",
+   "type": "number",
+   "status": "verified",
+   "tier": "T1, T2",
+   "sources": [
+    "https://www.youtube.com/watch?v=lgBLqo8TwgE",
+    "https://magazine.columbia.edu/article/death-investigator-barbara-butcher-learns-live"
+   ],
+   "safe": "some 5,500 deaths as a New York City death investigator",
+   "note": "episode 288-296 s: host says more than 5,500 deaths, she says 'That's right'; Columbia Magazine (opened 28 Dec 2026): 'From 1992 to 2015 she worked on death investigations for the New York City Office of Chief Medical Examiner', 'some 5,500 deaths'"
+  },
+  {
+   "id": "C3",
+   "claim": "Palliative nurse Bronnie Ware wrote in 2009 about the regrets of the dying; 'I wish I hadn't worked so hard' was one of the five she heard most",
+   "type": "quote",
+   "status": "verified",
+   "tier": "T2",
+   "sources": [
+    "https://www.mindful.org/no-regrets/",
+    "https://en.wikipedia.org/wiki/The_Top_Five_Regrets_of_the_Dying"
+   ],
+   "safe": "one of the five regrets she heard most (her blog, 2009; what she saw, not a study)",
+   "note": "both pages opened 28 Dec 2026: Wikipedia names the 2009 blog post 'Regrets of the Dying' and lists regret 2 'I wish I hadn't worked so hard'; Mindful interview: 'The number two regret was I wish I hadn't worked so hard'. Opposite searched: the claim 'every male patient' is NOT on these pages, so it is not used; a 2018 study (Davidai, Gilovich, Emotion) calls her list anecdotal but in line with its results"
+  }
+ ],
+ "post": {
+  "episode": "FO575",
+  "source": "Raj Shamani, Figuring Out FO575 with Barbara Butcher (YouTube lgBLqo8TwgE), 7417-7463",
+  "caption": "In the last minutes, nobody wishes they had worked more. 🕊️\nBarbara Butcher looked into some 5,500 deaths as a New York City death investigator. What the dead know, she says: why didn't I play with my children? Why did I yell at them about their rooms?\nGood to know: palliative nurse Bronnie Ware wrote down what her dying patients regretted. 'I wish I hadn't worked so hard' was one of the five she heard most (her blog, 2009; what she saw, not a study).\nWho do you owe more time?\n\nBarbara Butcher on Figuring Out with Raj Shamani (episode 575)\n#regret #family #parenting #life",
+  "our_fact": [
+   "Bronnie Ware, palliative nurse, blog 'Regrets of the Dying' (2009): 'I wish I hadn't worked so hard' among the five most common regrets (https://en.wikipedia.org/wiki/The_Top_Five_Regrets_of_the_Dying, https://www.mindful.org/no-regrets/)"
+  ],
+  "dum": {
+   "line": "Why did I yell at them to clean their rooms all the time? What difference did it make?",
+   "feel": "a lump in the throat: every parent hears their own voice shouting about the room",
+   "retell": "A death investigator says the dying don't regret work, they regret yelling at their kids about clean rooms instead of playing ball with them.",
+   "person": "your own mother or father who was always working or always scolding, or your own child"
+  }
+ },
+ "checked": {
+  "mute_hook": "title 'What the dying regret in the last minutes' complete from the first picture; her face fills the frame with a raised finger, then medium, then big again in 0-3 s",
+  "synced": "second listener: 84 words, 82 heard the same, middle difference -0.03 s; the three first words that came 0.3 s early (If, Why, Instead) were measured on the sound and moved; 'you're / you are' and 'oh' (left out of the captions) checked by ear",
+  "thumbnail": "first picture: her face large with open eye and raised finger, title in two lines inside the safe zone",
+  "faces": "30 stills looked at: two cameras, skin the same after the tool's look; the show logo at the right edge in the last shot removed with a closer frame; mugs below cut away",
+  "names": "Barbara Butcher, ex-NYC death investigator, episode 575; 5,500 deaths confirmed by her in the talk (294 s) and by Columbia Magazine; Bronnie Ware 2009 opened on two pages",
+  "fair": "her words are her view from her work, the caption says so; the nurse's list is called what she saw, not a study; nobody is accused"
+ },
+ "words_used": [
+  {
+   "w": "the",
+   "s": 40.48,
+   "e": 40.72
+  },
+  {
+   "w": "moment",
+   "s": 40.72,
+   "e": 41.08
+  },
+  {
+   "w": "of",
+   "s": 41.08,
+   "e": 41.56
+  },
+  {
+   "w": "infinite",
+   "s": 41.56,
+   "e": 42.16
+  },
+  {
+   "w": "regret.",
+   "s": 42.16,
+   "e": 42.96
+  },
+  {
+   "w": "If",
+   "s": 45.36,
+   "e": 45.42
+  },
+  {
+   "w": "you're",
+   "s": 45.42,
+   "e": 45.7
+  },
+  {
+   "w": "dying",
+   "s": 45.7,
+   "e": 46.16
+  },
+  {
+   "w": "and",
+   "s": 46.16,
+   "e": 46.54
+  },
+  {
+   "w": "it",
+   "s": 46.54,
+   "e": 46.66
+  },
+  {
+   "w": "takes",
+   "s": 46.66,
+   "e": 46.88
+  },
+  {
+   "w": "a",
+   "s": 46.88,
+   "e": 47.1
+  },
+  {
+   "w": "few",
+   "s": 47.1,
+   "e": 47.26
+  },
+  {
+   "w": "minutes,",
+   "s": 47.26,
+   "e": 47.72
+  },
+  {
+   "w": "you",
+   "s": 48.8,
+   "e": 49.0
+  },
+  {
+   "w": "think,",
+   "s": 49.0,
+   "e": 49.3
+  },
+  {
+   "w": "oh,",
+   "s": 49.42,
+   "e": 49.6
+  },
+  {
+   "w": "this",
+   "s": 49.66,
+   "e": 49.9
+  },
+  {
+   "w": "is",
+   "s": 49.9,
+   "e": 50.08
+  },
+  {
+   "w": "it.",
+   "s": 50.08,
+   "e": 50.42
+  },
+  {
+   "w": "Why",
+   "s": 57.2,
+   "e": 57.3
+  },
+  {
+   "w": "didn't",
+   "s": 57.3,
+   "e": 57.54
+  },
+  {
+   "w": "I",
+   "s": 57.54,
+   "e": 57.78
+  },
+  {
+   "w": "play",
+   "s": 57.78,
+   "e": 58.02
+  },
+  {
+   "w": "with",
+   "s": 58.02,
+   "e": 58.22
+  },
+  {
+   "w": "my",
+   "s": 58.22,
+   "e": 58.48
+  },
+  {
+   "w": "children?",
+   "s": 58.48,
+   "e": 58.76
+  },
+  {
+   "w": "Why",
+   "s": 59.14,
+   "e": 59.32
+  },
+  {
+   "w": "did",
+   "s": 59.32,
+   "e": 59.5
+  },
+  {
+   "w": "I",
+   "s": 59.5,
+   "e": 59.64
+  },
+  {
+   "w": "yell",
+   "s": 59.64,
+   "e": 59.92
+  },
+  {
+   "w": "at",
+   "s": 59.92,
+   "e": 60.1
+  },
+  {
+   "w": "them",
+   "s": 60.1,
+   "e": 60.26
+  },
+  {
+   "w": "to",
+   "s": 60.26,
+   "e": 60.44
+  },
+  {
+   "w": "clean",
+   "s": 60.44,
+   "e": 60.72
+  },
+  {
+   "w": "their",
+   "s": 60.72,
+   "e": 60.98
+  },
+  {
+   "w": "rooms",
+   "s": 60.98,
+   "e": 61.3
+  },
+  {
+   "w": "all",
+   "s": 61.3,
+   "e": 61.6
+  },
+  {
+   "w": "the",
+   "s": 61.6,
+   "e": 61.78
+  },
+  {
+   "w": "time?",
+   "s": 61.78,
+   "e": 62.1
+  },
+  {
+   "w": "What",
+   "s": 62.28,
+   "e": 62.46
+  },
+  {
+   "w": "difference",
+   "s": 62.46,
+   "e": 63.06
+  },
+  {
+   "w": "did",
+   "s": 63.06,
+   "e": 63.36
+  },
+  {
+   "w": "it",
+   "s": 63.36,
+   "e": 63.54
+  },
+  {
+   "w": "make?",
+   "s": 63.54,
+   "e": 63.92
+  },
+  {
+   "w": "Instead",
+   "s": 64.98,
+   "e": 65.06
+  },
+  {
+   "w": "of",
+   "s": 65.06,
+   "e": 65.22
+  },
+  {
+   "w": "cleaning",
+   "s": 65.22,
+   "e": 65.42
+  },
+  {
+   "w": "their",
+   "s": 65.42,
+   "e": 65.7
+  },
+  {
+   "w": "rooms,",
+   "s": 65.7,
+   "e": 66.0
+  },
+  {
+   "w": "we",
+   "s": 66.04,
+   "e": 66.22
+  },
+  {
+   "w": "should",
+   "s": 66.22,
+   "e": 66.38
+  },
+  {
+   "w": "have",
+   "s": 66.38,
+   "e": 66.46
+  },
+  {
+   "w": "been",
+   "s": 66.46,
+   "e": 66.58
+  },
+  {
+   "w": "outside",
+   "s": 66.58,
+   "e": 67.04
+  },
+  {
+   "w": "throwing",
+   "s": 67.04,
+   "e": 67.38
+  },
+  {
+   "w": "a",
+   "s": 67.38,
+   "e": 67.62
+  },
+  {
+   "w": "ball.",
+   "s": 67.62,
+   "e": 67.88
+  },
+  {
+   "w": "Nobody",
+   "s": 75.82,
+   "e": 76.02
+  },
+  {
+   "w": "ever",
+   "s": 76.02,
+   "e": 76.34
+  },
+  {
+   "w": "died",
+   "s": 76.34,
+   "e": 76.68
+  },
+  {
+   "w": "and",
+   "s": 76.68,
+   "e": 76.9
+  },
+  {
+   "w": "said,",
+   "s": 76.9,
+   "e": 77.08
+  },
+  {
+   "w": "oh,",
+   "s": 77.2,
+   "e": 77.22
+  },
+  {
+   "w": "I",
+   "s": 77.22,
+   "e": 77.34
+  },
+  {
+   "w": "wish",
+   "s": 77.34,
+   "e": 77.46
+  },
+  {
+   "w": "I",
+   "s": 77.46,
+   "e": 77.62
+  },
+  {
+   "w": "worked",
+   "s": 77.62,
+   "e": 77.82
+  },
+  {
+   "w": "more.",
+   "s": 77.82,
+   "e": 78.12
+  },
+  {
+   "w": "No,",
+   "s": 79.12,
+   "e": 79.42
+  },
+  {
+   "w": "they",
+   "s": 79.64,
+   "e": 79.74
+  },
+  {
+   "w": "say,",
+   "s": 79.74,
+   "e": 80.0
+  },
+  {
+   "w": "oh,",
+   "s": 80.12,
+   "e": 80.32
+  },
+  {
+   "w": "I",
+   "s": 80.44,
+   "e": 80.54
+  },
+  {
+   "w": "wish",
+   "s": 80.54,
+   "e": 80.78
+  },
+  {
+   "w": "I",
+   "s": 80.78,
+   "e": 80.98
+  },
+  {
+   "w": "had",
+   "s": 80.98,
+   "e": 81.1
+  },
+  {
+   "w": "spent",
+   "s": 81.1,
+   "e": 81.28
+  },
+  {
+   "w": "more",
+   "s": 81.28,
+   "e": 81.52
+  },
+  {
+   "w": "time",
+   "s": 81.52,
+   "e": 81.78
+  },
+  {
+   "w": "with",
+   "s": 81.78,
+   "e": 81.94
+  },
+  {
+   "w": "people",
+   "s": 81.94,
+   "e": 82.26
+  },
+  {
+   "w": "I",
+   "s": 82.26,
+   "e": 82.48
+  },
+  {
+   "w": "love.",
+   "s": 82.48,
+   "e": 82.76
+  }
+ ],
+ "again": "1. bring the piece of the talk named in post.source with vps_jobs.json (same start second, so that the times fit)  2. save words_used as the file named in words  3. podcast.py make THIS.json OUT.mp4 --clean"
+}

@@ -1,0 +1,572 @@
+{
+ "pause": 0.55,
+ "credit": "Aliia Roza\\NFiguring Out with Raj Shamani",
+ "credit_len": 3.2,
+ "hold": 1.7,
+ "sfx": [],
+ "src": "roza_q.mp4",
+ "audio": "roz.f32",
+ "words": "roz.words.json",
+ "ranges": [
+  [
+   41.55,
+   43.42,
+   "keep"
+  ],
+  [
+   44.78,
+   46.12,
+   "keep"
+  ],
+  [
+   63.6,
+   66.42,
+   "keep"
+  ],
+  [
+   72.12,
+   74.92,
+   "keep"
+  ],
+  [
+   76.45,
+   77.64,
+   "keep"
+  ],
+  [
+   83.42,
+   84.33,
+   "keep"
+  ],
+  [
+   85.1,
+   87.0,
+   "keep"
+  ],
+  [
+   91.88,
+   93.12,
+   "keep"
+  ],
+  [
+   95.6,
+   96.5,
+   "keep"
+  ]
+ ],
+ "hook": "First love. Then silence. Then *a lie*",
+ "hook_end": 3.1,
+ "end": "Did they really *lose the phone?*",
+ "gold": [
+  "disappears.",
+  "eat,",
+  "work,",
+  "find",
+  "sorry,",
+  "strategy."
+ ],
+ "value": {
+  "takeaway": "If somebody disappears and comes back with a story twice, judge the pattern and stop asking about the story",
+  "said_at": 95.7,
+  "on_screen": "lose the phone"
+ },
+ "share": {
+  "who": "friend -> the friend who waits for a message again",
+  "says": "this is exactly him",
+  "why": "us",
+  "at": 91.9
+ },
+ "watch": {
+  "question": "Where did the person go?",
+  "pays": 95.6
+ },
+ "notes": [
+  {
+   "in": "caption",
+   "text": "Brain scans of 15 people just left by someone they still loved",
+   "src": "Fisher et al., J Neurophysiol 2010, https://pubmed.ncbi.nlm.nih.gov/20445032/"
+  }
+ ],
+ "shots": [
+  [
+   41.5,
+   42.1,
+   980,
+   "R",
+   {
+    "cy": 980
+   }
+  ],
+  [
+   42.1,
+   42.8,
+   505,
+   "R",
+   -82,
+   {}
+  ],
+  [
+   42.8,
+   43.5,
+   980,
+   "R",
+   {
+    "cy": 980
+   }
+  ],
+  [
+   44.7,
+   45.4,
+   505,
+   "R",
+   -84,
+   {}
+  ],
+  [
+   45.4,
+   46.2,
+   980,
+   "R",
+   {
+    "cy": 980
+   }
+  ],
+  [
+   63.5,
+   65.08,
+   "mid",
+   {
+    "bottom": 687
+   }
+  ],
+  [
+   65.08,
+   66.5,
+   "close",
+   {
+    "bottom": 645
+   }
+  ],
+  [
+   72.0,
+   73.2,
+   "mid",
+   "R",
+   -3,
+   {
+    "bottom": 746
+   }
+  ],
+  [
+   73.2,
+   75.0,
+   "close",
+   "R",
+   {
+    "bottom": 699
+   }
+  ],
+  [
+   76.4,
+   77.8,
+   "mid",
+   "R",
+   {
+    "bottom": 746
+   }
+  ],
+  [
+   83.3,
+   85.0,
+   "mid",
+   {
+    "bottom": 713
+   }
+  ],
+  [
+   85.0,
+   87.1,
+   "close",
+   {
+    "bottom": 628
+   }
+  ],
+  [
+   91.8,
+   93.2,
+   "mid",
+   {
+    "bottom": 685
+   }
+  ],
+  [
+   95.5,
+   96.6,
+   "close",
+   {
+    "bottom": 628
+   }
+  ]
+ ],
+ "music": {
+  "mood": "tender",
+  "track": "heartbreaking",
+  "stop": [
+   13.35,
+   0.4
+  ],
+  "lift": 13.8
+ },
+ "size": 104,
+ "frame": {
+  "topic": "love bombing: a flood of love, then silence, then an excuse",
+  "why_now": "wedding season and year end, old messages come back",
+  "who": "everybody who once waited for a message",
+  "knows": "they were busy or had bad luck",
+  "question": "Is this love or a pattern?"
+ },
+ "story": {
+  "kind": "knowledge",
+  "beats": [
+   {
+    "t": "00.0-03.2",
+    "beat": "hook",
+    "what": "you get used to it, then the person just disappears"
+   },
+   {
+    "t": "03.2-06.0",
+    "beat": "context",
+    "what": "you only think about this person, cannot eat, cannot work"
+   },
+   {
+    "t": "06.0-08.5",
+    "beat": "proof 1",
+    "what": "you try to find them and you can't"
+   },
+   {
+    "t": "08.5-13.8",
+    "beat": "proof 2",
+    "what": "then they come back: I'm so sorry, I lost my phone"
+   },
+   {
+    "t": "13.8-14.8",
+    "beat": "meaning",
+    "what": "it's a strategy"
+   }
+  ],
+  "reveal": "it's a strategy"
+ },
+ "ledger": [
+  {
+   "id": "C1",
+   "claim": "A manipulator gives a flood of love, disappears, comes back with an excuse, and it is a strategy",
+   "type": "opinion",
+   "status": "partly",
+   "tier": "T3",
+   "sources": [
+    "https://www.youtube.com/watch?v=NGV5S9j_oL4"
+   ],
+   "safe": "Aliia Roza calls it a strategy of manipulators",
+   "note": "1049-1157 s; her view from her own story; she says he or she"
+  },
+  {
+   "id": "C2",
+   "claim": "Aliia Roza was trained as a Russian spy",
+   "type": "event",
+   "status": "partly",
+   "tier": "T3",
+   "sources": [
+    "https://www.youtube.com/watch?v=NGV5S9j_oL4"
+   ],
+   "safe": "who says she was trained as a Russian spy",
+   "note": "her own account, so the caption says 'says'"
+  },
+  {
+   "id": "C3",
+   "claim": "Brain scans of 15 people who had just been left and were still in love showed activity in regions tied to craving",
+   "type": "number",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/20445032",
+    "https://www.eurekalert.org/news-releases/757655"
+   ],
+   "safe": "In a 2010 study of 15 people who had just been left, looking at the ex lit up brain regions linked to craving",
+   "note": "Fisher et al., J Neurophysiol 104:51-60; 10 women, 5 men; small study"
+  }
+ ],
+ "post": {
+  "episode": "FO523",
+  "source": "Raj Shamani, Figuring Out FO523 with Aliia Roza (YouTube NGV5S9j_oL4), 1081-1137",
+  "caption": "First so much love. Then silence. Then \"sorry, I lost my phone\". 💔\nAliia Roza, who says she was trained as a Russian spy, calls it what it is: a strategy.\nWhy it hurts so much: in a 2010 study of 15 people who had just been left, seeing a photo of the ex lit up brain regions linked to craving (Journal of Neurophysiology).\nNot every silence is a game. But when it happens again and again, look at the pattern, not at the excuse.\nWhat was the worst excuse you ever got?\n\nAliia Roza on Figuring Out with Raj Shamani (episode 523)\n#heartbreak #breakup #love #relationships",
+  "our_fact": [
+   "15 people recently rejected in love, fMRI, regions of craving active (Fisher et al., J Neurophysiol 2010, https://pubmed.ncbi.nlm.nih.gov/20445032)"
+  ],
+  "dum": {
+   "line": "You get used to it, then the person just disappears.",
+   "feel": "a stab: you see one name before you",
+   "retell": "They flood you with love, vanish, come back with 'I lost my phone', and it is a strategy.",
+   "person": "the friend who still waits for that one message"
+  }
+ },
+ "checked": {
+  "mute_hook": "title 'First love. Then silence. Then a lie' complete in the first picture over her big face",
+  "synced": "words from the sound, listened again by the second pass",
+  "thumbnail": "first picture: her face big, red hair on blue, title in two lines",
+  "faces": "stills of every shot looked at: only her face, no logo, no pop-up of the show, skin natural",
+  "names": "Aliia Roza, episode 523; study of 2010 seen on PubMed and in the society's own press release",
+  "fair": "cut keeps her order; she says he or she; the caption calls it her view and says that not every silence is a game"
+ },
+ "grade": {
+  "gamma": 1.16,
+  "sat": 0.98
+ },
+ "words_used": [
+  {
+   "w": "you",
+   "s": 41.6,
+   "e": 41.82
+  },
+  {
+   "w": "already",
+   "s": 41.82,
+   "e": 42.06
+  },
+  {
+   "w": "get",
+   "s": 42.06,
+   "e": 42.36
+  },
+  {
+   "w": "used",
+   "s": 42.36,
+   "e": 42.64
+  },
+  {
+   "w": "to",
+   "s": 42.64,
+   "e": 42.94
+  },
+  {
+   "w": "it,",
+   "s": 42.94,
+   "e": 43.46
+  },
+  {
+   "w": "the",
+   "s": 44.82,
+   "e": 45.0
+  },
+  {
+   "w": "person",
+   "s": 45.0,
+   "e": 45.26
+  },
+  {
+   "w": "just",
+   "s": 45.26,
+   "e": 45.5
+  },
+  {
+   "w": "disappears.",
+   "s": 45.5,
+   "e": 46.04
+  },
+  {
+   "w": "you",
+   "s": 63.64,
+   "e": 63.78
+  },
+  {
+   "w": "only",
+   "s": 63.78,
+   "e": 63.94
+  },
+  {
+   "w": "think",
+   "s": 63.94,
+   "e": 64.22
+  },
+  {
+   "w": "about",
+   "s": 64.22,
+   "e": 64.48
+  },
+  {
+   "w": "this",
+   "s": 64.48,
+   "e": 64.7
+  },
+  {
+   "w": "person.",
+   "s": 64.7,
+   "e": 65.0
+  },
+  {
+   "w": "You",
+   "s": 65.14,
+   "e": 65.18
+  },
+  {
+   "w": "cannot",
+   "s": 65.18,
+   "e": 65.4
+  },
+  {
+   "w": "eat,",
+   "s": 65.4,
+   "e": 65.62
+  },
+  {
+   "w": "you",
+   "s": 65.76,
+   "e": 65.8
+  },
+  {
+   "w": "cannot",
+   "s": 65.8,
+   "e": 66.06
+  },
+  {
+   "w": "work,",
+   "s": 66.06,
+   "e": 66.36
+  },
+  {
+   "w": "you",
+   "s": 72.16,
+   "e": 72.32
+  },
+  {
+   "w": "try",
+   "s": 72.32,
+   "e": 72.58
+  },
+  {
+   "w": "to",
+   "s": 72.58,
+   "e": 72.94
+  },
+  {
+   "w": "find",
+   "s": 72.94,
+   "e": 73.46
+  },
+  {
+   "w": "this",
+   "s": 73.46,
+   "e": 73.68
+  },
+  {
+   "w": "person",
+   "s": 73.68,
+   "e": 73.96
+  },
+  {
+   "w": "and",
+   "s": 73.96,
+   "e": 74.12
+  },
+  {
+   "w": "you",
+   "s": 74.12,
+   "e": 74.3
+  },
+  {
+   "w": "can't.",
+   "s": 74.3,
+   "e": 74.96
+  },
+  {
+   "w": "this",
+   "s": 76.5,
+   "e": 76.96
+  },
+  {
+   "w": "manipulator",
+   "s": 76.96,
+   "e": 77.66
+  },
+  {
+   "w": "would",
+   "s": 83.46,
+   "e": 83.78
+  },
+  {
+   "w": "come",
+   "s": 83.78,
+   "e": 83.98
+  },
+  {
+   "w": "back",
+   "s": 83.98,
+   "e": 84.3
+  },
+  {
+   "w": "say,",
+   "s": 85.12,
+   "e": 85.58
+  },
+  {
+   "w": "oh,",
+   "s": 85.9,
+   "e": 85.98
+  },
+  {
+   "w": "I'm",
+   "s": 85.98,
+   "e": 86.16
+  },
+  {
+   "w": "so",
+   "s": 86.16,
+   "e": 86.38
+  },
+  {
+   "w": "sorry,",
+   "s": 86.38,
+   "e": 86.92
+  },
+  {
+   "w": "I",
+   "s": 91.92,
+   "e": 92.32
+  },
+  {
+   "w": "lost",
+   "s": 92.32,
+   "e": 92.52
+  },
+  {
+   "w": "my",
+   "s": 92.52,
+   "e": 92.82
+  },
+  {
+   "w": "phone",
+   "s": 92.82,
+   "e": 93.1
+  },
+  {
+   "w": "or",
+   "s": 93.1,
+   "e": 93.24
+  },
+  {
+   "w": "it's",
+   "s": 95.64,
+   "e": 95.84
+  },
+  {
+   "w": "a",
+   "s": 95.84,
+   "e": 95.92
+  },
+  {
+   "w": "strategy.",
+   "s": 95.92,
+   "e": 96.38
+  }
+ ],
+ "again": "1. bring the piece of the talk named in post.source with vps_jobs.json (same start second, so that the times fit)  2. save words_used as the file named in words  3. podcast.py make THIS.json OUT.mp4 --clean"
+}

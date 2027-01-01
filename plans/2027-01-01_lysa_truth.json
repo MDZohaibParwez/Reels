@@ -1,0 +1,569 @@
+{
+ "pause": 0.55,
+ "credit": "Lysa TerKeurst\\NProverbs 31 Ministries (CC BY)",
+ "credit_len": 3.2,
+ "hold": 1.7,
+ "sfx": [],
+ "src": "src.mp4",
+ "audio": "ly.f32",
+ "words": "ly.words.json",
+ "std": 56,
+ "size": 104,
+ "ranges": [
+  [
+   9.5,
+   11.1
+  ],
+  [
+   44.7,
+   46.76
+  ],
+  [
+   47.2,
+   49.1
+  ],
+  [
+   50.56,
+   51.95
+  ],
+  [
+   52.45,
+   55.1
+  ],
+  [
+   67.15,
+   74.6
+  ]
+ ],
+ "hook": "Don't let the liar *define you*",
+ "hook_end": 3.0,
+ "end": "Whose words still *live in your head?*",
+ "gold": [
+  "enough",
+  "betrayed",
+  "lied",
+  "gaslit",
+  "justify",
+  "most",
+  "truth"
+ ],
+ "value": {
+  "takeaway": "Never take the word of the person who lied to you the most as the truth about you: stop repeating his lines about yourself",
+  "said_at": 71.0,
+  "on_screen": "define you"
+ },
+ "share": {
+  "who": "friend -> the friend who still repeats what her ex said about her",
+  "says": "stop believing the one who lied to you",
+  "why": "us",
+  "at": 71.0
+ },
+ "watch": {
+  "question": "Why was I not good enough for him?",
+  "pays": 71.0
+ },
+ "shots": [
+  [
+   9.4,
+   10.2,
+   980,
+   "L",
+   {
+    "cy": 960
+   }
+  ],
+  [
+   10.2,
+   11.3,
+   560,
+   "L",
+   {
+    "cy": 1030
+   }
+  ],
+  [
+   44.5,
+   45.6,
+   980,
+   "L",
+   {
+    "cy": 960
+   }
+  ],
+  [
+   45.6,
+   46.9,
+   560,
+   "L",
+   {
+    "cy": 1030
+   }
+  ],
+  [
+   47.1,
+   49.2,
+   "close",
+   "L",
+   {}
+  ],
+  [
+   50.4,
+   52.1,
+   700,
+   "L",
+   {}
+  ],
+  [
+   52.3,
+   55.3,
+   "close",
+   "L",
+   {}
+  ],
+  [
+   67.0,
+   70.6,
+   700,
+   "L",
+   {}
+  ],
+  [
+   70.6,
+   74.8,
+   "close",
+   "L",
+   {}
+  ]
+ ],
+ "music": {
+  "mood": "tender",
+  "track": "rains",
+  "stop": [
+   14.85,
+   0.45
+  ],
+  "lift": 15.3
+ },
+ "notes": [
+  {
+   "in": "caption",
+   "text": "In 2023 the US recorded 672,502 divorces, counting only the 45 states that report them",
+   "src": "CDC / NCHS FastStats, https://www.cdc.gov/nchs/fastats/marriage-divorce.htm"
+  }
+ ],
+ "swell": -3.5,
+ "frame": {
+  "topic": "believing what the person who betrayed you said about you",
+  "why_now": "year end, people carry an ex's words into the new year",
+  "who": "everyone who was lied to, cheated on or gaslit and still asks why they were not enough",
+  "knows": "the lines he said about them, and they believe them",
+  "question": "Why do I still believe what the person who lied to me said about me?"
+ },
+ "story": {
+  "kind": "storytelling",
+  "beats": [
+   {
+    "t": "00.0-01.8",
+    "beat": "hook",
+    "what": "Why was I not good enough for him?"
+   },
+   {
+    "t": "01.8-06.1",
+    "beat": "context",
+    "what": "if you've been in a situation where your spouse"
+   },
+   {
+    "t": "06.1-07.6",
+    "beat": "proof 1",
+    "what": "has betrayed you"
+   },
+   {
+    "t": "07.6-10.5",
+    "beat": "proof 2",
+    "what": "lied to you over and over, gaslit you"
+   },
+   {
+    "t": "10.5-15.3",
+    "beat": "turn",
+    "what": "why in the world would you let the very person who has probably lied to you the most"
+   },
+   {
+    "t": "15.3-18.0",
+    "beat": "meaning",
+    "what": "be any kind of a voice of truth in your life?"
+   },
+   {
+    "t": "18.0-19.8",
+    "beat": "question",
+    "what": "Whose words still live in your head?"
+   }
+  ],
+  "reveal": "be any kind of a voice of truth in your life"
+ },
+ "ledger": [
+  {
+   "id": "C1",
+   "claim": "Lysa TerKeurst asks 'Why was I not good enough for him?' as the question that circles after an unwanted divorce, and says: if your spouse or ex-spouse has betrayed you, lied to you over and over, gaslit you, why in the world would you let the very person who has probably lied to you the most be any kind of a voice of truth in your life",
+   "type": "quote",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=lyf4K2iUkEE"
+   ],
+   "safe": "Lysa TerKeurst: 'why in the world would you let the very person who has probably lied to you the most be any kind of a voice of truth in your life?'",
+   "note": "Proverbs 31 Ministries, Therapy & Theology, YouTube lyf4K2iUkEE: 9-11 s (the question she names at the start of the episode) and 507-537 s (said to the viewer). Left out without changing the meaning: 'or ex-spouse', 'spoken things that needed to be part of his narrative about you to justify his behavior', 'I just wanna encourage you by saying'"
+  },
+  {
+   "id": "C2",
+   "claim": "Lysa TerKeurst is an American author and speaker, president of Proverbs 31 Ministries; in January 2022 she announced she had decided to end her marriage",
+   "type": "event",
+   "status": "partly",
+   "tier": "T2",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Lysa_TerKeurst"
+   ],
+   "safe": "American author Lysa TerKeurst, who ended her own marriage in 2022",
+   "note": "Wikipedia page opened 31 Dec 2026 (American speaker and author, native of Tallahassee, Florida; January 2022 announcement). Search results of CBN, Christian Post, Crosswalk say the same (seen as snippets only). The caption names no one else and repeats no allegation"
+  },
+  {
+   "id": "C3",
+   "claim": "In 2023 the US recorded 672,502 divorces in the 45 reporting states and D.C. (provisional), a divorce rate of 2.4 per 1,000 population",
+   "type": "number",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.cdc.gov/nchs/fastats/marriage-divorce.htm"
+   ],
+   "safe": "in 2023 the US counted 672,502 divorces, and that is only the 45 states that report them",
+   "note": "CDC / NCHS FastStats page opened 31 Dec 2026 (provisional 2023). Opposite checked: some states, California among them, do not report, so the real number is higher"
+  }
+ ],
+ "post": {
+  "episode": "cc-lysaenough",
+  "source": "Proverbs 31 Ministries with Lysa TerKeurst, Why Wasn't I Enough for My Spouse? (YouTube lyf4K2iUkEE), 9-11 + 507-537",
+  "licence": "CC BY: YES, listed under YouTube's Creative Commons filter (cc_find.py proof lyf4K2iUkEE, 31 Dec 2026)",
+  "caption": "\"Why would you let the person who lied to you the most be a voice of truth in your life?\" 💔\nLysa TerKeurst ended her own marriage in 2022. After an unwanted divorce, one question keeps circling: why was I not good enough for him? Her answer to everyone who was betrayed, lied to over and over, gaslit: stop taking his words about you as the truth.\nGood to know: in 2023 the US counted 672,502 divorces, and that is only the 45 states that report them (CDC).\nWhose words still live in your head?\n\nClip from: Proverbs 31 Ministries with Lysa TerKeurst, \"Why Wasn't I Enough for My Spouse? | Therapy & Theology #divorce #gaslighting\", YouTube, CC BY, edited\n#heartbreak #divorce #betrayal #healing",
+  "slot": "2027-01-01 22:52",
+  "our_fact": [
+   "In 2023 the US recorded 672,502 divorces in the 45 reporting states and D.C. (CDC/NCHS FastStats, https://www.cdc.gov/nchs/fastats/marriage-divorce.htm)"
+  ],
+  "dum": {
+   "line": "Why in the world would you let the very person who has probably lied to you the most be any kind of a voice of truth in your life?",
+   "feel": "a stop: you still repeat his sentence about you in your head",
+   "retell": "She asks: why do you still believe what the man who lied to you the most said about you?",
+   "person": "the friend who still says she was not enough for him"
+  },
+  "topic_gate": {
+   "speaker": "woman",
+   "theme": "lied_to",
+   "english": true,
+   "whose": "viewer"
+  },
+  "usa": {
+   "who": "American author and speaker, president of Proverbs 31 Ministries (born in Tallahassee, Florida)",
+   "proof": "https://en.wikipedia.org/wiki/Lysa_TerKeurst"
+  }
+ },
+ "grade": {
+  "bright": 0.0,
+  "contrast": 1.06,
+  "gamma": 1.0,
+  "sat": 1.18
+ },
+ "checked": {
+  "mute_hook": "title 'Don't let the liar define you' (three written: this one, 'He lied the most. Don't believe him', 'Not enough for him? He lied'; test audience 32.9 / 33.4 / 42.7) stands complete from the first picture over her big face, keyword yellow",
+  "synced": "words from the sound; every cut point checked by a second model on the source ('where your spouse', 'has betrayed you' without the tail of 'ex-spouse'); second listener on the finished film: 57 of 57 the same, middle -0.01 s",
+  "thumbnail": "first picture: her face fills the frame, mouth open on 'Why', eyes closed for the first quarter second (she closes them as she asks the question; open from 0.25 s) - an honest weak point, title above",
+  "faces": "stills of 9 moments: only her, single close camera; the man at the right edge of the source (Jim Cress) is kept out of every crop ('L' in every shot); the name plate of the show (lower third at 1-9 s of the episode) lies below every crop; colour a little warmer and more saturated by hand (the test audience found it pale), skin looked at",
+  "names": "Lysa TerKeurst: Wikipedia page opened (American author and speaker, Tallahassee, Florida, Proverbs 31 Ministries, January 2022 end of her marriage); CDC FastStats opened for the 2023 divorce count; licence proof by cc_find",
+  "fair": "she speaks to the viewer about betrayal in general; nobody is named, no allegation about her former husband is repeated in reel or caption; 'or ex-spouse' and 'his narrative to justify his behavior' cut without changing her meaning"
+ },
+ "words_used": [
+  {
+   "w": "Why",
+   "s": 9.58,
+   "e": 9.6
+  },
+  {
+   "w": "was",
+   "s": 9.6,
+   "e": 9.76
+  },
+  {
+   "w": "I",
+   "s": 9.76,
+   "e": 9.9
+  },
+  {
+   "w": "not",
+   "s": 9.9,
+   "e": 10.06
+  },
+  {
+   "w": "good",
+   "s": 10.06,
+   "e": 10.24
+  },
+  {
+   "w": "enough",
+   "s": 10.24,
+   "e": 10.48
+  },
+  {
+   "w": "for",
+   "s": 10.48,
+   "e": 10.68
+  },
+  {
+   "w": "him?",
+   "s": 10.68,
+   "e": 10.9
+  },
+  {
+   "w": "If",
+   "s": 44.76,
+   "e": 45.02
+  },
+  {
+   "w": "you've",
+   "s": 45.02,
+   "e": 45.26
+  },
+  {
+   "w": "been",
+   "s": 45.26,
+   "e": 45.38
+  },
+  {
+   "w": "in",
+   "s": 45.38,
+   "e": 45.52
+  },
+  {
+   "w": "a",
+   "s": 45.52,
+   "e": 45.7
+  },
+  {
+   "w": "situation",
+   "s": 45.7,
+   "e": 46.34
+  },
+  {
+   "w": "where",
+   "s": 46.34,
+   "e": 47.6
+  },
+  {
+   "w": "your",
+   "s": 47.6,
+   "e": 48.6
+  },
+  {
+   "w": "spouse",
+   "s": 48.6,
+   "e": 49.16
+  },
+  {
+   "w": "has",
+   "s": 50.54,
+   "e": 50.98
+  },
+  {
+   "w": "betrayed",
+   "s": 50.98,
+   "e": 51.7
+  },
+  {
+   "w": "you,",
+   "s": 51.7,
+   "e": 52.16
+  },
+  {
+   "w": "lied",
+   "s": 52.5,
+   "e": 52.84
+  },
+  {
+   "w": "to",
+   "s": 52.84,
+   "e": 53.06
+  },
+  {
+   "w": "you",
+   "s": 53.06,
+   "e": 53.22
+  },
+  {
+   "w": "over",
+   "s": 53.22,
+   "e": 53.52
+  },
+  {
+   "w": "and",
+   "s": 53.52,
+   "e": 53.68
+  },
+  {
+   "w": "over,",
+   "s": 53.68,
+   "e": 54.0
+  },
+  {
+   "w": "gaslit",
+   "s": 54.38,
+   "e": 54.76
+  },
+  {
+   "w": "you,",
+   "s": 54.76,
+   "e": 55.18
+  },
+  {
+   "w": "why",
+   "s": 67.24,
+   "e": 67.62
+  },
+  {
+   "w": "in",
+   "s": 67.62,
+   "e": 67.78
+  },
+  {
+   "w": "the",
+   "s": 67.78,
+   "e": 67.92
+  },
+  {
+   "w": "world",
+   "s": 67.92,
+   "e": 68.26
+  },
+  {
+   "w": "would",
+   "s": 68.26,
+   "e": 68.58
+  },
+  {
+   "w": "you",
+   "s": 68.58,
+   "e": 68.8
+  },
+  {
+   "w": "let",
+   "s": 68.8,
+   "e": 69.06
+  },
+  {
+   "w": "the",
+   "s": 69.06,
+   "e": 69.3
+  },
+  {
+   "w": "very",
+   "s": 69.3,
+   "e": 69.52
+  },
+  {
+   "w": "person",
+   "s": 69.52,
+   "e": 69.96
+  },
+  {
+   "w": "who",
+   "s": 69.96,
+   "e": 70.22
+  },
+  {
+   "w": "has",
+   "s": 70.22,
+   "e": 70.34
+  },
+  {
+   "w": "probably",
+   "s": 70.34,
+   "e": 70.66
+  },
+  {
+   "w": "lied",
+   "s": 70.66,
+   "e": 71.04
+  },
+  {
+   "w": "to",
+   "s": 71.04,
+   "e": 71.28
+  },
+  {
+   "w": "you",
+   "s": 71.28,
+   "e": 71.44
+  },
+  {
+   "w": "the",
+   "s": 71.44,
+   "e": 71.56
+  },
+  {
+   "w": "most",
+   "s": 71.56,
+   "e": 71.96
+  },
+  {
+   "w": "be",
+   "s": 71.96,
+   "e": 72.34
+  },
+  {
+   "w": "any",
+   "s": 72.34,
+   "e": 72.68
+  },
+  {
+   "w": "kind",
+   "s": 72.68,
+   "e": 72.92
+  },
+  {
+   "w": "of",
+   "s": 72.92,
+   "e": 73.1
+  },
+  {
+   "w": "a",
+   "s": 73.1,
+   "e": 73.22
+  },
+  {
+   "w": "voice",
+   "s": 73.22,
+   "e": 73.4
+  },
+  {
+   "w": "of",
+   "s": 73.4,
+   "e": 73.6
+  },
+  {
+   "w": "truth",
+   "s": 73.6,
+   "e": 73.8
+  },
+  {
+   "w": "in",
+   "s": 73.8,
+   "e": 74.04
+  },
+  {
+   "w": "your",
+   "s": 74.04,
+   "e": 74.16
+  },
+  {
+   "w": "life?",
+   "s": 74.16,
+   "e": 74.5
+  }
+ ],
+ "again": "1. bring the piece of the talk named in post.source with vps_jobs.json (same start second, so that the times fit)  2. save words_used as the file named in words  3. podcast.py make THIS.json OUT.mp4 --clean"
+}

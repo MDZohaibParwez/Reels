@@ -1,0 +1,622 @@
+{
+ "pause": 0.55,
+ "credit": "Shefali Shah, actress\\NFiguring Out with Raj Shamani",
+ "credit_len": 3.2,
+ "hold": 1.7,
+ "sfx": [],
+ "src": "sst_q.mp4",
+ "audio": "sst.f32",
+ "words": "sst.words.json",
+ "std": 56,
+ "size": 104,
+ "ranges": [
+  [
+   38.62,
+   39.52,
+   "keep"
+  ],
+  [
+   41.45,
+   44.72
+  ],
+  [
+   46.62,
+   47.82,
+   "keep"
+  ],
+  [
+   65.07,
+   66.72
+  ],
+  [
+   67.84,
+   69.52
+  ],
+  [
+   87.9,
+   91.62
+  ],
+  [
+   92.83,
+   96.42,
+   "keep"
+  ]
+ ],
+ "hook": "He loved me. Then told me *to change*",
+ "hook_end": 3.2,
+ "end": "Did someone try to *change you?*",
+ "gold": [
+  "shrink.",
+  "believing",
+  "thinner,",
+  "thin",
+  "body,",
+  "standards",
+  "love",
+  "mad?"
+ ],
+ "value": {
+  "takeaway": "If someone keeps trying to change you, ask why they fell in love with you",
+  "said_at": 95.0,
+  "on_screen": "change you"
+ },
+ "share": {
+  "who": "friend -> the friend whose partner keeps telling her she is not enough",
+  "says": "this is you, you are not the problem",
+  "why": "us",
+  "at": 95.0
+ },
+ "watch": {
+  "question": "Why was she told to see a shrink?",
+  "pays": 95.0
+ },
+ "shots": [
+  [
+   38.55,
+   39.6,
+   980,
+   {
+    "cy": 960
+   }
+  ],
+  [
+   41.25,
+   42.5,
+   505,
+   {
+    "cy": 1030
+   }
+  ],
+  [
+   42.5,
+   43.9,
+   980,
+   {
+    "cy": 960
+   }
+  ],
+  [
+   43.9,
+   45.0,
+   "close",
+   {}
+  ],
+  [
+   46.35,
+   48.1,
+   "mid",
+   -150,
+   {}
+  ],
+  [
+   64.75,
+   67.0,
+   "close",
+   -150,
+   {}
+  ],
+  [
+   67.6,
+   69.8,
+   "close",
+   "R",
+   {}
+  ],
+  [
+   87.65,
+   91.8,
+   860,
+   "R",
+   {
+    "cy": 940
+   }
+  ],
+  [
+   92.4,
+   96.7,
+   "close",
+   "R",
+   -150,
+   {}
+  ]
+ ],
+ "music": {
+  "mood": "tender",
+  "track": "bittersweet",
+  "stop": [
+   12.95,
+   0.45
+  ],
+  "lift": 13.4
+ },
+ "notes": [
+  {
+   "in": "caption",
+   "text": "Controlling or coercive behaviour towards a partner is a crime in England and Wales since 29 Dec 2015",
+   "src": "Serious Crime Act 2015, section 76, https://legislation.gov.uk/ukpga/2015/9/section/76"
+  }
+ ],
+ "frame": {
+  "topic": "a partner who keeps telling you to change",
+  "why_now": "year end, people look back at a relationship that made them feel small",
+  "who": "everybody whose partner kept saying they were not enough",
+  "knows": "that it is their own fault, as she believed too",
+  "question": "If he loved me, why did he keep trying to change me?"
+ },
+ "story": {
+  "kind": "storytelling",
+  "beats": [
+   {
+    "t": "00.0-00.9",
+    "beat": "hook",
+    "what": "what curtains do you want?"
+   },
+   {
+    "t": "00.9-04.0",
+    "beat": "context",
+    "what": "he said: are you mad? you need to see a shrink"
+   },
+   {
+    "t": "04.0-05.2",
+    "beat": "proof 1",
+    "what": "and I started believing it"
+   },
+   {
+    "t": "05.2-09.0",
+    "beat": "proof 2",
+    "what": "if you were thinner you would look nice, and I was really thin"
+   },
+   {
+    "t": "09.0-12.9",
+    "beat": "proof 3",
+    "what": "you need to come up to my standards and change yourself"
+   },
+   {
+    "t": "12.9-16.5",
+    "beat": "meaning",
+    "what": "if my standard was so low, why did you fall in love with me?"
+   }
+  ],
+  "reveal": "if my standard was so low, why did you fall in love with me?"
+ },
+ "ledger": [
+  {
+   "id": "C1",
+   "claim": "Asked what curtains she wanted, she was told she was mad and needed to see a shrink; told she would look nice if she were thinner when she was already very thin; told to come up to his standards; she asks why he fell in love with her if her standard was so low",
+   "type": "quote",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=OEIsO9HlmUQ"
+   ],
+   "safe": "Shefali Shah says that after a question about curtains, she was told she needed to see a shrink",
+   "note": "FO205, 2895-2957 s, her own story, told as an example of a red flag. Her answer about the curtains (2899.6-2900.3) is left out: one listener hears 'white', two hear 'why', so the reel and caption do not say what she chose. She does not name the person and says it goes for men and women (2957-2970), so the caption names nobody"
+  },
+  {
+   "id": "C2",
+   "claim": "Shefali Shah is an actress, guest of Figuring Out episode 205",
+   "type": "name",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=OEIsO9HlmUQ"
+   ],
+   "safe": "actress Shefali Shah on Figuring Out (episode 205)",
+   "note": "episode title on YouTube names her and FO205"
+  },
+  {
+   "id": "C3",
+   "claim": "Controlling or coercive behaviour in an intimate relationship has been a criminal offence in England and Wales since 29 December 2015, with up to five years in prison",
+   "type": "date",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://legislation.gov.uk/ukpga/2015/9/section/76",
+    "https://legislation.gov.uk/ukpga/2015/9/section/76/2015-12-29"
+   ],
+   "safe": "since December 2015, repeated controlling or coercive behaviour towards a partner is a crime in England and Wales, up to five years in prison",
+   "note": "Serious Crime Act 2015 s.76; in force 29.12.2015 by S.I. 2015/1976; (11)(a) not exceeding five years on indictment; needs repeated behaviour with a serious effect, so the caption does not say her case was a crime; opposite searched: section still in force, amended 2023 (Domestic Abuse Act 2021) to drop the living-together condition for family members"
+  }
+ ],
+ "post": {
+  "episode": "FO205",
+  "source": "Raj Shamani, Figuring Out FO205 with Shefali Shah (YouTube OEIsO9HlmUQ), 2898-2956",
+  "caption": "\"If my standard was so low, why did you fall in love with me?\" 💔\nActress Shefali Shah was once asked what curtains she wanted. Her answer got her told she was mad and needed to see a shrink. She was told she would look nice if she were thinner, when she was already very thin. And she started believing it.\nShe says it goes both ways, for men and women: if someone keeps telling you to become another person, the problem is not you.\nThe law takes it seriously too: since December 2015, repeated controlling or coercive behaviour towards a partner is a crime in England and Wales, with up to five years in prison (Serious Crime Act 2015, section 76).\nDid someone ever try to change you?\n\nShefali Shah on Figuring Out with Raj Shamani (episode 205)\n#heartbreak #toxicrelationship #love #relationships",
+  "our_fact": [
+   "Controlling or coercive behaviour in an intimate relationship is a crime in England and Wales since 29 Dec 2015, up to 5 years (Serious Crime Act 2015 s.76, https://legislation.gov.uk/ukpga/2015/9/section/76)"
+  ],
+  "dum": {
+   "line": "If my standard was so low, why did you fall in love with me?",
+   "feel": "a jolt: you hear the sentence you never said to him",
+   "retell": "Shefali Shah was told she needed a shrink over a question about curtains, and she asks: if I was so wrong, why did you fall in love with me?",
+   "person": "the friend whose partner keeps telling her she is not enough"
+  },
+  "topic_gate": {
+   "speaker": "woman",
+   "theme": "toxic_partner",
+   "english": true,
+   "whose": "her_own"
+  }
+ },
+ "checked": {
+  "mute_hook": "title 'He loved me. Then told me to change' complete in the first picture over her big face, readable without sound; test audience 31.2 on the opening",
+  "synced": "words from the sound (small model, three cut points measured on the loudness curve); second listener: 69 of 70 the same, it places 'mad?' 0.6 s earlier, but the loudness curve of the finished film shows the word starting at 2.36 s, where the caption is; her answer about the curtains is cut out because listeners disagree ('white' / 'why')",
+  "thumbnail": "first picture: her face fills the frame, eyes open, hand raised, title in two lines with the keyword yellow",
+  "faces": "stills of 14 moments looked at: only her in every shot (single camera, two-shot and split screen cropped to her side), no seam, no logo; the show's subscribe pop-up at 2947-2951 s is cut out by a tighter crop; her pink shirt is darkened a little by hue only (skin unchanged, measured) so the white words stay readable",
+  "names": "Shefali Shah, actress, episode 205 (YouTube title); Serious Crime Act 2015 s.76 opened on legislation.gov.uk, current and 29.12.2015 versions (in force date, five years, England and Wales)",
+  "fair": "her own story in her order; the curtain answer and 'I am ruling you, basically I am controlling you' (she voices him) are left out without changing what she means; she says it goes for men and women, the caption says so and names nobody; the law line does not say her case was a crime"
+ },
+ "again": "1. bring the piece of the talk named in post.source with vps_jobs.json (same start second, so that the times fit)  2. save words_used as the file named in words  3. podcast.py make THIS.json OUT.mp4 --clean",
+ "words_used": [
+  {
+   "w": "what",
+   "s": 38.68,
+   "e": 38.74
+  },
+  {
+   "w": "curtains",
+   "s": 38.74,
+   "e": 39.08
+  },
+  {
+   "w": "do",
+   "s": 39.08,
+   "e": 39.3
+  },
+  {
+   "w": "you",
+   "s": 39.3,
+   "e": 39.34
+  },
+  {
+   "w": "want?",
+   "s": 39.34,
+   "e": 39.48
+  },
+  {
+   "w": "he",
+   "s": 41.38,
+   "e": 41.56
+  },
+  {
+   "w": "said,",
+   "s": 41.56,
+   "e": 41.72
+  },
+  {
+   "w": "are",
+   "s": 41.86,
+   "e": 41.92
+  },
+  {
+   "w": "you",
+   "s": 41.92,
+   "e": 42.14
+  },
+  {
+   "w": "mad?",
+   "s": 43.18,
+   "e": 43.62
+  },
+  {
+   "w": "You",
+   "s": 43.72,
+   "e": 43.8
+  },
+  {
+   "w": "need",
+   "s": 43.8,
+   "e": 43.98
+  },
+  {
+   "w": "to",
+   "s": 43.98,
+   "e": 44.12
+  },
+  {
+   "w": "see",
+   "s": 44.12,
+   "e": 44.28
+  },
+  {
+   "w": "a",
+   "s": 44.28,
+   "e": 44.44
+  },
+  {
+   "w": "shrink.",
+   "s": 44.44,
+   "e": 44.68
+  },
+  {
+   "w": "And",
+   "s": 46.64,
+   "e": 46.76
+  },
+  {
+   "w": "I",
+   "s": 46.76,
+   "e": 46.86
+  },
+  {
+   "w": "started",
+   "s": 46.86,
+   "e": 47.1
+  },
+  {
+   "w": "believing",
+   "s": 47.1,
+   "e": 47.36
+  },
+  {
+   "w": "it.",
+   "s": 47.36,
+   "e": 47.78
+  },
+  {
+   "w": "if",
+   "s": 65.04,
+   "e": 65.12
+  },
+  {
+   "w": "you",
+   "s": 65.12,
+   "e": 65.22
+  },
+  {
+   "w": "were",
+   "s": 65.22,
+   "e": 65.34
+  },
+  {
+   "w": "thinner,",
+   "s": 65.34,
+   "e": 65.58
+  },
+  {
+   "w": "you",
+   "s": 65.58,
+   "e": 65.78
+  },
+  {
+   "w": "would",
+   "s": 65.78,
+   "e": 65.92
+  },
+  {
+   "w": "look",
+   "s": 65.92,
+   "e": 66.08
+  },
+  {
+   "w": "really",
+   "s": 66.08,
+   "e": 66.32
+  },
+  {
+   "w": "nice.",
+   "s": 66.32,
+   "e": 66.7
+  },
+  {
+   "w": "And",
+   "s": 67.86,
+   "e": 67.93
+  },
+  {
+   "w": "I",
+   "s": 67.92,
+   "e": 68.0
+  },
+  {
+   "w": "was",
+   "s": 68.0,
+   "e": 68.08
+  },
+  {
+   "w": "really",
+   "s": 68.08,
+   "e": 68.3
+  },
+  {
+   "w": "thin",
+   "s": 68.3,
+   "e": 68.52
+  },
+  {
+   "w": "at",
+   "s": 68.52,
+   "e": 68.66
+  },
+  {
+   "w": "that",
+   "s": 68.66,
+   "e": 68.78
+  },
+  {
+   "w": "point",
+   "s": 68.78,
+   "e": 68.94
+  },
+  {
+   "w": "of",
+   "s": 68.94,
+   "e": 69.08
+  },
+  {
+   "w": "time.",
+   "s": 69.08,
+   "e": 69.56
+  },
+  {
+   "w": "So",
+   "s": 87.92,
+   "e": 88.1
+  },
+  {
+   "w": "you",
+   "s": 88.1,
+   "e": 88.24
+  },
+  {
+   "w": "need",
+   "s": 88.24,
+   "e": 88.44
+  },
+  {
+   "w": "to",
+   "s": 88.44,
+   "e": 88.8
+  },
+  {
+   "w": "come",
+   "s": 88.8,
+   "e": 89.32
+  },
+  {
+   "w": "up",
+   "s": 89.32,
+   "e": 89.48
+  },
+  {
+   "w": "to",
+   "s": 89.48,
+   "e": 89.64
+  },
+  {
+   "w": "my",
+   "s": 89.64,
+   "e": 89.82
+  },
+  {
+   "w": "standards",
+   "s": 89.82,
+   "e": 90.34
+  },
+  {
+   "w": "and",
+   "s": 90.34,
+   "e": 90.8
+  },
+  {
+   "w": "change",
+   "s": 90.8,
+   "e": 91.02
+  },
+  {
+   "w": "yourself",
+   "s": 91.02,
+   "e": 91.64
+  },
+  {
+   "w": "the",
+   "s": 92.86,
+   "e": 92.88
+  },
+  {
+   "w": "thing",
+   "s": 92.88,
+   "e": 93.04
+  },
+  {
+   "w": "is",
+   "s": 93.04,
+   "e": 93.26
+  },
+  {
+   "w": "that",
+   "s": 93.26,
+   "e": 93.4
+  },
+  {
+   "w": "if",
+   "s": 93.4,
+   "e": 93.58
+  },
+  {
+   "w": "my",
+   "s": 93.58,
+   "e": 93.92
+  },
+  {
+   "w": "standard",
+   "s": 93.92,
+   "e": 94.22
+  },
+  {
+   "w": "was",
+   "s": 94.22,
+   "e": 94.46
+  },
+  {
+   "w": "so",
+   "s": 94.46,
+   "e": 94.68
+  },
+  {
+   "w": "low,",
+   "s": 94.68,
+   "e": 94.9
+  },
+  {
+   "w": "why",
+   "s": 94.92,
+   "e": 95.1
+  },
+  {
+   "w": "did",
+   "s": 95.1,
+   "e": 95.24
+  },
+  {
+   "w": "you",
+   "s": 95.24,
+   "e": 95.36
+  },
+  {
+   "w": "fall",
+   "s": 95.36,
+   "e": 95.5
+  },
+  {
+   "w": "in",
+   "s": 95.5,
+   "e": 95.64
+  },
+  {
+   "w": "love",
+   "s": 95.64,
+   "e": 95.78
+  },
+  {
+   "w": "with",
+   "s": 95.78,
+   "e": 95.9
+  },
+  {
+   "w": "me?",
+   "s": 95.9,
+   "e": 96.34
+  }
+ ]
+}

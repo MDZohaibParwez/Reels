@@ -1,0 +1,624 @@
+{
+ "pause": 0.55,
+ "credit": "Sam Altman, OpenAI CEO\\NFiguring Out with Raj Shamani",
+ "credit_len": 3.2,
+ "hold": 1.7,
+ "sfx": [],
+ "src": "twenty_q.mp4",
+ "audio": "twe.f32",
+ "words": "twe_w.json",
+ "ranges": [
+  [
+   121.27,
+   123.18,
+   "keep"
+  ],
+  [
+   124.1,
+   125.12,
+   "keep"
+  ],
+  [
+   125.57,
+   126.96,
+   "keep"
+  ],
+  [
+   128.82,
+   130.7,
+   "keep"
+  ],
+  [
+   131.06,
+   133.02,
+   "keep"
+  ],
+  [
+   133.9,
+   138.12,
+   "keep"
+  ],
+  [
+   141.9,
+   142.46,
+   "keep",
+   117.5
+  ],
+  [
+   138.62,
+   141.88,
+   "keep"
+  ]
+ ],
+ "hook": "You don't have *20 years of experience*",
+ "hook_end": 1.93,
+ "end": "Which year *are you repeating?*",
+ "gold": [
+  "20",
+  "one",
+  "build",
+  "uncomfortable,",
+  "early"
+ ],
+ "fix": {
+  "like": ""
+ },
+ "value": {
+  "takeaway": "Do one uncomfortable new thing this week, otherwise the next year is the same year again",
+  "said_at": 135.9,
+  "on_screen": "year are you repeating"
+ },
+ "share": {
+  "who": "friend -> friend who has done the same job for years",
+  "says": "are we repeating the same year?",
+  "why": "us",
+  "at": 126.2
+ },
+ "watch": {
+  "question": "If not 20 years of experience, what do I have?",
+  "pays": 136.0
+ },
+ "notes": [
+  {
+   "in": "caption",
+   "text": "32 of 62 studies: doctors with more years in practice did worse on every measure",
+   "src": "Choudhry et al., Annals of Internal Medicine 2005, https://pubmed.ncbi.nlm.nih.gov/15710959/"
+  }
+ ],
+ "shots": [
+  [
+   121.2,
+   121.8,
+   980,
+   "R",
+   {
+    "cy": 960
+   }
+  ],
+  [
+   121.8,
+   122.4,
+   500,
+   "R",
+   {
+    "cy": 1020
+   }
+  ],
+  [
+   122.4,
+   123.3,
+   980,
+   "R",
+   {
+    "cy": 960
+   }
+  ],
+  [
+   124.0,
+   125.2,
+   "mid",
+   "R"
+  ],
+  [
+   125.5,
+   127.05,
+   "close",
+   "R"
+  ],
+  [
+   128.75,
+   130.75,
+   "mid",
+   "R"
+  ],
+  [
+   131.0,
+   133.1,
+   "mid",
+   "R"
+  ],
+  [
+   133.8,
+   135.95,
+   "mid"
+  ],
+  [
+   135.95,
+   138.3,
+   "close"
+  ],
+  [
+   138.55,
+   140.4,
+   "mid"
+  ],
+  [
+   140.4,
+   141.95,
+   "close"
+  ],
+  [
+   117.4,
+   118.2,
+   "close",
+   "L"
+  ]
+ ],
+ "music": {
+  "mood": "rise",
+  "track": "descent",
+  "stop": [
+   12.84,
+   0.45
+  ],
+  "lift": 13.3
+ },
+ "whoosh": [
+  1.9
+ ],
+ "size": 104,
+ "frame": {
+  "topic": "years in a job are not the same as experience",
+  "why_now": "last days of the year, everybody counts what the year brought",
+  "who": "everybody who has a job or a craft",
+  "knows": "more years mean more experience",
+  "question": "Did I grow this year or repeat the last one?"
+ },
+ "story": {
+  "kind": "knowledge",
+  "beats": [
+   {
+    "t": "00.0-01.5",
+    "beat": "hook",
+    "what": "I'm sure you have 20 years of experience"
+   },
+   {
+    "t": "01.5-04.8",
+    "beat": "context",
+    "what": "but you have 20 times the same one year"
+   },
+   {
+    "t": "04.8-08.6",
+    "beat": "proof 1",
+    "what": "a career is cool because each phase can build on the last"
+   },
+   {
+    "t": "08.6-12.8",
+    "beat": "proof 2",
+    "what": "but you have to push yourself and keep doing uncomfortable new things"
+   },
+   {
+    "t": "13.3-16.5",
+    "beat": "meaning",
+    "what": "many people stop doing that very early"
+   }
+  ],
+  "reveal": "a lot of people fall off that very early in their careers"
+ },
+ "ledger": [
+  {
+   "id": "C1",
+   "claim": "You have 20 years of experience, but 20 times the same one year",
+   "type": "quote",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=TjPPIf-M6KE"
+   ],
+   "safe": "20 times the same one year of experience",
+   "note": "3516-3522 s; he calls it a joke, an old saying, not his own invention"
+  },
+  {
+   "id": "C2",
+   "claim": "In 32 of 62 studies doctors with more years in practice did worse on every measure",
+   "type": "number",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/15710959/"
+   ],
+   "safe": "In 32 of 62 evaluations, doctors with more years in practice did worse on everything that was measured (Annals of Internal Medicine, 2005)",
+   "note": "review of 59 papers, Choudhry, Fletcher, Soumerai 2005; association, not proof for one single doctor; only 1 of 62 found better results on all"
+  },
+  {
+   "id": "C3",
+   "claim": "Sam Altman is the CEO of OpenAI",
+   "type": "name",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=TjPPIf-M6KE",
+    "https://www.history.com/this-day-in-history/november-30/chatgpt-released-openai"
+   ],
+   "safe": "Sam Altman, OpenAI CEO",
+   "note": "episode 583"
+  },
+  {
+   "id": "C4",
+   "claim": "Many people stop pushing themselves very early in their careers",
+   "type": "opinion",
+   "status": "partly",
+   "tier": "T3",
+   "sources": [
+    "https://www.youtube.com/watch?v=TjPPIf-M6KE"
+   ],
+   "safe": "Sam Altman: a lot of people fall off that very early",
+   "note": "his opinion"
+  }
+ ],
+ "post": {
+  "episode": "FO583",
+  "source": "Raj Shamani, Figuring Out FO583 with Sam Altman (YouTube TjPPIf-M6KE), 3516-3537",
+  "caption": "20 years of experience, or 1 year, 20 times? 🫣\nSam Altman: a career only grows if you keep doing uncomfortable, new things. Many people stop very early.\nGood to know: in 32 of 62 evaluations, doctors with more years in practice did worse on everything that was measured (Annals of Internal Medicine, 2005).\nWhat did you do this year for the first time?\n\nSam Altman on Figuring Out with Raj Shamani (episode 583)\n#samaltman #career #motivation #work",
+  "our_fact": [
+   "32 of 62 evaluations: performance fell with years in practice on all outcomes (Choudhry et al., Annals of Internal Medicine 2005, https://pubmed.ncbi.nlm.nih.gov/15710959/)"
+  ],
+  "dum": {
+   "line": "I'm sure you have 20 years of experience, but you have 20 times the same one year of experience.",
+   "feel": "a sting: you count your own years at once",
+   "retell": "Some people don't have 20 years of experience, they have one year, 20 times.",
+   "person": "the friend who has complained about the same job for years"
+  }
+ },
+ "checked": {
+  "mute_hook": "title 'You don't have 20 years of experience' complete in the first picture over a big face that looks straight into the camera",
+  "synced": "second listener: 67 of 68 words the same in the first version, middle difference 0.02 s; '20 times' moved by hand to the moment he says it",
+  "thumbnail": "first picture: open eyes into the camera, title in two lines in the safe zone",
+  "faces": "stills of every shot looked at: skin natural, dark background clean, no logo and no pop-up in the picture",
+  "names": "Sam Altman, OpenAI CEO, episode 583; 32 of 62 evaluations opened on PubMed",
+  "fair": "he calls the sentence a joke himself; the study is an association over many doctors, the caption names the year and the journal"
+ },
+ "words_used": [
+  {
+   "w": "you",
+   "s": 121.28,
+   "e": 121.4
+  },
+  {
+   "w": "have",
+   "s": 121.4,
+   "e": 121.54
+  },
+  {
+   "w": "20",
+   "s": 121.54,
+   "e": 121.72
+  },
+  {
+   "w": "years",
+   "s": 121.72,
+   "e": 121.92
+  },
+  {
+   "w": "of",
+   "s": 121.92,
+   "e": 122.02
+  },
+  {
+   "w": "experience,",
+   "s": 122.02,
+   "e": 122.46
+  },
+  {
+   "w": "but",
+   "s": 122.54,
+   "e": 122.68
+  },
+  {
+   "w": "you",
+   "s": 122.68,
+   "e": 122.86
+  },
+  {
+   "w": "have",
+   "s": 122.86,
+   "e": 123.16
+  },
+  {
+   "w": "20",
+   "s": 124.12,
+   "e": 124.4
+  },
+  {
+   "w": "times",
+   "s": 124.46,
+   "e": 124.86
+  },
+  {
+   "w": "the",
+   "s": 124.94,
+   "e": 125.1
+  },
+  {
+   "w": "same",
+   "s": 125.6,
+   "e": 125.92
+  },
+  {
+   "w": "one",
+   "s": 125.92,
+   "e": 126.08
+  },
+  {
+   "w": "year",
+   "s": 126.08,
+   "e": 126.22
+  },
+  {
+   "w": "of",
+   "s": 126.22,
+   "e": 126.32
+  },
+  {
+   "w": "experience.",
+   "s": 126.32,
+   "e": 126.78
+  },
+  {
+   "w": "the",
+   "s": 128.86,
+   "e": 128.94
+  },
+  {
+   "w": "thing",
+   "s": 128.94,
+   "e": 129.1
+  },
+  {
+   "w": "that",
+   "s": 129.1,
+   "e": 129.2
+  },
+  {
+   "w": "I",
+   "s": 129.2,
+   "e": 129.26
+  },
+  {
+   "w": "think",
+   "s": 129.26,
+   "e": 129.36
+  },
+  {
+   "w": "is",
+   "s": 129.36,
+   "e": 129.46
+  },
+  {
+   "w": "so",
+   "s": 129.46,
+   "e": 129.66
+  },
+  {
+   "w": "cool",
+   "s": 129.66,
+   "e": 129.92
+  },
+  {
+   "w": "about",
+   "s": 129.92,
+   "e": 130.18
+  },
+  {
+   "w": "a",
+   "s": 130.18,
+   "e": 130.32
+  },
+  {
+   "w": "career",
+   "s": 130.32,
+   "e": 130.58
+  },
+  {
+   "w": "is",
+   "s": 130.58,
+   "e": 131.24
+  },
+  {
+   "w": "you",
+   "s": 131.24,
+   "e": 131.36
+  },
+  {
+   "w": "can",
+   "s": 131.36,
+   "e": 131.54
+  },
+  {
+   "w": "build",
+   "s": 131.54,
+   "e": 131.72
+  },
+  {
+   "w": "on",
+   "s": 131.72,
+   "e": 131.9
+  },
+  {
+   "w": "each",
+   "s": 131.9,
+   "e": 132.08
+  },
+  {
+   "w": "successive",
+   "s": 132.08,
+   "e": 132.44
+  },
+  {
+   "w": "phase,",
+   "s": 132.44,
+   "e": 132.84
+  },
+  {
+   "w": "you",
+   "s": 134.02,
+   "e": 134.08
+  },
+  {
+   "w": "have",
+   "s": 134.08,
+   "e": 134.16
+  },
+  {
+   "w": "to",
+   "s": 134.16,
+   "e": 134.26
+  },
+  {
+   "w": "continue",
+   "s": 134.26,
+   "e": 134.48
+  },
+  {
+   "w": "to",
+   "s": 134.48,
+   "e": 134.6
+  },
+  {
+   "w": "push",
+   "s": 134.6,
+   "e": 134.72
+  },
+  {
+   "w": "yourself",
+   "s": 134.72,
+   "e": 134.92
+  },
+  {
+   "w": "and",
+   "s": 134.92,
+   "e": 135.04
+  },
+  {
+   "w": "you",
+   "s": 135.04,
+   "e": 135.1
+  },
+  {
+   "w": "have",
+   "s": 135.1,
+   "e": 135.12
+  },
+  {
+   "w": "to",
+   "s": 135.12,
+   "e": 135.22
+  },
+  {
+   "w": "like",
+   "s": 135.22,
+   "e": 135.34
+  },
+  {
+   "w": "keep",
+   "s": 135.34,
+   "e": 135.6
+  },
+  {
+   "w": "doing",
+   "s": 135.6,
+   "e": 135.94
+  },
+  {
+   "w": "uncomfortable,",
+   "s": 135.94,
+   "e": 136.78
+  },
+  {
+   "w": "non-obvious",
+   "s": 137.18,
+   "e": 137.58
+  },
+  {
+   "w": "new",
+   "s": 137.58,
+   "e": 137.76
+  },
+  {
+   "w": "things",
+   "s": 137.76,
+   "e": 138.12
+  },
+  {
+   "w": "a",
+   "s": 138.76,
+   "e": 138.92
+  },
+  {
+   "w": "lot",
+   "s": 138.92,
+   "e": 139.18
+  },
+  {
+   "w": "of",
+   "s": 139.18,
+   "e": 139.32
+  },
+  {
+   "w": "people",
+   "s": 139.32,
+   "e": 139.58
+  },
+  {
+   "w": "fall",
+   "s": 139.58,
+   "e": 139.86
+  },
+  {
+   "w": "off",
+   "s": 139.86,
+   "e": 140.12
+  },
+  {
+   "w": "that",
+   "s": 140.12,
+   "e": 140.38
+  },
+  {
+   "w": "very",
+   "s": 140.38,
+   "e": 140.8
+  },
+  {
+   "w": "early",
+   "s": 140.8,
+   "e": 141.06
+  },
+  {
+   "w": "in",
+   "s": 141.06,
+   "e": 141.2
+  },
+  {
+   "w": "their",
+   "s": 141.2,
+   "e": 141.34
+  },
+  {
+   "w": "careers.",
+   "s": 141.34,
+   "e": 141.68
+  }
+ ],
+ "again": "1. bring the piece of the talk named in post.source with vps_jobs.json (same start second, so that the times fit)  2. save words_used as the file named in words  3. podcast.py make THIS.json OUT.mp4 --clean"
+}
