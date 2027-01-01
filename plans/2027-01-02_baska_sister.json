@@ -1,0 +1,587 @@
+{
+ "pause": 0.55,
+ "credit": "Sarah Baska\\NYouTube (CC BY)",
+ "credit_len": 3.2,
+ "hold": 1.7,
+ "sfx": [],
+ "src": "src.mp4",
+ "audio": "src.f32",
+ "words": "src.words.json",
+ "std": 56,
+ "size": 104,
+ "ranges": [
+  [
+   30.92,
+   33.58
+  ],
+  [
+   101.4,
+   105.84
+  ],
+  [
+   109.0,
+   111.46
+  ],
+  [
+   118.98,
+   120.68
+  ],
+  [
+   121.5,
+   122.6
+  ],
+  [
+   137.8,
+   138.72
+  ],
+  [
+   143.6,
+   146.8
+  ],
+  [
+   334.96,
+   337.36
+  ]
+ ],
+ "hook": "Told him I liked him. He said *sister*",
+ "hook_end": 3.0,
+ "end": "Who left you on read *for a month?*",
+ "gold": [
+  "cried",
+  "liked",
+  "silence",
+  "sorry",
+  "sister",
+  "zoned",
+  "learn"
+ ],
+ "fix": {},
+ "value": {
+  "takeaway": "If he leaves you on read for a month, take it at face value: it is not a thing",
+  "said_at": 336.0,
+  "on_screen": "for a month"
+ },
+ "share": {
+  "who": "friend -> the friend who is waiting for a text from a man who went quiet",
+  "says": "don't wait a month for a 'you're like a sister' text",
+  "why": "us",
+  "at": 336.0
+ },
+ "watch": {
+  "question": "What did he finally text after a month of silence?",
+  "pays": 121.0
+ },
+ "shots": [
+  [
+   30.6,
+   31.62,
+   980,
+   0,
+   {
+    "cy": 960
+   }
+  ],
+  [
+   31.62,
+   32.32,
+   560,
+   0,
+   {
+    "cy": 1030
+   }
+  ],
+  [
+   32.32,
+   33.9,
+   980,
+   0,
+   {
+    "cy": 960
+   }
+  ],
+  [
+   101.1,
+   106.1,
+   880,
+   0,
+   {}
+  ],
+  [
+   108.6,
+   111.7,
+   940,
+   0,
+   {}
+  ],
+  [
+   118.7,
+   123.6,
+   860,
+   0,
+   {}
+  ],
+  [
+   137.0,
+   138.9,
+   960,
+   0,
+   {}
+  ],
+  [
+   142.9,
+   147.1,
+   940,
+   0,
+   {}
+  ],
+  [
+   334.7,
+   337.6,
+   940,
+   -55,
+   {}
+  ]
+ ],
+ "music": {
+  "mood": "tender",
+  "track": "rains",
+  "stop": [
+   14.1,
+   0.45
+  ],
+  "lift": 14.6
+ },
+ "notes": [
+  {
+   "in": "caption",
+   "text": "In a 2019 Pew survey, nearly half of US adults and a majority of women said dating had become harder in the last 10 years",
+   "src": "Pew Research Center, https://www.pewresearch.org/social-trends/2020/08/20/nearly-half-of-u-s-adults-say-dating-has-gotten-harder-for-most-people-in-the-last-10-years/"
+  }
+ ],
+ "grade": {
+  "bright": -0.03,
+  "contrast": 1.03,
+  "gamma": 0.88,
+  "sat": 1.04
+ },
+ "bgm": "rains",
+ "frame": {
+  "topic": "confessing your feelings and getting a 'you're like a sister' text after a month of silence",
+  "why_now": "New Year, many people finally send the text they held back, and wait for an answer",
+  "who": "everyone who told someone they liked them and got silence back",
+  "knows": "that silence is an answer, but they keep waiting anyway",
+  "question": "What does it feel like when the man you confessed to answers after a month with 'you're like a sister'?"
+ },
+ "story": {
+  "kind": "storytelling",
+  "beats": [
+   {
+    "t": "00.0-02.8",
+    "beat": "hook",
+    "what": "I cried to this man, told him that I liked him"
+   },
+   {
+    "t": "02.9-07.4",
+    "beat": "context",
+    "what": "after an entire month of just silence I get a text from him"
+   },
+   {
+    "t": "07.4-10.0",
+    "beat": "proof 1",
+    "what": "hey Sarah, I'm so sorry that I didn't respond to your text"
+   },
+   {
+    "t": "10.0-13.4",
+    "beat": "proof 2",
+    "what": "Honestly, I see you as a sister"
+   },
+   {
+    "t": "13.4-14.5",
+    "beat": "proof 3",
+    "what": "A sister."
+   },
+   {
+    "t": "14.6-17.8",
+    "beat": "turn",
+    "what": "This man just sister-zoned me"
+   },
+   {
+    "t": "17.8-20.0",
+    "beat": "meaning",
+    "what": "It's not a thing. Learn from me."
+   },
+   {
+    "t": "20.0-21.7",
+    "beat": "question",
+    "what": "Who left you on read for a month?"
+   }
+  ],
+  "reveal": "This man just sister-zoned me"
+ },
+ "ledger": [
+  {
+   "id": "C1",
+   "claim": "Sarah Baska says she cried to this man and told him that she liked him; after an entire month of silence she got a text: 'hey Sarah, I'm so sorry that I didn't respond to your text ... Honestly, I see you as a sister'; she calls it being sister-zoned and says 'It's not a thing. Learn from me.'",
+   "type": "quote",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=OGWF4ssHYqI"
+   ],
+   "safe": "Sarah Baska: 'I cried to this man, told him that I liked him ... Honestly, I see you as a sister ... This man just sister-zoned me'",
+   "note": "Sarah Baska, 'STORYTIME: My BIZARRE Situationship (god help me)', YouTube OGWF4ssHYqI, 2470.9-2473.6, 2541.4-2545.8, 2549.0-2551.5, 2559.0-2562.6, 2577.8-2578.7, 2583.6-2586.8, 3230.0-3232.4 s. Her own story in her own order. Left out without changing the meaning: 'I cannot believe', 'the day after the Usher show and it basically was like', 'I just really needed some time to think ... about our connection', 'he's like I have so much love for you, but I see you as a sister', two silent reactions. The last line is her own lesson at the end of the same story (about a man who leaves you on read and never says how he feels). Opposite side, said by her and put into the caption: weeks later he apologized, said he did not see her as a sister, and they stayed friends. 'He said sister' in the title = his text 'I see you as a sister' as she reads it"
+  },
+  {
+   "id": "C2",
+   "claim": "Sarah Baska is an American YouTuber (formerly Kinda Sarah on Vine), born 1997 in Huntington Beach, California",
+   "type": "name",
+   "status": "unverified",
+   "tier": "T4",
+   "sources": [
+    "https://www.famousbirthdays.com/people/kinda-sarah.html"
+   ],
+   "safe": "YouTuber Sarah Baska",
+   "note": "Famous Birthdays page opened 1 Jan 2027 (Birthplace Huntington Beach, CA). Not used in reel or caption beyond her name; her American accent and California life are in the talk itself. Step that would settle it: an interview in a news outlet naming her hometown"
+  },
+  {
+   "id": "C3",
+   "claim": "In a Pew Research Center survey conducted in October 2019, nearly half of U.S. adults and a majority of women said dating had become harder in the last 10 years",
+   "type": "number",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.pewresearch.org/social-trends/2020/08/20/nearly-half-of-u-s-adults-say-dating-has-gotten-harder-for-most-people-in-the-last-10-years/"
+   ],
+   "safe": "in a 2019 Pew survey, nearly half of US adults, and a majority of women, said dating had become harder in the last 10 years",
+   "note": "Pew page opened 1 Jan 2027 (published 20 Aug 2020, survey October 2019). Opposite checked on the same page: most daters are dissatisfied, but the reason differs: women cite risk, men technology; it is opinion data, not a measure of dating itself"
+  }
+ ],
+ "checked": {
+  "mute_hook": "title 'Told him I liked him. He said sister' (three written: this one, 'A month of silence. Then: you're a sister', 'I cried to him. He sister-zoned me'; this one has the clash in her own words) complete from the first picture over her big face, keyword yellow; test audience 31.0",
+  "synced": "second listener on the finished film: 58 of 58 words heard the same; five word times that were 0.3-0.5 s off (I, hey, told, It's, learn) set by hand from the loudness curve and a second model; the cut after 'from him' no longer carries 'the'",
+  "thumbnail": "first picture: her face fills the frame, eyes open into the camera, mouth on the first word, title above",
+  "faces": "15 stills of the finished film: only her, one camera (her phone), no logo, no name plate, no pop-up; the 0.7 s medium shot in 0-3 s has a small floor (13 %), all other shots fill the frame; the last shot moved sideways so her face is not cut at the edge",
+  "names": "Sarah Baska: Famous Birthdays page opened (Huntington Beach, CA, T4, only for the country gate, nothing in reel or caption); Pew page opened; licence proof by cc_find on 1 Jan 2027; the man is never named (she calls him David in the talk, left out)",
+  "fair": "her own story in her own order, nothing turned; caption says that he later apologized for the words and that they stayed friends; swearing of the talk is not in the reel; no accusation of anyone"
+ },
+ "post": {
+  "episode": "cc-baska",
+  "person": "Sarah Baska",
+  "source": "Sarah Baska, STORYTIME: My BIZARRE Situationship (YouTube OGWF4ssHYqI), 2471-2587 + 3230-3232",
+  "licence": "CC BY: YES, listed under YouTube's Creative Commons filter (cc_find.py proof OGWF4ssHYqI, 1 Jan 2027)",
+  "caption": "\"Honestly, I see you as a sister.\" 💔\nSarah Baska told him she liked him. Then a month of silence. Then this text.\nTo be fair: weeks later he apologized for the words and they stayed friends. Her lesson still stands: if he leaves you on read and never says how he feels, take it at face value.\nGood to know: in a 2019 Pew survey, nearly half of US adults, and a majority of women, said dating had become harder in the last 10 years.\nWho left you on read for a month?\n\nClip from: Sarah Baska, \"STORYTIME: My BIZARRE Situationship (god help me)\", YouTube, CC BY, edited\n#heartbreak #situationship #dating #friendzone",
+  "our_fact": [
+   "In a Pew Research Center survey conducted in October 2019, nearly half of U.S. adults and a majority of women said dating had become harder in the last 10 years (Pew Research Center, https://www.pewresearch.org/social-trends/2020/08/20/nearly-half-of-u-s-adults-say-dating-has-gotten-harder-for-most-people-in-the-last-10-years/)"
+  ],
+  "dum": {
+   "line": "After a month of silence, the man she confessed to texted: 'Honestly, I see you as a sister.'",
+   "feel": "the cringe and sting of being rejected after you finally said it; a laugh that hurts",
+   "retell": "She told a guy she liked him, he went silent for a month, then texted that he sees her as a sister.",
+   "person": "the friend who is still waiting for a text from a man who went quiet"
+  },
+  "topic_gate": {
+   "speaker": "woman",
+   "theme": "loving_more",
+   "english": true,
+   "whose": "her_own"
+  },
+  "usa": {
+   "who": "American YouTuber, born in Huntington Beach, California",
+   "proof": "https://www.famousbirthdays.com/people/kinda-sarah.html"
+  },
+  "slot": "2027-01-02 22:52"
+ },
+ "words_used": [
+  {
+   "w": "I",
+   "s": 30.92,
+   "e": 31.16
+  },
+  {
+   "w": "cried",
+   "s": 31.16,
+   "e": 31.7
+  },
+  {
+   "w": "to",
+   "s": 31.7,
+   "e": 31.94
+  },
+  {
+   "w": "this",
+   "s": 31.94,
+   "e": 32.12
+  },
+  {
+   "w": "man",
+   "s": 32.12,
+   "e": 32.4
+  },
+  {
+   "w": "told",
+   "s": 32.6,
+   "e": 32.78
+  },
+  {
+   "w": "him",
+   "s": 32.78,
+   "e": 32.9
+  },
+  {
+   "w": "that",
+   "s": 32.84,
+   "e": 32.96
+  },
+  {
+   "w": "I",
+   "s": 32.96,
+   "e": 33.04
+  },
+  {
+   "w": "liked",
+   "s": 33.04,
+   "e": 33.28
+  },
+  {
+   "w": "him",
+   "s": 33.28,
+   "e": 33.58
+  },
+  {
+   "w": "after",
+   "s": 101.4,
+   "e": 101.96
+  },
+  {
+   "w": "an",
+   "s": 101.96,
+   "e": 102.1
+  },
+  {
+   "w": "entire",
+   "s": 102.1,
+   "e": 102.54
+  },
+  {
+   "w": "month",
+   "s": 102.54,
+   "e": 102.92
+  },
+  {
+   "w": "of",
+   "s": 102.92,
+   "e": 103.18
+  },
+  {
+   "w": "just",
+   "s": 103.18,
+   "e": 103.58
+  },
+  {
+   "w": "silence",
+   "s": 103.58,
+   "e": 104.4
+  },
+  {
+   "w": "I",
+   "s": 104.9,
+   "e": 105.0
+  },
+  {
+   "w": "get",
+   "s": 104.96,
+   "e": 105.1
+  },
+  {
+   "w": "a",
+   "s": 105.1,
+   "e": 105.2
+  },
+  {
+   "w": "text",
+   "s": 105.2,
+   "e": 105.4
+  },
+  {
+   "w": "from",
+   "s": 105.4,
+   "e": 105.62
+  },
+  {
+   "w": "him",
+   "s": 105.62,
+   "e": 105.86
+  },
+  {
+   "w": "hey",
+   "s": 109.06,
+   "e": 109.2
+  },
+  {
+   "w": "Sarah,",
+   "s": 109.28,
+   "e": 109.5
+  },
+  {
+   "w": "I'm",
+   "s": 109.54,
+   "e": 109.7
+  },
+  {
+   "w": "so",
+   "s": 109.7,
+   "e": 109.9
+  },
+  {
+   "w": "sorry",
+   "s": 109.9,
+   "e": 110.16
+  },
+  {
+   "w": "that",
+   "s": 110.16,
+   "e": 110.34
+  },
+  {
+   "w": "I",
+   "s": 110.34,
+   "e": 110.44
+  },
+  {
+   "w": "didn't",
+   "s": 110.44,
+   "e": 110.6
+  },
+  {
+   "w": "respond",
+   "s": 110.6,
+   "e": 111.0
+  },
+  {
+   "w": "to",
+   "s": 111.0,
+   "e": 111.12
+  },
+  {
+   "w": "your",
+   "s": 111.12,
+   "e": 111.2
+  },
+  {
+   "w": "text",
+   "s": 111.2,
+   "e": 111.46
+  },
+  {
+   "w": "Honestly,",
+   "s": 118.98,
+   "e": 119.5
+  },
+  {
+   "w": "I",
+   "s": 119.5,
+   "e": 119.78
+  },
+  {
+   "w": "see",
+   "s": 119.78,
+   "e": 120.18
+  },
+  {
+   "w": "you",
+   "s": 120.18,
+   "e": 120.76
+  },
+  {
+   "w": "as",
+   "s": 120.45,
+   "e": 120.65
+  },
+  {
+   "w": "a",
+   "s": 121.76,
+   "e": 121.88
+  },
+  {
+   "w": "sister",
+   "s": 121.88,
+   "e": 122.52
+  },
+  {
+   "w": "A",
+   "s": 137.88,
+   "e": 138.05
+  },
+  {
+   "w": "sister",
+   "s": 138.12,
+   "e": 138.68
+  },
+  {
+   "w": "This",
+   "s": 143.7,
+   "e": 143.86
+  },
+  {
+   "w": "man",
+   "s": 143.86,
+   "e": 144.3
+  },
+  {
+   "w": "just",
+   "s": 144.34,
+   "e": 144.92
+  },
+  {
+   "w": "sister",
+   "s": 144.92,
+   "e": 145.86
+  },
+  {
+   "w": "zoned",
+   "s": 145.86,
+   "e": 146.42
+  },
+  {
+   "w": "me",
+   "s": 146.42,
+   "e": 146.86
+  },
+  {
+   "w": "It's",
+   "s": 335.24,
+   "e": 335.56
+  },
+  {
+   "w": "not",
+   "s": 335.56,
+   "e": 335.7
+  },
+  {
+   "w": "a",
+   "s": 335.7,
+   "e": 335.84000000000003
+  },
+  {
+   "w": "thing",
+   "s": 335.84000000000003,
+   "e": 336.1
+  },
+  {
+   "w": "learn",
+   "s": 336.56,
+   "e": 336.86
+  },
+  {
+   "w": "from",
+   "s": 336.86,
+   "e": 337.06
+  },
+  {
+   "w": "me.",
+   "s": 337.06,
+   "e": 337.36
+  }
+ ],
+ "again": "1. bring the piece of the talk named in post.source with vps_jobs.json (same start second, so that the times fit)  2. save words_used as the file named in words  3. podcast.py make THIS.json OUT.mp4 --clean"
+}
