@@ -5460,15 +5460,18 @@
       },
       "slot": "2027-01-01 22:52 IST",
       "slot_rule": "M152 prime 20:52/22:52 IST",
-      "fb_done": false,
-      "posted": false,
+      "fb_done": true,
+      "posted": true,
       "crisp": {
         "length": 20.2,
         "first_sentence": 3.7,
         "words_per_second": 4.24,
         "longest_hole": 0
       },
-      "licence": "CC BY: YES, listed under YouTube's Creative Commons filter"
+      "licence": "CC BY: YES, listed under YouTube's Creative Commons filter",
+      "fb_video_id": "1479940500478609",
+      "fb_posted_at": "2027-01-02 00:55 IST",
+      "posted_at": "2027-01-01T19:25:00Z"
     },
     {
       "id": "2027-01-01_lysa_truth",
