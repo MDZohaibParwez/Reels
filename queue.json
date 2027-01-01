@@ -5529,7 +5529,7 @@
     {
       "id": "2027-01-02_lysa_dinner",
       "hook": "Divorced after 30 years. [Dinner by myself]",
-      "order": 15,
+      "order": 16,
       "caption": "\"Are you waiting on someone?\" \"No, I'm actually out to dinner by myself.\" 💔\nLysa TerKeurst was married for nearly 30 years. After her divorce it was the small things: taking the ring off, ticking 'divorced' on a form, a waiter asking who she was waiting for. And the honest part: she was not ready to take the ring off yet.\nIf that is you tonight: it is allowed to take time.\nGood to know: in 2023 the US counted 672,502 divorces, and that is only the 45 states that report them (CDC).\nWhat was the hardest moment after it ended?\n\nClip from: Proverbs 31 Ministries with Lysa TerKeurst, \"How to Accept a Future You Never Wanted | Therapy & Theology #lysaterkeurst #divorce\", YouTube, CC BY, edited\nMusic: \"Bittersweet\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#heartbreak #divorce #lettinggo #healing",
       "source": "Proverbs 31 Ministries with Lysa TerKeurst, How to Accept a Future You Never Wanted (YouTube PXSWDelGNGM), 429-432 + 605-641",
       "episode": "cc-lysafuture",
@@ -5570,7 +5570,7 @@
         "english": true,
         "whose": "her_own"
       },
-      "slot": "2027-01-02 20:52 IST",
+      "slot": "2027-01-02 22:52 IST",
       "slot_rule": "M152 prime 20:52/22:52 IST",
       "fb_done": false,
       "posted": false,
@@ -5585,7 +5585,7 @@
     {
       "id": "2027-01-02_baska_sister",
       "hook": "Told him I liked him. He said [sister]",
-      "order": 16,
+      "order": 15,
       "caption": "\"Honestly, I see you as a sister.\" 💔\nSarah Baska told him she liked him. Then a month of silence. Then this text.\nTo be fair: weeks later he apologized for the words and they stayed friends. Her lesson still stands: if he leaves you on read and never says how he feels, take it at face value.\nGood to know: in a 2019 Pew survey, nearly half of US adults, and a majority of women, said dating had become harder in the last 10 years.\nWho left you on read for a month?\n\nClip from: Sarah Baska, \"STORYTIME: My BIZARRE Situationship (god help me)\", YouTube, CC BY, edited\nMusic: \"Rains Will Fall\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#heartbreak #situationship #dating #friendzone",
       "source": "Sarah Baska, STORYTIME: My BIZARRE Situationship (YouTube OGWF4ssHYqI), 2471-2587 + 3230-3232",
       "episode": "cc-baska",
@@ -5627,7 +5627,7 @@
         "whose": "her_own"
       },
       "person": "Sarah Baska",
-      "slot": "2027-01-02 22:52 IST",
+      "slot": "2027-01-02 20:52 IST",
       "slot_rule": "M152 prime 20:52/22:52 IST",
       "fb_done": false,
       "posted": false,
@@ -5636,6 +5636,62 @@
         "first_sentence": 2.8,
         "words_per_second": 2.93,
         "longest_hole": 0.6
+      }
+    },
+    {
+      "id": "2027-01-03_baska_healed",
+      "hook": "Healed. Don't want to see [him with her]",
+      "order": 17,
+      "caption": "\"It hurts already that he has a new girlfriend. I don't want to see it.\" 💔\nSarah Baska was on the treadmill when she saw her ex and his new girlfriend right next to her. She jumped off, left the treadmill running and ran to the locker room. Then she sat in her car and wanted to cry. And still: \"I'm healed. I'm healed.\"\nHer mom's advice afterwards: don't switch gyms because of them, just do your own thing.\nGood to know: in a 2019 Pew survey, nearly half of US adults, and a majority of women, said dating had become harder in the last 10 years.\nBe honest: are you really healed?\n\nClip from: Sarah Baska, \"STORYTIME: i ran into my ex & it went terrible!\", YouTube, CC BY, edited\nMusic: \"Immersed\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#heartbreak #ex #movingon #breakup",
+      "source": "Sarah Baska, STORYTIME: i ran into my ex & it went terrible (YouTube jlPgxvno7iU), 1115-1428",
+      "episode": "cc-baskaex",
+      "file": "clips/mictalkclips_baska-healed_2027-01-03_v1.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/mictalkclips_baska-healed_2027-01-03_v1.mp4",
+      "lane": "own page, Facebook views target",
+      "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
+      "platforms": [
+        "facebook"
+      ],
+      "approved": true,
+      "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'; chosen by RULE 54",
+      "edit": "tools/podcast.py + clean.py, BGM RULE 55",
+      "bgm": "immersed",
+      "nakli_skip": 31.0,
+      "dum": {
+        "line": "It hurts already that he has a new girlfriend. I don't want to see it.",
+        "feel": "the stomach drop of seeing your ex with someone new, and laughing at the treadmill still running",
+        "retell": "She saw her ex with his new girlfriend at her gym, jumped off the treadmill, left it running, hid in the locker room, then swore she is healed.",
+        "person": "the friend who says she is totally over him"
+      },
+      "share": {
+        "who": "friend -> the friend who keeps saying she is totally over him",
+        "says": "it's okay if seeing him with her still hurts",
+        "why": "us",
+        "at": 327.5
+      },
+      "watch": {
+        "question": "What did she do when she saw her ex with his new girlfriend?",
+        "pays": 16.5
+      },
+      "our_fact": [
+        "In a Pew Research Center survey conducted in October 2019, nearly half of U.S. adults and a majority of women said dating had become harder in the last 10 years (Pew Research Center, https://www.pewresearch.org/social-trends/2020/08/20/nearly-half-of-u-s-adults-say-dating-has-gotten-harder-for-most-people-in-the-last-10-years/)"
+      ],
+      "topic_gate": {
+        "speaker": "woman",
+        "theme": "heartbreak",
+        "english": true,
+        "whose": "her_own"
+      },
+      "person": "Sarah Baska",
+      "slot": "2027-01-03 22:52 IST",
+      "slot_rule": "M152 prime 20:52/22:52 IST",
+      "fb_done": false,
+      "posted": false,
+      "crisp": {
+        "length": 21.7,
+        "first_sentence": 2.3,
+        "words_per_second": 3.44,
+        "longest_hole": 0
       }
     }
   ],
