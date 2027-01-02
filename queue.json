@@ -5715,7 +5715,7 @@
     {
       "id": "2027-01-04_baska_firstlove",
       "hook": "He's literally the best. We [broke up]",
-      "order": 18,
+      "order": 19,
       "caption": "\"I've never gone through a breakup in my life. This was my first love.\" 💔\nThree years together. Sarah Baska says there is no instruction manual for this, and the hardest part is that he's literally the best. No fight, no villain: she says they are still friends, on really good terms, and just need to grow separately. It still hurts.\nGood to know: in a 2011 study, 40 people who had just gone through an unwanted breakup looked at a photo of their ex, and brain areas linked to physical pain became active (Kross et al., PNAS).\nWas your first love the hardest to let go?\n\nClip from: Sarah Baska, \"emotional life update video. why i've been MIA.\", YouTube, CC BY, edited\nMusic: \"Wounded\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#heartbreak #firstlove #breakup #movingon",
       "source": "Sarah Baska, emotional life update video. why i've been MIA. (YouTube Uk7zYRdNi6w), 276-551",
       "episode": "cc-baskamia",
@@ -5757,7 +5757,7 @@
         "whose": "her_own"
       },
       "person": "Sarah Baska",
-      "slot": "2027-01-04 20:52 IST",
+      "slot": "2027-01-04 22:52 IST",
       "slot_rule": "M152 prime 20:52/22:52 IST",
       "fb_done": false,
       "posted": false,
@@ -5766,6 +5766,62 @@
         "first_sentence": 3.1,
         "words_per_second": 2.91,
         "longest_hole": 0.64
+      }
+    },
+    {
+      "id": "2027-01-04_lysa_smoke",
+      "hook": "I saw the evidence. [Didn't want it true]",
+      "order": 18,
+      "caption": "\"My heart so desperately didn't want what I thought I was seeing evidence of to be true.\" 💔\nLysa TerKeurst on the time she saw the signs in her own marriage. Her counselor had taught her: where there's smoke, there is a fire. And still, she says, she wanted him to say everything's okay.\nIf you are seeing the smoke right now: it is not wrong to trust what you see.\nGood to know: in General Social Survey data analyzed by the Institute for Family Studies, 20% of men and 13% of women said they had had sex with someone other than their spouse while married.\nDid you ignore the smoke too?\n\nClip from: Proverbs 31 Ministries with Lysa TerKeurst, \"What the Bible Says About a Marriage Falling Apart | Therapy & Theology\", YouTube, CC BY, edited\nMusic: \"Rains Will Fall\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#heartbreak #betrayal #marriage #trustyourgut",
+      "source": "Proverbs 31 Ministries with Lysa TerKeurst, What the Bible Says About a Marriage Falling Apart (YouTube YT3bZab0Rhs), 1964-1983",
+      "episode": "cc-lysafalling",
+      "file": "clips/mictalkclips_lysa-smoke_2027-01-04_v1.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/mictalkclips_lysa-smoke_2027-01-04_v1.mp4",
+      "lane": "own page, Facebook views target",
+      "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
+      "platforms": [
+        "facebook"
+      ],
+      "approved": true,
+      "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'; chosen by RULE 54",
+      "edit": "tools/podcast.py + clean.py, BGM RULE 55",
+      "bgm": "rains",
+      "nakli_skip": 34.3,
+      "dum": {
+        "line": "My heart so desperately didn't want what I thought I was seeing evidence of to be true. I wanted him to say, everything's okay.",
+        "feel": "the sick stomach of seeing the signs and still praying you are wrong",
+        "retell": "She saw the evidence in her own marriage and still wanted him to tell her everything was okay.",
+        "person": "the husband or boyfriend whose phone she keeps not checking"
+      },
+      "share": {
+        "who": "friend -> the friend who keeps finding signs he is cheating and keeps explaining them away",
+        "says": "where there's smoke there is a fire",
+        "why": "us",
+        "at": 19.5
+      },
+      "watch": {
+        "question": "Why didn't she believe the evidence she was seeing?",
+        "pays": 24.0
+      },
+      "our_fact": [
+        "In GSS data analyzed by the Institute for Family Studies, 20% of men and 13% of women reported sex with someone other than their spouse while married (Institute for Family Studies, https://ifstudies.org/blog/who-cheats-more-the-demographics-of-cheating-in-america)"
+      ],
+      "topic_gate": {
+        "speaker": "woman",
+        "theme": "lied_to",
+        "english": true,
+        "whose": "her_own"
+      },
+      "person": "Lysa TerKeurst",
+      "slot": "2027-01-04 20:52 IST",
+      "slot_rule": "M152 prime 20:52/22:52 IST",
+      "fb_done": false,
+      "posted": false,
+      "crisp": {
+        "length": 18.7,
+        "first_sentence": 3.3,
+        "words_per_second": 2.45,
+        "longest_hole": 0
       }
     }
   ],

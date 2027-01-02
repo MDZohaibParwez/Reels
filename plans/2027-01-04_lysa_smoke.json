@@ -1,0 +1,490 @@
+{
+ "pause": 0.4,
+ "credit": "Lysa TerKeurst\\NProverbs 31 Ministries (CC BY)",
+ "credit_len": 3.2,
+ "hold": 1.7,
+ "sfx": [],
+ "src": "src.mp4",
+ "audio": "src.f32",
+ "words": "src.words.json",
+ "std": 56,
+ "size": 104,
+ "bgm": "rains",
+ "ranges": [
+  [
+   29.82,
+   31.76
+  ],
+  [
+   32.08,
+   33.35
+  ],
+  [
+   14.15,
+   17.18
+  ],
+  [
+   18.2,
+   20.82
+  ],
+  [
+   21.55,
+   24.92
+  ],
+  [
+   25.55,
+   29.25
+  ]
+ ],
+ "hook": "I saw the evidence. *Didn't want it true*",
+ "hook_end": 3.0,
+ "end": "Did you ignore *the smoke too?*",
+ "gold": [
+  "everything's",
+  "evidence",
+  "smoke,",
+  "fire,",
+  "heart",
+  "desperately",
+  "true."
+ ],
+ "fix": {},
+ "value": {
+  "takeaway": "When you see evidence that something isn't right, where there's smoke there is a fire: don't let the wish for 'everything's okay' talk you out of it",
+  "said_at": 19.5,
+  "on_screen": "the smoke"
+ },
+ "share": {
+  "who": "friend -> the friend who keeps finding signs he is cheating and keeps explaining them away",
+  "says": "where there's smoke there is a fire",
+  "why": "us",
+  "at": 19.5
+ },
+ "watch": {
+  "question": "Why didn't she believe the evidence she was seeing?",
+  "pays": 24.0
+ },
+ "music": {
+  "mood": "tender",
+  "track": "rains",
+  "stop": [
+   12.75,
+   0.45
+  ],
+  "lift": 13.2
+ },
+ "grade": {
+  "bright": -0.02,
+  "contrast": 1.03,
+  "gamma": 0.92,
+  "sat": 1.03
+ },
+ "notes": [
+  {
+   "in": "caption",
+   "text": "In General Social Survey data analyzed by the Institute for Family Studies, 20% of men and 13% of women said they had had sex with someone other than their spouse while married",
+   "src": "Institute for Family Studies (Wendy Wang, 2018), https://ifstudies.org/blog/who-cheats-more-the-demographics-of-cheating-in-america"
+  }
+ ],
+ "crops": [
+  [
+   29.7,
+   30.8,
+   2.9,
+   829,
+   190,
+   {
+    "eq": "colorchannelmixer=rr=1:gg=0.967:bb=0.941,eq=contrast=1.05:gamma=1.000:saturation=1.03"
+   }
+  ],
+  [
+   30.8,
+   31.9,
+   1.78,
+   700,
+   0,
+   {
+    "eq": "colorchannelmixer=rr=1:gg=0.967:bb=0.941,eq=contrast=1.05:gamma=1.000:saturation=1.03"
+   }
+  ],
+  [
+   31.9,
+   33.5,
+   2.9,
+   860,
+   190,
+   {
+    "eq": "colorchannelmixer=rr=1:gg=0.967:bb=0.941,eq=contrast=1.05:gamma=1.000:saturation=1.03"
+   }
+  ],
+  [
+   14.0,
+   17.3,
+   2.6,
+   754,
+   127,
+   {
+    "eq": "colorchannelmixer=rr=1:gg=1.055:bb=1.046,eq=contrast=1.05:gamma=1.000:saturation=1.03"
+   }
+  ],
+  [
+   18.0,
+   21.0,
+   2.6,
+   754,
+   127,
+   {
+    "eq": "colorchannelmixer=rr=1:gg=0.988:bb=0.964,eq=contrast=1.05:gamma=1.000:saturation=1.03"
+   }
+  ],
+  [
+   21.4,
+   25.2,
+   1.977,
+   726,
+   155,
+   {
+    "eq": "colorchannelmixer=rr=1:gg=0.967:bb=0.941,eq=contrast=1.05:gamma=1.000:saturation=1.03"
+   }
+  ],
+  [
+   25.2,
+   29.4,
+   2.603,
+   773,
+   185,
+   {
+    "eq": "colorchannelmixer=rr=1:gg=0.967:bb=0.941,eq=contrast=1.05:gamma=1.000:saturation=1.03"
+   }
+  ]
+ ],
+ "frame": {
+  "topic": "seeing the evidence that he is cheating and wishing it were not true",
+  "why_now": "January, when many couples face what the holidays made visible",
+  "who": "every woman who has seen signs of betrayal and hoped to be wrong",
+  "knows": "that the signs are there; not why she keeps explaining them away",
+  "question": "Why do we ignore the evidence when the person we love may be lying?"
+ },
+ "story": {
+  "kind": "storytelling",
+  "beats": [
+   {
+    "t": "00.0-03.7",
+    "beat": "hook",
+    "what": "I wanted him to say, everything's okay."
+   },
+   {
+    "t": "03.7-06.9",
+    "beat": "context",
+    "what": "even when you see evidence that something isn't right,"
+   },
+   {
+    "t": "06.9-09.7",
+    "beat": "proof 1",
+    "what": "where there's smoke, there is a fire,"
+   },
+   {
+    "t": "09.6-13.2",
+    "beat": "proof 2",
+    "what": "because my heart so desperately didn't want"
+   },
+   {
+    "t": "13.2-15.8",
+    "beat": "turn",
+    "what": "what I thought I was seeing evidence of"
+   },
+   {
+    "t": "15.8-17.0",
+    "beat": "meaning",
+    "what": "to be true."
+   },
+   {
+    "t": "17.0-18.7",
+    "beat": "question",
+    "what": "Did you ignore the smoke too?"
+   }
+  ],
+  "reveal": "because my heart so desperately didn't want what I thought I was seeing evidence of to be true"
+ },
+ "ledger": [
+  {
+   "id": "C1",
+   "claim": "Lysa TerKeurst says that even when you see evidence that something isn't right, where there's smoke there is a fire; her heart so desperately didn't want what she thought she was seeing evidence of to be true; she wanted him to say everything's okay",
+   "type": "quote",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=YT3bZab0Rhs"
+   ],
+   "safe": "Lysa TerKeurst: 'My heart so desperately didn't want what I thought I was seeing evidence of to be true. I wanted him to say, everything's okay.'",
+   "note": "Proverbs 31 Ministries with Lysa TerKeurst, 'What the Bible Says About a Marriage Falling Apart | Therapy & Theology', YouTube YT3bZab0Rhs, 1979.8-1983.4, 1964.2-1967.2, 1968.2-1970.8, 1971.6-1979.3 s (video clock). Her own marriage; order changed (her last sentence first) without changing the meaning. Left out: 'you taught me that' (she says it to her counselor, who taught her the saying). In this talk (941 s) she names infidelity in her marriage; the reel does not say what the evidence was. Her ex-husband is not named"
+  },
+  {
+   "id": "C2",
+   "claim": "Lysa TerKeurst is an American author and speaker, president of Proverbs 31 Ministries, born in Tallahassee, Florida",
+   "type": "name",
+   "status": "partly",
+   "tier": "T3",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Lysa_TerKeurst"
+   ],
+   "safe": "Lysa TerKeurst",
+   "note": "Wikipedia page opened 31 Dec 2026 (lysa_dinner). Only her name is used; the country is for the gate"
+  },
+  {
+   "id": "C3",
+   "claim": "In General Social Survey data analyzed by the Institute for Family Studies (Wendy Wang, 10 Jan 2018), 20% of men and 13% of women reported that they had had sex with someone other than their spouse while married",
+   "type": "number",
+   "status": "partly",
+   "tier": "T2",
+   "sources": [
+    "https://ifstudies.org/blog/who-cheats-more-the-demographics-of-cheating-in-america"
+   ],
+   "safe": "in General Social Survey data analyzed by the Institute for Family Studies, 20% of men and 13% of women said they had had sex with someone other than their spouse while married",
+   "note": "IFS page opened 2 Jan 2027; the page does not name the GSS years; the base appears to be ever-married adults. One analysis of a tier-1 survey = partly. Step that would settle it: the GSS Data Explorer table for EVSTRAY"
+  }
+ ],
+ "post": {
+  "episode": "cc-lysafalling",
+  "person": "Lysa TerKeurst",
+  "source": "Proverbs 31 Ministries with Lysa TerKeurst, What the Bible Says About a Marriage Falling Apart (YouTube YT3bZab0Rhs), 1964-1983",
+  "licence": "CC BY: YES, listed under YouTube's Creative Commons filter (cc_find.py proof YT3bZab0Rhs, 2 Jan 2027)",
+  "caption": "\"My heart so desperately didn't want what I thought I was seeing evidence of to be true.\" 💔\nLysa TerKeurst on the time she saw the signs in her own marriage. Her counselor had taught her: where there's smoke, there is a fire. And still, she says, she wanted him to say everything's okay.\nIf you are seeing the smoke right now: it is not wrong to trust what you see.\nGood to know: in General Social Survey data analyzed by the Institute for Family Studies, 20% of men and 13% of women said they had had sex with someone other than their spouse while married.\nDid you ignore the smoke too?\n\nClip from: Proverbs 31 Ministries with Lysa TerKeurst, \"What the Bible Says About a Marriage Falling Apart | Therapy & Theology\", YouTube, CC BY, edited\n#heartbreak #betrayal #marriage #trustyourgut",
+  "our_fact": [
+   "In GSS data analyzed by the Institute for Family Studies, 20% of men and 13% of women reported sex with someone other than their spouse while married (Institute for Family Studies, https://ifstudies.org/blog/who-cheats-more-the-demographics-of-cheating-in-america)"
+  ],
+  "dum": {
+   "line": "My heart so desperately didn't want what I thought I was seeing evidence of to be true. I wanted him to say, everything's okay.",
+   "feel": "the sick stomach of seeing the signs and still praying you are wrong",
+   "retell": "She saw the evidence in her own marriage and still wanted him to tell her everything was okay.",
+   "person": "the husband or boyfriend whose phone she keeps not checking"
+  },
+  "topic_gate": {
+   "speaker": "woman",
+   "theme": "lied_to",
+   "english": true,
+   "whose": "her_own"
+  },
+  "usa": {
+   "who": "American author and speaker, president of Proverbs 31 Ministries (born in Tallahassee, Florida)",
+   "proof": "https://en.wikipedia.org/wiki/Lysa_TerKeurst"
+  },
+  "slot": "2027-01-04 22:52"
+ },
+ "checked": {
+  "mute_hook": "title 'I saw the evidence. Didn't want it true' (three written: this one, 'Where there's smoke, there is a fire', 'I wanted him to say everything's okay'; this one holds the clash in her own words) complete from the first picture, keyword yellow",
+  "synced": "second listener: 40 of 41 words the same ('okay/OK'); 'where' and 'what' moved to where they are heard",
+  "thumbnail": "first picture: her face big, eyes open, speaking, title above",
+  "faces": "10 stills of the finished film: only her; the wide part (1959-1972 s) cropped on her alone, her counselor and co-host not in the picture; a tablet edge at the very bottom of the wide crop, no show logo",
+  "names": "Lysa TerKeurst: Wikipedia page (Tallahassee, FL) for the country gate; IFS page opened today (partly, one analysis of GSS); licence proof by cc_find today; her ex-husband is not named and the reel does not say what the evidence was",
+  "fair": "her own marriage; her last sentence first, meaning unchanged; the counselor's saying is credited to him in the caption; nothing said against anybody beyond her own words"
+ },
+ "words_used": [
+  {
+   "w": "even",
+   "s": 14.18,
+   "e": 14.38
+  },
+  {
+   "w": "when",
+   "s": 14.38,
+   "e": 14.6
+  },
+  {
+   "w": "you",
+   "s": 14.6,
+   "e": 14.82
+  },
+  {
+   "w": "see",
+   "s": 14.82,
+   "e": 15.02
+  },
+  {
+   "w": "evidence",
+   "s": 15.02,
+   "e": 15.52
+  },
+  {
+   "w": "that",
+   "s": 15.52,
+   "e": 15.98
+  },
+  {
+   "w": "something",
+   "s": 15.98,
+   "e": 16.5
+  },
+  {
+   "w": "isn't",
+   "s": 16.5,
+   "e": 16.92
+  },
+  {
+   "w": "right,",
+   "s": 16.92,
+   "e": 17.16
+  },
+  {
+   "w": "where",
+   "s": 18.5,
+   "e": 18.92
+  },
+  {
+   "w": "there's",
+   "s": 18.92,
+   "e": 19.22
+  },
+  {
+   "w": "smoke,",
+   "s": 19.22,
+   "e": 19.54
+  },
+  {
+   "w": "there",
+   "s": 19.8,
+   "e": 19.84
+  },
+  {
+   "w": "is",
+   "s": 19.84,
+   "e": 20.14
+  },
+  {
+   "w": "a",
+   "s": 20.14,
+   "e": 20.38
+  },
+  {
+   "w": "fire,",
+   "s": 20.38,
+   "e": 20.8
+  },
+  {
+   "w": "because",
+   "s": 21.6,
+   "e": 21.94
+  },
+  {
+   "w": "my",
+   "s": 21.94,
+   "e": 22.34
+  },
+  {
+   "w": "heart",
+   "s": 22.34,
+   "e": 22.7
+  },
+  {
+   "w": "so",
+   "s": 22.7,
+   "e": 23.18
+  },
+  {
+   "w": "desperately",
+   "s": 23.18,
+   "e": 23.82
+  },
+  {
+   "w": "didn't",
+   "s": 23.82,
+   "e": 24.46
+  },
+  {
+   "w": "want",
+   "s": 24.46,
+   "e": 24.98
+  },
+  {
+   "w": "what",
+   "s": 25.58,
+   "e": 25.74
+  },
+  {
+   "w": "I",
+   "s": 25.74,
+   "e": 25.9
+  },
+  {
+   "w": "thought",
+   "s": 25.9,
+   "e": 26.12
+  },
+  {
+   "w": "I",
+   "s": 26.12,
+   "e": 26.32
+  },
+  {
+   "w": "was",
+   "s": 26.32,
+   "e": 26.46
+  },
+  {
+   "w": "seeing",
+   "s": 26.46,
+   "e": 27.0
+  },
+  {
+   "w": "evidence",
+   "s": 27.0,
+   "e": 27.64
+  },
+  {
+   "w": "of",
+   "s": 27.64,
+   "e": 28.18
+  },
+  {
+   "w": "to",
+   "s": 28.18,
+   "e": 28.5
+  },
+  {
+   "w": "be",
+   "s": 28.5,
+   "e": 28.66
+  },
+  {
+   "w": "true.",
+   "s": 28.66,
+   "e": 29.06
+  },
+  {
+   "w": "I",
+   "s": 29.86,
+   "e": 29.98
+  },
+  {
+   "w": "wanted",
+   "s": 29.98,
+   "e": 30.36
+  },
+  {
+   "w": "him",
+   "s": 30.36,
+   "e": 30.96
+  },
+  {
+   "w": "to",
+   "s": 30.96,
+   "e": 31.26
+  },
+  {
+   "w": "say,",
+   "s": 31.26,
+   "e": 31.72
+  },
+  {
+   "w": "everything's",
+   "s": 32.12,
+   "e": 32.9
+  },
+  {
+   "w": "okay.",
+   "s": 32.9,
+   "e": 33.28
+  }
+ ],
+ "again": "1. bring the piece of the talk named in post.source with vps_jobs.json (same start second, so that the times fit)  2. save words_used as the file named in words  3. podcast.py make THIS.json OUT.mp4 --clean"
+}
