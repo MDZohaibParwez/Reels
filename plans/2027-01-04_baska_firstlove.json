@@ -1,0 +1,580 @@
+{
+ "pause": 0.5,
+ "credit": "Sarah Baska\\NYouTube (CC BY)",
+ "credit_len": 3.2,
+ "hold": 1.7,
+ "sfx": [],
+ "src": "src.mp4",
+ "audio": "src.f32",
+ "words": "src.words.json",
+ "std": 56,
+ "size": 104,
+ "bgm": "wounded",
+ "ranges": [
+  [
+   64.5,
+   67.55
+  ],
+  [
+   68.2,
+   69.6
+  ],
+  [
+   70.95,
+   72.65
+  ],
+  [
+   21.55,
+   23.0
+  ],
+  [
+   79.05,
+   80.68
+  ],
+  [
+   84.0,
+   84.95
+  ],
+  [
+   294.15,
+   296.52
+  ],
+  [
+   85.25,
+   87.52
+  ],
+  [
+   89.68,
+   91.02
+  ]
+ ],
+ "hook": "He's literally the best. We *broke up*",
+ "hook_end": 3.0,
+ "end": "Was your first love the *hardest?*",
+ "gold": [
+  "breakup",
+  "first",
+  "love.",
+  "three",
+  "manual",
+  "hurts.",
+  "own",
+  "person.",
+  "best.",
+  "loved"
+ ],
+ "fix": {
+  "y": "y'all",
+  "'all": ""
+ },
+ "value": {
+  "takeaway": "A breakup can hurt badly even when nobody is the villain and you still think he is the best person",
+  "said_at": 87.5,
+  "on_screen": "the best"
+ },
+ "share": {
+  "who": "friend -> the friend who is going through her first breakup",
+  "says": "this is exactly how you feel right now",
+  "why": "us",
+  "at": 68.8
+ },
+ "watch": {
+  "question": "Why does her first breakup hurt so much?",
+  "pays": 90.5
+ },
+ "shots": [
+  [
+   64.2,
+   65.2,
+   980,
+   0,
+   {
+    "cy": 960
+   }
+  ],
+  [
+   65.2,
+   66.0,
+   760,
+   0,
+   {
+    "cy": 1000
+   }
+  ],
+  [
+   66.0,
+   66.7,
+   980,
+   0,
+   {
+    "cy": 960
+   }
+  ],
+  [
+   66.7,
+   67.9,
+   760,
+   0,
+   {
+    "cy": 1000
+   }
+  ],
+  [
+   67.9,
+   69.75,
+   900,
+   0,
+   {}
+  ],
+  [
+   70.25,
+   73.1,
+   760,
+   0,
+   {}
+  ],
+  [
+   78.3,
+   81.1,
+   900,
+   0,
+   {}
+  ],
+  [
+   83.8,
+   85.15,
+   980,
+   0,
+   {
+    "cy": 960
+   }
+  ],
+  [
+   85.15,
+   89.6,
+   760,
+   0,
+   {}
+  ],
+  [
+   89.6,
+   91.2,
+   980,
+   0,
+   {
+    "cy": 960
+   }
+  ],
+  [
+   21.4,
+   23.1,
+   900,
+   0,
+   {}
+  ],
+  [
+   293.8,
+   296.7,
+   900,
+   0,
+   {}
+  ]
+ ],
+ "music": {
+  "mood": "tender",
+  "track": "wounded",
+  "stop": [
+   13.35,
+   0.45
+  ],
+  "lift": 13.8
+ },
+ "post": {
+  "episode": "cc-baskamia",
+  "person": "Sarah Baska",
+  "source": "Sarah Baska, emotional life update video. why i've been MIA. (YouTube Uk7zYRdNi6w), 276-551",
+  "licence": "CC BY: YES, listed under YouTube's Creative Commons filter (cc_find.py proof Uk7zYRdNi6w, 2 Jan 2027)",
+  "caption": "\"I've never gone through a breakup in my life. This was my first love.\" 💔\nThree years together. Sarah Baska says there is no instruction manual for this, and the hardest part is that he's literally the best. No fight, no villain: she says they are still friends, on really good terms, and just need to grow separately. It still hurts.\nGood to know: in a 2011 study, 40 people who had just gone through an unwanted breakup looked at a photo of their ex, and brain areas linked to physical pain became active (Kross et al., PNAS).\nWas your first love the hardest to let go?\n\nClip from: Sarah Baska, \"emotional life update video. why i've been MIA.\", YouTube, CC BY, edited\n#heartbreak #firstlove #breakup #movingon",
+  "our_fact": [
+   "In a 2011 PNAS study, 40 people who had recently gone through an unwanted breakup viewed a photo of their ex, and brain regions linked to physical pain became active (Kross et al., PNAS 2011, https://pubmed.ncbi.nlm.nih.gov/21444827/)"
+  ],
+  "dum": {
+   "line": "I think the hardest part too is he's literally the best.",
+   "feel": "the lump in the throat of a breakup where nobody is the bad guy and you still love him",
+   "retell": "Her first love, three years, no fight: she says the hardest part is that he is literally the best person.",
+   "person": "your own first love, or the friend going through her first breakup"
+  },
+  "topic_gate": {
+   "speaker": "woman",
+   "theme": "heartbreak",
+   "english": true,
+   "whose": "her_own"
+  },
+  "usa": {
+   "who": "American YouTuber, born in Huntington Beach, California",
+   "proof": "https://www.famousbirthdays.com/people/kinda-sarah.html"
+  },
+  "slot": "2027-01-04 20:52"
+ },
+ "grade": {
+  "bright": -0.02,
+  "contrast": 1.03,
+  "gamma": 0.9,
+  "sat": 1.04
+ },
+ "notes": [
+  {
+   "in": "caption",
+   "text": "In a 2011 study, 40 people who had just gone through an unwanted breakup looked at a photo of their ex, and brain areas linked to physical pain became active",
+   "src": "Kross et al., PNAS 2011, https://pubmed.ncbi.nlm.nih.gov/21444827/"
+  }
+ ],
+ "frame": {
+  "topic": "the first breakup of your life, when he is still the best person you know",
+  "why_now": "January: the month after the holidays when many couples split and people start over alone",
+  "who": "everyone whose first love ended without a villain",
+  "knows": "that a breakup hurts; not why it can hurt most when nobody did anything wrong",
+  "question": "Why can a first breakup hurt so much even when he is still the best person you know?"
+ },
+ "story": {
+  "kind": "storytelling",
+  "beats": [
+   {
+    "t": "00.0-04.8",
+    "beat": "hook",
+    "what": "I've never gone through a breakup in my life. This was my first love."
+   },
+   {
+    "t": "04.8-06.7",
+    "beat": "context",
+    "what": "We've been together for three years"
+   },
+   {
+    "t": "06.7-08.3",
+    "beat": "proof 1",
+    "what": "I'm not gonna cry."
+   },
+   {
+    "t": "08.3-11.3",
+    "beat": "proof 2",
+    "what": "There's no instruction manual. It hurts."
+   },
+   {
+    "t": "11.3-13.8",
+    "beat": "proof 3",
+    "what": "Y'all know how much I loved him"
+   },
+   {
+    "t": "13.8-16.3",
+    "beat": "turn",
+    "what": "I think the hardest part too is"
+   },
+   {
+    "t": "16.3-17.8",
+    "beat": "meaning",
+    "what": "he's literally the best: nobody is the villain, and it still hurts"
+   },
+   {
+    "t": "17.8-19.5",
+    "beat": "question",
+    "what": "Was your first love the hardest?"
+   }
+  ],
+  "reveal": "I think the hardest part too is he's literally the best."
+ },
+ "ledger": [
+  {
+   "id": "C1",
+   "claim": "Sarah Baska says she and her boyfriend broke up, she had never gone through a breakup in her life, it was her first love, they had been together for three years, there is no instruction manual, it hurts, the hardest part is that he is literally the best, and her viewers know how much she loved him",
+   "type": "quote",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=Uk7zYRdNi6w"
+   ],
+   "safe": "Sarah Baska: 'I've never gone through a breakup in my life. This was my first love ... I think the hardest part too is he's literally the best.'",
+   "note": "Sarah Baska, 'emotional life update video. why i've been MIA.', YouTube Uk7zYRdNi6w, 319.5-324.6, 325.9-327.8, 276.6-278.0, 334.1-335.7, 339.0-339.95, 549.2-551.5, 340.3-346.0 s (video clock). Her own story; order changed (the 'I loved him' line comes before 'the hardest part') without changing the meaning. Left out: the ex's name, her swearing, 'so it's very difficult', 'on how to go through this', the sponsor part. Title 'We broke up' = her own words 'Will and I broke up' (272 s). Opposite side in the caption: she says they are still friends, on really good terms, and just need to grow separately"
+  },
+  {
+   "id": "C2",
+   "claim": "Sarah Baska is an American YouTuber (formerly Kinda Sarah on Vine), born 1997 in Huntington Beach, California",
+   "type": "name",
+   "status": "unverified",
+   "tier": "T4",
+   "sources": [
+    "https://www.famousbirthdays.com/people/kinda-sarah.html"
+   ],
+   "safe": "YouTuber Sarah Baska",
+   "note": "Famous Birthdays page opened 1 Jan 2027 (earlier run, baska_healed). Not used in reel or caption beyond her name. In this video she speaks about the US presidential election and 'who our president is' (11-45 s). Step that would settle it: an interview in a news outlet naming her hometown"
+  },
+  {
+   "id": "C3",
+   "claim": "In a 2011 PNAS study (Kross et al.), 40 people who had recently experienced an unwanted breakup viewed a photo of their ex-partner, and brain regions linked to physical pain (secondary somatosensory cortex, dorsal posterior insula) became active",
+   "type": "number",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/21444827/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3076808"
+   ],
+   "safe": "in a 2011 study, 40 people who had just gone through an unwanted breakup looked at a photo of their ex, and brain areas linked to physical pain became active",
+   "note": "PubMed abstract and PMC full text opened 2 Jan 2027: 40 participants (21 female), breakup within the past 6 months, fMRI. Small sample of young adults (mean age about 21) from the Manhattan area; it shows overlap of brain activity, not that a breakup IS physical pain"
+  }
+ ],
+ "checked": {
+  "mute_hook": "title 'He's literally the best. We broke up' (three written: this one, 'My first love. He's literally the best', 'First breakup ever. And he's the best'; this one carries the clash in her own words) complete from the first picture, keyword yellow",
+  "synced": "second listener: 49 of 49 words heard the same, middle difference -0.03 s; 'he's' moved 0.28 s later to its real onset; the 'and' it hears between 'three years' and 'I'm not gonna cry' is not in either piece on its own (both tested alone), it is the join",
+  "thumbnail": "first picture: her face big, eyes open, mouth open in speech, title above",
+  "faces": "14 stills of the finished film: only her, in her room, no logo, no name plate, no sponsor product; the medium shots in 0-3 s were moved from 520 to 760 so no black floor; her printed hoodie stays under the captions, the readability test found nothing too bright",
+  "names": "Sarah Baska: Famous Birthdays page (Huntington Beach, CA, T4, only for the country gate); in this video she talks about the US presidential election; PubMed + PMC pages of the 2011 PNAS study opened today; licence proof by cc_find today; the ex is never named or shown",
+  "fair": "her own story; order changed (the 'I loved him' line before 'the hardest part') without changing the meaning; caption says what she says: still friends, good terms, they need to grow separately; nothing said against him; no swearing in the reel"
+ },
+ "words_used": [
+  {
+   "w": "I'm",
+   "s": 21.6,
+   "e": 21.98
+  },
+  {
+   "w": "not",
+   "s": 21.98,
+   "e": 22.18
+  },
+  {
+   "w": "gonna",
+   "s": 22.18,
+   "e": 22.34
+  },
+  {
+   "w": "cry.",
+   "s": 22.34,
+   "e": 22.78
+  },
+  {
+   "w": "I've",
+   "s": 64.55,
+   "e": 64.8
+  },
+  {
+   "w": "never",
+   "s": 64.8,
+   "e": 65.28
+  },
+  {
+   "w": "gone",
+   "s": 65.28,
+   "e": 66.1
+  },
+  {
+   "w": "through",
+   "s": 66.1,
+   "e": 66.3
+  },
+  {
+   "w": "a",
+   "s": 66.3,
+   "e": 66.44
+  },
+  {
+   "w": "breakup",
+   "s": 66.44,
+   "e": 66.7
+  },
+  {
+   "w": "in",
+   "s": 66.7,
+   "e": 66.98
+  },
+  {
+   "w": "my",
+   "s": 66.98,
+   "e": 67.14
+  },
+  {
+   "w": "life.",
+   "s": 67.14,
+   "e": 67.64
+  },
+  {
+   "w": "This",
+   "s": 68.14,
+   "e": 68.38
+  },
+  {
+   "w": "was",
+   "s": 68.38,
+   "e": 68.52
+  },
+  {
+   "w": "my",
+   "s": 68.52,
+   "e": 68.72
+  },
+  {
+   "w": "first",
+   "s": 68.72,
+   "e": 69.08
+  },
+  {
+   "w": "love.",
+   "s": 69.08,
+   "e": 69.5
+  },
+  {
+   "w": "We've",
+   "s": 71.05,
+   "e": 71.3
+  },
+  {
+   "w": "been",
+   "s": 71.22,
+   "e": 71.32
+  },
+  {
+   "w": "together",
+   "s": 71.32,
+   "e": 71.62
+  },
+  {
+   "w": "for",
+   "s": 71.62,
+   "e": 71.84
+  },
+  {
+   "w": "three",
+   "s": 71.84,
+   "e": 72.16
+  },
+  {
+   "w": "years",
+   "s": 72.16,
+   "e": 72.76
+  },
+  {
+   "w": "there's",
+   "s": 79.12,
+   "e": 79.36
+  },
+  {
+   "w": "no",
+   "s": 79.36,
+   "e": 79.5
+  },
+  {
+   "w": "instruction",
+   "s": 79.5,
+   "e": 80.26
+  },
+  {
+   "w": "manual",
+   "s": 80.26,
+   "e": 80.86
+  },
+  {
+   "w": "it",
+   "s": 84.08,
+   "e": 84.26
+  },
+  {
+   "w": "hurts.",
+   "s": 84.26,
+   "e": 84.7
+  },
+  {
+   "w": "I",
+   "s": 85.3,
+   "e": 85.42
+  },
+  {
+   "w": "think",
+   "s": 85.42,
+   "e": 85.54
+  },
+  {
+   "w": "the",
+   "s": 85.54,
+   "e": 85.7
+  },
+  {
+   "w": "hardest",
+   "s": 85.7,
+   "e": 85.98
+  },
+  {
+   "w": "part",
+   "s": 85.98,
+   "e": 86.26
+  },
+  {
+   "w": "too",
+   "s": 86.26,
+   "e": 86.68
+  },
+  {
+   "w": "is",
+   "s": 86.68,
+   "e": 87.16
+  },
+  {
+   "w": "he's",
+   "s": 87.42,
+   "e": 87.56
+  },
+  {
+   "w": "literally",
+   "s": 90.0,
+   "e": 90.26
+  },
+  {
+   "w": "the",
+   "s": 90.26,
+   "e": 90.5
+  },
+  {
+   "w": "best.",
+   "s": 90.5,
+   "e": 90.98
+  },
+  {
+   "w": "y",
+   "s": 294.2,
+   "e": 294.34
+  },
+  {
+   "w": "'all",
+   "s": 294.34,
+   "e": 294.48
+  },
+  {
+   "w": "know",
+   "s": 294.48,
+   "e": 294.92
+  },
+  {
+   "w": "how",
+   "s": 294.92,
+   "e": 295.22
+  },
+  {
+   "w": "much",
+   "s": 295.22,
+   "e": 295.46
+  },
+  {
+   "w": "I",
+   "s": 295.46,
+   "e": 295.7
+  },
+  {
+   "w": "loved",
+   "s": 295.7,
+   "e": 296.04
+  },
+  {
+   "w": "him,",
+   "s": 296.04,
+   "e": 296.48
+  }
+ ],
+ "again": "1. bring the piece of the talk named in post.source with vps_jobs.json (same start second, so that the times fit)  2. save words_used as the file named in words  3. podcast.py make THIS.json OUT.mp4 --clean"
+}

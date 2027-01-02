@@ -5711,6 +5711,62 @@
         "words_per_second": 3.44,
         "longest_hole": 0
       }
+    },
+    {
+      "id": "2027-01-04_baska_firstlove",
+      "hook": "He's literally the best. We [broke up]",
+      "order": 18,
+      "caption": "\"I've never gone through a breakup in my life. This was my first love.\" 💔\nThree years together. Sarah Baska says there is no instruction manual for this, and the hardest part is that he's literally the best. No fight, no villain: she says they are still friends, on really good terms, and just need to grow separately. It still hurts.\nGood to know: in a 2011 study, 40 people who had just gone through an unwanted breakup looked at a photo of their ex, and brain areas linked to physical pain became active (Kross et al., PNAS).\nWas your first love the hardest to let go?\n\nClip from: Sarah Baska, \"emotional life update video. why i've been MIA.\", YouTube, CC BY, edited\nMusic: \"Wounded\" Kevin MacLeod (incompetech.com), CC BY 4.0\n#heartbreak #firstlove #breakup #movingon",
+      "source": "Sarah Baska, emotional life update video. why i've been MIA. (YouTube Uk7zYRdNi6w), 276-551",
+      "episode": "cc-baskamia",
+      "file": "clips/mictalkclips_baska-firstlove_2027-01-04_v1.mp4",
+      "url": "https://raw.githubusercontent.com/MDZohaibParwez/Reels/main/clips/mictalkclips_baska-firstlove_2027-01-04_v1.mp4",
+      "lane": "own page, Facebook views target",
+      "rights": "podcast clip, show and guest named on screen and in the caption; owner decided to clip this show (25 Dec 2026, 'podcast ki cliping karna allowed hai', earlier: Raj allows clipping); no written permission on file",
+      "platforms": [
+        "facebook"
+      ],
+      "approved": true,
+      "approved_by": "owner 25 Dec 00:36 'jo download karna hai upload karna hai karo'; chosen by RULE 54",
+      "edit": "tools/podcast.py + clean.py, BGM RULE 55",
+      "bgm": "wounded",
+      "nakli_skip": 33.4,
+      "dum": {
+        "line": "I think the hardest part too is he's literally the best.",
+        "feel": "the lump in the throat of a breakup where nobody is the bad guy and you still love him",
+        "retell": "Her first love, three years, no fight: she says the hardest part is that he is literally the best person.",
+        "person": "your own first love, or the friend going through her first breakup"
+      },
+      "share": {
+        "who": "friend -> the friend who is going through her first breakup",
+        "says": "this is exactly how you feel right now",
+        "why": "us",
+        "at": 68.8
+      },
+      "watch": {
+        "question": "Why does her first breakup hurt so much?",
+        "pays": 90.5
+      },
+      "our_fact": [
+        "In a 2011 PNAS study, 40 people who had recently gone through an unwanted breakup viewed a photo of their ex, and brain regions linked to physical pain became active (Kross et al., PNAS 2011, https://pubmed.ncbi.nlm.nih.gov/21444827/)"
+      ],
+      "topic_gate": {
+        "speaker": "woman",
+        "theme": "heartbreak",
+        "english": true,
+        "whose": "her_own"
+      },
+      "person": "Sarah Baska",
+      "slot": "2027-01-04 20:52 IST",
+      "slot_rule": "M152 prime 20:52/22:52 IST",
+      "fb_done": false,
+      "posted": false,
+      "crisp": {
+        "length": 19.5,
+        "first_sentence": 3.1,
+        "words_per_second": 2.91,
+        "longest_hole": 0.64
+      }
     }
   ],
   "auto_submit": true,
