@@ -1,35 +1,5 @@
 [
  {
-  "id": "cc-monique-00",
-  "yt": "_O0E9PNCoAQ",
-  "start": 0,
-  "end": 1200
- },
- {
-  "id": "cc-monique-01",
-  "yt": "_O0E9PNCoAQ",
-  "start": 1200,
-  "end": 2400
- },
- {
-  "id": "cc-monique-02",
-  "yt": "_O0E9PNCoAQ",
-  "start": 2400,
-  "end": 3600
- },
- {
-  "id": "cc-monique-03",
-  "yt": "_O0E9PNCoAQ",
-  "start": 3600,
-  "end": 4641
- },
- {
-  "id": "cc-lysaenough-00",
-  "yt": "lyf4K2iUkEE",
-  "start": 0,
-  "end": 1200
- },
- {
   "id": "cc-lysaforgive-00",
   "yt": "Ee6JR6-nUzA",
   "start": 0,
@@ -142,5 +112,35 @@
   "yt": "1T5g7AMq46M",
   "start": 0,
   "end": 744
+ },
+ {
+  "id": "cc-brittnee-00",
+  "yt": "C0lOMt6hEHA",
+  "start": 0,
+  "end": 1200
+ },
+ {
+  "id": "cc-brittnee-01",
+  "yt": "C0lOMt6hEHA",
+  "start": 1200,
+  "end": 2400
+ },
+ {
+  "id": "cc-brittnee-02",
+  "yt": "C0lOMt6hEHA",
+  "start": 2400,
+  "end": 2823
+ },
+ {
+  "id": "cc-kirah-00",
+  "yt": "J31zJCXQpNk",
+  "start": 0,
+  "end": 1200
+ },
+ {
+  "id": "cc-kirah-01",
+  "yt": "J31zJCXQpNk",
+  "start": 1200,
+  "end": 2315
  }
 ]
