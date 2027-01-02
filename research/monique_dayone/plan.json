@@ -1,0 +1,289 @@
+{
+ "pause": 0.55,
+ "credit": "Monique Samuels\\NMr Jay Hill Network (CC BY)",
+ "credit_len": 3.2,
+ "hold": 1.7,
+ "sfx": [],
+ "src": "src.mp4",
+ "audio": "src.f32",
+ "words": "src.words.json",
+ "std": 56,
+ "size": 104,
+ "bgm": "immersed",
+ "ranges": [
+  [
+   37.16,
+   39.62
+  ],
+  [
+   89.5,
+   92.12
+  ],
+  [
+   96.22,
+   98.68
+  ],
+  [
+   99.5,
+   103.1
+  ],
+  [
+   107.38,
+   108.32
+  ],
+  [
+   139.95,
+   147.12
+  ]
+ ],
+ "hook": "I always wanted marriage. *He never did*",
+ "hook_end": 3.0,
+ "end": "Did he tell you who he was *from day one?*",
+ "gold": [
+  "advocate",
+  "married.",
+  "changed",
+  "somebody",
+  "well.",
+  "ignore",
+  "favor,",
+  "meant"
+ ],
+ "fix": {},
+ "value": {
+  "takeaway": "When someone tells you from the start what he does not want, believe him instead of hoping he changes for you",
+  "said_at": 90.5,
+  "on_screen": "from day one"
+ },
+ "share": {
+  "who": "friend -> the friend waiting for a man who said from the start he doesn't want to get married",
+  "says": "he already told you who he is",
+  "why": "us",
+  "at": 90.5
+ },
+ "watch": {
+  "question": "What did her husband tell her about marriage from the beginning?",
+  "pays": 146.2
+ },
+ "shots": [
+  [
+   36.9,
+   37.75,
+   980,
+   90,
+   {
+    "cy": 960
+   }
+  ],
+  [
+   37.75,
+   38.6,
+   505,
+   170,
+   {
+    "cy": 1030
+   }
+  ],
+  [
+   38.6,
+   39.75,
+   980,
+   90,
+   {
+    "cy": 960
+   }
+  ],
+  [
+   89.4,
+   92.25,
+   "close",
+   90,
+   {}
+  ],
+  [
+   96.1,
+   98.8,
+   660,
+   130,
+   {}
+  ],
+  [
+   99.4,
+   103.2,
+   "close",
+   90,
+   {}
+  ],
+  [
+   107.25,
+   108.6,
+   660,
+   130,
+   {}
+  ],
+  [
+   139.8,
+   143.3,
+   "close",
+   90,
+   {}
+  ],
+  [
+   143.3,
+   147.25,
+   980,
+   90,
+   {
+    "cy": 960
+   }
+  ]
+ ],
+ "music": {
+  "mood": "tender",
+  "track": "immersed",
+  "stop": [
+   15.6,
+   0.45
+  ],
+  "lift": 16.05
+ },
+ "grade": {
+  "bright": 0.0,
+  "contrast": 1.04,
+  "gamma": 1.08,
+  "sat": 1.02
+ },
+ "notes": [
+  {
+   "in": "caption",
+   "text": "In a 2023 Pew Research Center survey, only 23% of US adults said being married is extremely or very important for a fulfilling life",
+   "src": "Pew Research Center, https://www.pewresearch.org/social-trends/2023/09/14/what-makes-for-a-fulfilling-life/"
+  }
+ ],
+ "frame": {
+  "topic": "marrying a man who told you from the start he did not want marriage",
+  "why_now": "January, the engagement season after the holidays, when many women wait for a ring from a man who said he never wanted one",
+  "who": "every woman who hoped he would change his mind about marriage for her",
+  "knows": "that he said it; not that she chose to ignore it",
+  "question": "What happens when you marry a man who told you from day one he didn't want to be married?"
+ },
+ "story": {
+  "kind": "storytelling",
+  "beats": [
+   {
+    "t": "00.0-02.7",
+    "beat": "hook",
+    "what": "He actually was an advocate for not getting married."
+   },
+   {
+    "t": "02.7-05.5",
+    "beat": "context",
+    "what": "He already told you that he's not into getting married."
+   },
+   {
+    "t": "05.5-08.0",
+    "beat": "proof 1",
+    "what": "And then he changed his mind for you."
+   },
+   {
+    "t": "08.0-12.8",
+    "beat": "proof 2",
+    "what": "Anytime that you're changing who you are for somebody else, it's never going to end well."
+   },
+   {
+    "t": "12.8-16.3",
+    "beat": "proof 3",
+    "what": "We choose to ignore certain things and we'll ride it out."
+   },
+   {
+    "t": "16.3-18.4",
+    "beat": "turn",
+    "what": "And then maybe things change in our favor,"
+   },
+   {
+    "t": "18.4-20.2",
+    "beat": "meaning",
+    "what": "but were they ever really meant to be?"
+   },
+   {
+    "t": "20.2-21.9",
+    "beat": "question",
+    "what": "Did he tell you who he was from day one?"
+   }
+  ],
+  "reveal": "And then maybe things change in our favor, but were they ever really meant to be?"
+ },
+ "ledger": [
+  {
+   "id": "C1",
+   "claim": "Monique Samuels says her ex-husband was an advocate for not getting married, while she always wanted to be married; she retells her therapist: he already told you he's not into getting married, then he changed his mind for you; anytime you change who you are for somebody else it's never going to end well; we choose to ignore certain things and ride it out, hoping things change in our favor, but were they ever really meant to be",
+   "type": "quote",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.youtube.com/watch?v=_O0E9PNCoAQ"
+   ],
+   "safe": "Monique Samuels: 'He actually was an advocate for not getting married ... We choose to ignore certain things and we'll ride it out, and then maybe things change in our favor, but were they ever really meant to be?'",
+   "note": "Mr Jay Hill Network, 'Monique Samuels Talks Divorce, Departure from Love and Marriage DC & Finding Self-Worth +More', YouTube _O0E9PNCoAQ, 2717.1-2719.6, 2769.5-2772.1, 2776.2-2778.7, 2779.5-2783.1, 2787.4-2788.3, 2819.9-2827.1 s (video clock). Most lines are her therapist's words as Monique retells them ('She said ...'); 'she said' left out, the caption says plainly that it was her therapist. Her own line 'I always wanted to be married' (2725 s) stands in the title. Other side in the caption: she has no ill will towards her ex and hopes he finds someone who makes him happier"
+  },
+  {
+   "id": "C2",
+   "claim": "Monique Samuels is an American television personality (The Real Housewives of Potomac), born in Atlantic City, New Jersey",
+   "type": "name",
+   "status": "partly",
+   "tier": "T3",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Monique_Samuels"
+   ],
+   "safe": "Monique Samuels",
+   "note": "Wikipedia page opened 31 Dec 2026 (monique_wife). Only her name is used; the country is for the gate. Her ex-husband is not named in the reel or caption"
+  },
+  {
+   "id": "C3",
+   "claim": "In a 2023 Pew Research Center survey, 23% of US adults said being married is extremely or very important for a fulfilling life (71% said so of a job or career they enjoy)",
+   "type": "number",
+   "status": "verified",
+   "tier": "T1",
+   "sources": [
+    "https://www.pewresearch.org/social-trends/2023/09/14/what-makes-for-a-fulfilling-life/"
+   ],
+   "safe": "in a 2023 Pew Research Center survey, only 23% of US adults said being married is extremely or very important for a fulfilling life",
+   "note": "Pew page opened 2 Jan 2027 (published 14 Sep 2023, American Trends Panel wave 126); methodology page not opened, so sample size not stated in the caption"
+  }
+ ],
+ "post": {
+  "episode": "cc-monique",
+  "person": "Monique Samuels",
+  "source": "Mr Jay Hill Network, Monique Samuels Talks Divorce (YouTube _O0E9PNCoAQ), 2717-2827",
+  "licence": "CC BY: YES, listed under YouTube's Creative Commons filter (cc_find.py proof _O0E9PNCoAQ, 2 Jan 2027)",
+  "caption": "\"I always wanted to be married.\" He was an advocate for not getting married. \ud83d\udc94\nMonique Samuels on what her therapist made her see after her divorce: he told you from the beginning he wasn't into marriage, then he changed his mind for you. And anytime you change who you are for somebody else, it's never going to end well.\nToday she says she has no ill will towards her ex and hopes he finds someone who makes him happier.\nGood to know: in a 2023 Pew Research Center survey, only 23% of US adults said being married is extremely or very important for a fulfilling life.\nDid he tell you who he was from day one?\n\nClip from: Mr Jay Hill Network, \"Monique Samuels Talks Divorce, Departure from Love and Marriage DC & Finding Self-Worth +More\", YouTube, CC BY, edited\n#heartbreak #divorce #marriage #relationships",
+  "our_fact": [
+   "In a 2023 Pew Research Center survey, 23% of US adults said being married is extremely or very important for a fulfilling life (Pew Research Center, https://www.pewresearch.org/social-trends/2023/09/14/what-makes-for-a-fulfilling-life/)"
+  ],
+  "dum": {
+   "line": "We choose to ignore certain things and we'll ride it out, and then maybe things change in our favor, but were they ever really meant to be?",
+   "feel": "the quiet 'that is me' of a woman who knew what he said and married him anyway",
+   "retell": "She always wanted marriage, he always said he didn't; he changed his mind for her, and her therapist asked if they were ever meant to be.",
+   "person": "the boyfriend who said from the start he never wants to get married"
+  },
+  "topic_gate": {
+   "speaker": "woman",
+   "theme": "marriage_that_hurts",
+   "english": true,
+   "whose": "her_own"
+  },
+  "usa": {
+   "who": "American television personality (Real Housewives of Potomac), born in Atlantic City, New Jersey",
+   "proof": "https://en.wikipedia.org/wiki/Monique_Samuels"
+  },
+  "slot": "2027-01-04 22:52"
+ },
+ "checked": {
+  "mute_hook": "title 'I always wanted marriage. He never did' (three written: this one, 'He told me from day one: no marriage', 'He never wanted marriage. I pressed'; this one carries the clash and her own line) complete from the first picture, keyword yellow",
+  "synced": "second listener: 67 of 70 words the same ('it's/is', 'going to/gonna' are her own sounds), 'and' 0.27 s early; cut starts moved to the loudness curve so 'said' no longer leaks in at the joins",
+  "thumbnail": "first picture: her face big, eyes open, speaking, title above",
+  "faces": "12 stills of the finished film: only her, the show logo (bottom right of the set) and the host never in the picture; the wide shot of the set (2720-2753 s) not used; mic in the lower corner as in monique_wife",
+  "names": "Monique Samuels: Wikipedia page (Atlantic City, NJ) for the country gate; Pew page opened today; licence proof by cc_find today; her ex-husband is not named",
+  "fair": "her own marriage; she says most lines as her therapist's words ('she said'), the caption says so plainly; caption adds that she has no ill will towards her ex; nothing said against him; second clip of the talk only because the first passed 5,000 app views (RULE 54)"
+ }
+}
